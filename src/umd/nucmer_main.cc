@@ -638,7 +638,7 @@ int main(int argc, char *argv[]) {
     alt_opts.min_len       = args.minalign_arg;
     alt_opts.extra         = args.engine_opts_given ? std::string(args.engine_opts_arg) : std::string();
     if(args.lastz_repeat_given && args.lastz_repeat_arg != "off") {
-      const std::string q = args.lastz_repeat_arg == "auto" ? "0.9998" : args.lastz_repeat_arg;
+      const std::string q = args.lastz_repeat_arg == "auto" ? "0.9998" : std::string(args.lastz_repeat_arg);
       char* end = nullptr;
       errno = 0;
       const double value = std::strtod(q.c_str(), &end);

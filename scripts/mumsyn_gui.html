@@ -594,6 +594,7 @@ pre.code.fa{max-height:220px;overflow:auto;white-space:pre;overflow-wrap:normal}
             <label for="pPreset">预设</label>
             <select class="inp" id="pPreset"></select>
           </div>
+          <label class="check" id="pLzRepeatF" hidden><input type="checkbox" id="pLzRepeat"><span>自动过滤 LASTZ 高频种子<small>按参考序列中的种子频率筛选，可能减少多拷贝区的匹配。比对延伸仍使用原序列。</small></span></label>
         </section>
         <section class="group" aria-labelledby="h-p-par">
           <h2 id="h-p-par">比对参数</h2>
@@ -680,6 +681,7 @@ pre.code.fa{max-height:220px;overflow:auto;white-space:pre;overflow-wrap:normal}
             <label for="mLzPreset">LASTZ 预设</label>
             <select class="inp" id="mLzPreset"></select>
           </div>
+          <label class="check" id="mLzRepeatF" hidden><input type="checkbox" id="mLzRepeat"><span>自动过滤 LASTZ 高频种子<small>对每组参考序列单独统计，只影响 LASTZ。多拷贝区可能减少匹配。</small></span></label>
           <p class="hint">可多选，报告会比较各引擎的结果</p>
         </section>
         <section class="group" aria-labelledby="h-m-pairs">
@@ -1554,6 +1556,7 @@ function pairEngine() {
   var e = ($('input[name=pEngine]:checked') || {}).value || 'mummer', sel = $('#pPreset');
   $('#pMummer').hidden = e !== 'mummer';
   $('#pPresetF').hidden = e === 'mummer';
+  $('#pLzRepeatF').hidden = e !== 'lastz';
   if (e === 'lastz') fillSelect(sel, LZ_PRESETS, 'default');
   else if (e !== 'mummer') fillSelect(sel, MM_PRESETS, MM_PRESETS.some(function (o) { return o[0] === sel.value; }) ? sel.value : 'asm10');
   var gpuOk = gpuUsable() && e === 'mummer';
@@ -1714,6 +1717,7 @@ function multiEngine() {
   var es = $$('input[name=mEngine]:checked').map(function (i) { return i.value; });
   $('#mPresetF').hidden = !es.some(function (e) { return e === 'minimap2' || e === 'winnowmap2'; });
   $('#mLzPresetF').hidden = es.indexOf('lastz') < 0;
+  $('#mLzRepeatF').hidden = es.indexOf('lastz') < 0;
   var gpuOk = gpuUsable() && es.indexOf('mummer') >= 0;
   $('#mGpu').disabled = !gpuOk;
   $('#mGpuL').classList.toggle('off', !gpuOk);
@@ -1977,7 +1981,10 @@ function pairPayload(errs) {
     gpu: $('#pGpu').checked && !$('#pGpu').disabled, filter: $('#pFilter').checked, dot_color: $('#pDotColor').value,
     dot_min_len: intOrNull($('#pDotMin').value), dot_layout: $('#pDotLayout').checked, extra: $('#pExtra').value,
     name: $('#pName').value.trim(), parent: P.parent};
-  if (e === 'lastz') b.lastz_preset = $('#pPreset').value; else if (e !== 'mummer') b.preset = $('#pPreset').value;
+  if (e === 'lastz') {
+    b.lastz_preset = $('#pPreset').value;
+    b.lastz_repeat = $('#pLzRepeat').checked;
+  } else if (e !== 'mummer') b.preset = $('#pPreset').value;
   if (e === 'mummer') { b.match = $('#pMatch').value; b.minmatch = intOrNull($('#pMinmatch').value); b.mincluster = intOrNull($('#pMincluster').value); }
   if (b.name && !NAME_RE.test(b.name)) errs.push('名称只能使用字母、数字和 _ . -');
   return b;
@@ -1999,7 +2006,10 @@ function multiPayload(errs) {
     gpu: $('#mGpu').checked && !$('#mGpu').disabled, dot_color: $('#mDotColor').value, extra: $('#mExtra').value,
     name: $('#mName').value.trim(), parent: M.parent};
   if (al.some(function (e) { return e === 'minimap2' || e === 'winnowmap2'; })) b.preset = $('#mPreset').value;
-  if (al.indexOf('lastz') >= 0) b.lastz_preset = $('#mLzPreset').value;
+  if (al.indexOf('lastz') >= 0) {
+    b.lastz_preset = $('#mLzPreset').value;
+    b.lastz_repeat = $('#mLzRepeat').checked;
+  }
   if ($('#mTree').checked) {
     b.loci = intOrNull($('#mLoci').value); b.locus_len = intOrNull($('#mLocusLen').value);
     b.tree_methods = $$('input[name=mMethod]:checked').map(function (i) { return i.value; });

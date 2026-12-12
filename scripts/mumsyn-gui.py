@@ -1662,6 +1662,8 @@ def build_pair(p, env):
         pr = p.get("lastz_preset") if aligner == "lastz" else p.get("preset")
         if pr:
             nuc += ["--preset", pr]
+        if aligner == "lastz" and p.get("lastz_repeat") is True:
+            nuc += ["--lastz-repeat", "auto"]
     else:
         if p.get("match") == "maxmatch":
             nuc.append("--maxmatch")
@@ -1721,6 +1723,8 @@ def build_multi(p, env):
         pr = p.get("lastz_preset") if a == "lastz" else (p.get("preset") if a != "mummer" else None)
         if pr:
             cmd += ["--%s-preset" % a, pr]
+    if "lastz" in al and p.get("lastz_repeat") is True:
+        cmd += ["--lastz-repeat", "auto"]
     if p.get("pairs") and p["pairs"] != "all":
         cmd += ["--pairs", p["pairs"]]
     if p.get("filter") and p["filter"] != "1":

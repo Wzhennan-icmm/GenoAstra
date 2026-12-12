@@ -688,6 +688,8 @@ def nucmer_cmd(cfg, ga, gb, pre, gpu_dev):
             cmd += ["--preset", cfg["preset"]]
         if cfg.get("engine_opts"):
             cmd += ["--engine-opts", cfg["engine_opts"]]
+        if cfg["aligner"] == "lastz" and cfg.get("lastz_repeat"):
+            cmd += ["--lastz-repeat", cfg["lastz_repeat"]]
         if cfg.get("tmpdir") and cfg["aligner"] == "lastz":
             cmd += ["--tmpdir", cfg["tmpdir"]]
         cmd += cfg.get("alt_args", [])
@@ -11926,6 +11928,9 @@ def main():
     a.add_argument("--minimap2-preset", help="preset of the minimap2 engine (asm5, asm10, asm20)")
     a.add_argument("--winnowmap2-preset", help="preset of the winnowmap2 engine (asm5, asm10, asm20)")
     a.add_argument("--lastz-preset", help="preset of the lastz engine (default, fast)")
+    a.add_argument("--lastz-repeat", metavar="MODE",
+                   help="filter frequent target seed words for LASTZ only: off (default), auto (0.9998) "
+                        "or a distinct-word quantile between 0 and 1")
     a.add_argument("--engine-opts", help="nucmer --engine-opts (options of the engine, a single minimap2/winnowmap2/lastz engine)")
     a.add_argument("--minimap2-opts", help="options of the minimap2 engine (minimap2 syntax, e.g. \"-N 20\")")
     a.add_argument("--winnowmap2-opts", help="options of the winnowmap2 engine (minimap2 syntax)")
@@ -12284,6 +12289,17 @@ def resolve_methods(args):
         die("--aligner: no engine")
     if args.chain and "mummer" not in engines:
         log("warning: --chain applies to the mummer engine only")
+    if args.lastz_repeat is not None:
+        if "lastz" not in engines:
+            die("--lastz-repeat requires the lastz engine")
+        if args.lastz_repeat not in ("off", "auto"):
+            try:
+                valid = (re.fullmatch(r"[0-9.eE+\-]+", args.lastz_repeat)
+                         and 0 < float(args.lastz_repeat) < 1)
+            except ValueError:
+                valid = False
+            if not valid:
+                die("--lastz-repeat expects off, auto or a quantile strictly between 0 and 1")
     alts = [e for e in engines if e != "mummer"]
     if args.engine_opts and len(alts) > 1:
         die("--engine-opts with several engines: use --minimap2-opts, --winnowmap2-opts, --lastz-opts")
@@ -12487,6 +12503,8 @@ def run(args):
                    "min_aln_len": args.min_aln_len, "force": args.force, "tmpdir": args.tmpdir,
                    "nucmer_args": shlex.split(args.nucmer_args), "alt_args": shlex.split(args.alt_args),
                    "nucmer": nucmer, "delta_filter": dfilter}
+            if m["aligner"] == "lastz" and args.lastz_repeat not in (None, "off"):
+                cfg["lastz_repeat"] = args.lastz_repeat
             state = {"version": VERSION, "method": m["name"], "genomes": genomes,
                      "pairs": [[names[i], names[j]] for i, j in pairs],
                      "run": dict((k, v) for k, v in cfg.items() if k not in ("out", "nucmer", "delta_filter"))}

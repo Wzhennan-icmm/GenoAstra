@@ -303,6 +303,8 @@ typedef struct control
 								//              .. we happen to find prior to
 								//              .. exceeding the limit
 
+	double		seedQuantile;	//     GenoAstra: quantile over distinct target
+								//     .. seed words (zero disables filtering)
 	float		wordCountKeep;	//     if non-zero, this specifies how to set
 								//     .. wordCountLimit adaptively;  this value
 								//     .. is between 0 and 1 and indicates a

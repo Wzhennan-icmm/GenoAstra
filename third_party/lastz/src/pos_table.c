@@ -2035,6 +2035,86 @@ u32 find_position_table_limit
 
 //----------
 //
+// GenoAstra: count each distinct nonempty LASTZ index key once. Unlike
+// --maxwordcount=P%, the quantile is over words, not their positions.
+// Computing it after indexing respects the seed pattern, --step, masking
+// and sequence boundaries. Only the lookup table is pruned, never the DNA.
+//
+// Keep a dense histogram below sqrt(N) and sort only the heavy tail. There
+// can be at most N / split words in that tail for N position slots, so the
+// additional storage is O(sqrt(N)) even for a long homopolymer.
+//
+//----------
+
+static int increasing_seed_count (const void* a, const void* b)
+	{
+	unspos x = *(const unspos*) a, y = *(const unspos*) b;
+	return (x > y) - (x < y);
+	}
+
+void filter_seed_quantile
+   (postable*	pt,
+	double		quantile)
+	{
+	size_t  split = 1 + (size_t) sqrt ((double) pt->allocPrev);
+	size_t  tailCapacity = pt->allocPrev / split;
+	u32*    hist = zalloc_or_die ("seed frequency histogram", split * sizeof(*hist));
+	unspos* tail = malloc_or_die ("seed frequency tail", (1 + tailCapacity) * sizeof(*tail));
+	size_t  nTail = 0, i;
+	u32     w;
+	unspos  pos, count;
+	u64     distinct = 0, positions = 0, rank, cutoff = 0;
+	u64     keptWords = 0, keptPositions = 0;
+
+	for (w=0 ; w<pt->wordEntries ; w++)
+		{
+		if ((pt->last[w] == 0) || (pt->last[w] == noPreviousPos)) continue;
+		count = 0;
+		for (pos=pt->last[w] ; pos!=noPreviousPos ; pos=pt->prev[pos])
+			count++;
+		distinct++;
+		positions += count;
+		if (count < split) hist[count]++;
+		else
+			{
+			if (nTail >= tailCapacity) suicide ("inconsistent LASTZ seed table size");
+			tail[nTail++] = count;
+			}
+		}
+
+	// Match GenoAstra's repetitive_kmers rank convention. Keep the entire
+	// boundary bin, even when it contains every word in the target.
+	rank = (u64) (quantile * (double) distinct);
+	if ((rank == 0) && (distinct != 0)) rank = 1;
+	for (i=1 ; (i<split) && (keptWords<rank) ; i++)
+		{
+		if (hist[i] == 0) continue;
+		cutoff = i;
+		keptWords += hist[i];
+		keptPositions += cutoff * hist[i];
+		}
+	if (keptWords < rank)
+		{
+		qsort (tail, nTail, sizeof(*tail), increasing_seed_count);
+		cutoff = tail[rank-keptWords-1];
+		for (i=0 ; (i<nTail) && (tail[i]<=cutoff) ; i++)
+			{ keptWords++;  keptPositions += tail[i]; }
+		}
+	free_if_valid ("seed frequency histogram", hist);
+	free_if_valid ("seed frequency tail", tail);
+
+	if (keptWords < distinct)
+		{
+		if (cutoff > maxPossibleLimit) suicide ("seed cutoff exceeds LASTZ word count limit");
+		limit_position_table (pt, (u32) cutoff, 0);
+		}
+	fprintf (stderr, "LASTZ seed-quantile q=%.15g distinct=" u64Fmt " cutoff=" u64Fmt
+	                 " positions=" u64Fmt " removed_words=" u64Fmt " removed_positions=" u64Fmt "\n",
+	         quantile, distinct, cutoff, positions, distinct-keptWords, positions-keptPositions);
+	}
+
+//----------
+//
 // position_table_count_distribution--
 //	Determine the distribution of occurence counts in a table.
 //
