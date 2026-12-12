@@ -22,7 +22,7 @@ MD5 = {
 }
 PAIRS = ["hg38-mm39", "hg38-panTro6", "panTro6-gorGor6", "gorGor6-rheMac10"]
 TILE = 1_000_000
-MOUSE_TILE = 50_000
+MOUSE_TILE = 2_000
 MASK = bytes.maketrans(b"acgt", b"NNNN")
 
 
@@ -111,7 +111,7 @@ def main():
     # One genome-wide index. Wider windows reduce memory on a 16 GiB CPU runner.
     # Tiling the query bounds single-thread working sets and leaves no gaps.
     preset = "asm20" if mouse or b == "rheMac10" else "asm10"
-    opts = ("-k 13 -w 23 -f 50 -g 2500 -r 300,3000 -s 120" if mouse else
+    opts = ("-k 14 -w 15 -f 75 -g 1000 -r 200,1000 -m 35 -s 120 -A 2 -B 4 -O 8,24 -E 2,1" if mouse else
             "-k 19 -w 75 -f 12 -g 5000 -r 500,10000")
     raw = Path(args.pair + ".tiles.paf")
     cmd = [args.nucmer, "--aligner", "minimap2", "--preset", preset,
