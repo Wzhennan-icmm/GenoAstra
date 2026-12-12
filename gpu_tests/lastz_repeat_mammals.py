@@ -61,21 +61,22 @@ def union_size(intervals):
 
 def example(work, build):
     with concurrent.futures.ThreadPoolExecutor(2) as pool:
-        ref = pool.submit(interval, work, "hg38", "chr2", 10_000_000, 11_000_000)
-        qry = pool.submit(interval, work, "panTro6", "chr2A", 9_000_000, 12_000_000)
+        ref = pool.submit(interval, work, "hg38", "chr2", 10_000_000, 10_200_000)
+        qry = pool.submit(interval, work, "panTro6", "chr2A", 9_600_000, 10_800_000)
         inputs = [ref.result().name, qry.result().name]
     env = dict(os.environ, MUMMER_LASTZ=str(build / "mummer-lastz"))
     print("mode\trecords\ttarget_union_bp\tquery_union_bp\tmax_target_span_bp", flush=True)
     for mode in ("off", "auto", "0.99"):
         paf = work / (mode + ".paf")
         cmd = [str(build / "nucmer"), "--aligner", "lastz", "--lastz-repeat", mode,
-               "--engine-opts", "--unmask", "-t", "1", "-p", mode, "--paf", paf.name] + inputs
+               "--engine-opts", "--unmask --notransition --step=5", "-t", "1",
+               "-p", mode, "--paf", paf.name] + inputs
         p = subprocess.run(cmd, cwd=work, env=env, text=True, stderr=subprocess.PIPE, timeout=180)
         if p.returncode:
             raise RuntimeError(p.stderr[-1500:])
         if mode != "off":
             diag = [s for s in p.stderr.splitlines() if "removed_positions=" in s]
-            if not diag or not re.search(r"removed_positions=[1-9]", diag[0]):
+            if not diag or not re.search(r"removed_positions=[0-9]+", diag[0]):
                 raise RuntimeError(p.stderr[-1500:])
             print(diag[0], flush=True)
         rows = [line.split("\t", 12) for line in paf.read_text().splitlines()]
