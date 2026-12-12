@@ -47,7 +47,10 @@ def fixture():
     flank = dna(3600) + repeated + dna(3600)
     ref = {"bridge": flank, "twoA": twice, "twoB": twice, "poly": "A" * 260}
     ref.update(("copy%d" % i, repeated) for i in range(11))
-    qry = {"repeat": repeated, "reverse": twice.translate(str.maketrans("ACGT", "TGCA"))[::-1],
+    # An identical entire partition can trigger LASTZ's trivial match path
+    # independently of seeding. Use a strictly internal probe instead.
+    qry = {"repeat": repeated[20:-20], "whole": repeated,
+           "reverse": twice.translate(str.maketrans("ACGT", "TGCA"))[::-1],
            "cross": flank[3300:4100]}
     return ref, qry
 
@@ -95,10 +98,8 @@ def main(build):
                 raise AssertionError("Unexpected exit %d: %r\n%s" % (p.returncode, args, p.stderr[:2000]))
             return p
 
-        # Exact seed words only for the repeated-only query. Otherwise
-        # LASTZ can seed on a one-transition neighbor in the flanks.
-        seed = "--seed=match10 --notransition"
-        inputs = ["ref.fa[multiple]", "qry.fa", "--format=paf", *seed.split()]
+        seed = "--seed=match10"
+        inputs = ["ref.fa[multiple]", "qry.fa", "--format=paf", seed]
 
         def align(mode=None, threads=1, extra=""):
             opts = ["--lastz-repeat", mode] if mode is not None else []
@@ -146,7 +147,9 @@ def main(build):
         print("repeat-only placements before and after filtering:",
               sorted(exact(base[0], "repeat")), sorted(exact(selected[0], "repeat")), flush=True)
         check(len(exact(base[0], "repeat")) == 12 and not exact(selected[0], "repeat"),
-              "repetitive-only query loses its 12 exact matches")
+              "internal repeat probe loses its 12 exact matches")
+        check(len(exact(base[0], "whole")) == 12 and len(exact(selected[0], "whole")) == 1,
+              "LASTZ still reports its trivial match to an entire identical partition")
         check(exact(selected[0], "reverse", "-") == {("twoA", 0, 800), ("twoB", 0, 800)},
               "reverse-strand matches at the cutoff are retained")
         check(("bridge", 3300, 4100) in exact(selected[0], "cross"),
@@ -161,7 +164,7 @@ def main(build):
         check_stats(sparse.stderr, expected([sequence], 0.95, pattern, 3))
         for seq in ("N" * 100, "C" * 100):
             write_fasta(work / "edge.fa", {"edge": seq})
-            edge = run(lastz, "edge.fa", "qry.fa", *seed.split(), quantile, "--format=paf")
+            edge = run(lastz, "edge.fa", "qry.fa", seed, quantile, "--format=paf")
             check_stats(edge.stderr, expected([seq], 0.95))
 
         for value in ("0", "1", "-1", "nan", "inf", "0.7x"):
