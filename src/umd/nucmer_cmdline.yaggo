@@ -92,6 +92,9 @@ option("aligner") {
 option("preset") {
   description "Preset of --aligner minimap2/winnowmap2: asm5 (divergence ~0.1%), asm10 (~1%, default) or asm20 (~5% and more). Of --aligner lastz: default (LASTZ defaults) or fast (--notransition --step=20)"
   string; typestr "NAME"; default "asm10" }
+option("lastz-repeat") {
+  description "With --aligner lastz, suppress high-frequency target seed words before extension. Use off (default), auto (0.9998), or a distinct-word frequency quantile strictly between 0 and 1. Requires GenoAstra's bundled LASTZ."
+  string; typestr "MODE" }
 option("engine-opts") {
   description "Extra options of the engine. minimap2/winnowmap2: minimap2 syntax, supported: -k -w -f -N -p -m -n -g -r -z -A -B -O -E -s --secondary=no, e.g. \"-N 20 -r 2000\". lastz: LASTZ options, e.g. \"--step=10 --chain --gapped\" (--unmask: [unmask] action on both inputs)"
   string; typestr "OPTS" }

@@ -1,0 +1,32 @@
+name: LASTZ seed filter
+on:
+  push:
+    branches: [dev/lastz-repeat-seeds]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Generate the bundled parser
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get install -y yaggo
+          yaggo -o src/umd/nucmer_cmdline.hpp src/umd/nucmer_cmdline.yaggo
+          git diff --stat
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nucmer-parser
+          path: src/umd/nucmer_cmdline.hpp
+          retention-days: 2
+      - name: Verify CLI build
+        run: |
+          touch aclocal.m4 configure config.h.in Makefile.in
+          bash configure --disable-shared CFLAGS='-O2 -g0' CXXFLAGS='-O2 -g0 -DNDEBUG'
+          make -j4 nucmer mummer-lastz
+          ./nucmer --help | grep -F -- --lastz-repeat
