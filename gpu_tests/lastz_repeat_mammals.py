@@ -66,10 +66,12 @@ def example(work, build):
         inputs = [ref.result().name, qry.result().name]
     env = dict(os.environ, MUMMER_LASTZ=str(build / "mummer-lastz"))
     print("mode\trecords\ttarget_union_bp\tquery_union_bp\tmax_target_span_bp", flush=True)
+    # Limit this comparison to seeding and HSP extension. Avoid conflating
+    # the gapped aligner's treatment of overlapping HSPs with seed filtering.
     for mode in ("off", "auto", "0.99"):
         paf = work / (mode + ".paf")
         cmd = [str(build / "nucmer"), "--aligner", "lastz", "--lastz-repeat", mode,
-               "--engine-opts", "--unmask --notransition --step=5", "-t", "1",
+               "--engine-opts", "--unmask --notransition --step=5 --nogapped", "-t", "1",
                "-p", mode, "--paf", paf.name] + inputs
         p = subprocess.run(cmd, cwd=work, env=env, text=True, stderr=subprocess.PIPE, timeout=180)
         if p.returncode:
