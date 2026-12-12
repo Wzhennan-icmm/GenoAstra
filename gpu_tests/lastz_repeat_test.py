@@ -95,8 +95,10 @@ def main(build):
                 raise AssertionError("Unexpected exit %d: %r\n%s" % (p.returncode, args, p.stderr[:2000]))
             return p
 
-        seed = "--seed=match10"
-        inputs = ["ref.fa[multiple]", "qry.fa", "--format=paf", seed]
+        # Exact seed words only for the repeated-only query. Otherwise
+        # LASTZ can seed on a one-transition neighbor in the flanks.
+        seed = "--seed=match10 --notransition"
+        inputs = ["ref.fa[multiple]", "qry.fa", "--format=paf", *seed.split()]
 
         def align(mode=None, threads=1, extra=""):
             opts = ["--lastz-repeat", mode] if mode is not None else []
@@ -141,6 +143,8 @@ def main(build):
             return {(f[5], int(f[7]), int(f[8])) for f in map(str.split, paf.splitlines())
                     if f[0] == query and f[4] == strand and int(f[9]) == n and int(f[10]) == n}
 
+        print("repeat-only placements before and after filtering:",
+              sorted(exact(base[0], "repeat")), sorted(exact(selected[0], "repeat")), flush=True)
         check(len(exact(base[0], "repeat")) == 12 and not exact(selected[0], "repeat"),
               "repetitive-only query loses its 12 exact matches")
         check(exact(selected[0], "reverse", "-") == {("twoA", 0, 800), ("twoB", 0, 800)},
@@ -157,7 +161,7 @@ def main(build):
         check_stats(sparse.stderr, expected([sequence], 0.95, pattern, 3))
         for seq in ("N" * 100, "C" * 100):
             write_fasta(work / "edge.fa", {"edge": seq})
-            edge = run(lastz, "edge.fa", "qry.fa", seed, quantile, "--format=paf")
+            edge = run(lastz, "edge.fa", "qry.fa", *seed.split(), quantile, "--format=paf")
             check_stats(edge.stderr, expected([seq], 0.95))
 
         for value in ("0", "1", "-1", "nan", "inf", "0.7x"):

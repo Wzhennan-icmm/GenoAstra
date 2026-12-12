@@ -22,3 +22,6 @@ jobs:
           ./nucmer --help 2>&1 | grep -F -- --lastz-repeat
       - name: Check seed frequency counts, filtering and alignment output
         run: python3 gpu_tests/lastz_repeat_test.py .
+      - name: Check the GUI, mixed engines and cache isolation
+        if: ${{ !cancelled() }}
+        run: python3 gpu_tests/lastz_repeat_frontends.py .
