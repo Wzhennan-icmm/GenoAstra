@@ -21,7 +21,7 @@ jobs:
       - name: Build GenoAstra and its bundled LASTZ
         run: |
           touch aclocal.m4 configure config.h.in Makefile.in
-          find src -name '*_cmdline.hpp' -exec touch {} +
+          find src tests -name '*_cmdline.hpp' -exec touch {} +
           bash configure --prefix="$RUNNER_TEMP/genoastra" --disable-shared CFLAGS='-O2 -g0' CXXFLAGS='-O2 -g0 -DNDEBUG'
           make -j4
           make install

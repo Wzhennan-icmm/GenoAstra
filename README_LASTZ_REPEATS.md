@@ -6,6 +6,20 @@ Use this option when repeated sequences generate many candidate matches. GenoAst
 
 ## Quick start
 
+On Linux, use a fresh checkout with the [build dependencies](README.md#install). Git does not preserve modification times. The `touch` commands let Make reuse the generated files shipped with this checkout. Regenerate them instead if you have edited their inputs.
+
+```bash
+git clone --depth 1 https://github.com/Wzhennan-icmm/GenoAstra.git
+cd GenoAstra
+touch aclocal.m4 configure config.h.in Makefile.in
+find src tests -name '*_cmdline.hpp' -exec touch {} +
+bash configure --prefix="$HOME/genoastra-main" --disable-shared
+make -j4
+make install
+export PATH="$HOME/genoastra-main/bin:$PATH"
+nucmer --help 2>&1 | grep -F -- --lastz-repeat
+```
+
 Rebuild the tools together from the current source checkout. The earlier v4.0.1-gpu26 release assets do not contain this feature. If you set `MUMMER_LASTZ`, check that it points to the rebuilt `mummer-lastz`. See [installation instructions](README.md#install).
 
 ```bash

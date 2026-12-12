@@ -100,6 +100,20 @@ nucmer --aligner lastz -t 16 --paf out.paf -p out ref.fa qry.fa
 
 ### 自动过滤高频种子
 
+Linux 下请准备好[构建依赖](README.md#install)，从全新检出的源码安装。Git 不保留文件修改时间，下面的 `touch` 命令让 Make 复用仓库内已生成的构建文件和头文件。若自行修改了生成规则或参数定义，请重新生成相应文件。
+
+```bash
+git clone --depth 1 https://github.com/Wzhennan-icmm/GenoAstra.git
+cd GenoAstra
+touch aclocal.m4 configure config.h.in Makefile.in
+find src tests -name '*_cmdline.hpp' -exec touch {} +
+bash configure --prefix="$HOME/genoastra-main" --disable-shared
+make -j4
+make install
+export PATH="$HOME/genoastra-main/bin:$PATH"
+nucmer --help 2>&1 | grep -F -- --lastz-repeat
+```
+
 在高重复基因组上，许多种子可以命中大量位置。用 `--lastz-repeat auto` 可在主种子搜索前排除参考端出现频率极高的种子，保留原始序列用于延伸。默认 `off`。图形界面选择 LASTZ 后可勾选「自动过滤 LASTZ 高频种子」。本功能随 `main` 源码提供，旧版 v4.0.1-gpu26 安装包不含此选项。请从同一源码构建 `nucmer`、`mummer-lastz` 和脚本。若设置了 `MUMMER_LASTZ`，请核对它指向的版本。
 
 ```bash
