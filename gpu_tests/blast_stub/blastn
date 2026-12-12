@@ -1,0 +1,187 @@
+#!/usr/bin/env python3
+"""Stand-in for NCBI blastn, ONLY for the tests (no BLAST+ here): the options mumsyn uses are checked the way
+blastn checks them (tasks, -dust, -outfmt 6 field names, the database by name in the current folder or $BLASTDB),
+the alignments are made by nucmer (PATH) and written as blastn -outfmt 6 writes them: query on the plus strand,
+sstart > send on the minus strand, qseq / sseq with gaps, sseqid gnl|BL_ORD_ID|N (database without -parse_seqids),
+stitle the FASTA header; scores with the blastn 2/-3, 5/2 statistics."""
+import math
+import os
+import subprocess
+import sys
+import tempfile
+
+FIELDS = set("qseqid qgi qacc qaccver qlen sseqid sallseqid sgi sallgi sacc saccver sallacc slen qstart qend sstart send "
+             "qseq sseq evalue bitscore score length pident nident mismatch positive gapopen gaps ppos frames qframe "
+             "sframe btop staxid ssciname scomname sblastname sskingdom staxids sscinames scomnames sblastnames "
+             "sskingdoms stitle salltitles sstrand qcovs qcovhsp qcovus".split())
+TASKS = ("blastn", "blastn-short", "dc-megablast", "megablast", "rmblastn")
+COMP = str.maketrans("ACGTRYKMBDHVNacgtrykmbdhvn", "TGCAYRMKVHDBNtgcayrmkvhdbn")
+a = sys.argv[1:]
+if os.environ.get("BLAST_STUB_LOG"):
+    with open(os.environ["BLAST_STUB_LOG"], "a") as f:
+        f.write("blastn " + " ".join(a) + "\n")
+
+
+def fail(msg):
+    sys.stderr.write(msg + "\n")
+    sys.exit(1)
+
+
+if a == ["-version"]:
+    print("blastn: 2.12.0+\n Package: blast 2.12.0, build stand-in for the tests")
+    sys.exit(0)
+if os.environ.get("BLAST_STUB_FAIL"):          # test hook: a failing blastn
+    fail("BLAST engine error: stand-in failure for the tests")
+if os.environ.get("BLAST_STUB_SLEEP"):         # test hook: a slow blastn (cancel)
+    import time
+    time.sleep(float(os.environ["BLAST_STUB_SLEEP"]))
+VAL = ("-task", "-db", "-query", "-out", "-outfmt", "-evalue", "-max_target_seqs", "-max_hsps", "-num_threads", "-dust",
+       "-perc_identity", "-word_size", "-strand")
+opt, i = {}, 0
+while i < len(a):
+    if a[i] in VAL:
+        if i + 1 >= len(a):
+            fail("BLAST query/options error: Argument \"%s\". Value is missing" % a[i][1:])
+        opt[a[i]] = a[i + 1]
+        i += 2
+    else:
+        fail("BLAST query/options error: Unrecognized argument \"%s\"" % a[i])
+task = opt.get("-task", "megablast")
+if task not in TASKS:
+    fail("BLAST query/options error: Argument \"task\". Illegal value, expected Permissible values: %s" % ", ".join(TASKS))
+if opt.get("-dust", "yes") not in ("yes", "no") and not opt.get("-dust", "").replace(" ", "").isdigit():
+    fail("BLAST query/options error: Invalid value for -dust")
+for k in ("-max_target_seqs", "-max_hsps", "-num_threads", "-word_size"):
+    if k in opt and (not opt[k].isdigit() or int(opt[k]) < 1):
+        fail("BLAST query/options error: Argument \"%s\". Illegal value, expected >=1" % k[1:])
+fmt = opt.get("-outfmt", "0").split()
+if fmt[0] != "6":
+    fail("stand-in blastn: only -outfmt 6")
+fields = fmt[1:] or "qseqid sseqid pident length mismatch gapopen qstart qend sstart send evalue bitscore".split()
+for f in fields:
+    if f not in FIELDS:
+        fail("Error: Unrecognized format specification: %s" % f)
+db = opt.get("-db")
+if not db:
+    fail("BLAST query/options error: Either a BLAST database or subject sequence(s) must be specified")
+dbfa = next((p for p in (db + ".fa", os.path.join(os.environ.get("BLASTDB", ""), db + ".fa")) if os.path.isfile(p)), None)
+if not dbfa:
+    fail("BLAST Database error: No alias or index file found for nucleotide database [%s] in search path [%s:%s:]"
+         % (db, os.getcwd(), os.environ.get("BLASTDB", "")))
+
+
+def fasta(text):
+    recs, name, buf = [], None, []
+    for line in text.splitlines():
+        if line.startswith(">"):
+            if name is not None:
+                recs.append((name, "".join(buf)))
+            name, buf = line[1:].strip(), []
+        else:
+            buf.append(line.strip())
+    if name is not None:
+        recs.append((name, "".join(buf)))
+    return recs
+
+
+qtext = sys.stdin.read() if opt.get("-query", "-") == "-" else open(opt["-query"]).read()
+Q = fasta(qtext)
+S = fasta(open(dbfa).read())
+qlen = dict((h.split()[0], len(s)) for h, s in Q)
+qseqs = dict((h.split()[0], s) for h, s in Q)
+sidx = dict((h.split()[0], k) for k, (h, s) in enumerate(S))
+stitle = dict((h.split()[0], h) for h, s in S)
+sseqs = dict((h.split()[0], s) for h, s in S)
+dbsize = sum(len(s) for h, s in S)
+evmax = float(opt.get("-evalue", "10"))
+pmin = float(opt.get("-perc_identity", "0"))
+maxh = int(opt.get("-max_hsps", "1000000"))
+tmp = tempfile.mkdtemp(prefix="blastn-stub-")
+with open(os.path.join(tmp, "q.fa"), "w") as f:
+    for h, s in Q:
+        f.write(">%s\n%s\n" % (h.split()[0], s))
+mm = ["-l", "11", "-c", "20"] if task == "blastn-short" else ["-l", "15", "-c", "30"]
+r = subprocess.run(["nucmer", "--maxmatch"] + mm + ["-t", "1", "-p", os.path.join(tmp, "o"), dbfa, os.path.join(tmp, "q.fa")],
+                   stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+if r.returncode != 0:
+    fail("stand-in blastn: nucmer failed: " + r.stderr.decode()[-300:])
+hits = []
+with open(os.path.join(tmp, "o.delta")) as f:
+    f.readline()
+    f.readline()
+    cur, ds = None, []
+    for line in f:
+        if line.startswith(">"):
+            rn, qn = line[1:].split()[:2]
+            continue
+        t = line.split()
+        if len(t) == 7:
+            cur, ds = [int(x) for x in t[:4]], []
+            continue
+        d = int(t[0])
+        if d:
+            ds.append(d)
+            continue
+        s1, e1, s2, e2 = cur
+        R, Qs = sseqs[rn], qseqs[qn]
+        rev = s2 > e2
+        ra, qa, rp, qp = [], [], s1, s2
+        qb = (lambda p: Qs[p - 1].translate(COMP)) if rev else (lambda p: Qs[p - 1])
+        st = -1 if rev else 1
+        for d in ds:
+            for _ in range(abs(d) - 1):
+                ra.append(R[rp - 1]); qa.append(qb(qp)); rp += 1; qp += st
+            if d > 0:
+                ra.append(R[rp - 1]); qa.append("-"); rp += 1
+            else:
+                ra.append("-"); qa.append(qb(qp)); qp += st
+        while rp <= e1:
+            ra.append(R[rp - 1]); qa.append(qb(qp)); rp += 1; qp += st
+        ra, qa = "".join(ra), "".join(qa)
+        if rev:
+            qseq, sseq, qs, qe, ss, se = qa.translate(COMP)[::-1], ra.translate(COMP)[::-1], e2, s2, e1, s1
+        else:
+            qseq, sseq, qs, qe, ss, se = qa, ra, s2, e2, s1, e1
+        L = len(qseq)
+        ident = sum(1 for x, y in zip(qseq, sseq) if x.upper() == y.upper() and x != "-")
+        gaps = qseq.count("-") + sseq.count("-")
+        gapopen = sum(1 for k in range(L) if qseq[k] == "-" and (k == 0 or qseq[k - 1] != "-")) + \
+            sum(1 for k in range(L) if sseq[k] == "-" and (k == 0 or sseq[k - 1] != "-"))
+        mism = L - ident - gaps
+        score = 2 * ident - 3 * mism - 5 * gapopen - 2 * gaps
+        bits = (0.625 * score - math.log(0.41)) / math.log(2)
+        ev = qlen[qn] * dbsize * 2.0 ** (-bits)
+        pid = 100.0 * ident / L
+        if ev > evmax or pid < pmin:
+            continue
+        hits.append({"qseqid": qn, "qlen": qlen[qn], "sseqid": "gnl|BL_ORD_ID|%d" % sidx[rn], "slen": len(R),
+                     "qstart": qs, "qend": qe, "sstart": ss, "send": se, "qseq": qseq, "sseq": sseq, "evalue": ev,
+                     "bitscore": bits, "score": score, "length": L, "pident": pid, "nident": ident, "mismatch": mism,
+                     "gapopen": gapopen, "gaps": gaps, "stitle": stitle[rn], "sstrand": "minus" if rev else "plus",
+                     "qcovhsp": int(round(100.0 * (qe - qs + 1) / qlen[qn])), "_s": rn})
+
+
+def num(k, v):
+    if k == "evalue":
+        return "0.0" if v < 1e-180 else ("%.2e" % v if v < 1e-3 else "%.3f" % v)
+    if k == "bitscore":
+        return "%.3e" % v if v > 9999 else ("%.0f" % v if v > 99.9 else "%.1f" % v)
+    if k == "pident":
+        return "%.3f" % v
+    return str(v)
+
+
+order = [h.split()[0] for h, s in Q]
+out = []
+for q in order:
+    hs = sorted((h for h in hits if h["qseqid"] == q), key=lambda h: (h["evalue"], -h["bitscore"]))
+    per = {}
+    for h in hs:
+        per[h["_s"]] = per.get(h["_s"], 0) + 1
+        if per[h["_s"]] <= maxh:
+            out.append("\t".join(num(f, h[f]) for f in fields))
+text = "".join(l + "\n" for l in out)
+if opt.get("-out"):
+    open(opt["-out"], "w").write(text)
+else:
+    sys.stdout.write(text)

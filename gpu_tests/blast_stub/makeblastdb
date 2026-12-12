@@ -1,0 +1,51 @@
+#!/usr/bin/env python3
+"""Stand-in for NCBI makeblastdb, ONLY for the tests of mumsyn blast / the BLAST page (gpu_tests/blast_test.py,
+gui_e2e_test.js): no BLAST+ here. Accepts the options mumsyn uses, refuses the others the way makeblastdb does,
+keeps the sequences as OUT.fa (the "database" of the stand-in blastn). Calls logged to $BLAST_STUB_LOG."""
+import os
+import sys
+import time
+
+a = sys.argv[1:]
+if os.environ.get("BLAST_STUB_LOG"):
+    with open(os.environ["BLAST_STUB_LOG"], "a") as f:
+        f.write("makeblastdb " + " ".join(a) + "\n")
+opt, i = {}, 0
+while i < len(a):
+    if a[i] in ("-in", "-dbtype", "-out", "-title", "-max_file_sz", "-taxid", "-blastdb_version"):
+        if i + 1 >= len(a):
+            sys.exit("BLAST options error: Argument \"%s\". Value is missing" % a[i][1:])
+        opt[a[i]] = a[i + 1]
+        i += 2
+    elif a[i] in ("-parse_seqids", "-hash_index"):
+        opt[a[i]] = True
+        i += 1
+    elif a[i] == "-version":
+        print("makeblastdb: 2.12.0+\n Package: blast 2.12.0, build stand-in for the tests")
+        sys.exit(0)
+    else:
+        sys.stderr.write("BLAST query/options error: Unrecognized argument \"%s\"\n" % a[i])
+        sys.exit(1)
+if opt.get("-dbtype") not in ("nucl", "prot"):
+    sys.stderr.write("BLAST options error: Database type must be nucl or prot\n")
+    sys.exit(1)
+src = opt.get("-in", "-")
+if src == "-" and not opt.get("-title"):
+    sys.stderr.write("BLAST options error: Please provide a title using -title\n")
+    sys.exit(1)
+out = opt.get("-out") or src
+data = sys.stdin.buffer.read() if src == "-" else open(src, "rb").read()
+if b"\r" in data:
+    sys.stderr.write("stand-in makeblastdb: CR in the input (mumsyn should remove it)\n")
+    sys.exit(1)
+n = data.count(b">")
+if not n:
+    sys.stderr.write("BLAST options error: No sequences added\n")
+    sys.exit(1)
+with open(out + ".fa", "wb") as f:
+    f.write(data)
+for ext in (".ndb", ".nhr", ".nin", ".nsq", ".not", ".ntf", ".nto"):
+    open(out + ext, "wb").close()
+print("\n\nBuilding a new DB, current time: %s\nNew DB name:   %s\nNew DB title:  %s\nSequence type: Nucleotide\n"
+      "Adding sequences from FASTA; added %d sequences in 0.01 seconds.\n" % (time.ctime(), os.path.abspath(out),
+                                                                          opt.get("-title", src), n))

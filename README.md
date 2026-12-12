@@ -1,2 +1,169 @@
 # GenoAstra
-GenoAstra: a unified framework for genome alignment and interactive comparative analysis
+
+**GenoAstra: a unified framework for genome alignment and interactive comparative analysis**
+
+**4.0.1-gpu26** · [中文使用指南](README.zh-CN.md) · [Downloads](https://github.com/Wzhennan-icmm/GenoAstra/releases) · [Example PAF](examples/genoastra-demo.paf) · [License](LICENSE.md)
+
+GenoAstra compares genome assemblies and lets you explore the resulting alignments in a browser. Start with FASTA assemblies or existing alignments, zoom from a genome-wide dot plot to an interval, find its counterparts in other assemblies and export the corresponding sequences. The program records commands, parameters and input checksums alongside the results.
+
+GenoAstra extends [MUMmer 4.0.1](https://github.com/mummer4/mummer) with optional CUDA acceleration for the MUMmer engine, integrated minimap2, Winnowmap2 and LASTZ engines, multi-genome analysis and an interactive viewer. The original `nucmer`, `mumsyn` and `mumsyn-gui` commands remain available.
+
+| What do you have? | Where to start |
+|---|---|
+| PAF, delta, SAM, BAM or tabular BLAST results | [Open the offline viewer](#try-the-viewer) |
+| Two genome assemblies | [Compare a reference and a query](#compare-two-assemblies) |
+| Three or more assemblies | [Run pairwise comparisons and plot synteny](#compare-multiple-assemblies) |
+| A region of interest | [Map coordinates and retrieve sequences](#map-an-interval) |
+| An NVIDIA workstation or server | [Check CUDA and assign GPUs](#use-gpus) |
+
+## Try the viewer
+
+Download **GenoAstra-Viewer-4.0.1-gpu26.html** from [Releases](https://github.com/Wzhennan-icmm/GenoAstra/releases) and save the [example PAF](examples/genoastra-demo.paf) as plain text. Open the HTML file locally in a recent browser, then select the PAF file. The viewer runs offline. Computing new whole-genome alignments requires the installed software.
+
+<img src="examples/genoastra-demo.svg" alt="GenoAstra plot of four synthetic alignments. Three segments rise and one slopes down between 480 and 680 kb on the reference." width="510">
+
+**What to look for.** The horizontal axis is the reference and the vertical axis is the query. Three segments run forward. The segment at 480–680 kb on the reference runs in reverse. Zoom in, select that interval and export the current view as SVG, PDF or PNG. A reverse alignment can also reflect contig orientation or an assembly error. Verify the flanking alignments before interpreting a biological inversion.
+
+The example has four synthetic coordinate records and no FASTA or CIGAR. It supports plotting. Base-level mapping needs an alignment path, and sequence export needs the corresponding FASTA files.
+
+You can reproduce the figure and build the standalone viewer directly from the source directory with Python 3, before compiling the aligners.
+
+```bash
+python3 scripts/build_viewer.py --out GenoAstra-Viewer-4.0.1-gpu26.html
+python3 scripts/genoastra.py import --inspect examples/genoastra-demo.paf
+python3 scripts/genoastra.py dotplot examples/genoastra-demo.paf \
+  -p demo --formats svg --dot-line 4 --title "GenoAstra | Synthetic assembly comparison"
+```
+
+The inspection should report four alignments and `base_level: false`. Open `demo.html` to explore the figure or use `demo.svg` for a static plot.
+
+## Install
+
+### Linux
+
+Download the versioned `genoastra-4.0.1-gpu26.tar.gz` file. The packaged build includes a generated configure script. Use a C++17 compiler, GNU Make, Python 3, Perl and zlib development headers. The integrated minimap2 and Winnowmap2 modules require an x86-64 CPU with SSE4.1. The configure summary lists enabled modules.
+
+```bash
+tar -xzf genoastra-4.0.1-gpu26.tar.gz
+cd genoastra-4.0.1-gpu26
+./configure --prefix="$HOME/genoastra"
+make -j4
+make install
+export PATH="$HOME/genoastra/bin:$PATH"
+genoastra --version
+command -v nucmer
+```
+
+Expect `GenoAstra 4.0.1-gpu26` and the path to the newly installed `nucmer`. Keep this installation ahead of other MUMmer installations in your shell. For a developer checkout, install Autoconf, Automake, Libtool, gettext and Yaggo if you need to regenerate the build files. Run `autoreconf -fi` before configuring in that case.
+
+Alternatively, `bash gui/install.sh` from the source directory installs under `~/genoastra` and creates a launcher. The helper may install system dependencies. Use `--no-deps` to manage these yourself or `--gpu no` to request a CPU build.
+
+### Windows and macOS
+
+- **Windows x64**. The unsigned **GenoAstra-Setup-4.0.1-gpu26.exe** builds the included source in WSL2. Verify the source and SHA-256 before opening it. Installation needs network access for dependencies and can request administrator approval for WSL setup. Launch GenoAstra from its shortcut after setup.
+- **macOS**. Extract the archive and run `bash gui/install.sh` from the source directory. Use `GenoAstra.command` or `genoastra gui`. Check which engines the build enables on your CPU.
+- **Linux server**. Run `mumsyn-gui --server` and follow its printed SSH forwarding instructions. Open the forwarded local address in your browser. Keep session URLs private.
+
+On Linux, check downloads with `sha256sum -c SHA256SUMS.txt` in the folder containing all release assets. On Windows, use `Get-FileHash -Algorithm SHA256 .\GenoAstra-Setup-4.0.1-gpu26.exe` and compare the digest with its entry in the checksum file.
+
+## Compare two assemblies
+
+Use unique sequence IDs within each FASTA. Put the reference first. The following commands produce `pair.delta`, a tabular coordinate listing, an interactive HTML plot and a static SVG.
+
+```bash
+nucmer -t 8 -p pair reference.fa query.fa
+show-coords -rclT pair.delta > pair.coords.tsv
+genoastra dotplot pair.delta -p pair_plot --formats svg
+```
+
+**Choose the engine explicitly when comparing methods.** Bare `nucmer` uses MUMmer. The default for `genoastra run` is minimap2. Use a different output prefix for each method.
+
+| Engine | Example | Interpretation |
+|---|---|---|
+| MUMmer | `nucmer --aligner mummer -p mum ref.fa qry.fa` | Exact-match anchors, clustering and extension. Optional CUDA support. |
+| minimap2 | `nucmer --aligner minimap2 --preset asm10 --paf mm.paf -p mm ref.fa qry.fa` | Assembly comparison with PAF output. Choose a preset appropriate to divergence. |
+| Winnowmap2 | `nucmer --aligner winnowmap2 --preset asm20 -p wm ref.fa qry.fa` | Weighted minimizers for investigating repetitive sequence. Verify placement in duplicated regions. |
+| LASTZ | `nucmer --aligner lastz -t 8 -p lz ref.fa qry.fa` | Parallel LASTZ worker processes. Work distribution depends on input sequence boundaries. |
+
+`--aligner` chooses a full alignment engine. With the MUMmer engine, `--chain` changes how anchors are linked. For example, `--aligner mummer --chain minimap2-rmq` retains MUMmer anchors and extension. See the [engine guide](README_ALIGNERS.md) for presets and output options.
+
+## Compare multiple assemblies
+
+No data yet? Generate a reproducible synthetic pair after installation and inspect the run report.
+
+```bash
+genoastra simulate -o toy --size 5M --chroms 4 --seed 1
+genoastra run -o toy_run --aligner mummer -t 4 --formats svg A=toy/A.fa B=toy/B.fa
+```
+
+For three real assemblies, give each one a distinct label. This example compares A–B, A–C and B–C. At most two pairs run concurrently, with up to eight alignment threads per pair. Allow CPU and memory headroom for each worker.
+
+```bash
+genoastra run -o comparison --aligner mummer -t 8 -j 2 --formats svg \
+  A=A.fa B=B.fa C=C.fa
+genoastra plot -o comparison --order A,B,C --same-scale --color-by chrom --formats svg
+genoastra dotplot -o comparison --pairs A:B --dot-blocks --formats svg
+```
+
+The second command redraws the existing comparison with a common scale. The third focuses on one pair. The karyotype view can reorder and orient sequences for display. Check the original sequence IDs and strands in the tables when reporting events.
+
+| Under `comparison/` | What to inspect |
+|---|---|
+| `report.html`, `summary.tsv` | Interactive report and pair-level statistics. |
+| `plots/karyotype.svg`, `plots/matrix.svg` | Synteny blocks between tracks and pairwise coverage. |
+| `pairs/A__B.delta`, `pairs/A__B.filter.delta` | Raw and filtered alignments. The default one-to-one filter can suppress duplicate matches. |
+| `pairs/A__B.coords.tsv`, `pairs/A__B.blocks.tsv`, `pairs/A__B.breakpoints.tsv` | Coordinates, block boundaries and candidate breakpoint intervals. |
+| `pairs/A__B.run.json`, `run_manifest.json`, `run_steps.tsv` | Commands, input identifiers, run status and resource measurements. |
+
+The display selects sequences by length and defaults to at most 40 per genome. Check the plotted subset and denominator before interpreting coverage. Use `--max-chroms` and the length filters to include more scaffolds when appropriate.
+
+## Map an interval
+
+For the synthetic run, list the counterparts of a 20 kb interval, then export the matching sequence with 2 kb flanks. Region strings use **1-based inclusive** coordinates. FASTA sequence names are case-sensitive.
+
+```bash
+genoastra extract -o toy_run --region A:Chr1:100001-120000
+genoastra extract -o toy_run --region A:Chr1:100001-120000 \
+  --flank 2000 --fasta region.fa --table > region.tsv
+```
+
+The FASTA export orients reverse-strand counterparts to match the selected interval. Use `--no-orient` for assembly orientation. For duplicated regions, compare the filtered result with `--all-alignments --all-hits` and inspect secondary placements. A mapped counterpart alone does not establish orthology.
+
+Have an alignment already? Use `genoastra import --inspect asm.paf` first. For a labeled comparison, run `genoastra import -o imported A:B=asm.paf --genome A=A.fa --genome B=B.fa`. In PAF, A is the target and B is the query. Supply a PAF with a `cg:Z` alignment path for indel-aware mapping. See [comparative analysis](README_LASTZ_MUMSYN.md) for batch BED/GFF3 extraction, MAF import and method comparisons.
+
+## Use GPUs
+
+Enable CUDA when configuring a fresh build. For example, use `./configure --prefix="$HOME/genoastra" --enable-cuda CUDA_ARCH=86` for an RTX A6000, then build and install as above. Choose the architecture for your GPU and a compatible toolkit. Test one device before scaling up.
+
+```bash
+nucmer --gpu-info
+genoastra gpu-test --devices 0 --json
+nucmer --gpu --gpu-devices 0 --gpu-stats -t 8 -p pair_gpu reference.fa query.fa
+```
+
+For two devices and multiple pairs, schedule one pair per device.
+
+```bash
+genoastra run -o comparison_gpu --aligner mummer --gpu --gpu-devices 0,1 \
+  -j 2 -t 8 --formats svg A=A.fa B=B.fa C=C.fa
+```
+
+CUDA targets the MUMmer alignment path. The other engines run on CPUs. The reference index may be replicated on each GPU. Inspect warnings and device statistics for CPU fallback before reporting speedups. See [CUDA configuration and checks](README_GPU.md).
+
+## Troubleshooting and reproducibility
+
+| Symptom | Check |
+|---|---|
+| Unrecognized options | Check `command -v nucmer`, `genoastra --version` and the installed prefix. |
+| Missing PNG or PDF | SVG is available directly. Install `rsvg-convert` or CairoSVG for command-line conversion. |
+| Missing sequence at an interval | Check FASTA IDs, alignment orientation, CIGAR information and filtering. Inspect raw and filtered alignments separately. |
+| Sparse or incomplete display | Check sequence length thresholds and `--max-chroms`. Zoom into individual regions to inspect dense plots. |
+| GPU not used | Verify CUDA support with `nucmer --gpu-info`, select `--aligner mummer` and inspect the run log. |
+
+For a paper, record the software version, Git commit, exact commands, parameters, input checksums and any external tools. Preserve the run manifest and logs with the analysis. Review local paths and host details before sharing logs publicly. Please use [Issues](https://github.com/Wzhennan-icmm/GenoAstra/issues) for reproducible reports with a small, shareable example.
+
+## Attribution and source
+
+GenoAstra was developed under the earlier name MUMmer-X. It reads earlier dot-plot sessions and uses a separate installation directory. The upstream [README](README_MUMmer4.md), [Artistic License 2.0](LICENSE.md), [copyright notice](COPYRIGHT) and [acknowledgements](ACKNOWLEDGEMENTS) are retained. Review [third-party code and licenses](third_party/README.md) for component-specific terms. Cite the [MUMmer4 paper](https://doi.org/10.1371/journal.pcbi.1005944) and the engines used in your analyses.
+
+The native Windows installer can be rebuilt using [LLVM](gui/windows/setup/build-setup.py) or [MSVC](gui/windows/setup/build-msvc.py). Further guides cover the [graphical interface](README_GUI.md), [alignment engines](README_ALIGNERS.md), [GPU tests](README_GPU.md) and [multi-genome workflows](README_LASTZ_MUMSYN.md).

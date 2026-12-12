@@ -1,0 +1,24 @@
+#!/bin/bash
+# Stand-in for nvcc, ONLY for build-system tests (gpu_tests/cuda_build_check.sh): compiles the host side of a .cu
+# file with clang (the device code is checked by cuda_compile_check.sh). Logs its arguments to $FAKE_NVCC_LOG.
+[ -n "$FAKE_NVCC_LOG" ] && echo "nvcc $*" >> "$FAKE_NVCC_LOG"
+case " $* " in
+  *" --version "*) echo "Cuda compilation tools, release 12.9, V12.9.86"; exit 0;;
+  *" --list-gpu-arch "*) printf 'compute_%s\n' 50 52 53 60 61 62 70 72 75 80 86 87 89 90 100 103 120 121; exit 0;;
+esac
+here=$(cd "$(dirname "$0")" && pwd)
+args=(); src=; out=
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -gencode|-ccbin) shift ;;
+    -allow-unsupported-compiler) ;;
+    -Xcompiler) args+=("$2"); shift ;;
+    -c) ;;
+    -o) out=$2; shift ;;
+    *.cu) src=$1 ;;
+    *) args+=("$1") ;;
+  esac
+  shift
+done
+exec clang++ -x cuda --cuda-host-only -nocudainc -nocudalib --cuda-gpu-arch=sm_86 -Wno-unknown-cuda-version \
+  -I"$here" "${args[@]}" -c "$src" -o "$out"

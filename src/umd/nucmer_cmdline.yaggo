@@ -1,0 +1,509 @@
+package "nucmer"
+description "nucmer generates nucleotide alignments between two mutli-FASTA input
+files. The out.delta output file lists the distance between insertions
+and deletions that produce maximal scoring alignments between each
+sequence. The show-* utilities know how to read this format.
+
+By default, nucmer uses anchor matches that are unique in in the
+reference but not necessarily unique in the query. See --mum and
+--maxmatch for different bevahiors.
+
+Multi-genome mode (--multi, --genome-list or --genome-dir): all the
+pairs of genomes are aligned (with any --aligner, --gpu, ...), then
+synteny plots are drawn automatically (karyotype plot as JCVI, dot
+plots, coverage matrix, HTML report) in the directory -p (default
+'synteny'). See README_LASTZ_MUMSYN.md."
+usage "Usage: nucmer [options] ref:path qry:path+
+       nucmer --multi [options] genome:path genome:path+
+       nucmer --genome-dir DIR [options]"
+
+option("mum") {
+  description "Use anchor matches that are unique in both the reference and query"
+  off }
+option("maxmatch") {
+  description "Use all anchor matches regardless of their uniqueness"
+  off; conflict "mum" }
+option("b", "breaklen") {
+  description "Set the distance an alignment extension will attempt to extend poor scoring regions before giving up"
+  uint32; default 200 }
+option("c", "mincluster") {
+  description "Sets the minimum length of a cluster of matches"
+  uint32; default 65 }
+option("D", "diagdiff") {
+  description "Set the maximum diagonal difference between two adjacent anchors in a cluster"
+  uint32; default 5 }
+option("d", "diagfactor") {
+  description "Set the maximum diagonal difference between two adjacent anchors in a cluster as a differential fraction of the gap length"
+  double; default 0.12 }
+option("noextend") {
+  description "Do not perform cluster extension step"
+  off }
+option("f", "forward") {
+  description "Use only the forward strand of the Query sequences"
+  off }
+option("g", "maxgap") {
+  description "Set the maximum gap between two adjacent matches in a cluster"
+  uint32; default 90 }
+option("l", "minmatch") {
+  description "Set the minimum length of a single exact match"
+  uint32; default 20 }
+option("L", "minalign") {
+  description "Minimum length of an alignment, after clustering and extension"
+  uint32; default 0 }
+option("nooptimize") {
+  description "No alignment score optimization, i.e. if an alignment extension reaches the end of a sequence, it will not backtrack to optimize the alignment score and instead terminate the alignment at the end of the sequence"
+  off }
+option("r", "reverse") {
+  description "Use only the reverse complement of the Query sequences"
+  off; conflict "forward" }
+option("nosimplify") {
+  description "Don't simplify alignments by removing shadowed clusters. Use this option when aligning a sequence to itself to look for repeats"
+  off }
+option("p", "prefix") {
+  description "Write output to PREFIX.delta"
+  string; typestr "PREFIX"; default "out" }
+option("delta") {
+  description "Output delta file to PATH (instead of PREFIX.delta)"
+  c_string; typestr "PATH"; conflict "prefix" }
+option("sam-short") {
+  description "Output SAM file to PATH, short format"
+  c_string; typestr "PATH"; conflict "prefix", "delta" }
+option("sam-long") {
+  description "Output SAM file to PATH, long format"
+  c_string; typestr "PATH"; conflict "prefix", "delta", "sam-short" }
+option("save") {
+  description "Save suffix array to files starting with PREFIX"
+  string; typestr "PREFIX" }
+option("load") {
+  description "Load suffix array from file starting with PREFIX"
+  string; typestr "PREFIX" }
+option("batch") {
+  description "Proceed by batch of chunks of BASES from the reference"
+  uint64; typestr "BASES"
+  conflict "save", "load" }
+option("t", "threads") {
+  description "Use NUM threads (2, or 32 with --gpu)"
+  uint32; typestr "NUM" }
+
+# Alternative alignment engines (minimap2, Winnowmap2, LASTZ)
+option("aligner") {
+  description "Alignment engine: mummer (MUMs/MEMs, clustering and extension: the original nucmer), minimap2, winnowmap2 or lastz (LASTZ, run by -t parallel worker processes). The output is converted to the delta (or SAM) format of nucmer"
+  string; typestr "NAME"; default "mummer" }
+option("preset") {
+  description "Preset of --aligner minimap2/winnowmap2: asm5 (divergence ~0.1%), asm10 (~1%, default) or asm20 (~5% and more). Of --aligner lastz: default (LASTZ defaults) or fast (--notransition --step=20)"
+  string; typestr "NAME"; default "asm10" }
+option("engine-opts") {
+  description "Extra options of the engine. minimap2/winnowmap2: minimap2 syntax, supported: -k -w -f -N -p -m -n -g -r -z -A -B -O -E -s --secondary=no, e.g. \"-N 20 -r 2000\". lastz: LASTZ options, e.g. \"--step=10 --chain --gapped\" (--unmask: [unmask] action on both inputs)"
+  string; typestr "OPTS" }
+option("tmpdir") {
+  description "With --aligner lastz, directory of the temporary files (default $TMPDIR or /tmp)"
+  string; typestr "DIR" }
+option("primary-only") {
+  description "With --aligner minimap2/winnowmap2, keep only the primary alignments"
+  off }
+option("paf") {
+  description "With --aligner minimap2/winnowmap2/lastz, also write the native PAF output (minimap2 -c / lastz --format=paf format) to FILE"
+  string; typestr "FILE" }
+option("wm-kmers") {
+  description "With --aligner winnowmap2, repetitive k-mers to down-weight (output of meryl print). Default: computed from the reference, like meryl print greater-than distinct=FRAC"
+  string; typestr "FILE" }
+option("wm-kmer-frac") {
+  description "With --aligner winnowmap2, FRAC of the k-mer counting (see --wm-kmers)"
+  double; typestr "FRAC"; default 0.9998 }
+
+# Collinearity (clustering / chaining) module of the mummer aligner
+option("chain") {
+  description "Collinearity module: mgaps (clustering of nucmer), minimap2 (minimap2 chaining DP), minimap2-rmq (minimap2 RMQ chaining, as minimap2 -x asm*) or winnowmap2 (Winnowmap2 chaining DP)"
+  string; typestr "NAME"; default "mgaps" }
+option("chain-max-gap") {
+  description "With --chain minimap2/minimap2-rmq/winnowmap2, max gap between two chained matches"
+  uint32; typestr "NUM"; default 10000 }
+option("chain-bw") {
+  description "With --chain minimap2/minimap2-rmq/winnowmap2, band width: max diagonal difference between two chained matches"
+  uint32; typestr "NUM"; default 1000 }
+option("chain-gap-scale") {
+  description "With --chain minimap2/minimap2-rmq/winnowmap2, scale of the gap cost (default 0.8 for minimap2, 1.0 for winnowmap2)"
+  double; typestr "FLOAT" }
+
+# GPU acceleration (NVIDIA CUDA)
+option("gpu") {
+  description "Use NVIDIA GPU(s) for anchor matching and alignment extension. Output is identical to the CPU version"
+  off }
+option("gpu-devices") {
+  description "Comma separated list of CUDA device ids to use (default: all visible devices, e.g. 0,1)"
+  string; typestr "LIST" }
+option("gpu-no-match") {
+  description "With --gpu, keep anchor matching on the CPU"
+  off }
+option("gpu-no-extend") {
+  description "With --gpu, keep alignment extension (dynamic programming) on the CPU"
+  off }
+option("gpu-no-speculate") {
+  description "With --gpu, do not precompute the independent alignments in batches"
+  off }
+option("gpu-chunk") {
+  description "With --gpu, number of query positions per GPU thread for matching (0: automatic)"
+  uint32; typestr "NUM"; default 0 }
+option("gpu-min-cells") {
+  description "With --gpu, alignments with less than NUM cells are computed on the CPU"
+  uint64; typestr "NUM"; default 2048 }
+option("gpu-dp-threads") {
+  description "With --gpu, CUDA threads per alignment for large alignments"
+  uint32; typestr "NUM"; default 128 }
+option("gpu-kernel-ms") {
+  description "With --gpu, target duration in milliseconds of the alignment kernel launches (-1: automatic, 250 on GPUs whose kernels have a time limit, as on Windows and WSL where the display driver stops longer GPU computations; 0: no limit)"
+  int32; typestr "MS"; default -1 }
+option("gpu-info") {
+  description "Print the CUDA version and the GPUs that nucmer can use, then exit"
+  off }
+option("gpu-stats") {
+  description "With --gpu, print GPU usage statistics to stderr at the end"
+  off }
+option("gpu-check") {
+  description "With --gpu, recompute every GPU alignment on the CPU and compare (slow, for testing)"
+  off }
+option("gpu-emulate") {
+  description "Run the GPU code paths on the CPU (testing only)"
+  off; hidden }
+option("gpu-dp-kernel") {
+  description "With --gpu, alignment kernel: v1 (default), v0 (the kernel of version gpu21) or v2 (v1 keeping the anti-diagonals in on-chip memory). Same alignments"
+  string; typestr "VERSION"; default "v1" }
+option("gpu-route") {
+  description "With --gpu, where the alignments computed on demand go (the others are precomputed in batches on the GPU): gpu (default: on the GPU above --gpu-min-cells), cpu, or auto (the faster side, measured for each kind of alignment). Same alignments"
+  string; typestr "WHERE"; default "gpu" }
+option("gpu-schedule") {
+  description "With 2 or more GPUs, how the alignments are shared: count (default: by number of queued alignments) or work (by estimated GPU time). Same alignments"
+  string; typestr "HOW"; default "count" }
+option("profile") {
+  description "Write timing tables: PREFIX.records.tsv (each query sequence: phases and waits), and with --gpu PREFIX.dp_classes.tsv, PREFIX.devices.tsv and PREFIX.summary.txt"
+  string; typestr "PREFIX" }
+option("unordered") {
+  description "Write the alignments of each query sequence as soon as it is done, in an order that depends on the threads. Default: in the order of the query file, the same bytes for any number of threads and GPUs"
+  off }
+
+# Hidden / experimental options
+option("banded") {
+  description "Enforce absolute banding of dynamic programming matrix based on diagdiff parameter"
+  off; hidden }
+option("large") {
+  description "Force the use of large offsets"
+  off; hidden }
+option("G", "genome") {
+  description "Map genome to genome (long query sequences)"
+  off; hidden }
+option("M", "max-chunk") {
+  description "Max chunk. Stop adding sequence for a thread if more than MAX already."
+  uint64; typestr "MAX"; default 50000; hidden }
+
+# Multi-genome mode
+option("multi") {
+  description "Multi-genome mode: the arguments are genomes (FASTA, optionally gzipped, NAME=path to name them). All the pairs are aligned, then the synteny plots are drawn automatically in the directory -p (default synteny). --aligner and --chain accept several values (comma separated) or all: each alignment method gives its own results and a comparison report"
+  off }
+option("genome-list") {
+  description "Multi-genome mode: file listing the genomes, one per line: NAME<TAB>FASTA, or FASTA"
+  c_string; typestr "FILE" }
+option("genome-dir") {
+  description "Multi-genome mode: align all the FASTA files of DIR (.fa .fasta .fna .fas .fsa, optionally .gz)"
+  c_string; typestr "DIR" }
+option("pairs") {
+  description "Multi-genome mode: pairs to align: all (default), adjacent (consecutive genomes) or ref (first genome against the others)"
+  c_string; typestr "MODE"; default "all" }
+option("pair-jobs") {
+  description "Multi-genome mode: number of pairs aligned at the same time (each with -t threads)"
+  uint32; typestr "NUM"; default 1 }
+option("filter") {
+  description "Multi-genome mode: delta-filter of the alignments: 1 (one-to-one, default), m (many-to-many), r, q, g or none"
+  c_string; typestr "MODE"; default "1" }
+option("loci") {
+  description "Multi-genome mode: build a species tree from NUM random orthologous loci (at least 3 genomes): loci drawn on the first genome, mapped to the others through the pairwise alignments, extracted, aligned with MAFFT, then analysed by the --tree-methods (default: concatenation + IQ-TREE; also gene trees + ASTRAL, BPP, concordance factors)"
+  uint32; typestr "NUM"; default 0 }
+option("locus-len") {
+  description "Multi-genome mode: length of each locus for the species tree (bp)"
+  uint32; typestr "LEN"; default 1000 }
+option("tree-opts") {
+  description "Multi-genome mode: other options of the species tree (see mumsyn tree --help), e.g. \"--outgroup E --tree-ref B --seed 3 --tree-msa concat --bootstrap 1000\""
+  c_string; typestr "OPTS" }
+option("plot-opts") {
+  description "Multi-genome mode: options of the plots (see mumsyn plot --help), e.g. \"--orient auto --color-by chrom --order A,C,B\""
+  c_string; typestr "OPTS" }
+
+# Multi-genome mode: engines (several engines / collinearity modules = several methods)
+option("minimap2-preset") {
+  description "Multi-genome mode: preset of the minimap2 engine (asm5, asm10, asm20), when several engines are given to --aligner"
+  c_string; typestr "NAME" }
+option("winnowmap2-preset") {
+  description "Multi-genome mode: preset of the winnowmap2 engine (asm5, asm10, asm20)"
+  c_string; typestr "NAME" }
+option("lastz-preset") {
+  description "Multi-genome mode: preset of the lastz engine (default, fast)"
+  c_string; typestr "NAME" }
+option("minimap2-opts") {
+  description "Multi-genome mode: options of the minimap2 engine (minimap2 syntax)"
+  c_string; typestr "OPTS" }
+option("winnowmap2-opts") {
+  description "Multi-genome mode: options of the winnowmap2 engine (minimap2 syntax)"
+  c_string; typestr "OPTS" }
+option("lastz-opts") {
+  description "Multi-genome mode: options of the lastz engine (LASTZ syntax)"
+  c_string; typestr "OPTS" }
+option("min-identity") {
+  description "Multi-genome mode: minimum identity of the alignments kept (delta-filter -i, percent)"
+  c_string; typestr "PCT" }
+option("min-aln-len") {
+  description "Multi-genome mode: minimum length of the alignments kept (delta-filter -l)"
+  c_string; typestr "LEN" }
+# Multi-genome mode: synteny blocks and plots
+option("block-gap") {
+  description "Multi-genome plots: max gap (bp) between consecutive alignments of a synteny block (default: automatic, 0.2% of the smaller genome, 20 kb - 1 Mb)"
+  c_string; typestr "BP" }
+option("min-block") {
+  description "Multi-genome plots: min length (bp) of a synteny block in both genomes (default: automatic, 0.05% of the smaller genome, 5 - 200 kb)"
+  c_string; typestr "BP" }
+option("min-block-alns") {
+  description "Multi-genome plots: min number of alignments in a synteny block (default 1)"
+  c_string; typestr "NUM" }
+option("order") {
+  description "Multi-genome plots: order of the genome tracks, comma separated names (default: input order)"
+  c_string; typestr "NAMES" }
+option("chroms") {
+  description "Multi-genome plots: sequences shown for a genome, in order: GENOME=chr1,chr2,... (repeatable)"
+  c_string; typestr "G=SEQS"; multiple }
+option("max-chroms") {
+  description "Multi-genome plots: max sequences shown per genome, longest first (default 40)"
+  c_string; typestr "NUM" }
+option("min-chrom-len") {
+  description "Multi-genome plots: min length of the sequences shown (bp)"
+  c_string; typestr "BP" }
+option("min-chrom-frac") {
+  description "Multi-genome plots: min length of the sequences shown, fraction of the longest (default 0.01)"
+  c_string; typestr "FRAC" }
+option("sort-chroms") {
+  description "Multi-genome plots: order of the sequences in a track: file (default), length or name"
+  c_string; typestr "MODE" }
+option("reorder") {
+  description "Multi-genome plots: auto = order the sequences of each track after their synteny with the track above (none)"
+  c_string; typestr "MODE" }
+option("orient") {
+  description "Multi-genome plots: auto = show reverse complemented the sequences mostly inverted relative to the track above (none)"
+  c_string; typestr "MODE" }
+option("color-by") {
+  description "Multi-genome plots: ribbon colors: strand (default) or chrom (chromosomes of the first track, followed through the tracks)"
+  c_string; typestr "MODE" }
+option("highlight") {
+  description "Multi-genome plots: highlight the ribbons of this sequence (repeatable)"
+  c_string; typestr "SEQ"; multiple }
+option("same-scale") {
+  description "Multi-genome plots: same bp/pixel scale for all the tracks"
+  off }
+option("title") {
+  description "Multi-genome plots: title of the karyotype plot"
+  c_string; typestr "TEXT" }
+option("width") {
+  description "Multi-genome plots: width of the karyotype plot (px, default 1200)"
+  c_string; typestr "PX" }
+option("track-gap") {
+  description "Multi-genome plots: vertical distance between the tracks (px, default 150)"
+  c_string; typestr "PX" }
+option("chrom-gap") {
+  description "Multi-genome plots: gap between the sequences of a track (px, default 10)"
+  c_string; typestr "PX" }
+option("ribbon-opacity") {
+  description "Multi-genome plots: opacity of the ribbons (default 0.55)"
+  c_string; typestr "OPACITY" }
+option("dot-size") {
+  description "Multi-genome plots: size of the dot plots (px, default 720)"
+  c_string; typestr "PX" }
+option("dot-line") {
+  description "Multi-genome plots: line width of the dot plots (px, default 1.6)"
+  c_string; typestr "PX" }
+option("dot-aspect") {
+  description "Multi-genome plots: dot plot axes proportional to the genome sizes"
+  off }
+option("formats") {
+  description "Multi-genome plots: figure formats, comma separated: svg, png, pdf (default svg,png,pdf)"
+  c_string; typestr "LIST" }
+# Multi-genome mode: species tree
+option("tree-ref") {
+  description "Species tree: genome on which the loci are drawn (default: first genome)"
+  c_string; typestr "NAME" }
+option("seed") {
+  description "Species tree: random seed of the loci (default 1)"
+  c_string; typestr "NUM" }
+option("max-n-frac") {
+  description "Species tree: max fraction of N / ambiguous bases in a locus (default 0.05)"
+  c_string; typestr "FRAC" }
+option("tree-msa") {
+  description "Species tree: locus (MAFFT on each locus, then concatenation, default) or concat (concatenation, then MAFFT)"
+  c_string; typestr "MODE" }
+option("mafft") {
+  description "Species tree: MAFFT executable (default: mafft in the PATH)"
+  c_string; typestr "PATH" }
+option("mafft-opts") {
+  description "Species tree: MAFFT options (default \"--auto --quiet\")"
+  c_string; typestr "OPTS" }
+option("iqtree") {
+  description "Species tree: IQ-TREE executable (default: iqtree3, iqtree2 or iqtree in the PATH)"
+  c_string; typestr "PATH" }
+option("iqtree-model") {
+  description "Species tree: IQ-TREE model, -m (default MFP: ModelFinder)"
+  c_string; typestr "MODEL" }
+option("bootstrap") {
+  description "Species tree: IQ-TREE ultrafast bootstrap replicates (default 1000, 0: none)"
+  c_string; typestr "NUM" }
+option("tree-partition") {
+  description "Species tree: IQ-TREE partition model, one partition per locus"
+  off }
+option("outgroup") {
+  description "Species tree: outgroup genome (IQ-TREE -o and root of the tree plot; default: midpoint root)"
+  c_string; typestr "NAME" }
+option("iqtree-opts") {
+  description "Species tree: other IQ-TREE options"
+  c_string; typestr "OPTS" }
+# Multi-genome mode: phylogenetic methods applied to the random loci
+option("tree-methods") {
+  description "Species tree: methods, comma separated, or all: concat (concatenation + IQ-TREE, default), astral (one IQ-TREE gene tree per locus + ASTRAL), bpp (BPP, multispecies coalescent: A01 species tree, A00 divergence times and population sizes), cf (gene / site concordance factors, IQ-TREE)"
+  c_string; typestr "LIST" }
+option("genetree-model") {
+  description "Species tree: IQ-TREE model of the gene trees (default MFP)"
+  c_string; typestr "MODEL" }
+option("genetree-opts") {
+  description "Species tree: other IQ-TREE options of the gene trees"
+  c_string; typestr "OPTS" }
+option("astral") {
+  description "Species tree: ASTRAL executable, astral4 / astral (ASTER) or astral.N.jar (ASTRAL-III) (default: astral4, astral or wastral in the PATH)"
+  c_string; typestr "PATH" }
+option("astral-opts") {
+  description "Species tree: other ASTRAL options"
+  c_string; typestr "OPTS" }
+option("bpp") {
+  description "Species tree: BPP executable (default: bpp in the PATH)"
+  c_string; typestr "PATH" }
+option("bpp-mode") {
+  description "Species tree: BPP analyses A01 (species tree) and/or A00 (tau and theta on the A01 tree or --bpp-tree), comma separated (default A01,A00)"
+  c_string; typestr "LIST" }
+option("bpp-loci") {
+  description "Species tree: number of loci given to BPP (default: all)"
+  c_string; typestr "NUM" }
+option("bpp-burnin") {
+  description "Species tree: BPP burnin (default 20000)"
+  c_string; typestr "NUM" }
+option("bpp-sampfreq") {
+  description "Species tree: BPP sampfreq (default 2)"
+  c_string; typestr "NUM" }
+option("bpp-nsample") {
+  description "Species tree: BPP nsample (default 50000)"
+  c_string; typestr "NUM" }
+option("bpp-runs") {
+  description "Species tree: independent BPP runs, compared for convergence then pooled (default 2)"
+  c_string; typestr "NUM" }
+option("bpp-thetaprior") {
+  description "Species tree: BPP thetaprior, e.g. \"invgamma 3 0.004\" (default: automatic, from the distances between species)"
+  c_string; typestr "PRIOR" }
+option("bpp-tauprior") {
+  description "Species tree: BPP tauprior, e.g. \"invgamma 3 0.03\" (default: automatic, from the distances between species)"
+  c_string; typestr "PRIOR" }
+option("bpp-model") {
+  description "Species tree: BPP substitution model, e.g. GTR (default: BPP's default)"
+  c_string; typestr "MODEL" }
+option("bpp-opts") {
+  description "Species tree: other lines of the BPP control file, ';' separated"
+  c_string; typestr "LINES" }
+option("bpp-tree") {
+  description "Species tree: rooted species tree (Newick or file) for BPP A00 without A01, and the starting tree of A01"
+  c_string; typestr "TREE" }
+option("bpp-rate") {
+  description "Species tree: substitution rate per site per year, to convert the BPP tau into million years"
+  c_string; typestr "RATE" }
+option("gen-time") {
+  description "Species tree: generation time (years), to convert the BPP theta into effective population sizes"
+  c_string; typestr "YEARS" }
+option("species-map") {
+  description "Species tree: genomes of the same species for BPP, file GENOME<TAB>SPECIES or GENOME=SPECIES,..."
+  c_string; typestr "MAP" }
+# Multi-genome mode: BUSCO genes in the synteny blocks
+option("busco-lineage") {
+  description "Multi-genome mode: BUSCO lineage dataset (name, e.g. embryophyta_odb10, or path): BUSCO (genome mode) is run on every genome after the alignments and its genes are located in the synteny blocks (core genes collinear between the genomes)"
+  c_string; typestr "LINEAGE" }
+option("busco-results") {
+  description "Multi-genome mode: existing BUSCO results instead of running BUSCO, a directory (one result per genome, named after the genome) or GENOME=PATH,..."
+  c_string; typestr "SPEC" }
+option("busco") {
+  description "BUSCO: executable (default: busco in the PATH)"
+  c_string; typestr "PATH" }
+option("busco-opts") {
+  description "BUSCO: other BUSCO options, e.g. \"--miniprot\""
+  c_string; typestr "OPTS" }
+option("busco-download-path") {
+  description "BUSCO: --download_path (datasets directory)"
+  c_string; typestr "DIR" }
+option("busco-offline") {
+  description "BUSCO: --offline (datasets already downloaded)"
+  off }
+option("busco-jobs") {
+  description "BUSCO: genomes analysed in parallel (default: threads / 8)"
+  c_string; typestr "NUM" }
+option("busco-force") {
+  description "BUSCO: run BUSCO again (default: reuse the results of the same genome and lineage)"
+  off }
+option("busco-min-overlap") {
+  description "BUSCO: fraction of a BUSCO gene inside a synteny block to count it in the block (default 0.5)"
+  c_string; typestr "FRAC" }
+# Multi-genome mode: differences between the alignment methods
+option("no-diff") {
+  description "Methods: do not compare the results of the alignment methods (several --aligner / --chain)"
+  off }
+option("diff-samples") {
+  description "Methods: positions sampled on each genome of each pair to compare the methods (default 50000)"
+  c_string; typestr "NUM" }
+option("diff-tolerance") {
+  description "Methods: two methods map a position to the same place if within this distance (bp, default 10)"
+  c_string; typestr "BP" }
+option("diff-window") {
+  description "Methods: window of the block bootstrap (bp, default: about 300 windows of at least 50 kb, at least 20 windows)"
+  c_string; typestr "BP" }
+option("diff-bootstrap") {
+  description "Methods: bootstrap resamples (default 1000 with numpy, 200 without)"
+  c_string; typestr "NUM" }
+option("diff-bp-tolerance") {
+  description "Methods: two block breakpoints agree if within this distance (bp, default 20000)"
+  c_string; typestr "BP" }
+option("diff-seed") {
+  description "Methods: random seed of the sampling and of the bootstrap (default 1)"
+  c_string; typestr "NUM" }
+option("diff-delta") {
+  description "Methods: alignments compared, filtered (after delta-filter, default) or raw"
+  c_string; typestr "filtered|raw" }
+option("features") {
+  description "Print the alignment engines and the GPU support of this build, then exit"
+  off }
+# Dot plots
+option("dotplot") {
+  description "Pairwise mode: draw a dot plot of the alignments after the alignment (PREFIX.dotplot.svg / .png / .pdf, and PREFIX.dotplot.html: interactive, zoom, PDF of the view; with mumsyn dotplot). In multi-genome mode the dot plots are always drawn"
+  off }
+option("dotplot-opts") {
+  description "Options of the dot plots (mumsyn dotplot --help), e.g. \"--dot-color identity --dot-min-len 1000 --dot-layout auto --ref-region chr1\"; in multi-genome mode, passed to mumsyn run"
+  c_string; typestr "OPTS" }
+# Multi-genome mode: genome-specific sequence, new genes and repeats
+option("unique") {
+  description "Multi-genome mode: find the genome-specific sequence of every genome (bases aligned with all, some or none of the other genomes, private regions, novel sequence, de novo repeat families of the novel sequence); implied by --gff and --repeats. Other options with --plot-opts (see mumsyn unique --help)"
+  off }
+option("gff") {
+  description "Multi-genome mode: gene annotations (GFF3 / GTF), a directory with GENOME.gff3 files or GENOME=PATH,...: the genes are classified as core, non-syntenic copy, dispensable, de novo candidate, specific with a protein homolog elsewhere, or genome-specific (new genes)"
+  c_string; typestr "DIR|GENOME=PATH,..." }
+option("repeats") {
+  description "Multi-genome mode: repeat annotations (RepeatMasker .out, GFF3, BED), a directory with GENOME.out files or GENOME=PATH,..., or 'softmask': repeat families specific to a genome or expanded, repeats of the private regions"
+  c_string; typestr "DIR|GENOME=PATH,...|softmask" }
+option("miniprot") {
+  description "Multi-genome mode: miniprot executable, to look for the proteins of the genes absent from another genome (default: miniprot in the PATH)"
+  c_string; typestr "PATH" }
+option("no-protein-check") {
+  description "Multi-genome mode: do not check the absent genes at the protein level (miniprot)"
+  off }
+option("no-denovo-repeats") {
+  description "Multi-genome mode: no de novo repeat families in the novel sequence"
+  off }
+
+arg("seqs") {
+  description "Reference sequence file, then the query sequence file(s). Multi-genome mode: the genome files"
+  c_string; typestr "path"
+  multiple; }

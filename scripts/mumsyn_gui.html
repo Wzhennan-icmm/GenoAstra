@@ -1,0 +1,3580 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>GenoAstra</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23ffffff'/%3E%3Cpath d='M4 3v17h17' fill='none' stroke='%2314212e' stroke-width='2'/%3E%3Cpath d='M7.5 16.5l4-4M13 11l2-2' stroke='%232a78d6' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M15.5 5.5l3 3' stroke='%23eb6834' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#eef2f6; --surface:#ffffff; --sunken:#f5f7fa; --ink:#14212e; --ink-2:#465665; --muted:#5f6c79;
+  --line:#cfd8e1; --line-2:#e3e8ee; --fwd:#1c5cab; --fwd-ink:#ffffff; --fwd-soft:#e4eefb; --fwd-mid:#3987e5;
+  --fwd-pale:#b7d3f6; --rev:#c94908; --rev-pale:#f5c6a6; --ok:#1d7448; --ok-soft:#e2f2e9; --warn:#865600; --warn-soft:#fbf0d9;
+  --err:#b42318; --err-soft:#fbe8e6; --r:6px; --r-lg:10px;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI Variable Text","Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei UI","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",system-ui,sans-serif;
+  --mono:"Cascadia Mono","SF Mono",Menlo,Consolas,"Liberation Mono","Noto Sans Mono CJK SC",monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{--paper:#0e161e; --surface:#15202b; --sunken:#111a23; --ink:#e4ebf2; --ink-2:#a9b7c4; --muted:#8e9dab;
+    --line:#2c3b4a; --line-2:#1f2c39; --fwd:#6da7ec; --fwd-ink:#0b1a2b; --fwd-soft:#18304b; --fwd-mid:#86b6ef;
+    --fwd-pale:#2a5584; --rev:#f08a4b; --rev-pale:#7a3d1a; --ok:#5ccf93; --ok-soft:#123826; --warn:#f0b54a; --warn-soft:#3a2b0e;
+    --err:#ff8a80; --err-soft:#3d1714}
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:14px/1.55 var(--font);-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+a{color:var(--fwd)}
+code,.mono{font-family:var(--mono);font-size:12.5px}
+h1,h2,h3{font-weight:600;line-height:1.3}
+
+/* shell */
+.app{display:grid;grid-template-columns:212px minmax(0,1fr);min-height:100vh}
+.rail{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:2px;padding:18px 12px;
+  background:var(--surface);border-right:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;padding:2px 8px 20px}
+.brand svg{flex:none}
+.brand b{display:block;font-size:16px}
+.brand small{display:block;color:var(--muted);font-size:12px;line-height:1.3}
+.nav{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;width:100%;
+  padding:8px 10px;border-radius:var(--r);color:var(--ink-2);cursor:pointer}
+.nav:hover{background:var(--sunken);color:var(--ink)}
+.nav[aria-current="page"]{background:var(--fwd-soft);color:var(--fwd);font-weight:600}
+.nav:focus-visible{outline:2px solid var(--fwd-mid);outline-offset:1px}
+.badge{min-width:20px;padding:0 6px;border-radius:10px;background:var(--fwd);color:var(--fwd-ink);font-size:12px;
+  line-height:20px;text-align:center;font-weight:600}
+.rail-foot{margin-top:auto;padding:8px 10px;color:var(--muted);font-size:12px;line-height:1.45}
+.nav-ext{color:var(--muted);font-size:12px}
+.viewer-open{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px}
+.viewer-open a.btn{text-decoration:none}
+main{padding:28px 36px 0;min-width:0}
+.page{max-width:1160px}
+.page-head{margin-bottom:20px}
+.page-head h1{margin:0 0 4px;font-size:22px}
+.page-head p{margin:0;color:var(--ink-2);max-width:64ch}
+
+/* controls */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 14px;
+  border:1px solid var(--line);border-radius:var(--r);background:var(--surface);color:var(--ink);font:inherit;
+  cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--ink-2)}
+.btn:focus-visible,.inp:focus-visible,.check input:focus-visible,.choice input:focus-visible{outline:2px solid var(--fwd-mid);outline-offset:2px}
+.btn.primary{background:var(--fwd);border-color:var(--fwd);color:var(--fwd-ink);font-weight:600}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.quiet{border-color:transparent;background:transparent;color:var(--ink-2)}
+.btn.quiet:hover{background:var(--sunken);color:var(--ink)}
+.btn.danger{color:var(--err)}
+.btn.small{height:28px;padding:0 10px;font-size:13px}
+.btn.icon{width:28px;height:28px;padding:0}
+.btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
+.inp{height:32px;padding:0 10px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);
+  color:var(--ink);font:inherit;min-width:0;width:100%}
+textarea.inp{height:auto;padding:8px 10px;resize:vertical}
+.inp:focus{outline:none;border-color:var(--fwd);box-shadow:0 0 0 3px var(--fwd-soft)}
+.inp.mono{font-family:var(--mono);font-size:12.5px}
+.inp.num{width:120px;font-variant-numeric:tabular-nums}
+.inp[aria-invalid="true"]{border-color:var(--err);box-shadow:0 0 0 3px var(--err-soft)}
+select.inp{padding-right:28px}
+.field{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-bottom:14px}
+.field>label,.field>.lab{font-size:13px;color:var(--ink-2)}
+.field .row{display:flex;gap:8px;width:100%;align-items:center}
+.hint{font-size:12.5px;color:var(--muted);margin:2px 0 0;line-height:1.5}
+.hint.warn{color:var(--warn)}
+.err-text{color:var(--err)}
+.check{display:flex;gap:8px;align-items:flex-start;margin:0 0 10px;cursor:pointer}
+.check input{margin:3px 0 0;flex:none;accent-color:var(--fwd)}
+.check small{display:block;color:var(--muted);font-size:12.5px}
+.check.off{cursor:not-allowed;color:var(--muted)}
+.choice{display:grid;grid-template-columns:auto 1fr;gap:1px 10px;padding:9px 11px;border:1px solid var(--line-2);
+  border-radius:var(--r);margin-bottom:6px;cursor:pointer;background:var(--surface)}
+.choice input{margin:3px 0 0;accent-color:var(--fwd)}
+.choice b{font-weight:600}
+.choice small{grid-column:2;color:var(--ink-2);font-size:12.5px;line-height:1.5}
+.choice.on{border-color:var(--fwd);background:var(--fwd-soft)}
+.choice.off{cursor:not-allowed;background:var(--sunken)}
+.choice.off b,.choice.off small{color:var(--muted)}
+
+/* option groups */
+.opt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;margin-top:26px}
+.opt-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.group{padding-top:14px;border-top:1px solid var(--line);margin-bottom:24px;min-width:0}
+.group>h2{font-size:14.5px;margin:0 0 12px}
+.sub{padding-left:24px}
+
+/* the pair: a dot plot frame */
+.frame{display:grid;grid-template-columns:230px minmax(0,1fr);background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r-lg);padding:22px 26px 18px 18px}
+.slot{display:flex;flex-direction:column;gap:2px;min-width:0;border-radius:var(--r);padding:6px}
+.slot-y{grid-column:1;grid-row:1;align-self:center;align-items:flex-end;text-align:right;margin-right:14px}
+.slot-x{grid-column:2;grid-row:2;margin-top:10px;margin-left:-6px}
+.slot-label{font-weight:600}
+.slot-label span{color:var(--muted);font-weight:400;margin-left:6px;font-size:13px}
+.slot-file{font-family:var(--mono);font-size:12.5px;color:var(--ink);max-width:100%;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap}
+.slot-file.none{color:var(--muted);font-family:var(--font);font-size:13px}
+.slot-meta{font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.slot-meta.err{color:var(--err)}
+.slot .btn{margin-top:8px}
+.plot{grid-column:2;grid-row:1;position:relative;height:clamp(240px,40vh,400px);border-left:2px solid var(--ink);
+  border-bottom:2px solid var(--ink);background:var(--sunken)}
+.plot svg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.plot-hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;
+  text-align:center;color:var(--muted);font-size:13.5px;pointer-events:none}
+.fl{stroke:var(--line);stroke-width:1}
+.ft{fill:var(--ink-2);font:11px var(--font)}
+.ft.tot{fill:var(--muted)}
+.drop{outline:2px dashed var(--fwd);outline-offset:2px;background:var(--fwd-soft)}
+
+/* genome tracks */
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.sec-head h2{margin:0;font-size:16px}
+.sec-head .btns{display:flex;gap:8px;flex-wrap:wrap}
+.tracks{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:4px 16px}
+.track{display:grid;grid-template-columns:62px 180px minmax(0,1fr) 150px 30px;gap:14px;align-items:center;padding:10px 0;
+  border-bottom:1px solid var(--line-2)}
+.track:last-child{border-bottom:0}
+.track .ord{display:flex;gap:2px}
+.kary svg{display:block;width:100%;height:16px}
+.kary .path{font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis;margin-top:5px}
+.k-seq{fill:var(--fwd-mid)}
+.k-other{fill:var(--fwd-pale)}
+.k-wait{fill:var(--line-2)}
+.tmeta{font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums;text-align:right;line-height:1.4}
+.tmeta.err{color:var(--err);text-align:left}
+.itrack{grid-template-columns:minmax(0,1.2fr) minmax(0,1.3fr) minmax(0,1fr) 30px}
+.gtrack{grid-template-columns:62px 150px minmax(0,1fr) auto}
+.gtrack .path{font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gbtns{display:flex;gap:6px}
+.pairnames{display:flex;align-items:center;gap:4px;min-width:0}
+.pairnames .inp{min-width:0}
+.ifile{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.empty-drop{margin:12px 0;padding:30px 20px;text-align:center;color:var(--ink-2);border:1.5px dashed var(--line);
+  border-radius:var(--r)}
+.empty-drop p{margin:0 0 12px}
+
+/* bottom bar */
+.bar{position:sticky;bottom:0;z-index:5;margin:6px -36px 0;padding:12px 36px;background:var(--paper);
+  background:color-mix(in srgb,var(--paper) 90%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  border-top:1px solid var(--line);display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}
+.bar .name{display:flex;align-items:center;gap:8px}
+.bar .name .inp{width:200px}
+.bar .dest{flex:1 1 260px;min-width:0;display:flex;align-items:center;gap:8px}
+.bar .dest span{font-size:13px;color:var(--ink-2);white-space:nowrap}
+.bar .dest code{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
+.bar .go{display:flex;gap:8px;margin-left:auto}
+.bar .msg{flex-basis:100%;margin:0;font-size:13px}
+
+/* jobs */
+.jobs{display:grid;grid-template-columns:330px minmax(0,1fr);gap:24px;align-items:start}
+.job-list{margin:0;padding:0;list-style:none;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--r-lg);overflow:hidden}
+.job-item{all:unset;box-sizing:border-box;display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:2px 10px;
+  align-items:center;width:100%;padding:10px 14px;border-bottom:1px solid var(--line-2);cursor:pointer}
+.job-list li:last-child .job-item{border-bottom:0}
+.job-item:hover{background:var(--sunken)}
+.job-item[aria-current="true"]{background:var(--fwd-soft)}
+.job-item:focus-visible{outline:2px solid var(--fwd-mid);outline-offset:-2px}
+.job-item .t{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.job-item .s{font-size:12.5px;color:var(--ink-2);white-space:nowrap}
+.job-item .w{grid-column:2/4;font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.st-running .dot,.st-queued .dot{background:var(--fwd)}
+.st-done .dot{background:var(--ok)}
+.st-failed .dot{background:var(--err)}
+.st-cancelled .dot,.st-interrupted .dot{background:var(--warn)}
+.detail{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px 24px;min-width:0}
+.detail h2{margin:0;font-size:18px;overflow-wrap:anywhere}
+.jd-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:1px 10px;border-radius:999px;
+  background:var(--sunken);color:var(--ink-2);white-space:nowrap}
+.status.running,.status.queued{background:var(--fwd-soft);color:var(--fwd)}
+.status.done{background:var(--ok-soft);color:var(--ok)}
+.status.failed{background:var(--err-soft);color:var(--err)}
+.status.cancelled,.status.interrupted{background:var(--warn-soft);color:var(--warn)}
+.jd-meta{margin:10px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:13px}
+.jd-meta dt{color:var(--ink-2)}
+.jd-meta dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.jd-actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.steps{margin:14px 0 0;padding-left:22px;font-size:13.5px}
+.steps li{margin:3px 0;color:var(--ink-2)}
+.steps li.cur{color:var(--fwd);font-weight:600}
+.steps li.ok{color:var(--ink)}
+.steps li.bad{color:var(--err);font-weight:600}
+.detail h3{font-size:14.5px;margin:22px 0 10px}
+.jd-error{margin:12px 0 0;padding:10px 12px;border-radius:var(--r);background:var(--err-soft);color:var(--err);font-size:13.5px}
+.results{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+.results.one{grid-template-columns:minmax(0,1fr)}
+.preview{display:block;border:1px solid var(--line-2);border-radius:var(--r);overflow:hidden;background:#fff}
+.preview img{display:block;width:100%;height:auto}
+.res-list{list-style:none;margin:0;padding:0}
+.res-group{font-size:13px;color:var(--ink-2);margin:14px 0 4px 10px;font-weight:600}
+.res-group:first-child{margin-top:0}
+.res-list a{display:flex;justify-content:space-between;gap:12px;padding:7px 10px;border-radius:var(--r);
+  text-decoration:none;color:var(--ink)}
+.res-list a:hover{background:var(--sunken)}
+.res-list a span:last-child{color:var(--muted);font-size:12.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.res-list li.main a{color:var(--fwd);font-weight:600}
+details.cmds summary{cursor:pointer;color:var(--ink-2);font-size:13.5px;margin-top:18px}
+pre.code,pre.log{font-family:var(--mono);font-size:12px;line-height:1.55;background:var(--sunken);
+  border:1px solid var(--line-2);border-radius:var(--r);padding:10px 12px;margin:8px 0 0;overflow:auto;
+  white-space:pre-wrap;overflow-wrap:anywhere}
+pre.log{max-height:380px;min-height:80px}
+.empty{padding:40px 24px;text-align:center;color:var(--ink-2)}
+.empty p{margin:0 0 14px}
+
+/* environment */
+.kv{display:grid;grid-template-columns:170px minmax(0,1fr);gap:10px 20px;margin:0}
+.kv dt{color:var(--ink-2)}
+.kv dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 22px;margin-bottom:20px}
+.panel>h2{font-size:15px;margin:0 0 14px}
+.tag{display:inline-block;padding:0 9px;border-radius:999px;font-size:12.5px;line-height:22px;margin:0 6px 4px 0;
+  border:1px solid var(--line);color:var(--ink-2)}
+.tag.yes{border-color:var(--ok);color:var(--ok)}
+.tag.no{border-style:dashed;color:var(--muted)}
+.tag.bad{border-color:var(--err);color:var(--err)}
+.gpu-list{list-style:none;margin:0 0 8px;padding:0}
+.gpu-list li{display:flex;flex-wrap:wrap;gap:2px 12px;padding:6px 0;border-bottom:1px solid var(--line-2);font-size:13.5px}
+.gpu-list li:last-child{border-bottom:0}
+.gpu-list li span{color:var(--ink-2)}
+.gpu-test{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px;font-size:13.5px}
+.gpu-test .tag{margin:0}
+.gpu-advice{margin:8px 0 0;font-size:13px;color:var(--ink-2)}
+.tools{display:grid;grid-template-columns:120px minmax(0,1fr);gap:6px 16px;font-size:13.5px}
+.tools .miss{color:var(--muted)}
+.note{font-size:13px;color:var(--ink-2)}
+.note p{margin:0 0 8px;max-width:78ch}
+
+/* dialogs */
+dialog{border:1px solid var(--line);border-radius:var(--r-lg);padding:0;background:var(--surface);color:var(--ink);
+  box-shadow:0 24px 70px rgba(8,18,28,.28);width:min(940px,94vw);max-height:90vh}
+dialog::backdrop{background:rgba(10,18,26,.45)}
+.dlg{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:min(640px,86vh)}
+.dlg.auto{height:auto}
+.dlg>header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;
+  border-bottom:1px solid var(--line-2)}
+.dlg>header h2{margin:0;font-size:16px}
+.dlg>footer{display:flex;align-items:center;gap:10px;padding:12px 18px;border-top:1px solid var(--line-2)}
+.dlg>footer .sel{margin-right:auto;color:var(--ink-2);font-size:13px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dlg .body{padding:16px 18px;overflow:auto}
+.pk-body{display:grid;grid-template-columns:180px minmax(0,1fr);min-height:0}
+.pk-places{border-right:1px solid var(--line-2);padding:10px 8px;overflow:auto}
+.pk-place{all:unset;box-sizing:border-box;display:block;width:100%;padding:6px 10px;border-radius:var(--r);cursor:pointer;
+  color:var(--ink-2);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pk-place:hover{background:var(--sunken);color:var(--ink)}
+.pk-place:focus-visible{outline:2px solid var(--fwd-mid)}
+.pk-main{display:grid;grid-template-rows:auto auto minmax(0,1fr);min-height:0;padding:12px 16px 0}
+.pk-bar{display:flex;gap:8px}
+.pk-bar .inp{flex:1}
+.pk-tools{display:flex;gap:16px;align-items:center;margin:10px 0;flex-wrap:wrap}
+.pk-tools .inp{width:220px}
+.pk-tools .check{margin:0}
+.pk-err{color:var(--err);font-size:13px;margin:0 0 8px}
+.pk-list{overflow:auto;border:1px solid var(--line-2);border-radius:var(--r);margin-bottom:12px;min-height:120px}
+.pk-row{display:grid;grid-template-columns:20px minmax(0,1fr) 84px 92px;gap:8px;align-items:center;padding:5px 10px;
+  cursor:pointer;border-bottom:1px solid var(--line-2);font-size:13.5px;user-select:none}
+.pk-row:last-child{border-bottom:0}
+.pk-row:hover{background:var(--sunken)}
+.pk-row:focus-visible{outline:2px solid var(--fwd-mid);outline-offset:-2px}
+.pk-row[aria-selected="true"]{background:var(--fwd-soft)}
+.pk-row.dim{color:var(--muted);cursor:default}
+.pk-row .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pk-row .sz,.pk-row .dt{color:var(--muted);font-size:12.5px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pk-empty{padding:30px;text-align:center;color:var(--muted)}
+.ico{display:block}
+.ico path{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-linejoin:round}
+.ico-dir path{fill:var(--fwd-pale);stroke:var(--fwd)}
+.ico-fa path{stroke:var(--fwd)}
+
+/* toasts, offline */
+#toasts{position:fixed;right:20px;bottom:76px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;z-index:50}
+.toast{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-width:260px;max-width:440px;padding:10px 12px 10px 14px;
+  border-radius:var(--r);background:var(--ink);color:var(--surface);box-shadow:0 10px 30px rgba(0,0,0,.22);font-size:13.5px}
+.toast.err{background:var(--err);color:#fff}
+.toast .m{flex:1;min-width:0;overflow-wrap:anywhere}
+.toast button{all:unset;cursor:pointer;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.toast button.x{text-decoration:none;opacity:.75;font-size:16px;line-height:1;padding:0 2px}
+.toast progress{flex-basis:100%;height:6px;accent-color:var(--fwd-mid)}
+.offline{position:fixed;left:0;right:0;top:0;z-index:60;padding:10px 20px;background:var(--err);color:#fff;text-align:center;font-size:13.5px}
+.gone{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;background:var(--paper);
+  text-align:center;padding:24px}
+
+/* synteny regions */
+.page.wide{max-width:1520px}
+.syn-bar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 22px;margin-bottom:14px}
+.syn-bar .field{margin:0}
+.syn-bar select.inp{width:auto;min-width:240px;max-width:460px}
+.syn-bar .check{margin:0 0 6px}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:13px;color:var(--muted);margin:0 0 6px auto}
+.crumbs button{all:unset;cursor:pointer;color:var(--fwd);padding:2px 4px;border-radius:4px}
+.crumbs button:hover{background:var(--fwd-soft)}
+.crumbs button:focus-visible{outline:2px solid var(--fwd-mid)}
+.crumbs .cur{color:var(--ink);font-weight:600;padding:2px 4px}
+.syn{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;align-items:start}
+.syn-plot{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:14px 16px 8px;min-height:160px}
+.syn-plot svg{display:block;width:100%;touch-action:none;-webkit-user-select:none;user-select:none}
+.syn-labs{position:absolute;left:16px;top:14px;height:0}
+.syn-lab{position:absolute;left:0;transform:translateY(-50%);line-height:1.3}
+.syn-lab .nm{display:flex;align-items:center;gap:2px;min-width:0}
+.syn-lab b{font-size:13.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.syn-lab .ord{display:inline-flex;margin-left:auto;flex:none}
+.syn-lab .ord .btn{width:22px;height:22px;font-size:12px;color:var(--muted)}
+.syn-lab .sub{font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:6px}
+.syn-lab .sub.none{color:var(--muted)}
+.syn-lab .sub.seq{font-family:var(--mono);font-size:11.5px;color:var(--ink)}
+.sb{fill:var(--ink-2);cursor:crosshair}
+.sb:hover{fill:var(--ink)}
+.sb-t{fill:var(--surface);font:10.5px var(--font);pointer-events:none}
+.rb{stroke:var(--surface);stroke-width:.7;cursor:pointer;fill-opacity:.85}
+.rb.f{fill:var(--fwd-pale)}
+.rb.r{fill:var(--rev-pale)}
+.has-sel .rb{fill-opacity:.32}
+.rb:hover{fill-opacity:1;stroke:var(--ink);stroke-width:1}
+.rb.sel{stroke:var(--ink);stroke-width:1.2}
+.pj{fill-opacity:.88;stroke:var(--surface);stroke-width:.7;pointer-events:none}
+.pj.f{fill:var(--fwd-mid)}
+.pj.r{fill:var(--rev)}
+.hl{fill:var(--fwd);fill-opacity:.2;stroke:var(--fwd);stroke-width:2;pointer-events:none}
+.hl.source{fill:var(--ink);fill-opacity:.14;stroke:var(--ink)}
+.hl.other{stroke-dasharray:4 3}
+.band{fill:var(--fwd);fill-opacity:.18;stroke:var(--fwd);stroke-width:1.5;pointer-events:none}
+.syn-msg{position:absolute;left:190px;right:16px;bottom:12px;margin:0;font-size:13px;color:var(--ink-2)}
+.syn-tip{position:absolute;z-index:3;pointer-events:none;max-width:360px;padding:7px 10px;border-radius:var(--r);background:var(--ink);
+  color:var(--surface);font-size:12.5px;line-height:1.5;white-space:pre-line;box-shadow:0 8px 24px rgba(0,0,0,.22);font-variant-numeric:tabular-nums}
+.syn-legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:8px 2px 0;font-size:12.5px;color:var(--ink-2)}
+.syn-legend i{display:inline-block;width:18px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.syn-legend .lg-f{background:var(--fwd-pale)}
+.syn-legend .lg-r{background:var(--rev-pale)}
+.syn-legend .lg-s{border:2px solid var(--ink)}
+.syn-legend .lg-h{border:2px solid var(--fwd);background:var(--fwd-soft)}
+.syn-side{display:flex;flex-direction:column;gap:16px;min-width:0}
+.syn-side .panel{margin:0;padding:16px 18px}
+.syn-side .panel>h2{margin-bottom:10px}
+.syn-what{margin:0 0 8px;font-weight:600;overflow-wrap:anywhere}
+.syn-intro{margin:0}
+.syn-form .row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.syn-form select.inp{width:110px;flex:none}
+.syn-form .hint{margin:0}
+.reg{list-style:none;margin:0 0 12px;padding:0;border-top:1px solid var(--line-2)}
+.reg li{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:1px 8px;padding:8px 0;border-bottom:1px solid var(--line-2);align-items:baseline}
+.reg li input{margin:0;accent-color:var(--fwd);align-self:center}
+.reg .g{font-weight:600}
+.reg .pos{font-family:var(--mono);font-size:12px;overflow-wrap:anywhere}
+.reg .len{font-size:12.5px;color:var(--ink-2);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.reg .m{grid-column:2/4;font-size:12.5px;color:var(--ink-2)}
+.reg .tail{display:inline-flex;gap:8px;align-items:center;margin-left:8px}
+.reg li.other .g,.reg li.other .pos{color:var(--ink-2);font-weight:400}
+.warn-text{color:var(--warn)}
+.syn-opts .field{margin-bottom:10px}
+.syn-opts .row .inp.mono{flex:1}
+.syn-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.syn-acts .hint{flex-basis:100%;margin:2px 0 0}
+.syn-out{margin-top:14px;padding-top:12px;border-top:1px solid var(--line-2)}
+.syn-out p{margin:0 0 8px;overflow-wrap:anywhere}
+.syn-out .btns{display:flex;flex-wrap:wrap;gap:8px}
+.syn-out a.btn{text-decoration:none}
+pre.code.fa{max-height:220px;overflow:auto;white-space:pre;overflow-wrap:normal}
+.syn-blk-tools{display:flex;gap:12px;align-items:center;margin-bottom:6px}
+.syn-batch{margin-top:20px;max-width:none}
+.sb-intro{margin:-6px 0 16px;color:var(--ink-2);max-width:72ch}
+.sb-form{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 36px;align-items:start}
+.sb-form select.inp{width:auto;min-width:200px;max-width:100%}
+.sb-form textarea.inp{min-height:150px;line-height:1.5}
+.sb-form .field>.hint{max-width:70ch}
+.sb-file{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:-4px 0 14px}
+.sb-fname{display:inline-flex;align-items:center;gap:6px;min-width:0;font-size:13px;color:var(--ink-2)}
+.sb-fname code{overflow-wrap:anywhere;color:var(--ink)}
+.sb-nums{display:flex;flex-wrap:wrap;gap:0 24px}
+.sb-opt .check{margin-bottom:9px}
+.sb-pre{color:var(--ink-2);white-space:nowrap}
+.sb-opt .syn-acts{margin-top:4px}
+.sb-miss{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+#sbOut:not(:empty){margin-top:18px;padding-top:16px;border-top:1px solid var(--line-2)}
+.sb-run{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.sb-run progress{flex:1 1 280px;max-width:520px;height:8px;accent-color:var(--fwd-mid)}
+.sb-run span{font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.sb-sum{margin:0 0 6px;overflow-wrap:anywhere}
+.sb-lack{margin:0 0 10px;font-size:13px;color:var(--ink-2)}
+.sb-btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.sb-btns a.btn{text-decoration:none}
+.sb-tbl-wrap{overflow:auto;max-height:560px;border:1px solid var(--line-2);border-radius:var(--r)}
+.sb-tbl{border-collapse:separate;border-spacing:0;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+.sb-tbl th,.sb-tbl td{padding:6px 10px;border-bottom:1px solid var(--line-2);text-align:left;white-space:nowrap;vertical-align:baseline}
+.sb-tbl thead th{position:sticky;top:0;z-index:1;background:var(--sunken);font-weight:600;color:var(--ink-2)}
+.sb-tbl tbody tr:last-child>*{border-bottom:0}
+.sb-tbl .nm button{all:unset;cursor:pointer;color:var(--fwd);font-weight:600;max-width:22ch;overflow:hidden;text-overflow:ellipsis;display:inline-block;vertical-align:bottom}
+.sb-tbl .nm button:hover{text-decoration:underline}
+.sb-tbl .nm button:focus-visible{outline:2px solid var(--fwd-mid);outline-offset:2px;border-radius:2px}
+.sb-tbl .pos{font-family:var(--mono);font-size:12px}
+.sb-tbl .num{text-align:right}
+.sb-tbl td.g{min-width:84px}
+.sb-tbl td.g .r{margin-left:6px;font-size:11.5px;color:var(--rev)}
+.sb-tbl td.g .v{margin-left:6px;font-size:11.5px;color:var(--muted)}
+.sb-tbl td.g.part{background:var(--warn-soft)}
+.sb-tbl td.g.none{color:var(--muted)}
+.sb-tbl .fl a{margin-right:10px}
+.sb-more{margin:8px 0 0}
+@media (max-width:1100px){.sb-form{grid-template-columns:minmax(0,1fr)}}
+
+/* BLAST */
+.bl{display:grid;grid-template-columns:380px minmax(0,1fr);gap:20px;align-items:start}
+.bl-form{margin:0;padding:16px 18px}
+.bl-form select.inp{width:100%}
+.bl-form textarea.inp{min-height:150px;line-height:1.45;font-size:12px}
+.bl-form fieldset{border:0;margin:0 0 12px;padding:0;min-width:0}
+.bl-form legend{font-size:13px;color:var(--ink-2);margin-bottom:6px;padding:0}
+.bl-g{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 8px;align-items:baseline;padding:5px 0;border-bottom:1px solid var(--line-2)}
+.bl-g:last-child{border-bottom:0}
+.bl-g input{margin:0;accent-color:var(--fwd);align-self:center}
+.bl-g label{font-weight:600;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bl-g .sz{font-size:12.5px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.bl-g .fa{grid-column:2/4;font-size:12.5px}
+.bl-task .choice{padding:7px 10px;margin-bottom:5px}
+.bl-form .sb-nums{gap:0 16px}
+.bl-form .inp.num{width:96px}
+.bl-main{display:flex;flex-direction:column;gap:16px;min-width:0}
+.bl-main>.panel{margin:0}
+.bl-intro{color:var(--ink-2);font-size:13.5px;max-width:64ch;padding:4px 2px}
+.bl-intro p{margin:0 0 8px}
+.bl-need{margin-bottom:18px;padding:14px 18px;border:1px solid var(--warn);border-radius:var(--r-lg);background:var(--warn-soft)}
+.bl-need p{margin:0 0 8px}
+.bl-need code{background:var(--surface);padding:1px 6px;border-radius:4px}
+.bl-res>h2{margin:0 0 4px;font-size:15px}
+.bl-meta{margin:0 0 12px;font-size:13px;color:var(--ink-2)}
+.bl-qs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;max-height:160px;overflow:auto}
+.bl-q{all:unset;box-sizing:border-box;display:inline-flex;flex-direction:column;gap:1px;padding:5px 10px;border:1px solid var(--line);border-radius:var(--r);cursor:pointer;background:var(--surface);max-width:240px}
+.bl-q b{font-weight:600;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bl-q small{font-size:11.5px;color:var(--ink-2);white-space:nowrap}
+.bl-q[aria-pressed="true"]{border-color:var(--fwd);background:var(--fwd-soft)}
+.bl-q:focus-visible{outline:2px solid var(--fwd-mid);outline-offset:2px}
+.bl-q.none small{color:var(--muted)}
+.bl-map{margin:0 0 14px}
+.bl-map svg{display:block;width:100%}
+.bl-map .gl{fill:var(--ink);font:600 12.5px var(--font)}
+.bl-map .sl{fill:var(--muted);font:11px var(--font)}
+.bl-map .sq{fill:var(--line-2)}
+.bl-map .hit{cursor:pointer}
+.bl-map .hit.f{fill:var(--fwd)}
+.bl-map .hit.r{fill:var(--rev)}
+.bl-map .hit.on{stroke:var(--ink);stroke-width:1.5}
+.bl-key{display:flex;flex-wrap:wrap;gap:6px 16px;margin:4px 0 0;font-size:12px;color:var(--ink-2)}
+.bl-key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.bl-key .kf{background:var(--fwd)}
+.bl-key .kr{background:var(--rev)}
+.bl-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 10px;font-size:13px}
+.bl-tools select.inp{width:auto;min-width:90px}
+.bl-tools .check{margin:0}
+.bl-tbl td.st{color:var(--ink-2)}
+.bl-tbl td.st.r{color:var(--rev)}
+.bl-tbl tr.sel>*{background:var(--fwd-soft)}
+.bl-tbl .act button{all:unset;cursor:pointer;color:var(--fwd)}
+.bl-tbl .act button:hover{text-decoration:underline}
+.bl-tbl .act button:focus-visible{outline:2px solid var(--fwd-mid);outline-offset:2px;border-radius:2px}
+.bl-tbl .act button[aria-pressed="true"]{font-weight:600}
+.bl-det{margin-top:16px;padding-top:14px;border-top:1px solid var(--line-2);min-width:0}
+.bl-det h3{margin:0 0 8px;font-size:14px;overflow-wrap:anywhere}
+.bl-det .btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.bl-hsp{margin:0 0 12px}
+.bl-hsp p{margin:0 0 4px;font-size:12.5px;color:var(--ink-2)}
+.bl-hsp pre{margin:0;padding:8px 10px;background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r);overflow:auto;font:11.5px/1.45 var(--mono);color:var(--ink)}
+.bl-hlist{list-style:none;margin:0;padding:0}
+.bl-hlist li{border-bottom:1px solid var(--line-2)}
+.bl-hlist li:last-child{border-bottom:0}
+.bl-hlist button{all:unset;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:2px 12px;width:100%;padding:8px 4px;cursor:pointer}
+.bl-hlist button:hover b{color:var(--fwd)}
+.bl-hlist button:focus-visible{outline:2px solid var(--fwd-mid);outline-offset:-2px}
+.bl-hlist button[aria-current="true"] b{color:var(--fwd)}
+.bl-hlist b{font-weight:600}
+.bl-hlist span{font-size:12.5px;color:var(--ink-2)}
+@media (max-width:1100px){.bl{grid-template-columns:minmax(0,1fr)}}
+.syn-blk-tools select.inp{flex:1}
+.syn-blk-tools .check{margin:0;white-space:nowrap}
+.blk-list{max-height:340px;overflow:auto;margin:6px 0 0;padding:0;list-style:none;border:1px solid var(--line-2);border-radius:var(--r)}
+.blk-list li:last-child .blk{border-bottom:0}
+.blk{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;width:100%;padding:6px 10px;
+  border-bottom:1px solid var(--line-2);cursor:pointer;font-size:12.5px}
+.blk:hover{background:var(--sunken)}
+.blk:focus-visible{outline:2px solid var(--fwd-mid);outline-offset:-2px}
+.blk .p{font-family:var(--mono);font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.blk .s{color:var(--ink-2);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.blk .inv{color:var(--rev)}
+@media (max-width:1240px){.syn{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){
+  .syn-plot{padding:12px 10px 6px}
+  .syn-labs{left:10px}
+  .syn-lab .sub{white-space:normal;font-size:11.5px}
+  .syn-bar select.inp{min-width:0;max-width:100%}
+  .syn-bar .field{flex:1 1 100%}
+}
+
+@media (max-width:980px){
+  .opt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .jobs{grid-template-columns:1fr}
+  .track{grid-template-columns:62px minmax(0,1fr) 30px}
+  .itrack{grid-template-columns:minmax(0,1fr) 30px}
+  .itrack .kary,.itrack .pairnames,.itrack .tmeta{grid-column:1}
+  .gtrack{grid-template-columns:62px minmax(0,1fr)}
+  .gtrack .path,.gtrack .gbtns{grid-column:1/-1}
+  .track .kary{grid-column:1/-1;grid-row:2}
+  .track .tmeta{grid-column:2;grid-row:3;text-align:left}
+}
+@media (max-width:760px){
+  .app{grid-template-columns:1fr}
+  .rail{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;padding:8px 10px;border-right:0;
+    border-bottom:1px solid var(--line)}
+  .brand{padding:0 10px 0 4px}
+  .nav{width:auto}
+  .rail-foot{display:none}
+  main{padding:18px 14px 0}
+  .bar{margin:6px -14px 0;padding:10px 14px}
+  .opt-grid,.opt-grid.two,.results{grid-template-columns:1fr}
+  .frame{grid-template-columns:1fr;padding:14px}
+  .slot-y{grid-row:1;align-items:flex-start;text-align:left;margin:0 0 8px}
+  .plot{grid-row:2;grid-column:1}
+  .slot-x{grid-row:3;grid-column:1;margin-left:0}
+  .pk-body{grid-template-columns:1fr}
+  .pk-places{display:none}
+  .kv,.tools{grid-template-columns:1fr}
+  #toasts{left:10px;right:10px;bottom:120px;align-items:stretch}
+  .toast{max-width:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="offline" id="offline" hidden role="alert">无法连接到 GenoAstra：请重新启动它（在服务器上运行时检查 ssh 隧道），然后刷新页面。</div>
+<div class="app">
+  <nav class="rail" aria-label="页面">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M4 3v17h17" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 16.5l4-4M13 11l2-2" stroke="#2a78d6" stroke-width="2.4" stroke-linecap="round"/><path d="M15.5 5.5l3 3" stroke="#eb6834" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <div><b>GenoAstra</b><small id="ver">&nbsp;</small></div>
+    </div>
+    <button class="nav" data-page="pair" type="button">两两比对</button>
+    <button class="nav" data-page="multi" type="button">多基因组比对</button>
+    <button class="nav" data-page="import" type="button">导入比对文件</button>
+    <button class="nav" data-page="jobs" type="button">任务<span class="badge" id="jobBadge" hidden></span></button>
+    <a class="nav" id="navViewer" href="/viewer" target="mx-viewer">查看结果<span class="nav-ext" aria-hidden="true">↗</span></a>
+    <button class="nav" data-page="synteny" type="button">共线性区域</button>
+    <button class="nav" data-page="blast" type="button">BLAST</button>
+    <button class="nav" data-page="env" type="button">环境</button>
+    <div class="rail-foot" id="railFoot"></div>
+  </nav>
+  <main>
+    <!-- two genomes -->
+    <section class="page" id="page-pair" aria-labelledby="h-pair">
+      <header class="page-head">
+        <h1 id="h-pair">两两比对</h1>
+      </header>
+      <div class="frame">
+        <div class="slot slot-y" id="slot-qry">
+          <div class="slot-label">查询基因组<span>纵轴</span></div>
+          <div class="slot-file none">尚未选择</div>
+          <div class="slot-meta">FASTA，支持 .gz</div>
+          <button class="btn small pick" type="button" data-which="qry">选择文件…</button>
+        </div>
+        <div class="plot" id="plot">
+          <svg id="plotSvg" aria-hidden="true"></svg>
+          <div class="plot-hint" id="plotHint">选择或拖入两个 FASTA 文件</div>
+        </div>
+        <div class="slot slot-x" id="slot-ref">
+          <div class="slot-label">参考基因组<span>横轴</span></div>
+          <div class="slot-file none">尚未选择</div>
+          <div class="slot-meta">FASTA，支持 .gz</div>
+          <div><button class="btn small pick" type="button" data-which="ref">选择文件…</button>
+            <button class="btn small quiet" type="button" id="pSwap" hidden>交换两个基因组</button></div>
+        </div>
+      </div>
+      <div class="opt-grid">
+        <section class="group" aria-labelledby="h-p-eng">
+          <h2 id="h-p-eng">比对引擎</h2>
+          <div id="pEngines" role="radiogroup" aria-labelledby="h-p-eng"></div>
+          <div class="field" id="pPresetF" hidden>
+            <label for="pPreset">预设</label>
+            <select class="inp" id="pPreset"></select>
+          </div>
+        </section>
+        <section class="group" aria-labelledby="h-p-par">
+          <h2 id="h-p-par">比对参数</h2>
+          <div id="pMummer">
+            <div class="field">
+              <label for="pMatch">精确匹配</label>
+              <select class="inp" id="pMatch">
+                <option value="mumreference">参考中唯一（--mumreference）</option>
+                <option value="mum">两者都唯一（--mum）</option>
+                <option value="maxmatch">全部（--maxmatch，较慢）</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="pMinmatch">最短精确匹配（bp）</label>
+              <input class="inp num" id="pMinmatch" type="number" min="1" placeholder="20">
+            </div>
+            <div class="field">
+              <label for="pMincluster">最短匹配簇（bp）</label>
+              <input class="inp num" id="pMincluster" type="number" min="1" placeholder="65">
+            </div>
+          </div>
+          <div class="field">
+            <label for="pThreads">线程数</label>
+            <input class="inp num" id="pThreads" type="number" min="1" max="1024">
+          </div>
+          <label class="check" id="pGpuL"><input type="checkbox" id="pGpu"><span>GPU 加速<small id="pGpuNote"></small></span></label>
+          <label class="check"><input type="checkbox" id="pFilter" checked><span>一对一过滤（delta-filter -1）</span></label>
+          <div class="field">
+            <label for="pExtra">其他 nucmer 参数</label>
+            <input class="inp mono" id="pExtra" type="text" spellcheck="false" autocomplete="off" placeholder="例如 --engine-opts &quot;-N 20&quot;">
+          </div>
+        </section>
+        <section class="group" aria-labelledby="h-p-dot">
+          <h2 id="h-p-dot">点图</h2>
+          <div class="field">
+            <label for="pDotColor">颜色</label>
+            <select class="inp" id="pDotColor">
+              <option value="identity">identity</option>
+              <option value="strand">方向</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="pDotMin">最短比对（bp）</label>
+            <input class="inp num" id="pDotMin" type="number" min="0" placeholder="全部">
+          </div>
+          <label class="check"><input type="checkbox" id="pDotLayout"><span>按比对位置排列查询序列<small>适合 contig、scaffold 组装</small></span></label>
+        </section>
+      </div>
+      <div class="bar" id="pBar">
+        <label class="name"><span>名称</span><input class="inp" id="pName" type="text" spellcheck="false" autocomplete="off"></label>
+        <div class="dest"><span>保存到</span><code id="pDest"></code><button class="btn small quiet" type="button" id="pDestBtn">更改位置…</button></div>
+        <div class="go">
+          <button class="btn" type="button" id="pPreview">查看命令</button>
+          <button class="btn primary" type="button" id="pRun">开始比对</button>
+        </div>
+        <p class="msg err-text" id="pMsg" hidden></p>
+      </div>
+    </section>
+
+    <!-- several genomes -->
+    <section class="page" id="page-multi" aria-labelledby="h-multi" hidden>
+      <header class="page-head">
+        <h1 id="h-multi">多基因组比对</h1>
+      </header>
+      <div class="sec-head">
+        <h2>基因组</h2>
+        <div class="btns">
+          <button class="btn" type="button" id="mAdd">添加基因组…</button>
+          <button class="btn" type="button" id="mAddDir">添加文件夹中的全部基因组…</button>
+          <button class="btn quiet" type="button" id="mClear" hidden>全部移除</button>
+        </div>
+      </div>
+      <div class="tracks" id="mTracks"></div>
+      <p class="hint">从上到下即共线性图中的顺序；名称只能用字母、数字和 _ . -</p>
+      <div class="opt-grid two">
+        <section class="group" aria-labelledby="h-m-eng">
+          <h2 id="h-m-eng">比对引擎</h2>
+          <div id="mEngines"></div>
+          <div class="field" id="mPresetF" hidden>
+            <label for="mPreset">minimap2 / Winnowmap2 预设</label>
+            <select class="inp" id="mPreset"></select>
+          </div>
+          <div class="field" id="mLzPresetF" hidden>
+            <label for="mLzPreset">LASTZ 预设</label>
+            <select class="inp" id="mLzPreset"></select>
+          </div>
+          <p class="hint">可多选，报告会比较各引擎的结果</p>
+        </section>
+        <section class="group" aria-labelledby="h-m-pairs">
+          <h2 id="h-m-pairs">比对哪些组合</h2>
+          <label class="choice on"><input type="radio" name="mPairs" value="all" checked><b>全部两两组合</b></label>
+          <label class="choice"><input type="radio" name="mPairs" value="adjacent"><b>只比对相邻的基因组</b></label>
+          <label class="choice"><input type="radio" name="mPairs" value="ref"><b>都和第一个基因组比对</b></label>
+          <div class="field" style="margin-top:12px">
+            <label for="mFilter">比对过滤（delta-filter）</label>
+            <select class="inp" id="mFilter">
+              <option value="1">一对一（-1）</option>
+              <option value="m">多对多（-m）</option>
+              <option value="r">参考上取最佳（-r）</option>
+              <option value="q">查询上取最佳（-q）</option>
+              <option value="g">全局共线（-g）</option>
+              <option value="none">不过滤</option>
+            </select>
+          </div>
+        </section>
+        <section class="group" aria-labelledby="h-m-tree">
+          <h2 id="h-m-tree">物种树</h2>
+          <label class="check"><input type="checkbox" id="mTree"><span>构建物种树<small>至少 3 个基因组</small></span></label>
+          <div class="sub" id="mTreeOpts" hidden>
+            <div class="field"><div class="row">
+              <label class="field" style="margin:0"><span class="lab">位点数</span><input class="inp num" id="mLoci" type="number" min="1" value="200"></label>
+              <label class="field" style="margin:0"><span class="lab">每个位点的长度（bp）</span><input class="inp num" id="mLocusLen" type="number" min="50" value="1000"></label>
+            </div></div>
+            <div id="mTreeMethods"></div>
+          </div>
+        </section>
+        <section class="group" aria-labelledby="h-m-busco">
+          <h2 id="h-m-busco">BUSCO 基因</h2>
+          <label class="check"><input type="checkbox" id="mBusco"><span>统计共线性区块中的 BUSCO 基因<small id="mBuscoNote"></small></span></label>
+          <div class="sub" id="mBuscoOpts" hidden>
+            <div class="field">
+              <label for="mLineage">BUSCO 谱系数据集</label>
+              <input class="inp mono" id="mLineage" type="text" spellcheck="false" placeholder="例如 embryophyta_odb10">
+              <p class="hint">名称或本地文件夹路径</p>
+            </div>
+            <label class="check"><input type="checkbox" id="mBuscoOffline"><span>离线模式（--offline）</span></label>
+            <div class="field">
+              <span class="lab">谱系下载位置（可选）</span>
+              <div class="row"><code id="mBuscoDl" class="mono" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">默认</code>
+                <button class="btn small" type="button" id="mBuscoDlBtn">选择文件夹…</button>
+                <button class="btn small quiet" type="button" id="mBuscoDlClr" hidden>清除</button></div>
+            </div>
+          </div>
+        </section>
+        <section class="group" aria-labelledby="h-m-uniq">
+          <h2 id="h-m-uniq">基因组特有序列</h2>
+          <label class="check"><input type="checkbox" id="mUnique"><span>找出特有序列、新基因和重复序列</span></label>
+          <div class="sub" id="mUniqueOpts" hidden>
+            <div class="field">
+              <span class="lab">基因注释（可选）</span>
+              <div class="row"><code id="mGff" class="mono" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">无</code>
+                <button class="btn small" type="button" id="mGffBtn">选择文件夹…</button>
+                <button class="btn small quiet" type="button" id="mGffClr" hidden>清除</button></div>
+              <p class="hint">GFF3 / GTF，按基因组命名，如 A.gff3</p>
+            </div>
+            <div class="field">
+              <label for="mRepeats">重复序列</label>
+              <select class="inp" id="mRepeats">
+                <option value="">小写碱基（软屏蔽）</option>
+                <option value="dir">使用重复注释文件夹…</option>
+              </select>
+              <code id="mRepDir" class="mono" hidden></code>
+              <p class="hint">RepeatMasker .out、GFF3 或 BED，按基因组命名</p>
+            </div>
+          </div>
+        </section>
+        <section class="group" aria-labelledby="h-m-run">
+          <h2 id="h-m-run">运行</h2>
+          <div class="field">
+            <label for="mThreads">线程数</label>
+            <input class="inp num" id="mThreads" type="number" min="1" max="1024">
+          </div>
+          <label class="check" id="mGpuL"><input type="checkbox" id="mGpu"><span>GPU 加速（MUMmer 引擎）<small id="mGpuNote"></small></span></label>
+          <div class="field">
+            <label for="mDotColor">点图颜色</label>
+            <select class="inp" id="mDotColor">
+              <option value="identity">identity</option>
+              <option value="strand">方向</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="mExtra">其他参数</label>
+            <input class="inp mono" id="mExtra" type="text" spellcheck="false" autocomplete="off" placeholder="例如 --min-aln-len 1000">
+          </div>
+        </section>
+      </div>
+      <div class="bar" id="mBar">
+        <label class="name"><span>名称</span><input class="inp" id="mName" type="text" spellcheck="false" autocomplete="off"></label>
+        <div class="dest"><span>保存到</span><code id="mDest"></code><button class="btn small quiet" type="button" id="mDestBtn">更改位置…</button></div>
+        <div class="go">
+          <button class="btn" type="button" id="mPreview">查看命令</button>
+          <button class="btn primary" type="button" id="mRun">开始比对</button>
+        </div>
+        <p class="msg err-text" id="mMsg" hidden></p>
+      </div>
+    </section>
+
+    <!-- alignment files of other programs -->
+    <section class="page" id="page-import" aria-labelledby="h-import" hidden>
+      <header class="page-head">
+        <h1 id="h-import">导入比对文件</h1>
+        <p>delta、PAF、SAM / BAM、MAF 或 BLAST 表格（-outfmt 6）</p>
+      </header>
+      <div class="sec-head">
+        <h2>比对文件</h2>
+        <div class="btns">
+          <button class="btn" type="button" id="iAdd">添加比对文件…</button>
+          <button class="btn quiet" type="button" id="iClear" hidden>全部移除</button>
+        </div>
+      </div>
+      <div class="tracks" id="iFiles"></div>
+      <p class="hint">基因组名称可以修改，同名即同一个基因组</p>
+      <div class="sec-head" style="margin-top:22px"><h2>基因组</h2></div>
+      <div class="tracks" id="iGenomes"></div>
+      <p class="hint">FASTA 可选，提取序列时需要；从上到下即共线性图中的顺序</p>
+      <div class="opt-grid two">
+        <section class="group" aria-labelledby="h-i-flt">
+          <h2 id="h-i-flt">比对过滤（delta-filter）</h2>
+          <div class="field">
+            <select class="inp" id="iFilter" aria-labelledby="h-i-flt">
+              <option value="1">一对一（-1）</option>
+              <option value="m">多对多（-m）</option>
+              <option value="r">参考上取最佳（-r）</option>
+              <option value="q">查询上取最佳（-q）</option>
+              <option value="g">全局共线（-g）</option>
+              <option value="none">不过滤</option>
+            </select>
+          </div>
+          <div class="field"><div class="row">
+            <label class="field" style="margin:0"><span class="lab">最低 identity（%）</span><input class="inp num" id="iMinIdy" type="number" min="0" max="100" step="0.5" placeholder="0"></label>
+            <label class="field" style="margin:0"><span class="lab">最短比对（bp）</span><input class="inp num" id="iMinLen" type="number" min="0" placeholder="0"></label>
+          </div></div>
+        </section>
+        <section class="group" aria-labelledby="h-i-plot">
+          <h2 id="h-i-plot">图</h2>
+          <div class="field">
+            <label for="iDotColor">点图颜色</label>
+            <select class="inp" id="iDotColor">
+              <option value="identity">identity</option>
+              <option value="strand">方向</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="iExtra">其他参数</label>
+            <input class="inp mono" id="iExtra" type="text" spellcheck="false" autocomplete="off" placeholder="例如 --min-block 20000">
+          </div>
+        </section>
+      </div>
+      <div class="bar" id="iBar">
+        <label class="name"><span>名称</span><input class="inp" id="iName" type="text" spellcheck="false" autocomplete="off"></label>
+        <div class="dest"><span>保存到</span><code id="iDest"></code><button class="btn small quiet" type="button" id="iDestBtn">更改位置…</button></div>
+        <div class="go">
+          <button class="btn" type="button" id="iPreview">查看命令</button>
+          <button class="btn primary" type="button" id="iRun">开始绘图</button>
+        </div>
+        <p class="msg err-text" id="iMsg" hidden></p>
+      </div>
+    </section>
+
+    <!-- jobs -->
+    <section class="page" id="page-jobs" aria-labelledby="h-jobs" hidden>
+      <header class="page-head">
+        <h1 id="h-jobs">任务</h1>
+        <p>关闭浏览器不影响运行中的任务</p>
+      </header>
+      <div class="jobs" id="jobsWrap">
+        <ul class="job-list" id="jobList" aria-label="任务列表"></ul>
+        <article class="detail" id="jobDetail" aria-live="polite">
+          <div class="jd-head"><h2 id="jdTitle"></h2><span class="status" id="jdStatus"></span></div>
+          <dl class="jd-meta" id="jdMeta"></dl>
+          <div class="jd-error" id="jdError" hidden></div>
+          <div class="jd-actions" id="jdActions"></div>
+          <ol class="steps" id="jdSteps"></ol>
+          <h3>结果</h3>
+          <div id="jdResults"></div>
+          <details class="cmds"><summary>运行的命令</summary><pre class="code" id="jdCmds"></pre></details>
+          <h3>日志</h3>
+          <pre class="log" id="jdLog" tabindex="0" aria-label="日志"></pre>
+        </article>
+      </div>
+      <div class="empty" id="jobsEmpty" hidden>
+        <p>还没有任务。</p>
+        <button class="btn" type="button" data-goto="pair">比对两个基因组</button>
+        <button class="btn" type="button" data-goto="multi">比对多个基因组</button>
+      </div>
+    </section>
+
+    <!-- synteny regions: select a region or a block, its counterparts, their sequences -->
+    <section class="page wide" id="page-synteny" aria-labelledby="h-syn" hidden>
+      <header class="page-head">
+        <h1 id="h-syn">共线性区域</h1>
+        <p><a href="#synBatch" id="synToBatch">批量提取</a></p>
+      </header>
+      <div class="syn-bar" id="synBar">
+        <div class="field"><label for="synJob">比对结果</label><select class="inp" id="synJob"></select></div>
+        <div class="field" id="synMethodF" hidden><label for="synMethod">比对引擎</label><select class="inp" id="synMethod"></select></div>
+        <label class="check" id="synOrdW"><input type="checkbox" id="synOrd" checked><span>按共线性排列序列</span></label>
+        <nav class="crumbs" id="synCrumbs" aria-label="视图" hidden></nav>
+      </div>
+      <p class="hint" id="synState" hidden></p>
+      <div class="syn" id="synWrap" hidden>
+        <div class="syn-main">
+          <div class="syn-plot" id="synPlot">
+            <div class="syn-labs" id="synLabs"></div>
+            <svg id="synSvg" role="img" aria-label="共线性图"></svg>
+            <p class="syn-msg" id="synMsg" hidden></p>
+            <div class="syn-tip" id="synTip" hidden></div>
+          </div>
+          <div class="syn-legend" aria-hidden="true">
+            <span><i class="lg-f"></i>同向</span><span><i class="lg-r"></i>倒位</span><span><i class="lg-s"></i>所选区域</span><span><i class="lg-h"></i>对应区域</span>
+          </div>
+        </div>
+        <aside class="syn-side">
+          <section class="panel" aria-labelledby="h-syn-sel" aria-live="polite">
+            <h2 id="h-syn-sel">所选区域</h2>
+            <div id="synSel"></div>
+          </section>
+          <section class="panel" aria-labelledby="h-syn-pos">
+            <h2 id="h-syn-pos">按坐标选择</h2>
+            <form id="synForm" class="syn-form" novalidate>
+              <div class="row">
+                <select class="inp" id="synG" aria-label="基因组"></select>
+                <input class="inp mono" id="synSeq" list="synSeqs" placeholder="序列名称" aria-label="序列名称" autocomplete="off" spellcheck="false">
+              </div>
+              <div class="row">
+                <input class="inp mono" id="synS" placeholder="起点" aria-label="起点" inputmode="numeric" autocomplete="off">
+                <span aria-hidden="true">–</span>
+                <input class="inp mono" id="synE" placeholder="终点" aria-label="终点" inputmode="numeric" autocomplete="off">
+                <button class="btn" type="submit">查找</button>
+              </div>
+              <datalist id="synSeqs"></datalist>
+              <p class="hint">可写成 1.2M、300k；留空为整条序列</p>
+              <p class="hint err-text" id="synFormErr" hidden></p>
+            </form>
+          </section>
+          <section class="panel" aria-labelledby="h-syn-blk" id="synBlkWrap">
+            <h2 id="h-syn-blk">共线性区块</h2>
+            <div class="row syn-blk-tools">
+              <select class="inp" id="synBP" aria-label="基因组对"></select>
+              <label class="check"><input type="checkbox" id="synInv"><span>只看倒位</span></label>
+            </div>
+            <p class="hint" id="synBlkN"></p>
+            <ul class="blk-list" id="synBlk" aria-label="共线性区块，按长度排列"></ul>
+          </section>
+        </aside>
+      </div>
+      <section class="panel syn-batch" id="synBatch" aria-labelledby="h-syn-batch" hidden>
+        <h2 id="h-syn-batch">批量提取</h2>
+        <form id="sbForm" class="sb-form" novalidate>
+          <div class="sb-in">
+            <div class="field">
+              <label for="sbG">区间所在的基因组</label>
+              <select class="inp" id="sbG"></select>
+            </div>
+            <div class="field">
+              <label for="sbText">区间</label>
+              <textarea class="inp mono" id="sbText" rows="8" spellcheck="false" autocomplete="off" aria-describedby="sbTextH"
+                placeholder="Chr1:1,200,000-1,350,000 geneA&#10;Chr2:300k-420k&#10;Chr3&#9;99999&#9;120000&#9;geneB&#9;0&#9;-"></textarea>
+              <p class="hint" id="sbTextH">每行一个 <code>序列:起点-终点 名称</code>，或 BED、GFF3 / GTF 行</p>
+            </div>
+            <div class="sb-file">
+              <button class="btn small" type="button" id="sbFileBtn">从文件读取…</button>
+              <span id="sbFile" class="sb-fname"></span>
+            </div>
+            <div class="field sb-feat">
+              <label for="sbFeat">GFF 特征类型</label>
+              <input class="inp mono" id="sbFeat" value="gene" spellcheck="false" autocomplete="off" aria-describedby="sbFeatH">
+              <p class="hint" id="sbFeatH">逗号分隔，all 为全部</p>
+            </div>
+          </div>
+          <div class="sb-opt">
+            <div class="sb-nums">
+              <div class="field">
+                <label for="sbFlank">两侧各延伸</label>
+                <div class="row"><input class="inp num" id="sbFlank" value="0" inputmode="numeric" autocomplete="off" aria-describedby="sbFlankH"><span class="hint" id="sbFlankH">bp</span></div>
+              </div>
+              <div class="field">
+                <label for="sbCov">最低比对覆盖</label>
+                <div class="row"><input class="inp num" id="sbCov" value="0" inputmode="decimal" autocomplete="off" aria-describedby="sbCovH"><span class="hint" id="sbCovH">%</span></div>
+              </div>
+            </div>
+            <label class="check"><input type="checkbox" id="sbAligned" checked><span>同时生成比对</span></label>
+            <label class="check"><input type="checkbox" id="sbOrient" checked><span>反向的区域取反向互补</span></label>
+            <label class="check"><input type="checkbox" id="sbAll"><span>包括其他对应区域<small>重复或分开的部分</small></span></label>
+            <label class="check"><input type="checkbox" id="sbByG"><span>每个基因组另存一个文件</span></label>
+            <label class="check"><input type="checkbox" id="sbIds"><span>序列名称只用基因组名</span></label>
+            <div class="field">
+              <label for="sbName">保存到</label>
+              <div class="row"><span class="sb-pre mono">extracted/</span><input class="inp mono" id="sbName" value="regions" spellcheck="false" autocomplete="off"></div>
+            </div>
+            <div class="syn-acts">
+              <button class="btn primary" type="submit" id="sbGo">批量提取</button>
+              <span class="hint" id="sbCount"></span>
+            </div>
+            <p class="hint err-text" id="sbErr" role="alert" hidden></p>
+            <div class="sb-miss" id="sbMiss" hidden></div>
+          </div>
+        </form>
+        <div id="sbOut" aria-live="polite"></div>
+      </section>
+      <div class="empty" id="synEmpty" hidden>
+        <p>还没有完成的比对。</p>
+        <button class="btn" type="button" data-goto="multi">比对多个基因组</button>
+        <button class="btn" type="button" data-goto="import">导入比对文件</button>
+      </div>
+    </section>
+
+    <!-- BLAST: DNA / RNA sequences against the genomes of a result -->
+    <section class="page wide" id="page-blast" aria-labelledby="h-blast" hidden>
+      <header class="page-head">
+        <h1 id="h-blast">BLAST</h1>
+      </header>
+      <div class="bl-need" id="blNeed" role="status" hidden></div>
+      <div class="bl" id="blWrap" hidden>
+        <form class="panel bl-form" id="blForm" novalidate>
+          <div class="field">
+            <label for="blJob">基因组来自</label>
+            <select class="inp" id="blJob"></select>
+          </div>
+          <fieldset class="bl-gs">
+            <legend>比对到这些基因组</legend>
+            <div id="blGenomes"></div>
+          </fieldset>
+          <div class="field">
+            <label for="blSeq">查询序列</label>
+            <textarea class="inp mono" id="blSeq" rows="8" spellcheck="false" autocomplete="off" aria-describedby="blSeqH"
+              placeholder="&gt;gene1&#10;ATGGCTAGCAAGGAGCTGACCGTA…&#10;&gt;transcript2&#10;AUGGCUAGCAAGGAGCUGACC…"></textarea>
+            <p class="hint" id="blSeqH">FASTA 或单条序列</p>
+          </div>
+          <div class="sb-file">
+            <button class="btn small" type="button" id="blFileBtn">从文件读取…</button>
+            <span id="blFile" class="sb-fname"></span>
+          </div>
+          <fieldset class="bl-task">
+            <legend>程序</legend>
+            <div id="blTasks"></div>
+          </fieldset>
+          <div class="sb-nums">
+            <div class="field">
+              <label for="blEv">E 值上限</label>
+              <input class="inp num" id="blEv" value="1e-5" inputmode="decimal" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="blId">最低 identity</label>
+              <div class="row"><input class="inp num" id="blId" value="0" inputmode="decimal" autocomplete="off" aria-describedby="blIdH"><span class="hint" id="blIdH">%</span></div>
+            </div>
+            <div class="field">
+              <label for="blMax">每个基因组最多</label>
+              <div class="row"><input class="inp num" id="blMax" value="50" inputmode="numeric" autocomplete="off" aria-describedby="blMaxH"><span class="hint" id="blMaxH">个位置</span></div>
+            </div>
+          </div>
+          <label class="check"><input type="checkbox" id="blDust" checked><span>屏蔽低复杂度序列（DUST）</span></label>
+          <div class="field">
+            <label for="blName">保存到</label>
+            <div class="row"><span class="sb-pre mono">blast/</span><input class="inp mono" id="blName" value="blast" spellcheck="false" autocomplete="off"></div>
+          </div>
+          <div class="syn-acts">
+            <button class="btn primary" type="submit" id="blGo">开始 BLAST</button>
+            <span class="hint" id="blCount"></span>
+          </div>
+          <p class="hint err-text" id="blErr" role="alert" hidden></p>
+        </form>
+        <div class="bl-main">
+          <div id="blRun" aria-live="polite"></div>
+          <section class="panel bl-res" id="blRes" aria-labelledby="h-bl-res" hidden></section>
+          <section class="panel bl-hist" id="blHist" aria-labelledby="h-bl-hist" hidden>
+            <h2 id="h-bl-hist">这些基因组上做过的 BLAST</h2>
+            <ul class="bl-hlist" id="blHistList"></ul>
+          </section>
+          <div class="bl-intro" id="blIntro"></div>
+        </div>
+      </div>
+      <div class="empty" id="blEmpty" hidden>
+        <p>还没有完成的比对。</p>
+        <button class="btn" type="button" data-goto="multi">比对多个基因组</button>
+        <button class="btn" type="button" data-goto="import">导入比对文件</button>
+      </div>
+    </section>
+
+    <!-- environment -->
+    <section class="page" id="page-env" aria-labelledby="h-env" hidden>
+      <header class="page-head">
+        <h1 id="h-env">环境</h1>
+      </header>
+      <div class="panel"><h2>本机</h2><dl class="kv" id="envKv"></dl></div>
+      <div class="panel" id="envGpuPanel" aria-labelledby="h-env-gpu"><h2 id="h-env-gpu">NVIDIA GPU</h2><div id="envGpu"></div></div>
+      <div class="panel"><h2>其他程序</h2>
+        <div class="tools" id="envTools"></div>
+        <p class="hint" style="margin-top:12px">安装：<code>conda install -c bioconda mafft iqtree busco miniprot blast</code></p>
+      </div>
+      <div class="panel"><h2>设置</h2>
+        <div class="field">
+          <span class="lab">结果文件夹</span>
+          <div class="row"><code id="envWork" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></code>
+            <button class="btn small" type="button" id="envWorkBtn">更改…</button>
+            <button class="btn small quiet" type="button" id="envWorkReset">恢复默认</button></div>
+        </div>
+        <div class="field">
+          <label for="envPath">其他程序所在的文件夹（每行一个）</label>
+          <textarea class="inp mono" id="envPath" rows="3" spellcheck="false" placeholder="例如 ~/miniconda3/envs/phylo/bin"></textarea>
+          <button class="btn small" type="button" id="envPathSave">保存并重新查找</button>
+        </div>
+      </div>
+      <div class="panel note" id="envNote"></div>
+      <button class="btn danger" type="button" id="envQuit">退出 GenoAstra</button>
+      <div style="height:40px"></div>
+    </section>
+  </main>
+</div>
+
+<dialog id="picker" aria-labelledby="pkTitle">
+  <div class="dlg">
+    <header><h2 id="pkTitle">选择文件</h2><button class="btn icon quiet" type="button" id="pkClose" aria-label="关闭">✕</button></header>
+    <div class="pk-body">
+      <nav class="pk-places" id="pkPlaces" aria-label="位置"></nav>
+      <div class="pk-main">
+        <div class="pk-bar">
+          <button class="btn icon" type="button" id="pkUp" aria-label="上一级文件夹" title="上一级文件夹">↑</button>
+          <input class="inp mono" id="pkPath" type="text" spellcheck="false" autocomplete="off" aria-label="文件夹路径">
+          <button class="btn" type="button" id="pkGo">前往</button>
+        </div>
+        <div>
+          <div class="pk-tools">
+            <input class="inp" id="pkFilter" type="search" placeholder="按名称筛选" aria-label="按名称筛选">
+            <label class="check" id="pkOnlyWrap"><input type="checkbox" id="pkOnly" checked><span id="pkOnlyLabel">只显示 FASTA 文件</span></label>
+            <label class="check"><input type="checkbox" id="pkHidden"><span>显示隐藏的文件</span></label>
+          </div>
+          <p class="pk-err" id="pkErr" hidden></p>
+        </div>
+        <div class="pk-list" id="pkList" role="listbox" aria-label="文件"></div>
+      </div>
+    </div>
+    <footer><span class="sel" id="pkSel"></span><button class="btn" type="button" id="pkCancel">取消</button><button class="btn primary" type="button" id="pkOk">选择</button></footer>
+  </div>
+</dialog>
+
+<dialog id="cmdDlg" aria-labelledby="cmdTitle">
+  <div class="dlg auto">
+    <header><h2 id="cmdTitle">将要运行的命令</h2><button class="btn icon quiet" type="button" data-close aria-label="关闭">✕</button></header>
+    <div class="body"><p class="hint" id="cmdDest"></p><pre class="code" id="cmdText"></pre></div>
+    <footer><span class="sel"></span><button class="btn" type="button" id="cmdCopy">复制</button><button class="btn primary" type="button" data-close>关闭</button></footer>
+  </div>
+</dialog>
+
+<div id="toasts" aria-live="polite"></div>
+
+<script>
+(function () {
+'use strict';
+var $ = function (s, r) { return (r || document).querySelector(s); };
+var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+function h(tag, attrs) {
+  var e = document.createElement(tag), kids = Array.prototype.slice.call(arguments, 2);
+  for (var k in attrs || {}) {
+    var v = attrs[k];
+    if (v == null || v === false) continue;
+    if (k === 'class') e.className = v;
+    else if (k === 'text') e.textContent = v;
+    else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  kids.forEach(function add(c) {
+    if (Array.isArray(c)) c.forEach(add);
+    else if (c != null && c !== false) e.append(c instanceof Node ? c : String(c));
+  });
+  return e;
+}
+var SVGNS = 'http://www.w3.org/2000/svg';
+function S(tag, attrs, text) {
+  var e = document.createElementNS(SVGNS, tag);
+  for (var k in attrs || {}) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  return e;
+}
+function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+var store = {
+  get: function (k, d) { try { var v = localStorage.getItem('mxg.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set: function (k, v) { try { localStorage.setItem('mxg.' + k, JSON.stringify(v)); } catch (e) {} }
+};
+
+// access token: from the link printed when the interface starts; kept for this tab, removed from the address bar
+var QS = new URLSearchParams(location.search), TOKEN = QS.get('token') || '';
+try { if (TOKEN) sessionStorage.setItem('mxg.token', TOKEN); else TOKEN = sessionStorage.getItem('mxg.token') || ''; } catch (e) {}
+if (QS.has('token')) history.replaceState(null, '', location.pathname + location.hash);
+
+var OFFLINE = false;
+function setOffline(v) { if (v !== OFFLINE) { OFFLINE = v; $('#offline').hidden = !v; } }
+function api(path, body) {
+  var opt = {headers: {'X-Token': TOKEN}, credentials: 'same-origin', cache: 'no-store'};
+  if (body !== undefined) { opt.method = 'POST'; opt.headers['Content-Type'] = 'application/json'; opt.body = JSON.stringify(body); }
+  return fetch(path, opt).then(function (r) {
+    setOffline(false);
+    return r.json().catch(function () { return null; }).then(function (d) {
+      if (!r.ok) throw new Error((d && d.error) || ('服务返回错误 ' + r.status));
+      return d;
+    });
+  }, function () { setOffline(true); throw new Error('无法连接到 GenoAstra 服务'); });
+}
+
+var fmt = {
+  bp: function (n) {
+    if (n == null) return '';
+    if (n < 1e3) return n + ' bp';
+    if (n < 1e6) return (n / 1e3).toFixed(n < 1e4 ? 2 : 1) + ' kb';
+    if (n < 1e9) return (n / 1e6).toFixed(n < 1e7 ? 2 : 1) + ' Mb';
+    return (n / 1e9).toFixed(2) + ' Gb';
+  },
+  bytes: function (b) {
+    if (b == null) return '';
+    if (b < 1024) return b + ' B';
+    if (b < 1048576) return (b / 1024).toFixed(b < 10240 ? 1 : 0) + ' KB';
+    if (b < 1073741824) return (b / 1048576).toFixed(b < 10485760 ? 1 : 0) + ' MB';
+    return (b / 1073741824).toFixed(2) + ' GB';
+  },
+  dur: function (s) {
+    s = Math.max(0, Math.round(s));
+    if (s < 60) return s + ' 秒';
+    if (s < 3600) return Math.floor(s / 60) + ' 分 ' + (s % 60) + ' 秒';
+    return Math.floor(s / 3600) + ' 小时 ' + Math.floor(s % 3600 / 60) + ' 分';
+  },
+  when: function (t) {
+    var d = new Date(t * 1000), now = new Date();
+    var hm = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    if (d.toDateString() === now.toDateString()) return '今天 ' + hm;
+    return (d.getFullYear() !== now.getFullYear() ? d.getFullYear() + '年' : '') + (d.getMonth() + 1) + '月' + d.getDate() + '日 ' + hm;
+  },
+  date: function (t) {
+    var d = new Date(t * 1000);
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+};
+
+var INFO = null;
+function displayPath(p) {
+  if (!p) return '';
+  if (INFO && INFO.platform === 'wsl') {
+    var m = /^\/mnt\/([a-z])(\/.*)?$/.exec(p);
+    if (m) return m[1].toUpperCase() + ':' + (m[2] || '\\').replace(/\//g, '\\');
+  }
+  return p;
+}
+function baseName(p) { return String(p).replace(/\/+$/, '').split('/').pop(); }
+function joinPath(a, b) { return a.replace(/\/+$/, '') + '/' + b; }
+function encPath(rel) { return rel.split('/').map(encodeURIComponent).join('/'); }
+function genomeName(path, taken) {
+  var b = baseName(path).replace(/\.gz$/i, '').replace(/\.(fa|fasta|fna|fas|fsa|mfa|seq)$/i, '');
+  b = b.replace(/[^A-Za-z0-9_.-]+/g, '_').replace(/^[._]+|[._]+$/g, '').slice(0, 40);
+  if (!b) b = 'G' + (taken.size + 1);
+  var n = b, k = 2;
+  while (taken.has(n)) n = b + '_' + (k++);
+  return n;
+}
+var NAME_RE = /^[A-Za-z0-9_.-]+$/;
+
+// ---------------------------------------------------------------- toasts
+function toast(msg, o) {
+  o = o || {};
+  var el = h('div', {class: 'toast' + (o.err ? ' err' : ''), role: o.err ? 'alert' : 'status'});
+  var m = h('span', {class: 'm', text: msg}), bar = null, timer = 0;
+  el.append(m);
+  if (o.progress) { bar = h('progress', {max: '1', value: '0'}); }
+  if (o.action) el.append(h('button', {type: 'button', text: o.action[0], onclick: function () { o.action[1](); close(); }}));
+  el.append(h('button', {type: 'button', class: 'x', 'aria-label': '关闭', text: '×', onclick: function () { close(); }}));
+  if (bar) el.append(bar);
+  $('#toasts').append(el);
+  function close() { clearTimeout(timer); el.remove(); }
+  function later(ms) { clearTimeout(timer); timer = setTimeout(close, ms); }
+  if (!o.sticky) later(o.err ? 10000 : 6000);
+  return {
+    close: close,
+    progress: function (f, text) { if (bar) bar.value = f; if (text) m.textContent = text; },
+    done: function (text) { m.textContent = text; if (bar) bar.remove(); later(5000); },
+    fail: function (text) { el.classList.add('err'); m.textContent = text; if (bar) bar.remove(); later(10000); }
+  };
+}
+
+// ---------------------------------------------------------------- pages
+var PAGES = ['pair', 'multi', 'import', 'jobs', 'synteny', 'blast', 'env'];
+function route() {
+  var hs = location.hash.replace(/^#/, ''), p = hs.split('/')[0];
+  if (PAGES.indexOf(p) < 0) p = 'pair';
+  PAGES.forEach(function (q) { $('#page-' + q).hidden = q !== p; });
+  $$('.nav').forEach(function (b) { b.setAttribute('aria-current', b.dataset.page === p ? 'page' : 'false'); });
+  if (p === 'pair') requestAnimationFrame(drawFrame);
+  if (p === 'synteny') openSynteny(hs);
+  if (p === 'blast') openBlast(hs);
+  if (p === 'jobs') {
+    var m = /^jobs\/(.+)$/.exec(hs);
+    if (m) selectJob(decodeURIComponent(m[1]));
+    else if (!SEL && JOBS.length) selectJob(JOBS[0].id);
+  }
+}
+function go(p) { if (location.hash === '#' + p) route(); else location.hash = p; }
+$$('.nav[data-page]').forEach(function (b) { b.addEventListener('click', function () { go(b.dataset.page); }); });
+$$('[data-goto]').forEach(function (b) { b.addEventListener('click', function () { go(b.dataset.goto); }); });
+window.addEventListener('hashchange', route);
+
+// ---------------------------------------------------------------- FASTA files
+var INSPECT = new Map();
+function inspect(path) {
+  if (!INSPECT.has(path)) {
+    INSPECT.set(path, (async function () {
+      for (var i = 0; ; i++) {
+        var r = await api('/api/inspect?path=' + encodeURIComponent(path));
+        if (r.status !== 'pending') return r;
+        await sleep(Math.min(300 + i * 200, 1500));
+      }
+    })().catch(function (e) { INSPECT.delete(path); return {status: 'error', error: e.message}; }));
+  }
+  return INSPECT.get(path);
+}
+function metaText(info) {
+  if (!info || info.status === 'pending') return '正在读取序列…';
+  if (info.status === 'error') return info.error;
+  return info.n + ' 条序列，共 ' + fmt.bp(info.total) + (info.crlf ? '，Windows 换行符' : '');
+}
+
+// ---------------------------------------------------------------- file picker
+var Picker = (function () {
+  var dlg = $('#picker'), st = null, done = null, rows = new Map(), navSeq = 0, listSeq = 0;
+  var ONLY = {fasta: '只显示 FASTA 文件', gff: '只显示 GFF3 / GTF', aln: '只显示比对文件'};
+  function open(o) {
+    st = Object.assign({mode: 'file', kind: null, title: '选择文件'}, o, {sel: [], entries: [], path: null, parent: null});
+    $('#pkTitle').textContent = st.title;
+    $('#pkOnlyWrap').hidden = !st.kind || st.mode === 'dir';
+    $('#pkOnlyLabel').textContent = ONLY[st.kind] || '';
+    $('#pkOnly').checked = true;
+    $('#pkFilter').value = '';
+    $('#pkOk').textContent = st.mode === 'dir' ? '选择这个文件夹' : '选择';
+    places();
+    $('#pkList').replaceChildren();
+    delete $('#pkList').dataset.seq;
+    dlg.showModal();
+    var start = st.start || store.get('dir.' + (st.kind || st.mode), null) || INFO.start;
+    nav(start).then(function (ok) { if (!ok && start !== INFO.start) nav(INFO.start); });
+    return new Promise(function (res) { done = res; });
+  }
+  function places() {
+    var box = $('#pkPlaces');
+    box.replaceChildren();
+    INFO.places.forEach(function (p) {
+      box.append(h('button', {type: 'button', class: 'pk-place', title: displayPath(p.path), text: p.label,
+        onclick: function () { nav(p.path); }}));
+    });
+  }
+  function err(msg) { $('#pkErr').hidden = !msg; $('#pkErr').textContent = msg || ''; }
+  async function nav(path) {
+    var d, my = ++navSeq;
+    try { d = await api('/api/ls?path=' + encodeURIComponent(path) + ($('#pkHidden').checked ? '&hidden=1' : '')); }
+    catch (e) { if (my === navSeq) err(e.message); return false; }
+    if (my !== navSeq) return false;            // a later folder was asked for
+    err('');
+    st.path = d.path; st.parent = d.parent; st.entries = d.entries; st.sel = [];
+    if (d.select && st.mode !== 'dir') st.sel.push(joinPath(d.path, d.select));
+    $('#pkPath').value = d.display;
+    $('#pkUp').disabled = !d.parent;
+    store.set('dir.' + (st.kind || st.mode), d.path);
+    render();
+    var first = $('#pkList .pk-row');
+    if (first && document.activeElement && document.activeElement.closest && document.activeElement.closest('#pkPlaces, #pkUp')) first.focus();
+    return true;
+  }
+  function wanted(e) {
+    if (e.dir || st.mode === 'dir' || !st.kind || !$('#pkOnly').checked) return true;
+    return e.kind === st.kind;
+  }
+  function render() {
+    var list = $('#pkList'), f = $('#pkFilter').value.trim().toLowerCase();
+    list.replaceChildren();
+    list.dataset.seq = ++listSeq;
+    rows = new Map();
+    var items = st.entries.filter(function (e) { return (!f || e.name.toLowerCase().indexOf(f) >= 0) && wanted(e); });
+    if (!items.length) list.append(h('div', {class: 'pk-empty', text: st.entries.length ? '没有符合条件的文件。' : '这个文件夹是空的。'}));
+    items.forEach(function (e) {
+      var usable = e.dir || st.mode !== 'dir';
+      var row = h('div', {class: 'pk-row' + (usable ? '' : ' dim'), role: 'option', tabindex: usable ? '0' : '-1',
+        'aria-selected': st.sel.indexOf(e.path) >= 0 ? 'true' : 'false', title: e.name},
+        icon(e), h('span', {class: 'nm', text: e.name}), h('span', {class: 'sz', text: e.dir ? '' : fmt.bytes(e.size)}),
+        h('span', {class: 'dt', text: fmt.date(e.mtime)}));
+      if (usable) {
+        row.addEventListener('click', function (ev) { click(e, ev); });
+        row.addEventListener('dblclick', function () { open2(e); });
+        row.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter') { ev.preventDefault(); open2(e); }
+          else if (ev.key === ' ') { ev.preventDefault(); click(e, ev); }
+          else if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
+            ev.preventDefault();
+            var sib = ev.key === 'ArrowDown' ? row.nextElementSibling : row.previousElementSibling;
+            if (sib && sib.focus) sib.focus();
+          } else if (ev.key === 'Backspace' && st.parent) { ev.preventDefault(); nav(st.parent); }
+        });
+      }
+      rows.set(e.path, row);
+      list.append(row);
+    });
+    sel();
+  }
+  function icon(e) {
+    var s = S('svg', {viewBox: '0 0 16 16', width: '16', height: '16', 'aria-hidden': 'true',
+      class: 'ico ' + (e.dir ? 'ico-dir' : e.kind === 'fasta' ? 'ico-fa' : 'ico-file')});
+    if (e.dir) s.append(S('path', {d: 'M1.5 3.5h4.3l1.4 1.5h7.3v8.5h-13z'}));
+    else s.append(S('path', {d: 'M3.5 1.5h6l3 3v10h-9z'}));
+    if (e.kind === 'fasta') s.append(S('path', {d: 'M5.5 8.5h5M5.5 11h3.5'}));
+    return s;
+  }
+  function click(e, ev) {
+    if (st.mode !== 'dir' && e.dir) { nav(e.path); return; }
+    var i = st.sel.indexOf(e.path);
+    if (st.mode === 'files') { if (i >= 0) st.sel.splice(i, 1); else st.sel.push(e.path); }   // several files
+    else st.sel = i >= 0 && st.mode === 'dir' ? [] : [e.path];
+    rows.forEach(function (row, p) { row.setAttribute('aria-selected', st.sel.indexOf(p) >= 0 ? 'true' : 'false'); });
+    sel();
+  }
+  function open2(e) {
+    if (e.dir) { nav(e.path); return; }
+    if (st.mode === 'dir') return;
+    if (st.sel.indexOf(e.path) < 0) { if (st.mode === 'file') st.sel = [e.path]; else st.sel.push(e.path); }
+    finish();
+  }
+  function sel() {
+    var t = '';
+    if (st.mode === 'dir') t = st.sel.length ? '所选文件夹：' + baseName(st.sel[0]) : '当前文件夹：' + displayPath(st.path || '');
+    else if (st.mode === 'files') t = st.sel.length ? '已选择 ' + st.sel.length + ' 个文件' : '可以多选';
+    else t = st.sel.length ? baseName(st.sel[0]) : '';
+    $('#pkSel').textContent = t;
+    $('#pkOk').disabled = st.mode !== 'dir' && !st.sel.length;
+    if (st.mode === 'dir') $('#pkOk').textContent = st.sel.length ? '选择所选文件夹' : '选择这个文件夹';
+  }
+  function finish() {
+    var res;
+    if (st.mode === 'dir') res = [st.sel.length ? st.sel[0] : st.path];
+    else {
+      var order = st.entries.map(function (e) { return e.path; });
+      res = st.sel.slice().sort(function (a, b) { return order.indexOf(a) - order.indexOf(b); });
+      if (!res.length) return;
+    }
+    var d = done; done = null; dlg.close(); if (d) d(res);
+  }
+  dlg.addEventListener('close', function () { if (done) { var d = done; done = null; d(null); } });
+  $('#pkClose').addEventListener('click', function () { dlg.close(); });
+  $('#pkCancel').addEventListener('click', function () { dlg.close(); });
+  $('#pkOk').addEventListener('click', finish);
+  $('#pkUp').addEventListener('click', function () { if (st.parent) nav(st.parent); });
+  $('#pkGo').addEventListener('click', function () { nav($('#pkPath').value); });
+  $('#pkPath').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); nav($('#pkPath').value); } });
+  $('#pkFilter').addEventListener('input', render);
+  $('#pkOnly').addEventListener('change', render);
+  $('#pkHidden').addEventListener('change', function () { if (st.path) nav(st.path); });
+  return {open: open};
+})();
+
+// ---------------------------------------------------------------- dropped files (copied into the results folder)
+function hasFiles(e) { return !!(e.dataTransfer && Array.prototype.indexOf.call(e.dataTransfer.types || [], 'Files') >= 0); }
+window.addEventListener('dragover', function (e) { if (hasFiles(e)) { e.preventDefault(); e.dataTransfer.dropEffect = 'none'; } });
+window.addEventListener('drop', function (e) { if (hasFiles(e)) e.preventDefault(); });
+function dropZone(el, cb, folder) {
+  var depth = 0;
+  el.addEventListener('dragenter', function (e) { if (hasFiles(e)) { depth++; el.classList.add('drop'); } });
+  el.addEventListener('dragleave', function (e) { if (hasFiles(e) && --depth <= 0) { depth = 0; el.classList.remove('drop'); } });
+  el.addEventListener('dragover', function (e) { if (hasFiles(e)) { e.preventDefault(); e.stopPropagation(); e.dataTransfer.dropEffect = 'copy'; } });
+  el.addEventListener('drop', async function (e) {
+    if (!hasFiles(e)) return;
+    e.preventDefault(); e.stopPropagation(); depth = 0; el.classList.remove('drop');
+    var items = Array.prototype.slice.call(e.dataTransfer.items || []), files = Array.prototype.slice.call(e.dataTransfer.files), paths = [];
+    var dirs = items.filter(function (it) { var en = it.webkitGetAsEntry && it.webkitGetAsEntry(); return en && en.isDirectory; }).length;
+    if (dirs) toast('不能拖入文件夹。请用「添加文件夹中的全部基因组…」。', {err: true});
+    for (var i = 0; i < files.length; i++) {
+      if (dirs && !files[i].size && !files[i].type) continue;
+      var p = await uploadFile(files[i], folder);
+      if (p) paths.push(p);
+    }
+    if (paths.length) cb(paths);
+  });
+}
+async function uploadFile(f, folder) {
+  var t = toast('正在导入 ' + f.name + '…', {progress: true, sticky: true});
+  try {
+    var q = '/api/upload?size=' + f.size + '&name=' + encodeURIComponent(f.name) + (folder ? '&dir=' + folder : '');
+    var head = await f.slice(0, 65536).arrayBuffer();
+    var c = await fetch(q + '&check=1', {method: 'POST', headers: {'X-Token': TOKEN}, body: head});
+    var cj = await c.json();
+    if (!c.ok) throw new Error(cj.error || '导入失败');
+    if (cj.path) { t.done('已导入 ' + f.name); return cj.path; }
+    var path = await new Promise(function (res, rej) {
+      var x = new XMLHttpRequest();
+      x.open('POST', q);
+      x.setRequestHeader('X-Token', TOKEN);
+      x.upload.onprogress = function (ev) { if (ev.lengthComputable) t.progress(ev.loaded / ev.total, '正在导入 ' + f.name + '：' + Math.round(100 * ev.loaded / ev.total) + '%'); };
+      x.onload = function () { var d = null; try { d = JSON.parse(x.responseText); } catch (e) {} if (x.status === 200 && d) res(d.path); else rej(new Error((d && d.error) || ('服务返回错误 ' + x.status))); };
+      x.onerror = function () { rej(new Error('无法连接到 GenoAstra 服务')); };
+      x.send(f);
+    });
+    t.done('已导入 ' + f.name);
+    return path;
+  } catch (e) { t.fail('导入 ' + f.name + ' 失败：' + e.message); return null; }
+}
+
+// ---------------------------------------------------------------- engines
+var ENGINE = {
+  mummer: ['MUMmer', '最准确，适合同种或近缘基因组'],
+  minimap2: ['minimap2', '快，内存少，适合大基因组'],
+  winnowmap2: ['Winnowmap2', '高度重复的区域（如着丝粒）更准确'],
+  lastz: ['LASTZ', '灵敏，适合远缘基因组；较慢']
+};
+var ENGINE_ORDER = ['mummer', 'minimap2', 'winnowmap2', 'lastz'];
+var MM_PRESETS = [['asm5', 'asm5：差异约 0.1%'], ['asm10', 'asm10：差异约 1%'], ['asm20', 'asm20：差异 5% 以上']];
+var LZ_PRESETS = [['default', '默认参数'], ['fast', '快速（--notransition --step=20）']];
+function missingEngine(e) {
+  if (e === 'lastz') return '这个版本没有包含';
+  return INFO.machine === 'arm64' || INFO.machine === 'aarch64' ?
+    '这个版本没有包含（需要 x86-64，可用 Rosetta 安装）' : '这个版本没有包含';
+}
+function fillSelect(sel, opts, value) {
+  sel.replaceChildren();
+  opts.forEach(function (o) { sel.append(h('option', {value: o[0], text: o[1]})); });
+  if (value) sel.value = value;
+}
+function choiceRow(type, name, value, title, desc, on, off) {
+  var inp = h('input', {type: type, name: name, value: value, checked: on && !off, disabled: !!off});
+  var lab = h('label', {class: 'choice' + (on && !off ? ' on' : '') + (off ? ' off' : '')}, inp, h('b', {text: title}), off || desc ? h('small', {text: off || desc}) : null);
+  inp.addEventListener('change', function () { syncChoices(lab.parentNode); });
+  return lab;
+}
+function syncChoices(box) { $$('.choice', box).forEach(function (l) { l.classList.toggle('on', $('input', l).checked); }); }
+
+// ---------------------------------------------------------------- pair page
+var P = {ref: null, qry: null, nameEdited: false, parent: null};
+function buildPair() {
+  var box = $('#pEngines');
+  ENGINE_ORDER.forEach(function (e) {
+    var off = INFO.engines.indexOf(e) < 0 ? missingEngine(e) : null;
+    box.append(choiceRow('radio', 'pEngine', e, ENGINE[e][0], ENGINE[e][1], e === 'mummer', off));
+  });
+  box.addEventListener('change', pairEngine);
+  $('#pThreads').value = INFO.cpus;
+  gpuCheck($('#pGpu'), $('#pGpuL'), $('#pGpuNote'));
+  $$('.pick').forEach(function (b) { b.addEventListener('click', function () { choosePair(b.dataset.which); }); });
+  $('#pSwap').addEventListener('click', function () { var t = P.ref; P.ref = P.qry; P.qry = t; renderSlot('ref'); renderSlot('qry'); drawFrame(); autoName(); });
+  dropZone($('#slot-ref'), function (ps) { setPair('ref', ps[0]); if (ps[1] && !P.qry) setPair('qry', ps[1]); });
+  dropZone($('#slot-qry'), function (ps) { setPair('qry', ps[0]); if (ps[1] && !P.ref) setPair('ref', ps[1]); });
+  dropZone($('#plot'), function (ps) {
+    if (ps.length > 1) { setPair('ref', ps[0]); setPair('qry', ps[1]); }
+    else setPair(!P.ref ? 'ref' : 'qry', ps[0]);
+  });
+  $('#pName').addEventListener('input', function () { P.nameEdited = !!$('#pName').value.trim(); dest('p'); });
+  $('#pDestBtn').addEventListener('click', function () { pickParent('p'); });
+  $('#pPreview').addEventListener('click', function () { submit('p', true); });
+  $('#pRun').addEventListener('click', function () { submit('p', false); });
+  pairEngine();
+  autoName();
+  if (window.ResizeObserver) new ResizeObserver(function () { drawFrame(); }).observe($('#plot'));
+  else window.addEventListener('resize', drawFrame);
+}
+function gpuCheck(inp, lab, note) {
+  if (gpuUsable()) {
+    note.textContent = gpuName();
+    // on by default, unless the self-test failed
+    var r = (INFO.gpu_test || {}).result;
+    if (!inp.dataset.touched) inp.checked = !(r && r.ok === false);
+    inp.addEventListener('change', function () { inp.dataset.touched = '1'; });
+  } else {
+    inp.disabled = true; lab.classList.add('off');
+    note.textContent = INFO.cuda ? 'CUDA 没有找到可用的 GPU' : '这个版本没有启用 GPU';
+  }
+}
+function pairEngine() {
+  syncChoices($('#pEngines'));
+  var e = ($('input[name=pEngine]:checked') || {}).value || 'mummer', sel = $('#pPreset');
+  $('#pMummer').hidden = e !== 'mummer';
+  $('#pPresetF').hidden = e === 'mummer';
+  if (e === 'lastz') fillSelect(sel, LZ_PRESETS, 'default');
+  else if (e !== 'mummer') fillSelect(sel, MM_PRESETS, MM_PRESETS.some(function (o) { return o[0] === sel.value; }) ? sel.value : 'asm10');
+  var gpuOk = gpuUsable() && e === 'mummer';
+  $('#pGpu').disabled = !gpuOk;
+  $('#pGpuL').classList.toggle('off', !gpuOk);
+  if (gpuUsable()) $('#pGpuNote').textContent = e === 'mummer' ? gpuName() : '只用于 MUMmer 引擎';
+}
+async function choosePair(which) {
+  var r = await Picker.open({mode: 'file', kind: 'fasta', title: which === 'ref' ? '选择参考基因组（横轴）' : '选择查询基因组（纵轴）'});
+  if (r) setPair(which, r[0]);
+}
+function setPair(which, path) {
+  var g = {path: path, info: {status: 'pending'}};
+  P[which] = g;
+  renderSlot(which); drawFrame(); autoName();
+  inspect(path).then(function (info) { if (P[which] !== g) return; g.info = info; renderSlot(which); drawFrame(); });
+}
+function renderSlot(which) {
+  var g = P[which], el = $('#slot-' + which), f = $('.slot-file', el), m = $('.slot-meta', el);
+  f.textContent = g ? baseName(g.path) : '尚未选择';
+  f.title = g ? displayPath(g.path) : '';
+  f.classList.toggle('none', !g);
+  m.textContent = g ? metaText(g.info) : 'FASTA，支持 .gz';
+  m.classList.toggle('err', !!(g && g.info.status === 'error'));
+  $('.pick', el).textContent = g ? '更换文件…' : '选择文件…';
+  $('#pSwap').hidden = !(P.ref && P.qry);
+}
+function drawFrame() {
+  var box = $('#plot');
+  if (!box || box.offsetParent === null) return;
+  var W = box.clientWidth, H = box.clientHeight, s = $('#plotSvg');
+  s.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  s.replaceChildren();
+  var ri = P.ref && P.ref.info.status === 'done' ? P.ref.info : null, qi = P.qry && P.qry.info.status === 'done' ? P.qry.info : null;
+  var hint = $('#plotHint');
+  hint.hidden = !!(P.ref && P.qry);
+  if (!hint.hidden) hint.textContent = !P.ref && !P.qry ? '选择或拖入两个 FASTA 文件' :
+    (!P.ref ? '再选择参考基因组（横轴）' : '再选择查询基因组（纵轴）');
+  if (ri) axis(s, ri, W, H, 'x');
+  if (qi) axis(s, qi, W, H, 'y');
+}
+function axis(s, info, W, H, ax) {
+  var seqs = info.seqs, tot = 0, pos = 0, L = ax === 'x' ? W : H;
+  seqs.forEach(function (q) { tot += q[1]; });
+  if (!tot) return;
+  var labels = 0, maxLabels = 60;
+  seqs.forEach(function (q, i) {
+    var a = pos / tot * L; pos += q[1]; var b = pos / tot * L, room = b - a;
+    if (i < seqs.length - 1 && room > 0.6) {
+      s.append(ax === 'x' ? S('line', {x1: b, x2: b, y1: 0, y2: H, class: 'fl'}) : S('line', {x1: 0, x2: W, y1: H - b, y2: H - b, class: 'fl'}));
+    }
+    if (labels < maxLabels) {
+      if (ax === 'x' && room >= q[0].length * 6.6 + 10) { s.append(S('text', {x: (a + b) / 2, y: H - 7, 'text-anchor': 'middle', class: 'ft'}, q[0])); labels++; }
+      else if (ax === 'y' && room >= 17 && q[0].length * 6.6 + 16 < W / 3) { s.append(S('text', {x: 7, y: H - (a + b) / 2 + 4, class: 'ft'}, q[0])); labels++; }
+    }
+  });
+  if (info.others && info.others[0]) {           // the dot plot shows the longest sequences only
+    var note = (ax === 'x' ? '横轴' : '纵轴') + '另有 ' + info.others[0] + ' 条短序列（' + fmt.bp(info.others[1]) + '）未画出';
+    s.append(S('text', {x: W - 6, y: ax === 'x' ? 14 : 30, 'text-anchor': 'end', class: 'ft tot'}, note));
+  }
+}
+function autoName() {
+  if (!P.nameEdited) {
+    $('#pName').value = P.ref && P.qry ? genomeName(P.ref.path, new Set()) + '_vs_' + genomeName(P.qry.path, new Set()) : '';
+  }
+  dest('p');
+}
+
+// output folder: PARENT/NAME (the server adds _2, _3 ... when the folder is not empty)
+function stOf(w) { return w === 'p' ? P : w === 'm' ? M : I; }
+function dest(w) {
+  var st = stOf(w), name = $('#' + w + 'Name').value.trim() || '（名称）';
+  var parent = st.parent || INFO.workdir;
+  $('#' + w + 'Dest').textContent = displayPath(joinPath(parent, name));
+  $('#' + w + 'Dest').title = displayPath(joinPath(parent, name));
+}
+async function pickParent(w) {
+  var st = stOf(w);
+  var r = await Picker.open({mode: 'dir', title: '选择保存结果的位置', start: st.parent || INFO.workdir});
+  if (r) { st.parent = r[0]; dest(w); }
+}
+
+// ---------------------------------------------------------------- several genomes
+var M = {genomes: [], nameEdited: false, parent: null, gff: null, rep: null, buscoDl: null};
+function buildMulti() {
+  var box = $('#mEngines');
+  ENGINE_ORDER.forEach(function (e) {
+    var off = INFO.engines.indexOf(e) < 0 ? missingEngine(e) : null;
+    box.append(choiceRow('checkbox', 'mEngine', e, ENGINE[e][0], ENGINE[e][1], e === 'mummer', off));
+  });
+  box.addEventListener('change', multiEngine);
+  fillSelect($('#mPreset'), MM_PRESETS, 'asm10');
+  fillSelect($('#mLzPreset'), LZ_PRESETS, 'default');
+  syncChoices($('#mEngines'));
+  $$('input[name=mPairs]').forEach(function (i) { i.addEventListener('change', function () { syncChoices(i.closest('.group')); }); });
+  $('#mThreads').value = INFO.cpus;
+  gpuCheck($('#mGpu'), $('#mGpuL'), $('#mGpuNote'));
+  // species tree methods and the programs they need
+  var need = {concat: ['mafft', 'iqtree'], astral: ['mafft', 'iqtree', 'astral'], bpp: ['mafft', 'bpp'], cf: ['mafft', 'iqtree']};
+  var label = {concat: ['串联法（IQ-TREE）', ''], astral: ['溯祖法（ASTRAL）', '至少 4 个基因组'],
+    bpp: ['多物种溯祖（BPP）', '较慢'], cf: ['一致性因子（IQ-TREE）', '至少 4 个基因组']};
+  var tm = $('#mTreeMethods');
+  ['concat', 'astral', 'bpp', 'cf'].forEach(function (m) {
+    var miss = need[m].filter(function (t) { return !INFO.ext[t]; }).map(toolName);
+    var note = [label[m][1], miss.length ? '没有找到 ' + miss.join('、') : ''].filter(Boolean).join('；');
+    tm.append(h('label', {class: 'check'}, h('input', {type: 'checkbox', name: 'mMethod', value: m, checked: m === 'concat'}),
+      h('span', null, label[m][0], note ? h('small', {class: miss.length ? 'warn' : null, text: note}) : null)));
+  });
+  $('#mTree').addEventListener('change', function () { $('#mTreeOpts').hidden = !$('#mTree').checked; });
+  $('#mBuscoNote').textContent = INFO.ext.busco ? '' : '没有找到 BUSCO';
+  $('#mBuscoNote').classList.toggle('warn', !INFO.ext.busco);
+  $('#mBusco').addEventListener('change', function () { $('#mBuscoOpts').hidden = !$('#mBusco').checked; });
+  $('#mUnique').addEventListener('change', function () { $('#mUniqueOpts').hidden = !$('#mUnique').checked; });
+  folderField('mGff', 'gff', '选择基因注释所在的文件夹');
+  folderField('mBuscoDl', 'buscoDl', '选择 BUSCO 谱系的下载位置');
+  $('#mRepeats').addEventListener('change', async function () {
+    if ($('#mRepeats').value !== 'dir') { M.rep = null; $('#mRepDir').hidden = true; return; }
+    var r = await Picker.open({mode: 'dir', title: '选择重复注释所在的文件夹'});
+    if (!r) { $('#mRepeats').value = M.rep ? 'dir' : ''; return; }
+    M.rep = r[0]; $('#mRepDir').hidden = false; $('#mRepDir').textContent = displayPath(r[0]);
+  });
+  $('#mAdd').addEventListener('click', async function () {
+    var r = await Picker.open({mode: 'files', kind: 'fasta', title: '添加基因组'});
+    if (r) addGenomes(r);
+  });
+  $('#mAddDir').addEventListener('click', async function () {
+    var r = await Picker.open({mode: 'dir', title: '选择基因组所在的文件夹'});
+    if (!r) return;
+    try {
+      var d = await api('/api/ls?path=' + encodeURIComponent(r[0]));
+      var fa = d.entries.filter(function (e) { return !e.dir && e.kind === 'fasta'; }).map(function (e) { return e.path; });
+      if (!fa.length) toast('这个文件夹中没有 FASTA 文件', {err: true});
+      else addGenomes(fa);
+    } catch (e) { toast(e.message, {err: true}); }
+  });
+  $('#mClear').addEventListener('click', function () { M.genomes = []; renderTracks(); autoNameMulti(); });
+  dropZone($('#mTracks'), addGenomes);
+  $('#mName').addEventListener('input', function () { M.nameEdited = !!$('#mName').value.trim(); dest('m'); });
+  $('#mDestBtn').addEventListener('click', function () { pickParent('m'); });
+  $('#mPreview').addEventListener('click', function () { submit('m', true); });
+  $('#mRun').addEventListener('click', function () { submit('m', false); });
+  multiEngine();
+  renderTracks();
+  autoNameMulti();
+}
+function toolName(t) { return {mafft: 'MAFFT', iqtree: 'IQ-TREE', astral: 'ASTRAL', bpp: 'BPP', busco: 'BUSCO', miniprot: 'miniprot', blastn: 'BLAST+（blastn）', makeblastdb: 'BLAST+（makeblastdb）'}[t] || t; }
+function folderField(id, key, title) {
+  $('#' + id + 'Btn').addEventListener('click', async function () {
+    var r = await Picker.open({mode: 'dir', title: title, start: M[key] || undefined});
+    if (r) { M[key] = r[0]; $('#' + id).textContent = displayPath(r[0]); $('#' + id + 'Clr').hidden = false; }
+  });
+  $('#' + id + 'Clr').addEventListener('click', function () {
+    M[key] = null; $('#' + id).textContent = key === 'gff' ? '无' : '默认'; $('#' + id + 'Clr').hidden = true;
+  });
+}
+function multiEngine() {
+  syncChoices($('#mEngines'));
+  var es = $$('input[name=mEngine]:checked').map(function (i) { return i.value; });
+  $('#mPresetF').hidden = !es.some(function (e) { return e === 'minimap2' || e === 'winnowmap2'; });
+  $('#mLzPresetF').hidden = es.indexOf('lastz') < 0;
+  var gpuOk = gpuUsable() && es.indexOf('mummer') >= 0;
+  $('#mGpu').disabled = !gpuOk;
+  $('#mGpuL').classList.toggle('off', !gpuOk);
+}
+function addGenomes(paths) {
+  paths.forEach(function (p) {
+    if (M.genomes.some(function (g) { return g.path === p; })) return;
+    var taken = new Set(M.genomes.map(function (g) { return g.name; }));
+    var g = {path: p, name: genomeName(p, taken), info: {status: 'pending'}};
+    M.genomes.push(g);
+    inspect(p).then(function (info) { g.info = info; updateTracks(); });
+  });
+  renderTracks();
+  autoNameMulti();
+}
+function renderTracks() {
+  var box = $('#mTracks'), gs = M.genomes;
+  box.replaceChildren();
+  $('#mClear').hidden = !gs.length;
+  if (!gs.length) {
+    box.append(h('div', {class: 'empty-drop'}, h('p', {text: '拖入 FASTA 文件，或'}),
+      h('button', {class: 'btn', type: 'button', text: '添加基因组…', onclick: function () { $('#mAdd').click(); }})));
+    return;
+  }
+  gs.forEach(function (g, i) {
+    var inp = h('input', {class: 'inp', type: 'text', value: g.name, spellcheck: 'false', autocomplete: 'off',
+      'aria-label': '基因组 ' + (i + 1) + ' 的名称'});
+    inp.addEventListener('input', function () { g.name = inp.value.trim(); checkNames(); autoNameMulti(); });
+    g.ui = {input: inp, kary: h('div', {class: 'kary'}), meta: h('div', {class: 'tmeta'})};
+    box.append(h('div', {class: 'track'},
+      h('div', {class: 'ord'},
+        h('button', {class: 'btn icon quiet', type: 'button', 'aria-label': '上移 ' + g.name, title: '上移', disabled: i === 0, text: '↑',
+          onclick: function () { move(i, -1); }}),
+        h('button', {class: 'btn icon quiet', type: 'button', 'aria-label': '下移 ' + g.name, title: '下移', disabled: i === gs.length - 1, text: '↓',
+          onclick: function () { move(i, 1); }})),
+      inp, g.ui.kary, g.ui.meta,
+      h('button', {class: 'btn icon quiet', type: 'button', 'aria-label': '移除 ' + g.name, title: '移除', text: '✕',
+        onclick: function () { M.genomes.splice(i, 1); renderTracks(); autoNameMulti(); }})));
+  });
+  updateTracks();
+  checkNames();
+}
+function updateTracks() {
+  var maxTot = 1;
+  M.genomes.forEach(function (g) { if (g.info.status === 'done') maxTot = Math.max(maxTot, g.info.total); });
+  M.genomes.forEach(function (g) {
+    if (!g.ui) return;
+    g.ui.kary.replaceChildren(kary(g.info, maxTot), h('div', {class: 'path', title: displayPath(g.path), text: displayPath(g.path)}));
+    g.ui.meta.className = 'tmeta' + (g.info.status === 'error' ? ' err' : '');
+    g.ui.meta.textContent = metaText(g.info);
+  });
+}
+function checkNames() {
+  var count = {};
+  M.genomes.forEach(function (g) { count[g.name] = (count[g.name] || 0) + 1; });
+  M.genomes.forEach(function (g) {
+    if (!g.ui) return;
+    var bad = !NAME_RE.test(g.name) ? '只能使用字母、数字和 _ . -' : count[g.name] > 1 ? '名称重复' : '';
+    g.ui.input.setAttribute('aria-invalid', bad ? 'true' : 'false');
+    g.ui.input.title = bad;
+  });
+}
+function move(i, d) {
+  var gs = M.genomes, j = i + d;
+  if (j < 0 || j >= gs.length) return;
+  var t = gs[i]; gs[i] = gs[j]; gs[j] = t;
+  renderTracks(); autoNameMulti();
+}
+function kary(info, maxTot) {
+  var s = S('svg', {viewBox: '0 0 1000 16', preserveAspectRatio: 'none', 'aria-hidden': 'true'});
+  if (!info || info.status !== 'done') { s.append(S('rect', {x: 0, y: 5, width: 1000, height: 6, rx: 3, class: 'k-wait'})); return s; }
+  var W = 1000 * info.total / maxTot, x = 0;
+  info.seqs.forEach(function (q) {
+    var w = q[1] / info.total * W, r = S('rect', {x: x.toFixed(2), y: 2, height: 12, class: 'k-seq',
+      width: Math.max(w - (w > 5 ? 1.6 : 0), 0.5).toFixed(2)});
+    r.append(S('title', null, q[0] + '：' + fmt.bp(q[1])));
+    s.append(r); x += w;
+  });
+  if (info.others && info.others[0]) {
+    var r = S('rect', {x: x.toFixed(2), y: 4, height: 8, width: Math.max(info.others[1] / info.total * W, 0.5).toFixed(2), class: 'k-other'});
+    r.append(S('title', null, '其余 ' + info.others[0] + ' 条短序列：' + fmt.bp(info.others[1])));
+    s.append(r);
+  }
+  return s;
+}
+function autoNameMulti() {
+  if (!M.nameEdited) {
+    var ns = M.genomes.map(function (g) { return g.name; }).filter(Boolean), j = ns.join('_');
+    $('#mName').value = ns.length < 2 ? '' : (j.length <= 40 ? j : ns.length + '_genomes');
+  }
+  dest('m');
+}
+
+// ---------------------------------------------------------------- alignment files of other programs
+var I = {files: [], fasta: {}, order: [], orderEdited: false, nameEdited: false, parent: null};
+var FMT_LABEL = {delta: 'delta', paf: 'PAF', sam: 'SAM', bam: 'BAM', maf: 'MAF', blast: 'BLAST 表格'};
+var ALN_INSPECT = new Map();
+function inspectAln(path) {
+  if (!ALN_INSPECT.has(path)) {
+    ALN_INSPECT.set(path, (async function () {
+      for (var i = 0; ; i++) {
+        var r = await api('/api/inspect_aln?path=' + encodeURIComponent(path));
+        if (r.status !== 'pending') return r;
+        await sleep(Math.min(400 + i * 200, 2000));
+      }
+    })().catch(function (e) { ALN_INSPECT.delete(path); return {status: 'error', error: e.message}; }));
+  }
+  return ALN_INSPECT.get(path);
+}
+function buildImport() {
+  $('#iAdd').addEventListener('click', async function () {
+    var r = await Picker.open({mode: 'files', kind: 'aln', title: '添加比对文件'});
+    if (r) addAlnFiles(r);
+  });
+  $('#iClear').addEventListener('click', function () { I.files = []; renderImport(); });
+  dropZone($('#iFiles'), addAlnFiles, 'alignments');
+  $('#iName').addEventListener('input', function () { I.nameEdited = !!$('#iName').value.trim(); dest('i'); });
+  $('#iDestBtn').addEventListener('click', function () { pickParent('i'); });
+  $('#iPreview').addEventListener('click', function () { submit('i', true); });
+  $('#iRun').addEventListener('click', function () { submit('i', false); });
+  renderImport();
+}
+function addAlnFiles(paths) {
+  paths.forEach(function (p) {
+    if (I.files.some(function (f) { return f.path === p; })) return;
+    var f = {path: p, info: {status: 'pending'}, ref: '', qry: ''};
+    I.files.push(f);
+    inspectAln(p).then(function (info) {
+      f.info = info;
+      if (info.status === 'done' && info.pairs && info.pairs.length === 1) {
+        var pr = info.pairs[0];
+        if (!f.ref) f.ref = pr.ref || '';
+        if (!f.qry) f.qry = pr.qry || '';
+        (pr.fasta || []).forEach(function (fa, k) {            // FASTA files of a delta header
+          var nm = k ? f.qry : f.ref;
+          if (fa && nm && !I.fasta[nm]) I.fasta[nm] = fa;
+        });
+      }
+      renderImport();
+    });
+  });
+  renderImport();
+}
+function fileNames(f) {
+  if (f.info.status === 'done' && f.info.pairs && f.info.pairs.length > 1) {
+    var ns = [];
+    f.info.pairs.forEach(function (p) { [p.ref, p.qry].forEach(function (x) { if (x && ns.indexOf(x) < 0) ns.push(x); }); });
+    return ns;
+  }
+  return [f.ref, f.qry].filter(Boolean);
+}
+function importGenomes() {
+  var ns = [];
+  I.files.forEach(function (f) { fileNames(f).forEach(function (x) { if (ns.indexOf(x) < 0) ns.push(x); }); });
+  // the order of the files, until the genomes are moved by hand
+  I.order = !I.orderEdited ? ns : I.order.filter(function (x) { return ns.indexOf(x) >= 0; })
+    .concat(ns.filter(function (x) { return I.order.indexOf(x) < 0; }));
+  return I.order;
+}
+function alnSummary(info) {
+  if (!info || info.status === 'pending') return '正在读取…';
+  if (info.status === 'error') return info.error;
+  var n = 0;
+  info.pairs.forEach(function (p) { n += p.alignments; });
+  var t = (FMT_LABEL[info.format] || info.format) + '，' + n + ' 个比对' + (info.pairs.length > 1 ? '，' + info.pairs.length + ' 对基因组' : '');
+  var coords = info.pairs.some(function (p) { return !p.base_level; });
+  if (coords) t += '；只有坐标';
+  if (info.pairs.some(function (p) { return p.lengths === 'estimated'; })) t += '；长度按坐标估计';
+  return t;
+}
+function renderImport() {
+  var box = $('#iFiles');
+  box.replaceChildren();
+  $('#iClear').hidden = !I.files.length;
+  if (!I.files.length) {
+    box.append(h('div', {class: 'empty-drop'}, h('p', {text: '拖入比对文件，或'}),
+      h('button', {class: 'btn', type: 'button', text: '添加比对文件…', onclick: function () { $('#iAdd').click(); }})));
+  }
+  I.files.forEach(function (f, i) {
+    var multi = f.info.status === 'done' && f.info.pairs && f.info.pairs.length > 1;
+    var nameBox;
+    if (multi) {
+      nameBox = h('div', {class: 'tmeta', style: 'text-align:left'}, f.info.pairs.map(function (p) { return p.ref + ' / ' + p.qry; }).join('，'));
+    } else {
+      var ri = h('input', {class: 'inp', type: 'text', value: f.ref, placeholder: '参考', 'aria-label': '参考基因组名称', spellcheck: 'false'});
+      var qi = h('input', {class: 'inp', type: 'text', value: f.qry, placeholder: '查询', 'aria-label': '查询基因组名称', spellcheck: 'false'});
+      ri.addEventListener('change', function () { f.ref = ri.value.trim(); renderImport(); });
+      qi.addEventListener('change', function () { f.qry = qi.value.trim(); renderImport(); });
+      [[ri, f.ref], [qi, f.qry]].forEach(function (t) { t[0].setAttribute('aria-invalid', t[1] && !NAME_RE.test(t[1]) ? 'true' : 'false'); });
+      nameBox = h('div', {class: 'pairnames'}, ri,
+        h('button', {class: 'btn icon quiet', type: 'button', title: '交换参考和查询', 'aria-label': '交换参考和查询', text: '⇄',
+          onclick: function () { var t = f.ref; f.ref = f.qry; f.qry = t; renderImport(); }}), qi);
+    }
+    box.append(h('div', {class: 'track itrack'},
+      h('div', {class: 'kary'}, h('div', {class: 'ifile', text: baseName(f.path)}),
+        h('div', {class: 'path', title: displayPath(f.path), text: displayPath(f.path)})),
+      nameBox,
+      h('div', {class: 'tmeta' + (f.info.status === 'error' ? ' err' : ''), style: 'text-align:left', text: alnSummary(f.info)}),
+      h('button', {class: 'btn icon quiet', type: 'button', 'aria-label': '移除 ' + baseName(f.path), title: '移除', text: '✕',
+        onclick: function () { I.files.splice(i, 1); renderImport(); }})));
+  });
+  var gb = $('#iGenomes'), gs = importGenomes();
+  gb.replaceChildren();
+  if (!gs.length) gb.append(h('p', {class: 'hint', style: 'padding:12px 0', text: '添加比对文件后显示'}));
+  gs.forEach(function (nm, i) {
+    var fa = I.fasta[nm];
+    gb.append(h('div', {class: 'track gtrack'},
+      h('div', {class: 'ord'},
+        h('button', {class: 'btn icon quiet', type: 'button', 'aria-label': '上移 ' + nm, disabled: i === 0, text: '↑', onclick: function () { moveG(i, -1); }}),
+        h('button', {class: 'btn icon quiet', type: 'button', 'aria-label': '下移 ' + nm, disabled: i === gs.length - 1, text: '↓', onclick: function () { moveG(i, 1); }})),
+      h('b', {text: nm}),
+      fa ? h('code', {class: 'path', title: displayPath(fa), text: displayPath(fa)}) : h('span', {class: 'hint', text: '没有 FASTA 文件（可选）'}),
+      h('div', {class: 'gbtns'},
+        h('button', {class: 'btn small', type: 'button', text: fa ? '更换 FASTA…' : '选择 FASTA…', onclick: async function () {
+          var r = await Picker.open({mode: 'file', kind: 'fasta', title: '选择 ' + nm + ' 的 FASTA 文件'});
+          if (r) { I.fasta[nm] = r[0]; renderImport(); }
+        }}),
+        fa ? h('button', {class: 'btn small quiet', type: 'button', text: '清除', onclick: function () { delete I.fasta[nm]; renderImport(); }}) : null)));
+  });
+  if (!I.nameEdited) $('#iName').value = gs.length >= 2 ? ('import_' + gs.slice(0, 4).join('_')).slice(0, 60) : '';
+  dest('i');
+}
+function moveG(i, d) {
+  var o = I.order, j = i + d;
+  if (j < 0 || j >= o.length) return;
+  var t = o[i]; o[i] = o[j]; o[j] = t;
+  I.orderEdited = true;
+  renderImport();
+}
+function importPayload(errs) {
+  if (!I.files.length) errs.push('请添加比对文件');
+  I.files.forEach(function (f) {
+    if (f.info.status === 'error') errs.push(baseName(f.path) + '：' + f.info.error);
+    var multi = f.info.status === 'done' && f.info.pairs && f.info.pairs.length > 1;
+    if (!multi && f.info.status !== 'pending') {
+      if (!f.ref || !f.qry) errs.push(baseName(f.path) + '：请填写参考和查询基因组的名称');
+      else if (!NAME_RE.test(f.ref) || !NAME_RE.test(f.qry)) errs.push(baseName(f.path) + '：名称只能使用字母、数字和 _ . -');
+      else if (f.ref === f.qry) errs.push(baseName(f.path) + '：参考和查询基因组的名称相同');
+    }
+  });
+  var gs = importGenomes();
+  var b = {kind: 'import', files: I.files.map(function (f) {
+      var multi = f.info.status === 'done' && f.info.pairs && f.info.pairs.length > 1;
+      return multi ? {path: f.path, names: fileNames(f)} : {path: f.path, ref: f.ref, qry: f.qry};
+    }),
+    genomes: gs.map(function (nm) { return {name: nm, fasta: I.fasta[nm] || null}; }), order: gs,
+    filter: $('#iFilter').value, min_identity: $('#iMinIdy').value.trim() || null, min_aln_len: intOrNull($('#iMinLen').value),
+    dot_color: $('#iDotColor').value, extra: $('#iExtra').value, name: $('#iName').value.trim(), parent: I.parent};
+  if (b.name && !NAME_RE.test(b.name)) errs.push('名称只能使用字母、数字和 _ . -');
+  return b;
+}
+
+// ---------------------------------------------------------------- run
+function intOrNull(v) { v = String(v || '').trim(); return v === '' ? null : Number(v); }
+function pairPayload(errs) {
+  if (!P.ref) errs.push('请选择参考基因组');
+  if (!P.qry) errs.push('请选择查询基因组');
+  [P.ref, P.qry].forEach(function (g) { if (g && g.info.status === 'error') errs.push(baseName(g.path) + '：' + g.info.error); });
+  var e = ($('input[name=pEngine]:checked') || {}).value || 'mummer';
+  var b = {kind: 'pair', ref: P.ref && P.ref.path, qry: P.qry && P.qry.path, aligner: e, threads: intOrNull($('#pThreads').value),
+    gpu: $('#pGpu').checked && !$('#pGpu').disabled, filter: $('#pFilter').checked, dot_color: $('#pDotColor').value,
+    dot_min_len: intOrNull($('#pDotMin').value), dot_layout: $('#pDotLayout').checked, extra: $('#pExtra').value,
+    name: $('#pName').value.trim(), parent: P.parent};
+  if (e === 'lastz') b.lastz_preset = $('#pPreset').value; else if (e !== 'mummer') b.preset = $('#pPreset').value;
+  if (e === 'mummer') { b.match = $('#pMatch').value; b.minmatch = intOrNull($('#pMinmatch').value); b.mincluster = intOrNull($('#pMincluster').value); }
+  if (b.name && !NAME_RE.test(b.name)) errs.push('名称只能使用字母、数字和 _ . -');
+  return b;
+}
+function multiPayload(errs) {
+  var gs = M.genomes;
+  if (gs.length < 2) errs.push('至少添加 2 个基因组');
+  var seen = {};
+  gs.forEach(function (g) {
+    if (!NAME_RE.test(g.name)) errs.push('基因组名称「' + g.name + '」只能使用字母、数字和 _ . -');
+    else if (seen[g.name]) errs.push('基因组名称重复：' + g.name);
+    seen[g.name] = 1;
+    if (g.info.status === 'error') errs.push(baseName(g.path) + '：' + g.info.error);
+  });
+  var al = $$('input[name=mEngine]:checked').map(function (i) { return i.value; });
+  if (!al.length) errs.push('至少选择一个比对引擎');
+  var b = {kind: 'multi', genomes: gs.map(function (g) { return {path: g.path, name: g.name}; }), aligners: al,
+    pairs: ($('input[name=mPairs]:checked') || {}).value, filter: $('#mFilter').value, threads: intOrNull($('#mThreads').value),
+    gpu: $('#mGpu').checked && !$('#mGpu').disabled, dot_color: $('#mDotColor').value, extra: $('#mExtra').value,
+    name: $('#mName').value.trim(), parent: M.parent};
+  if (al.some(function (e) { return e === 'minimap2' || e === 'winnowmap2'; })) b.preset = $('#mPreset').value;
+  if (al.indexOf('lastz') >= 0) b.lastz_preset = $('#mLzPreset').value;
+  if ($('#mTree').checked) {
+    b.loci = intOrNull($('#mLoci').value); b.locus_len = intOrNull($('#mLocusLen').value);
+    b.tree_methods = $$('input[name=mMethod]:checked').map(function (i) { return i.value; });
+    if (!b.loci || b.loci < 1) errs.push('物种树：请填写位点数');
+    if (!b.tree_methods.length) errs.push('物种树：至少选择一种方法');
+    if (gs.length < 3) errs.push('构建物种树至少需要 3 个基因组');
+    if (gs.length < 4 && b.tree_methods.some(function (m) { return m === 'astral' || m === 'cf'; })) errs.push('ASTRAL 和一致性因子至少需要 4 个基因组');
+  }
+  if ($('#mBusco').checked) {
+    b.busco_lineage = $('#mLineage').value.trim(); b.busco_offline = $('#mBuscoOffline').checked; b.busco_download_path = M.buscoDl;
+    if (!b.busco_lineage) errs.push('BUSCO：请填写谱系数据集');
+  }
+  if ($('#mUnique').checked) { b.unique = true; b.gff = M.gff; if ($('#mRepeats').value === 'dir' && M.rep) b.repeats = M.rep; }
+  if (b.name && !NAME_RE.test(b.name)) errs.push('名称只能使用字母、数字和 _ . -');
+  return b;
+}
+async function submit(w, check) {
+  var errs = [], b = w === 'p' ? pairPayload(errs) : w === 'm' ? multiPayload(errs) : importPayload(errs), msg = $('#' + w + 'Msg');
+  var pending = (w === 'p' ? [P.ref, P.qry] : w === 'm' ? M.genomes : I.files).some(function (g) { return g && g.info.status === 'pending'; });
+  if (errs.length) { msg.hidden = false; msg.textContent = errs[0] + (errs.length > 1 ? '（另有 ' + (errs.length - 1) + ' 个问题）' : ''); return; }
+  msg.hidden = true;
+  if (check) b.check = true;
+  var btn = $('#' + w + (check ? 'Preview' : 'Run'));
+  btn.disabled = true;
+  try {
+    var r = await api('/api/run', b);
+    if (check) {
+      $('#cmdDest').textContent = '结果保存到 ' + r.outdir_display;
+      $('#cmdText').textContent = r.commands.join('\n\n');
+      $('#cmdDlg').showModal();
+    } else {
+      toast(w === 'i' ? '已开始绘图' : '已开始比对', {action: ['查看任务', function () { go('jobs/' + r.id); }]});
+      SEL = r.id;
+      await refreshJobs();
+      go('jobs/' + r.id);
+    }
+  } catch (e) { msg.hidden = false; msg.textContent = e.message; }
+  finally { btn.disabled = false; }
+}
+$$('#cmdDlg [data-close]').forEach(function (b) { b.addEventListener('click', function () { $('#cmdDlg').close(); }); });
+$('#cmdCopy').addEventListener('click', function () {
+  var t = $('#cmdText').textContent;
+  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { toast('已复制'); },
+    function () { var r = document.createRange(); r.selectNodeContents($('#cmdText')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); toast('请按 Ctrl+C（Mac：⌘C）复制所选内容'); });
+});
+
+// ---------------------------------------------------------------- jobs
+var JOBS = [], SEL = null, DETAIL = null, LOG = {id: null, offset: 0}, prevStatus = new Map(), jobsTimer = 0, firstLoad = true;
+var STATUS = {queued: '排队中', running: '运行中', done: '已完成', failed: '失败', cancelled: '已取消', interrupted: '已中断'};
+async function refreshJobs() {
+  clearTimeout(jobsTimer);
+  try {
+    JOBS = await api('/api/jobs');
+    JOBS.forEach(function (j) {
+      var p = prevStatus.get(j.id);
+      if (!firstLoad && p && p !== j.status && (j.status === 'done' || j.status === 'failed')) {
+        toast((j.kind === 'import' ? (j.status === 'done' ? '绘图完成：' : '绘图失败：') : (j.status === 'done' ? '比对完成：' : '比对失败：')) + j.title, {err: j.status === 'failed',
+          action: ['查看', function () { go('jobs/' + j.id); }]});
+      }
+      prevStatus.set(j.id, j.status);
+    });
+    firstLoad = false;
+    renderJobList();
+    if (!$('#page-synteny').hidden) synJobSelect(SY.job);
+    if (!$('#page-blast').hidden) blJobSelect(BL.job);
+    if (SEL) await refreshDetail();
+  } catch (e) { /* offline banner */ }
+  var active = JOBS.some(function (j) { return j.status === 'running' || j.status === 'queued'; });
+  jobsTimer = setTimeout(refreshJobs, active ? 1500 : 6000);
+}
+function renderJobList() {
+  var list = $('#jobList');
+  list.replaceChildren();
+  var n = JOBS.filter(function (j) { return j.status === 'running' || j.status === 'queued'; }).length;
+  $('#jobBadge').hidden = !n; $('#jobBadge').textContent = n;
+  $('#jobsWrap').hidden = !JOBS.length; $('#jobsEmpty').hidden = !!JOBS.length;
+  JOBS.forEach(function (j) {
+    var t = j.ended && j.started ? fmt.dur(j.ended - j.started) : (j.started ? '已运行 ' + fmt.dur(Date.now() / 1000 - j.started) : '');
+    var b = h('button', {type: 'button', class: 'job-item st-' + j.status, 'aria-current': j.id === SEL ? 'true' : 'false',
+      onclick: function () { go('jobs/' + j.id); }},
+      h('span', {class: 'dot', 'aria-hidden': 'true'}), h('span', {class: 't', text: j.title}),
+      h('span', {class: 's', text: STATUS[j.status] + (j.status === 'running' && j.nsteps > 1 ? ' ' + j.step + '/' + j.nsteps : '')}),
+      h('span', {class: 'w', text: fmt.when(j.created) + (t ? '，' + t : '')}));
+    list.append(h('li', null, b));
+  });
+}
+function selectJob(id) {
+  if (SEL !== id) { SEL = id; DETAIL = null; LOG = {id: null, offset: 0}; $('#jdLog').textContent = ''; $('#jdResults').dataset.key = ''; }
+  renderJobList();
+  refreshDetail(true);
+}
+async function refreshDetail(force) {
+  var j = JOBS.find(function (x) { return x.id === SEL; });
+  if (!j) return;
+  try {
+    if (force || !DETAIL || DETAIL.id !== j.id || DETAIL.status !== j.status || j.status === 'running') DETAIL = await api('/api/jobs/' + encodeURIComponent(j.id));
+    renderDetail(DETAIL);
+    await pollLog(DETAIL);
+  } catch (e) {}
+}
+function renderDetail(d) {
+  $('#jdTitle').textContent = d.title;
+  var st = $('#jdStatus');
+  st.className = 'status ' + d.status;
+  st.textContent = (d.status === 'done' ? '✓ ' : d.status === 'failed' ? '✕ ' : '') + STATUS[d.status] +
+    (d.status === 'running' ? '：第 ' + d.step + '/' + d.nsteps + ' 步' : '');
+  var meta = $('#jdMeta');
+  meta.replaceChildren();
+  function row(k, v) { meta.append(h('dt', {text: k}), h('dd', null, v)); }
+  row('创建', fmt.when(d.created));
+  if (d.started) row(d.ended ? '用时' : '已运行', fmt.dur((d.ended || Date.now() / 1000) - d.started));
+  row('结果文件夹', h('span', null, h('code', {text: d.outdir_display}), ' ',
+    h('button', {class: 'btn small quiet', type: 'button', text: '打开文件夹', onclick: function () { openPath(d.outdir); }})));
+  $('#jdError').hidden = !d.error; $('#jdError').textContent = d.error || '';
+  var acts = $('#jdActions');
+  acts.replaceChildren();
+  if (d.status === 'running' || d.status === 'queued') {
+    acts.append(h('button', {class: 'btn danger', type: 'button', text: '取消任务', onclick: function (ev) {
+      confirmClick(ev.currentTarget, '确认取消？', function () { api('/api/jobs/' + d.id + '/cancel', {}).then(refreshJobs, function (e) { toast(e.message, {err: true}); }); });
+    }}));
+  } else {
+    if (d.status === 'done' && SYN_KINDS[d.kind]) {
+      acts.append(h('button', {class: 'btn primary', type: 'button', text: '选择区域并提取序列',
+        onclick: function () { go('synteny/' + encodeURIComponent(d.id)); }}));
+    }
+    acts.append(h('button', {class: 'btn', type: 'button', text: '再次运行', onclick: function () {
+      api('/api/jobs/' + d.id + '/rerun', {}).then(function (r) { SEL = r.id; refreshJobs().then(function () { go('jobs/' + r.id); }); }, function (e) { toast(e.message, {err: true}); });
+    }}));
+    acts.append(h('button', {class: 'btn quiet', type: 'button', text: '删除记录', onclick: function (ev) {
+      confirmClick(ev.currentTarget, '确认删除记录？结果文件会保留', function () {
+        api('/api/jobs/' + d.id + '/remove', {}).then(function () { SEL = null; DETAIL = null; go('jobs'); refreshJobs(); }, function (e) { toast(e.message, {err: true}); });
+      });
+    }}));
+  }
+  var steps = $('#jdSteps');
+  steps.replaceChildren();
+  (d.labels || []).forEach(function (l, i) {
+    var n = i + 1, cls = '';
+    if (d.status === 'done' || n < d.step) cls = 'ok';
+    else if (n === d.step && d.status === 'running') cls = 'cur';
+    else if (n === d.step && d.status === 'failed') cls = 'bad';
+    steps.append(h('li', {class: cls, text: l + (cls === 'ok' ? ' ✓' : cls === 'cur' ? '（正在运行）' : cls === 'bad' ? '（失败）' : '')}));
+  });
+  $('#jdCmds').textContent = (d.commands || []).join('\n\n');
+  renderResults(d);
+}
+function confirmClick(btn, text, fn) {
+  if (btn.dataset.armed) { fn(); return; }
+  var old = btn.textContent;
+  btn.dataset.armed = '1'; btn.textContent = text;
+  setTimeout(function () { if (btn.isConnected) { delete btn.dataset.armed; btn.textContent = old; } }, 4000);
+}
+function openPath(p) { api('/api/open', {path: p}).then(null, function (e) { toast('无法打开：' + e.message, {err: true}); }); }
+function renderResults(d) {
+  var box = $('#jdResults'), res = d.results || [];
+  var key = d.status + (d.preview || '') + JSON.stringify(res.map(function (r) { return [r.rel, r.size]; })) + (d.viewer || []).length;
+  if (box.dataset.key === key) return;
+  box.dataset.key = key;
+  box.replaceChildren();
+  if (!res.length) {
+    box.append(h('p', {class: 'hint', text: d.status === 'running' || d.status === 'queued' ? '完成后显示结果' : '没有结果文件，见日志'}));
+    return;
+  }
+  if (d.viewer && d.viewer.length) {
+    var vq = d.viewer.map(function (p) { return 'open=' + encodeURIComponent(p); }).join('&');
+    box.append(h('div', {class: 'viewer-open'},
+      h('a', {class: 'btn', href: '/viewer?' + vq, target: 'mx-viewer', text: '在查看器中打开'})));
+  }
+  var base = d.files, wrap = h('div', {class: 'results'}), side = h('div');
+  var main = res.find(function (r) { return /\.dotplot\.html$/.test(r.rel) || r.rel === 'report.html'; });
+  if (d.preview) {
+    wrap.append(h('a', {class: 'preview', href: base + encPath((main || {rel: d.preview}).rel), target: '_blank', rel: 'noopener'},
+      h('img', {src: base + encPath(d.preview) + '?v=' + encodeURIComponent(key.length + '-' + (d.ended || '')), alt: '结果预览'})));
+  } else wrap.classList.add('one');
+  var groups = [];
+  res.forEach(function (r) { if (groups.indexOf(r.group || '') < 0) groups.push(r.group || ''); });
+  groups.forEach(function (g) {
+    if (groups.length > 1) side.append(h('h4', {class: 'res-group', text: g ? g + ' 引擎' : '总览'}));
+    var list = h('ul', {class: 'res-list'});
+    res.filter(function (r) { return (r.group || '') === g; }).forEach(function (r) {
+      list.append(h('li', {class: r === main ? 'main' : null}, h('a', {href: base + encPath(r.rel), target: '_blank', rel: 'noopener'},
+        h('span', {text: r.label}), h('span', {text: fmt.bytes(r.size)}))));
+    });
+    side.append(list);
+  });
+  wrap.append(side);
+  box.append(wrap);
+}
+async function pollLog(d) {
+  if (LOG.id !== d.id) { LOG = {id: d.id, offset: 0}; $('#jdLog').textContent = ''; }
+  var pre = $('#jdLog');
+  for (var k = 0; k < 10; k++) {
+    var r = await api('/api/jobs/' + encodeURIComponent(d.id) + '/log?offset=' + LOG.offset);
+    if (LOG.id !== d.id) return;
+    if (r.offset < LOG.offset) { pre.textContent = ''; }
+    if (r.text) {
+      var atEnd = pre.scrollHeight - pre.scrollTop - pre.clientHeight < 30;
+      pre.append(r.text);
+      if (atEnd) pre.scrollTop = pre.scrollHeight;
+    }
+    var more = r.offset > LOG.offset && r.text.length > 0;
+    LOG.offset = r.offset;
+    if (!more || r.text.length < 1000000) break;
+  }
+}
+
+// ---------------------------------------------------------------- synteny regions: select, find the counterparts, extract
+// SY.stack: zoomed views, each {label, byG: {genome: {g, seq, start, end, flip}}, links, linkKey}; none: whole genomes
+var SY = {job: null, method: null, state: 'none', data: null, G: {}, order: [], stack: [], proj: null, sel: null,
+  checked: new Set(), fasta: {}, out: null, seq: 0, pseq: 0, busy: false, lay: null, drag: null, rib: [], bcache: {},
+  width: 0, name: ''};
+var SYN_KINDS = {pair: 1, multi: 1, import: 1};
+function synJobs() { return JOBS.filter(function (j) { return j.status === 'done' && SYN_KINDS[j.kind]; }); }
+function fmtPos(n) { return Math.round(n).toLocaleString('en-US'); }
+function regText(r) { return r.seq + ':' + fmtPos(r.start) + '–' + fmtPos(r.end); }
+function parseBp(s) {
+  var m = /^\s*([0-9][0-9.,_]*)\s*([kKmMgG]?)[bB]?\s*$/.exec(String(s == null ? '' : s));
+  if (!m) return null;
+  var v = parseFloat(m[1].replace(/[,_]/g, ''));
+  return isFinite(v) ? Math.round(v * ({'': 1, k: 1e3, m: 1e6, g: 1e9})[m[2].toLowerCase()]) : null;
+}
+function synApi(what, body) {
+  var b = Object.assign({method: SY.method}, body || {});
+  return api('/api/jobs/' + encodeURIComponent(SY.job) + '/' + what, b);
+}
+
+function openSynteny(hs) {
+  var m = /^synteny\/([^/]+)(?:\/(.+))?$/.exec(hs);
+  var id = m ? decodeURIComponent(m[1]) : null, meth = m && m[2] ? decodeURIComponent(m[2]) : null;
+  if (!id) {
+    var js = synJobs();
+    id = SY.job && js.some(function (j) { return j.id === SY.job; }) ? SY.job : (js[0] || {}).id;
+    if (id) { location.replace('#synteny/' + encodeURIComponent(id)); return; }
+  }
+  synJobSelect(id);
+  if (!id) { synShow('none'); return; }
+  if (id !== SY.job || (meth && meth !== SY.method) || SY.state === 'error' || SY.state === 'none') loadSyn(id, meth);
+  else { synShow(SY.state); synRender(); synPending(); }
+}
+function synPending() {      // a region or regions handed over by the BLAST page
+  var p = SY.pending;
+  if (!p || p.job !== SY.job || SY.state !== 'ready') return;
+  SY.pending = null;
+  if (p.sel && SY.G[p.sel[0]]) {
+    synSelectRegion(p.sel[0], p.sel[1], p.sel[2], p.sel[3]);
+    $('#synPlot').scrollIntoView({block: 'start'});
+  }
+  if (p.batch && SY.G[p.batch.genome]) {
+    $('#sbG').value = p.batch.genome;
+    $('#sbText').value = p.batch.text;
+    SB.file = null; sbFileShow();
+    $('#sbName').value = p.batch.name.replace(/[^\w.\-\u3400-\u9fff]+/g, '_');
+    $('#sbName').dataset.touched = '1';
+    sbCount();
+    $('#synBatch').scrollIntoView({block: 'start'});
+    $('#sbText').focus({preventScroll: true});
+    toast('已填入 ' + p.batch.text.trim().split('\n').length + ' 个命中位置');
+  }
+}
+function synJobSelect(id) {
+  var sel = $('#synJob'), js = synJobs();
+  if (id && !js.some(function (j) { return j.id === id; })) {
+    var j = JOBS.find(function (x) { return x.id === id; });
+    if (j) js = [j].concat(js);
+  }
+  var key = js.map(function (j) { return j.id + j.status; }).join() + '|' + id;
+  if (sel.dataset.key === key) return;
+  sel.dataset.key = key;
+  sel.replaceChildren();
+  js.forEach(function (j) {
+    sel.append(h('option', {value: j.id, text: j.title + '（' + fmt.when(j.ended || j.created) + '）'}));
+  });
+  if (id) sel.value = id;
+}
+function synShow(state, msg) {
+  var ready = state === 'ready';
+  $('#synWrap').hidden = !ready;
+  $('#synBatch').hidden = !ready;
+  $('#synEmpty').hidden = state !== 'none';
+  $('#synBar').hidden = state === 'none';
+  $('#synState').hidden = ready || state === 'none';
+  $('#synState').className = 'hint' + (state === 'error' ? ' err-text' : '');
+  $('#synState').textContent = state === 'loading' ? '正在读取比对结果…' : state === 'error' ? (msg || '无法读取这个任务的比对结果') : '';
+}
+async function loadSyn(id, meth) {
+  var my = ++SY.seq;
+  Object.assign(SY, {job: id, method: meth, data: null, proj: null, sel: null, checked: new Set(), stack: [], out: null,
+    state: 'loading', bcache: {}});
+  synShow('loading');
+  synCrumbs();
+  try {
+    var d = await api('/api/jobs/' + encodeURIComponent(id) + '/synteny' + (meth ? '?method=' + encodeURIComponent(meth) : ''));
+    if (my !== SY.seq) return;
+    synSetup(d);
+    SY.state = 'ready';
+    synShow('ready');
+    synPanel(); synRender();
+    synPending();
+  } catch (e) {
+    if (my !== SY.seq) return;
+    SY.state = 'error';
+    synShow('error', e.message);
+  }
+}
+function synSetup(d) {
+  SY.data = d; SY.method = d.method; SY.G = {}; SY.pairKey = {}; SY.bcache = {};
+  d.genomes.forEach(function (g) {
+    SY.G[g.name] = {g: g, lens: new Map(g.seqs.map(function (s) { return [s[0], s[1]]; })), used: new Map()};
+  });
+  d.pairs.forEach(function (p) {
+    var k = p[0] + '__' + p[1];
+    SY.pairKey[p[0] + '\n' + p[1]] = k;
+    (d.blocks[k] || []).forEach(function (b) {
+      [[p[0], b[0]], [p[1], b[3]]].forEach(function (x) { var u = SY.G[x[0]].used; u.set(x[1], (u.get(x[1]) || 0) + b[7]); });
+    });
+  });
+  // sequences drawn: the ones in synteny blocks (at most 80, the longest), else the longest ones
+  d.genomes.forEach(function (g) {
+    var G = SY.G[g.name], seqs = g.seqs, used = seqs.filter(function (s) { return G.used.has(s[0]); }), MAX = 80;
+    if (!used.length) used = seqs.slice().sort(function (a, b) { return b[1] - a[1]; }).slice(0, 20);
+    if (used.length > MAX) {
+      var keep = new Set(used.slice().sort(function (a, b) { return b[1] - a[1]; }).slice(0, MAX).map(function (s) { return s[0]; }));
+      used = used.filter(function (s) { return keep.has(s[0]); });
+    }
+    G.shown = used; G.hidden = seqs.length - used.length;
+    G.total = seqs.reduce(function (t, s) { return t + s[1]; }, 0);
+  });
+  var names = d.genomes.map(function (g) { return g.name; }), saved = store.get('syn.order.' + d.job, null);
+  SY.order = saved && saved.length === names.length && names.every(function (n) { return saved.indexOf(n) >= 0; }) ? saved : names;
+  SY.fasta = store.get('syn.fasta.' + d.job, null) || {};
+  var ms = $('#synMethod');
+  $('#synMethodF').hidden = !(d.methods && d.methods.length > 1);
+  ms.replaceChildren();
+  (d.methods || []).forEach(function (m) { ms.append(h('option', {value: m, text: m})); });
+  if (d.method) ms.value = d.method;
+  // coordinates form, list of blocks
+  var gs = $('#synG');
+  gs.replaceChildren();
+  SY.order.forEach(function (n) { gs.append(h('option', {value: n, text: SY.G[n].g.label === n ? n : n + '（' + SY.G[n].g.label + '）'})); });
+  synSeqList();
+  $('#synS').value = ''; $('#synE').value = ''; $('#synSeq').value = '';
+  var bp = $('#synBP');
+  bp.replaceChildren();
+  d.pairs.forEach(function (p) { bp.append(h('option', {value: p[0] + '\n' + p[1], text: p[0] + ' – ' + p[1] + '（' + (d.blocks[p[0] + '__' + p[1]] || []).length + ' 个区块）'})); });
+  $('#synBlkWrap').hidden = !d.pairs.length;
+  synBlockList();
+  synCrumbs();
+  sbSetup();
+}
+function synSeqList() {
+  var G = SY.G[$('#synG').value], dl = $('#synSeqs');
+  dl.replaceChildren();
+  if (!G) return;
+  G.g.seqs.slice(0, 5000).forEach(function (s) { dl.append(h('option', {value: s[0], label: fmt.bp(s[1])})); });
+}
+
+// blocks between two genomes, oriented: the side a0..a1 of genome a faces b0..b1 of genome b (a0 faces b0)
+function blocksBetween(a, b) {
+  var id = a + '\n' + b;
+  if (SY.bcache[id]) return SY.bcache[id];
+  var k = SY.pairKey[id], sw = false;
+  if (!k) { k = SY.pairKey[b + '\n' + a]; sw = true; }
+  if (!k) return [];
+  return (SY.bcache[id] = (SY.data.blocks[k] || []).map(function (r, i) {
+    var inv = r[6] === '-', s1 = {seq: r[0], p: r[1], q: r[2]}, s2 = {seq: r[3], p: inv ? r[5] : r[4], q: inv ? r[4] : r[5]};
+    var A = sw ? s2 : s1, B = sw ? s1 : s2;
+    return {aseq: A.seq, a0: A.p, a1: A.q, bseq: B.seq, b0: B.p, b1: B.q, inv: inv, len: r[7], idy: r[8], key: k, k: i + 1};
+  }));
+}
+
+// rows drawn: whole genomes (sequences ordered along the row above), or the regions of the zoomed view
+function synRows() {
+  var lv = SY.stack[SY.stack.length - 1];
+  if (lv) return SY.order.map(function (n) { var r = lv.byG[n]; return {g: n, segs: r ? [r] : []}; });
+  var rows = [];
+  SY.order.forEach(function (n, i) {
+    var segs = SY.G[n].shown.map(function (s) { return {seq: s[0], start: 1, end: s[1], flip: false}; });
+    if ($('#synOrd').checked && i > 0) segs = synOrderSegs(rows[i - 1], n, segs);
+    rows.push({g: n, segs: segs});
+  });
+  return rows;
+}
+function synOrderSegs(prev, n, segs) {
+  var pos = new Map(), tot = 0, w = new Map();
+  prev.segs.forEach(function (s) { pos.set(s.seq, tot); tot += s.end - s.start + 1; });
+  blocksBetween(prev.g, n).forEach(function (t) {
+    if (!pos.has(t.aseq)) return;
+    var x = pos.get(t.aseq) + (t.a0 + t.a1) / 2, e = w.get(t.bseq) || [0, 0];
+    e[0] += x * t.len; e[1] += t.len;
+    w.set(t.bseq, e);
+  });
+  return segs.map(function (s, i) { var e = w.get(s.seq); return {s: s, k: e ? e[0] / e[1] : Infinity, i: i}; })
+    .sort(function (a, b) { return a.k - b.k || a.i - b.i; }).map(function (o) { return o.s; });
+}
+var SYN_BAR = 16;
+function synLayout(rows, W) {
+  var n = rows.length, gapY = n > 6 ? 74 : 92, top = 14, SYN_X0 = W < 560 ? 104 : 172, lay = {W: W, rows: [], bar: SYN_BAR, X0: SYN_X0};
+  rows.forEach(function (r, i) {
+    var y = top + i * (SYN_BAR + gapY), tot = 0, L = [];
+    r.segs.forEach(function (s) { tot += s.end - s.start + 1; });
+    var gap = r.segs.length > 40 ? 2 : r.segs.length > 15 ? 4 : 6;
+    var avail = Math.max(20, W - 8 - SYN_X0 - gap * Math.max(0, r.segs.length - 1)), k = tot ? avail / tot : 0, x = SYN_X0;
+    r.segs.forEach(function (s) {
+      var wd = (s.end - s.start + 1) * k;
+      L.push({seq: s.seq, start: s.start, end: s.end, flip: !!s.flip, x0: x, x1: x + wd, k: k});
+      x += wd + gap;
+    });
+    lay.rows.push({g: r.g, y: y, segs: L, bySeq: new Map(L.map(function (s) { return [s.seq, s]; }))});
+  });
+  lay.H = top + n * SYN_BAR + Math.max(0, n - 1) * gapY + 14;
+  return lay;
+}
+// x of an edge e (between base e and base e + 1) of a drawn sequence
+function edgeX(s, e) { var d = (Math.max(s.start - 1, Math.min(s.end, e)) - (s.start - 1)) * s.k; return s.flip ? s.x1 - d : s.x0 + d; }
+// x of the two ends of p..q (p faces the other start: p > q on the other strand)
+function spanX(s, p, q) { return p <= q ? [edgeX(s, p - 1), edgeX(s, q)] : [edgeX(s, p), edgeX(s, q - 1)]; }
+function xToEdge(s, x) { var d = (s.flip ? s.x1 - x : x - s.x0) / s.k; return Math.max(s.start - 1, Math.min(s.end, s.start - 1 + d)); }
+
+function synRender() {
+  if (SY.state !== 'ready' || $('#page-synteny').hidden) return;
+  var svg = $('#synSvg'), W = Math.round(svg.getBoundingClientRect().width) || 800;
+  SY.width = W;
+  var lv = SY.stack[SY.stack.length - 1];
+  if (lv) synLinks(lv);
+  var lay = synLayout(synRows(), W);
+  SY.lay = lay; SY.rib = [];
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + lay.H);
+  svg.setAttribute('height', lay.H);
+  svg.replaceChildren();
+  var hl = synHighlights();
+  svg.classList.toggle('has-sel', !!hl.length);
+  var gr = S('g');
+  for (var i = 0; i + 1 < lay.rows.length; i++) synRibbons(gr, lay, i, lv, hl);
+  for (i = 0; i + 1 < lay.rows.length; i++) synProjRibbon(gr, lay, i, hl);
+  svg.append(gr);
+  var gb = S('g');
+  lay.rows.forEach(function (row, ri) {
+    row.segs.forEach(function (s, si) {
+      gb.append(S('rect', {class: 'sb', x: s.x0.toFixed(1), y: row.y, width: Math.max(0.8, s.x1 - s.x0).toFixed(1), height: SYN_BAR, rx: 3,
+        'data-r': ri, 'data-s': si}));
+      var label = s.seq + (lv && s.flip ? '（反向）' : '');
+      if (s.x1 - s.x0 > label.length * 6.6 + 10) gb.append(S('text', {class: 'sb-t', x: ((s.x0 + s.x1) / 2).toFixed(1), y: row.y + 11.8, 'text-anchor': 'middle'}, label));
+    });
+  });
+  svg.append(gb);
+  var gh = S('g');
+  hl.forEach(function (r) {
+    var row = lay.rows.find(function (x) { return x.g === r.genome; }), s = row && row.bySeq.get(r.seq);
+    if (!s || r.end < s.start || r.start > s.end) return;
+    var xs = spanX(s, Math.max(r.start, s.start), Math.min(r.end, s.end)), x0 = Math.min(xs[0], xs[1]), w = Math.max(2, Math.abs(xs[1] - xs[0]));
+    gh.append(S('rect', {class: 'hl ' + r.role, x: (x0 - (w < 3 ? 1 : 0)).toFixed(1), y: row.y - 4, width: w.toFixed(1), height: SYN_BAR + 8, rx: 3}));
+  });
+  svg.append(gh);
+  SY.band = S('rect', {class: 'band', x: 0, y: 0, width: 0, height: SYN_BAR + 8, visibility: 'hidden'});
+  svg.append(SY.band);
+  var nb = SY.data.pairs.reduce(function (t, p) { return t + (SY.data.blocks[p[0] + '__' + p[1]] || []).length; }, 0);
+  svg.setAttribute('aria-label', '共线性图：' + SY.order.join('、') + (lv ? '，放大到 ' + lv.label : '，' + nb + ' 个共线性区块'));
+  synLabels(lay, lv);
+  var msg = '';
+  if (lv && lv.links === null) msg = '正在读取比对…';
+  else if (lv && lv.err) msg = lv.err;
+  else if (!lv && !SY.data.pairs.length) msg = '这个结果中没有基因组对的比对。';
+  $('#synMsg').hidden = !msg; $('#synMsg').textContent = msg;
+}
+function synHighlights() {
+  var P = SY.proj;
+  if (!P) return [];
+  return P.regions.filter(function (r, i) { return r.role === 'source' || SY.checked.has(i); });
+}
+function synRibbons(gr, lay, i, lv, hl) {
+  var top = lay.rows[i], bot = lay.rows[i + 1], yt = top.y + SYN_BAR, yb = bot.y, items = [];
+  if (!top.segs.length || !bot.segs.length) return;
+  if (lv) {
+    (lv.links || []).forEach(function (l) {
+      if (l[0] !== i) return;
+      items.push({aseq: top.segs[0].seq, a0: l[1], a1: l[2], bseq: bot.segs[0].seq, b0: l[3], b1: l[4], idy: l[5],
+        len: Math.abs(l[2] - l[1]) + 1, link: true, inv: (l[2] - l[1]) * (l[4] - l[3]) < 0});
+    });
+  } else items = blocksBetween(top.g, bot.g);
+  items.forEach(function (t) {
+    var sa = top.bySeq.get(t.aseq), sb = bot.bySeq.get(t.bseq);
+    if (!sa || !sb) return;
+    var xa = spanX(sa, t.a0, t.a1), xb = spanX(sb, t.b0, t.b1);
+    var crossed = (xa[1] - xa[0]) * (xb[1] - xb[0]) < 0, d = ribbonPath(xa, xb, yt, yb);
+    var sel = SY.sel && SY.sel.kind === 'block' && !lv && SY.sel.t.key === t.key && SY.sel.t.k === t.k;
+    gr.append(S('path', {d: d, class: 'rb ' + (crossed ? 'r' : 'f') + (sel ? ' sel' : ''), 'data-i': SY.rib.length}));
+    SY.rib.push({t: t, top: top.g, bot: bot.g});
+  });
+}
+function ribbonPath(xa, xb, yt, yb) {
+  var ym = (yt + yb) / 2, f = function (v) { return v.toFixed(1); };
+  return 'M' + f(xa[0]) + ' ' + yt + 'C' + f(xa[0]) + ' ' + ym + ' ' + f(xb[0]) + ' ' + ym + ' ' + f(xb[0]) + ' ' + yb +
+    'L' + f(xb[1]) + ' ' + yb + 'C' + f(xb[1]) + ' ' + ym + ' ' + f(xa[1]) + ' ' + ym + ' ' + f(xa[1]) + ' ' + yt + 'Z';
+}
+// the selected region joined to its counterparts in the adjacent rows
+function synProjRibbon(gr, lay, i, hl) {
+  var top = lay.rows[i], bot = lay.rows[i + 1];
+  hl.forEach(function (ra) {
+    if (ra.genome !== top.g || ra.role === 'other') return;
+    hl.forEach(function (rb) {
+      if (rb.genome !== bot.g || rb.role === 'other') return;
+      var sa = top.bySeq.get(ra.seq), sb = bot.bySeq.get(rb.seq);
+      if (!sa || !sb) return;
+      var xa = spanX(sa, ra.start, ra.end), xb = ra.strand === rb.strand ? spanX(sb, rb.start, rb.end) : spanX(sb, rb.end, rb.start);
+      gr.append(S('path', {d: ribbonPath(xa, xb, top.y + SYN_BAR, bot.y), class: 'pj ' + ((xa[1] - xa[0]) * (xb[1] - xb[0]) < 0 ? 'r' : 'f')}));
+    });
+  });
+}
+function synLabels(lay, lv) {
+  var box = $('#synLabs');
+  box.replaceChildren();
+  lay.rows.forEach(function (row, i) {
+    var G = SY.G[row.g], s = row.segs[0], sub = [];
+    if (lv && s) sub = [h('div', {class: 'sub seq', text: s.seq + (s.flip ? '（反向显示）' : ''), title: s.seq}),
+      h('div', {class: 'sub', text: fmtPos(s.start) + '–' + fmtPos(s.end)})];
+    else if (lv) sub = [h('div', {class: 'sub none', text: '没有对应区域'})];
+    else {
+      var t = fmt.bp(G.total) + '，' + G.g.seqs.length + ' 条序列' + (G.hidden ? '（显示 ' + G.shown.length + ' 条）' : '');
+      sub = [h('div', {class: 'sub', text: t, title: t})];
+    }
+    var up = h('button', {class: 'btn icon quiet', type: 'button', text: '↑', 'aria-label': row.g + ' 上移', title: '上移', disabled: i === 0,
+      onclick: function () { synMove(i, -1); }});
+    var dn = h('button', {class: 'btn icon quiet', type: 'button', text: '↓', 'aria-label': row.g + ' 下移', title: '下移', disabled: i === lay.rows.length - 1,
+      onclick: function () { synMove(i, 1); }});
+    box.append(h('div', {class: 'syn-lab', style: 'top:' + (row.y + SYN_BAR / 2) + 'px;width:' + (lay.X0 - 14) + 'px'},
+      h('div', {class: 'nm'}, h('b', {text: G.g.label, title: G.g.label}), h('span', {class: 'ord'}, up, dn)), sub));
+  });
+}
+function synMove(i, d) {
+  var j = i + d, o = SY.order.slice();
+  if (j < 0 || j >= o.length) return;
+  var t = o[i]; o[i] = o[j]; o[j] = t;
+  SY.order = o;
+  store.set('syn.order.' + SY.job, o);
+  synRender();
+  var bs = $$('button', $$('#synLabs .syn-lab')[j]), btn = bs[d < 0 ? 0 : 1];
+  (btn && !btn.disabled ? btn : bs[d < 0 ? 1 : 0]).focus();
+}
+async function synLinks(lv) {
+  var key = SY.order.join('\n');
+  if (lv.linkKey === key) return;
+  lv.linkKey = key; lv.links = null; lv.err = null;
+  var rows = SY.order.map(function (n) { var r = lv.byG[n]; return r ? {genome: n, seq: r.seq, start: r.start, end: r.end} : null; });
+  try {
+    var d = await synApi('links', {rows: rows});
+    if (lv.linkKey !== key) return;
+    lv.links = d.links;
+  } catch (e) {
+    if (lv.linkKey !== key) return;
+    lv.links = []; lv.err = e.message;
+  }
+  if (SY.stack[SY.stack.length - 1] === lv) synRender();
+}
+function synCrumbs() {
+  var box = $('#synCrumbs');
+  box.replaceChildren();
+  $('#synOrdW').hidden = !!SY.stack.length;
+  if (!SY.stack.length) { box.hidden = true; return; }
+  box.hidden = false;
+  var items = [{label: '全基因组'}].concat(SY.stack);
+  items.forEach(function (it, k) {
+    if (k) box.append(h('span', {'aria-hidden': 'true', text: '›'}));
+    if (k === items.length - 1) box.append(h('span', {class: 'cur', 'aria-current': 'location', text: it.label}));
+    else box.append(h('button', {type: 'button', text: it.label, onclick: function () { SY.stack.length = k; synCrumbs(); synRender(); synPanel(); }}));
+  });
+}
+function synZoom() {
+  var P = SY.proj;
+  if (!P) return;
+  var byG = {};
+  P.regions.forEach(function (r) {
+    if (r.role === 'other' || byG[r.genome]) return;
+    var ln = SY.G[r.genome].lens.get(r.seq) || r.end, len = r.end - r.start + 1, m = Math.max(20, Math.round(len * 0.1));
+    byG[r.genome] = {seq: r.seq, start: Math.max(1, r.start - m), end: Math.min(ln, r.end + m), flip: r.strand === '-'};
+  });
+  var src = P.sources[0];
+  SY.stack.push({label: src.genome + ' ' + regText(src), byG: byG, links: null, linkKey: null});
+  synCrumbs(); synRender(); synPanel();
+  $('#synPlot').scrollIntoView({block: 'nearest'});
+}
+
+// selections
+function synSelectRegion(g, seq, a, b) {
+  synProject({region: {genome: g, seq: seq, start: a, end: b}}, {kind: 'region'});
+}
+function synSelectBlock(t) { synProject({block: {pair: t.key, index: t.k}}, {kind: 'block', t: t}); }
+async function synProject(body, sel) {
+  var my = ++SY.pseq;
+  SY.sel = sel; SY.busy = true;
+  synPanel();
+  try {
+    var r = await synApi('project', body);
+    if (my !== SY.pseq) return;
+    SY.proj = r; SY.out = null;
+    SY.checked = new Set();
+    r.regions.forEach(function (x, i) { if (x.role !== 'other') SY.checked.add(i); });
+    var s = r.sources[0];
+    SY.name = (sel.kind === 'block' ? sel.t.key.replace('__', '_') + '_block' + sel.t.k : s.genome + '_' + s.seq + '_' + s.start + '-' + s.end).replace(/[^A-Za-z0-9_.-]+/g, '_');
+    $('#synG').value = s.genome; synSeqList();
+    $('#synSeq').value = s.seq; $('#synS').value = fmtPos(s.start); $('#synE').value = fmtPos(s.end);
+  } catch (e) {
+    if (my !== SY.pseq) return;
+    toast(e.message, {err: true});
+  }
+  SY.busy = false;
+  synPanel(); synRender();
+}
+function synDot(r) {
+  var P = SY.proj, src = P.sources[0], o = r.genome === src.genome ? P.sources[1] : src;
+  if (!o || o.genome === r.genome) return null;
+  var k = o.genome + '__' + r.genome, rel = SY.data.dots[k], first = o, second = r;
+  if (!rel) { k = r.genome + '__' + o.genome; rel = SY.data.dots[k]; first = r; second = o; }
+  if (!rel) return null;
+  var p = function (x) { return 'r.' + encodeURIComponent(SY.G[x.genome].g.label) + '=' + encodeURIComponent(x.seq + ':' + x.start + '-' + x.end); };
+  return SY.data.files + encPath(rel) + '#' + p(first) + '&' + p(second);
+}
+function synPanel() {
+  var box = $('#synSel'), P = SY.proj;
+  box.replaceChildren();
+  if (SY.busy) { box.append(h('p', {class: 'hint', text: '正在查找对应区域…'})); return; }
+  if (!P) {
+    box.append(h('p', {class: 'hint syn-intro'}, '单击共线性区块，或在染色体上拖动选择区域'));
+    return;
+  }
+  var s0 = P.sources[0];
+  box.append(h('p', {class: 'syn-what'}, SY.sel && SY.sel.kind === 'block' ? '共线性区块 ' + SY.sel.t.key.replace('__', ' – ') + ' 第 ' + SY.sel.t.k + ' 个' :
+    s0.genome + ' ' + regText(s0) + '（' + fmt.bp(s0.end - s0.start + 1) + '）'));
+  var list = h('ul', {class: 'reg', 'aria-label': '对应区域'});
+  P.regions.forEach(function (r, i) {
+    var G = SY.G[r.genome], fa = G.g.fasta || SY.fasta[r.genome];
+    var cb = h('input', {type: 'checkbox', 'aria-label': '提取 ' + r.genome + ' ' + regText(r), checked: SY.checked.has(i), onchange: function () {
+      if (cb.checked) SY.checked.add(i); else SY.checked.delete(i);
+      synRender(); synActs();
+    }});
+    var m = [];
+    if (r.role === 'source') { m.push(P.sources.length > 1 ? '所选区块' : '所选区域'); if (r.strand === '-') m.push('反向'); }
+    else {
+      m.push(r.role === 'other' ? '其他对应区域' : '对应区域');
+      m.push(r.strand === '-' ? '反向' : '同向');
+      m.push('比对覆盖 ' + r.coverage.toFixed(r.coverage >= 99.95 ? 0 : 1) + '%');
+      m.push('identity ' + r.identity.toFixed(2) + '%');
+      if (r.via && r.via.length) m.push('经过 ' + r.via.join('、'));
+      if (r.approx) m.push('坐标为近似值');
+      if (r.status === 'ambiguous') m.push('并列候选');
+      if (r.status && r.status !== 'unique' && FLANKS[r.flanks]) m.push(FLANKS[r.flanks]);
+    }
+    var dot = synDot(r), tail = [];
+    if (dot) tail.push(h('a', {href: dot, target: '_blank', rel: 'noopener', text: '点图'}));
+    if (!fa) tail.push(h('button', {class: 'btn small', type: 'button', text: '选择 FASTA…', onclick: function () { synPickFasta(r.genome); }}));
+    list.append(h('li', {class: r.role},
+      cb,
+      h('div', null, h('span', {class: 'g', text: G.g.label}), ' ', h('span', {class: 'pos', text: regText(r)})),
+      h('span', {class: 'len', text: fmt.bp(r.end - r.start + 1)}),
+      h('div', {class: 'm'}, m.join('，'), !fa ? h('span', {class: 'warn-text', text: '；没有 FASTA 文件'}) : null,
+        SY.fasta[r.genome] && !G.g.fasta ? h('span', null, '；FASTA：', h('code', {text: baseName(SY.fasta[r.genome])}), ' ',
+          h('button', {class: 'btn small quiet', type: 'button', text: '更换', onclick: function () { synPickFasta(r.genome); }})) : null,
+        tail.length ? h('span', {class: 'tail'}, tail) : null)));
+  });
+  box.append(list);
+  if (P.unreached.length) {
+    box.append(h('p', {class: 'hint'}, P.unreached.map(function (n) {
+      return SY.G[n].g.label + (P.not_aligned.indexOf(n) >= 0 ? '：没有和其他基因组比对' : '：没有对应的比对');
+    }).join('；')));
+  }
+  var flank = h('input', {class: 'inp num', id: 'synFlank', type: 'text', inputmode: 'numeric', value: SY.flank || '0', 'aria-describedby': 'synFlankH',
+    oninput: function () { SY.flank = flank.value; flank.setAttribute('aria-invalid', parseBp(flank.value) === null ? 'true' : 'false'); synActs(); }});
+  var orient = h('input', {type: 'checkbox', id: 'synOrient', checked: SY.orient !== false, onchange: function () { SY.orient = orient.checked; }});
+  var name = h('input', {class: 'inp mono', id: 'synName', type: 'text', value: SY.name, spellcheck: 'false', oninput: function () { SY.name = name.value; synActs(); }});
+  box.append(h('div', {class: 'syn-opts'},
+    h('div', {class: 'field'}, h('label', {for: 'synFlank', text: '两侧各延伸'}), h('div', {class: 'row'}, flank, h('span', {class: 'hint', id: 'synFlankH', text: 'bp'}))),
+    h('label', {class: 'check'}, orient, h('span', null, '反向的区域取反向互补')),
+    h('div', {class: 'field'}, h('label', {for: 'synName', text: '文件名'}), h('div', {class: 'row'}, name, h('span', {class: 'hint', text: '.fa'})))));
+  box.append(h('div', {class: 'syn-acts', id: 'synActs'}));
+  synActs();
+  if (SY.out) box.append(synOut(SY.out));
+}
+function synActs() {
+  var box = $('#synActs');
+  if (!box) return;
+  box.replaceChildren();
+  var P = SY.proj, n = 0, miss = [];
+  P.regions.forEach(function (r, i) {
+    if (!SY.checked.has(i)) return;
+    n++;
+    if (!SY.G[r.genome].g.fasta && !SY.fasta[r.genome] && miss.indexOf(r.genome) < 0) miss.push(r.genome);
+  });
+  var bad = parseBp($('#synFlank').value) === null || !/[A-Za-z0-9]/.test(SY.name || '');
+  var go = h('button', {class: 'btn primary', type: 'button', id: 'synGo', text: n ? '提取 ' + n + ' 条序列' : '提取序列', disabled: !n || !!miss.length || bad, onclick: synExtract});
+  var zoom = h('button', {class: 'btn', type: 'button', text: '放大到所选区域', onclick: synZoom});
+  box.append(go, zoom);
+  if (miss.length) box.append(h('p', {class: 'hint warn', text: miss.map(function (g) { return SY.G[g].g.label; }).join('、') + ' 没有 FASTA 文件'}));
+}
+async function synPickFasta(g) {
+  var r = await Picker.open({mode: 'file', kind: 'fasta', title: '选择基因组 ' + g + ' 的 FASTA 文件'});
+  if (!r) return;
+  SY.fasta[g] = r[0];
+  store.set('syn.fasta.' + SY.job, SY.fasta);
+  synPanel();
+}
+async function synExtract() {
+  var P = SY.proj, btn = $('#synGo');
+  var regs = P.regions.filter(function (r, i) { return SY.checked.has(i); });
+  btn.disabled = true; btn.textContent = '正在提取…';
+  try {
+    var r = await synApi('extract', {regions: regs, flank: parseBp($('#synFlank').value) || 0, orient: $('#synOrient').checked,
+      name: SY.name, fasta: SY.fasta});
+    if (SY.proj !== P) return;
+    SY.out = r;
+    toast('已提取 ' + r.count + ' 条序列：' + r.name);
+    synPanel();
+    var o = $('#synOut');
+    if (o) o.scrollIntoView({block: 'nearest'});
+  } catch (e) {
+    toast(e.message, {err: true});
+    synActs();
+  }
+}
+function synOut(r) {
+  var url = SY.data.files + encPath(r.rel);
+  var copy = h('button', {class: 'btn small', type: 'button', text: '复制序列', disabled: r.size > 20 * 1048576, title: r.size > 20 * 1048576 ? '文件太大，请下载' : '',
+    onclick: async function () {
+      try {
+        var t = await fetch(url, {credentials: 'same-origin'}).then(function (x) { if (!x.ok) throw new Error(x.status); return x.text(); });
+        await navigator.clipboard.writeText(t);
+        toast('已复制 ' + r.count + ' 条序列');
+      } catch (e) { toast('无法复制：' + e.message, {err: true}); }
+    }});
+  return h('div', {class: 'syn-out', id: 'synOut', role: 'status'},
+    h('p', null, h('b', {text: '已提取 ' + r.count + ' 条序列'}), '，共 ' + fmt.bp(r.bases) + '，保存为 ', h('code', {text: r.rel}), '。'),
+    h('div', {class: 'btns'},
+      h('a', {class: 'btn small primary', href: url, download: r.name, text: '下载 FASTA'}), copy,
+      h('button', {class: 'btn small quiet', type: 'button', text: '打开文件夹', onclick: function () { openPath(SY.data.extracted); }})),
+    h('pre', {class: 'code fa', tabindex: '0', 'aria-label': '提取的序列', text: r.preview + (r.truncated ? '…\n（仅显示开头）' : '')}));
+}
+function synBlockList() {
+  var box = $('#synBlk');
+  box.replaceChildren();
+  var v = $('#synBP').value;
+  if (!v || !SY.data) return;
+  var ab = v.split('\n'), inv = $('#synInv').checked;
+  var all = blocksBetween(ab[0], ab[1]), L = all.filter(function (t) { return !inv || t.inv; }).slice().sort(function (a, b) { return b.len - a.len; });
+  $('#synBlkN').textContent = L.length > 300 ? '最大的 300 个（共 ' + L.length + ' 个）' : L.length + ' 个' + (inv ? '倒位区块' : '区块');
+  L.slice(0, 300).forEach(function (t) {
+    var a = Math.min(t.a0, t.a1), b = Math.max(t.a0, t.a1), c = Math.min(t.b0, t.b1), d = Math.max(t.b0, t.b1);
+    box.append(h('li', null, h('button', {class: 'blk', type: 'button', onclick: function () { synSelectBlock(t); }},
+      h('span', {class: 'p', text: t.aseq + ':' + fmtPos(a) + '–' + fmtPos(b) + ' ↔ ' + t.bseq + ':' + fmtPos(c) + '–' + fmtPos(d)}),
+      h('span', {class: 's'}, fmt.bp(t.len), t.inv ? h('span', {class: 'inv', text: '，倒位'}) : null))));
+  });
+  if (!L.length) box.append(h('li', {class: 'pk-empty', text: inv ? '没有倒位区块。' : '没有共线性区块。'}));
+}
+
+// ---------------------------------------------------------------- batch extraction: regions of a list, all the genomes
+var SB = {file: null, timer: null, seq: 0, st: null};
+function sbLabel(g) { var G = SY.G[g]; return G && G.g.label !== g ? g + '（' + G.g.label + '）' : g; }
+function sbSetup() {
+  var gs = $('#sbG'), prev = gs.value;
+  gs.replaceChildren();
+  SY.order.forEach(function (n) { gs.append(h('option', {value: n, text: sbLabel(n)})); });
+  if (prev && SY.G[prev]) gs.value = prev;
+  SB.st = null;
+  sbErr('');
+  sbRender();
+  sbPoll();
+}
+function sbLines() {
+  return $('#sbText').value.split(/\r?\n/).filter(function (l) { l = l.trim(); return l && l[0] !== '#'; }).length;
+}
+function sbCount() {
+  var n = sbLines(), f = SB.file, run = !!(SB.st && SB.st.running);
+  $('#sbCount').textContent = (n ? n + ' 行' : '') + (n && f ? ' 和 ' : '') + (f ? '文件 ' + baseName(f) : '');
+  $('#sbGo').disabled = (!n && !f) || run;
+  $('#sbGo').textContent = run ? '正在提取…' : '批量提取';
+}
+function sbBase(p) {
+  return baseName(p).replace(/\.gz$/i, '').replace(/\.(bed|gff3|gff|gtf|txt|tsv|list)$/i, '').replace(/[^\w.\-\u3400-\u9fff]+/g, '_') || 'regions';
+}
+function sbFileShow() {
+  var box = $('#sbFile');
+  box.replaceChildren();
+  if (!SB.file) return;
+  box.append(h('code', {text: baseName(SB.file), title: displayPath(SB.file)}),
+    h('button', {class: 'btn small quiet', type: 'button', text: '移除', 'aria-label': '移除区间文件 ' + baseName(SB.file),
+      onclick: function () { SB.file = null; sbFileShow(); sbCount(); }}));
+}
+async function sbPickFile() {
+  var r = await Picker.open({mode: 'file', title: '选择区间文件（BED、GFF3、GTF 或文本）'});
+  if (!r) return;
+  SB.file = r[0];
+  if (!$('#sbName').dataset.touched) $('#sbName').value = sbBase(SB.file);
+  sbFileShow(); sbCount();
+}
+function sbErr(m) { $('#sbErr').hidden = !m; $('#sbErr').textContent = m || ''; }
+async function sbStart(ev) {
+  ev.preventDefault();
+  var flank = parseBp($('#sbFlank').value), cov = $('#sbCov').value.trim() === '' ? 0 : Number($('#sbCov').value);
+  var name = $('#sbName').value.trim();
+  $('#sbFlank').setAttribute('aria-invalid', flank === null ? 'true' : 'false');
+  $('#sbCov').setAttribute('aria-invalid', cov >= 0 && cov <= 100 ? 'false' : 'true');
+  if (flank === null) { sbErr('两侧延伸的长度应为数字，例如 0、500、2k'); $('#sbFlank').focus(); return; }
+  if (!(cov >= 0 && cov <= 100)) { sbErr('最低比对覆盖应为 0 到 100 之间的数字'); $('#sbCov').focus(); return; }
+  if (!/[A-Za-z0-9\u3400-\u9fff]/.test(name)) { sbErr('请填写保存的文件夹名'); $('#sbName').focus(); return; }
+  sbErr('');
+  $('#sbGo').disabled = true;
+  try {
+    SB.st = await synApi('batch', {genome: $('#sbG').value, text: $('#sbText').value, file: SB.file, feature: $('#sbFeat').value,
+      flank: flank, min_cov: cov, aligned: $('#sbAligned').checked, orient: $('#sbOrient').checked, all_hits: $('#sbAll').checked,
+      by_genome: $('#sbByG').checked, genome_ids: $('#sbIds').checked, name: name, fasta: SY.fasta});
+    sbRender();
+    sbPoll(true);
+  } catch (e) {
+    sbErr(e.message);
+    sbCount();
+  }
+}
+function sbPoll(watch) {
+  clearTimeout(SB.timer);
+  var job = SY.job, my = ++SB.seq;
+  (async function tick() {
+    var st;
+    try { st = await api('/api/jobs/' + encodeURIComponent(job) + '/batch'); }
+    catch (e) { if (my === SB.seq) SB.timer = setTimeout(tick, 2000); return; }
+    if (my !== SB.seq || job !== SY.job) return;
+    SB.st = st.started ? st : null;
+    sbRender();
+    if (st.running) { watch = true; SB.timer = setTimeout(tick, 400); }
+    else if (watch && st.result) toast('批量提取完成：' + st.result.regions + ' 个区间，保存在 ' + st.rel);
+    else if (watch && st.error) toast('批量提取没有完成：' + st.error, {err: true});
+  })();
+}
+async function sbCancel() {
+  try { await synApi('batch_cancel', {}); } catch (e) { toast(e.message, {err: true}); }
+}
+function sbCov(c) { return (c >= 99.95 ? '100' : c.toFixed(1)) + '%'; }
+function sbRender() {
+  var box = $('#sbOut'), st = SB.st;
+  box.replaceChildren();
+  sbCount();
+  $('#sbMiss').hidden = true;
+  if (!st) return;
+  if (st.running) {
+    var ph = {project: '正在查找对应区域', write: '正在提取序列', zip: '正在打包'}[st.phase] || '正在提取';
+    var t = Math.max(1, st.total || 1), fr = st.phase === 'project' ? 0.3 * st.done / t : st.phase === 'write' ? 0.3 + 0.65 * st.done / t : 0.97;
+    box.append(h('div', {class: 'sb-run', role: 'status'},
+      h('progress', {max: '1', value: String(fr), 'aria-label': '批量提取的进度'}),
+      h('span', {text: ph + (st.phase === 'zip' ? '' : '：' + fmtPos(st.done) + ' / ' + fmtPos(st.total)) + '…'}),
+      h('button', {class: 'btn small quiet', type: 'button', text: '取消', onclick: sbCancel})));
+    return;
+  }
+  if (st.error) {
+    box.append(h('p', {class: 'err-text', role: 'alert', text: '批量提取没有完成：' + st.error}));
+    if (st.missing && st.missing.length) {
+      var miss = $('#sbMiss');
+      miss.replaceChildren();
+      st.missing.forEach(function (g) {
+        var fa = SY.fasta[g];
+        miss.append(h('button', {class: 'btn small', type: 'button', text: (fa ? '更换 ' : '为 ') + sbLabel(g) + ' 选择 FASTA…',
+          title: fa ? '现在：' + displayPath(fa) : '', onclick: async function () { await synPickFasta(g); sbRender(); }}));
+      });
+      miss.hidden = false;
+    }
+    return;
+  }
+  var r = st.result;
+  if (!r) return;
+  var srcs = r.source, one = srcs.length === 1 ? srcs[0] : null;
+  var cols = r.genomes.filter(function (g) { return g !== one; });
+  var lack = cols.filter(function (g) { return (r.found[g] || 0) < r.regions; });
+  var url = function (rel) { return SY.data.files + encPath(rel); };
+  box.append(h('p', {class: 'sb-sum'}, h('b', {text: '已提取 ' + fmtPos(r.regions) + ' 个区间、' + fmtPos(r.sequences) + ' 条序列'}),
+    (st.method && SY.data.methods && SY.data.methods.length > 1 ? '（比对引擎 ' + st.method + '）' : '') +
+    '，共 ' + fmt.bp(r.bases) + '，保存在 ', h('code', {text: r.rel + '/'})));
+  if (lack.length) box.append(h('p', {class: 'sb-lack', text: lack.map(function (g) {
+    return sbLabel(g) + '：' + fmtPos(r.regions - (r.found[g] || 0)) + ' 个区间没有对应区域';
+  }).join('；')}));
+  box.append(h('div', {class: 'sb-btns'},
+    r.zip ? h('a', {class: 'btn small primary', href: url(r.zip), download: baseName(r.zip), text: '下载全部（zip，' + fmt.bytes(r.zip_size || r.size) + '）'}) : null,
+    h('a', {class: 'btn small', href: url(r.tsv), download: 'regions.tsv', text: '下载 regions.tsv'}),
+    h('button', {class: 'btn small', type: 'button', text: '打开文件夹', onclick: function () { openPath(r.dir); }})));
+  var hr = h('tr', null, h('th', {scope: 'col', text: '区间'}), h('th', {scope: 'col', text: '位置'}), h('th', {scope: 'col', class: 'num', text: '长度'}));
+  cols.forEach(function (g) { hr.append(h('th', {scope: 'col', text: SY.G[g] ? SY.G[g].g.label : g})); });
+  hr.append(h('th', {scope: 'col', text: '文件'}));
+  var tb = h('tbody');
+  r.rows.forEach(function (x) {
+    var tr = h('tr', null,
+      h('th', {scope: 'row', class: 'nm'}, h('button', {type: 'button', text: x.name,
+        onclick: function () {
+          synSelectRegion(x.genome, x.seq, x.start, x.end);
+          $('#synPlot').scrollIntoView({block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+        }})),
+      h('td', {class: 'pos', text: (one ? '' : x.genome + ' ') + regText(x) + (x.strand === '-' ? '（−）' : '')}),
+      h('td', {class: 'num', text: fmt.bp(x.end - x.start + 1)}));
+    cols.forEach(function (g) {
+      var m = x.hits[g];
+      if (g === x.genome) { tr.append(h('td', {class: 'g none', text: '区间所在'})); return; }
+      if (!m) { tr.append(h('td', {class: 'g none', text: '—', title: sbLabel(g) + '：没有对应区域'})); return; }
+      var tip = sbLabel(g) + ' ' + regText(m) + (m.strand === '-' ? '，反向' : '，同向') + '，identity ' + m.identity.toFixed(2) + '%' +
+        (m.via.length ? '，经过 ' + m.via.join('、') : '') + (m.others ? '，另有 ' + m.others + ' 个其他对应区域' : '') +
+        (m.approx ? '，坐标为近似值' : '') + (m.status === 'ambiguous' ? '，并列候选' : '') +
+        (m.status && m.status !== 'unique' && FLANKS[m.flanks] ? '，' + FLANKS[m.flanks] : '');
+      tr.append(h('td', {class: 'g' + (m.coverage < 90 ? ' part' : ''), title: tip}, sbCov(m.coverage),
+        m.strand === '-' ? h('span', {class: 'r', text: '反向'}) : null, m.via.length ? h('span', {class: 'v', text: '经 ' + m.via.join('、')}) : null,
+        m.others ? h('span', {class: 'v', text: '+' + m.others}) : null, m.approx ? h('span', {class: 'v', text: '近似'}) : null,
+        m.status === 'ambiguous' ? h('span', {class: 'v', text: '并列'}) : null));
+    });
+    var nm = baseName(x.file).replace(/\.fa$/, '');
+    tr.append(h('td', {class: 'fl'}, h('a', {href: url(r.rel + '/' + x.file), download: nm + '.fa', text: 'FASTA'}),
+      x.aligned_file ? h('a', {href: url(r.rel + '/' + x.aligned_file), download: nm + '.aln.fa', text: '比对'}) : null));
+    tb.append(tr);
+  });
+  box.append(h('div', {class: 'sb-tbl-wrap'}, h('table', {class: 'sb-tbl', 'aria-label': '各区间的对应区域：比对覆盖'}, h('thead', null, hr), tb)));
+  if (r.more) box.append(h('p', {class: 'hint sb-more', text: '只列出前 ' + fmtPos(r.rows.length) + ' 个区间；全部 ' + fmtPos(r.regions) + ' 个见 regions.tsv。'}));
+}
+
+// pointer: drag on a sequence to select a region, click a ribbon to select a block
+function synSvgPoint(ev) {
+  var svg = $('#synSvg'), r = svg.getBoundingClientRect();
+  return [(ev.clientX - r.left) * (SY.width / r.width), ev.clientY - r.top];
+}
+function synTip(ev, text) {
+  var tip = $('#synTip');
+  if (!text) { tip.hidden = true; return; }
+  tip.textContent = text;
+  tip.hidden = false;
+  var box = $('#synPlot').getBoundingClientRect(), x = ev.clientX - box.left + 14, y = ev.clientY - box.top + 16;
+  var w = tip.offsetWidth, hh = tip.offsetHeight;
+  if (x + w > box.width - 6) x = Math.max(6, ev.clientX - box.left - w - 12);
+  if (y + hh > box.height - 4) y = Math.max(4, ev.clientY - box.top - hh - 12);
+  tip.style.left = x + 'px'; tip.style.top = y + 'px';
+}
+function ribText(it) {
+  var t = it.t, a = Math.min(t.a0, t.a1), b = Math.max(t.a0, t.a1), c = Math.min(t.b0, t.b1), d = Math.max(t.b0, t.b1);
+  return SY.G[it.top].g.label + ' ' + t.aseq + ':' + fmtPos(a) + '–' + fmtPos(b) + '\n' + SY.G[it.bot].g.label + ' ' + t.bseq + ':' + fmtPos(c) + '–' + fmtPos(d) +
+    '\n' + (t.inv ? '倒位，' : '同向，') + (t.link ? '比对 ' : '区块 ') + fmt.bp(t.len) + (t.idy != null ? '，identity ' + Number(t.idy).toFixed(2) + '%' : '');
+}
+function synBindPlot() {
+  var svg = $('#synSvg');
+  svg.addEventListener('pointerdown', function (ev) {
+    var t = ev.target;
+    if (ev.button !== 0 || !t.classList || !t.classList.contains('sb')) return;
+    var row = SY.lay.rows[+t.dataset.r], s = row.segs[+t.dataset.s], p = synSvgPoint(ev);
+    SY.drag = {row: row, s: s, x: p[0], e0: xToEdge(s, p[0]), e1: xToEdge(s, p[0]), id: ev.pointerId};
+    svg.setPointerCapture(ev.pointerId);
+    ev.preventDefault();
+  });
+  svg.addEventListener('pointermove', function (ev) {
+    var p = synSvgPoint(ev), D = SY.drag;
+    if (D) {
+      D.e1 = xToEdge(D.s, p[0]);
+      var xa = edgeX(D.s, D.e0), xb = edgeX(D.s, D.e1);
+      if (Math.abs(p[0] - D.x) >= 3) {
+        SY.band.setAttribute('x', Math.min(xa, xb).toFixed(1)); SY.band.setAttribute('width', Math.max(1, Math.abs(xb - xa)).toFixed(1));
+        SY.band.setAttribute('y', D.row.y - 4); SY.band.setAttribute('visibility', 'visible');
+      }
+      var lo = Math.floor(Math.min(D.e0, D.e1)) + 1, hi = Math.max(lo, Math.ceil(Math.max(D.e0, D.e1)));
+      synTip(ev, SY.G[D.row.g].g.label + ' ' + D.s.seq + ':' + fmtPos(lo) + '–' + fmtPos(hi) + '（' + fmt.bp(hi - lo + 1) + '）');
+      return;
+    }
+    var t = ev.target;
+    if (t.classList && t.classList.contains('rb')) synTip(ev, ribText(SY.rib[+t.dataset.i]));
+    else if (t.classList && t.classList.contains('sb')) {
+      var row = SY.lay.rows[+t.dataset.r], s = row.segs[+t.dataset.s], pos = Math.min(s.end, Math.floor(xToEdge(s, p[0])) + 1);
+      synTip(ev, SY.G[row.g].g.label + ' ' + s.seq + ':' + fmtPos(pos));
+    } else synTip(ev, null);
+  });
+  function end(ev) {
+    var D = SY.drag;
+    if (!D) return;
+    SY.drag = null;
+    SY.band.setAttribute('visibility', 'hidden');
+    synTip(ev, null);
+    var p = synSvgPoint(ev);
+    if (ev.type === 'pointercancel') return;
+    if (Math.abs(p[0] - D.x) < 3) synSelectRegion(D.row.g, D.s.seq, D.s.start, D.s.end);
+    else {
+      var lo = Math.floor(Math.min(D.e0, D.e1)) + 1, hi = Math.max(lo, Math.ceil(Math.max(D.e0, D.e1)));
+      synSelectRegion(D.row.g, D.s.seq, Math.max(D.s.start, lo), Math.min(D.s.end, hi));
+    }
+  }
+  svg.addEventListener('pointerup', end);
+  svg.addEventListener('pointercancel', end);
+  svg.addEventListener('pointerleave', function (ev) { if (!SY.drag) synTip(ev, null); });
+  svg.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t.classList || !t.classList.contains('rb')) return;
+    var it = SY.rib[+t.dataset.i];
+    if (it.t.link) synSelectRegion(it.top, it.t.aseq, Math.min(it.t.a0, it.t.a1), Math.max(it.t.a0, it.t.a1));
+    else synSelectBlock(it.t);
+  });
+  new ResizeObserver(function () {
+    var w = Math.round($('#synSvg').getBoundingClientRect().width);
+    if (w && w !== SY.width && SY.state === 'ready') requestAnimationFrame(synRender);
+  }).observe($('#synPlot'));
+}
+function buildSynteny() {
+  synBindPlot();
+  $('#synJob').addEventListener('change', function () { go('synteny/' + encodeURIComponent($('#synJob').value)); });
+  $('#synMethod').addEventListener('change', function () { go('synteny/' + encodeURIComponent(SY.job) + '/' + encodeURIComponent($('#synMethod').value)); });
+  $('#synOrd').addEventListener('change', function () { synRender(); });
+  $('#synG').addEventListener('change', function () { synSeqList(); $('#synSeq').value = ''; });
+  $('#synBP').addEventListener('change', synBlockList);
+  $('#synInv').addEventListener('change', synBlockList);
+  $('#synToBatch').addEventListener('click', function (ev) { ev.preventDefault(); $('#synBatch').scrollIntoView({block: 'start'}); $('#sbText').focus({preventScroll: true}); });
+  $('#sbForm').addEventListener('submit', sbStart);
+  $('#sbFileBtn').addEventListener('click', sbPickFile);
+  $('#sbText').addEventListener('input', sbCount);
+  $('#sbName').addEventListener('input', function () { $('#sbName').dataset.touched = '1'; });
+  $('#synForm').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var g = $('#synG').value, G = SY.G[g], seq = $('#synSeq').value.trim(), err = '';
+    var ln = G && G.lens.get(seq), a = $('#synS').value.trim() ? parseBp($('#synS').value) : 1, b = $('#synE').value.trim() ? parseBp($('#synE').value) : ln;
+    $('#synSeq').setAttribute('aria-invalid', ln ? 'false' : 'true');
+    if (!ln) err = seq ? g + ' 中没有序列 ' + seq : '请填写序列名称';
+    else if (a === null || b === null) err = '起点和终点应为数字，例如 1200000 或 1.2M';
+    else if (Math.min(a, b) > ln) err = seq + ' 只有 ' + fmtPos(ln) + ' bp';
+    $('#synFormErr').hidden = !err; $('#synFormErr').textContent = err;
+    if (err) return;
+    synSelectRegion(g, seq, Math.max(1, Math.min(a, b)), Math.min(ln, Math.max(a, b)));
+  });
+}
+
+// ---------------------------------------------------------------- BLAST: DNA / RNA sequences against the genomes of a result
+var BL = {job: null, data: null, st: null, res: null, rel: null, q: 0, open: null, timer: null, seq: 0, lseq: 0, file: null,
+  fasta: {}, off: {}, hist: []};
+var FLANKS = {both: '两侧锚定', left: '仅左侧锚定', right: '仅右侧锚定', none: '无锚定'};
+var BL_TASKS = [['megablast', '同种或近缘，最快'], ['dc-megablast', '跨物种'],
+  ['blastn', '远缘，更灵敏，较慢'], ['blastn-short', '短于 50 bp（如引物）']];
+function blTools() { return !!(INFO.ext.blastn && INFO.ext.makeblastdb); }
+function openBlast(hs) {
+  var m = /^blast\/([^/]+)(?:\/(.+))?$/.exec(hs);
+  var id = m ? decodeURIComponent(m[1]) : null, name = m && m[2] ? decodeURIComponent(m[2]) : null;
+  var js = synJobs();
+  if (!id) {
+    id = BL.job && js.some(function (j) { return j.id === BL.job; }) ? BL.job :
+      SY.job && js.some(function (j) { return j.id === SY.job; }) ? SY.job : (js[0] || {}).id;
+    if (id) { location.replace('#blast/' + encodeURIComponent(id)); return; }
+  }
+  blJobSelect(id);
+  $('#blEmpty').hidden = !!id;
+  $('#blWrap').hidden = !id;
+  blNeed();
+  if (!id) return;
+  if (id !== BL.job || !BL.data) blLoad(id, name);
+  else if (name && (!BL.rel || BL.rel !== 'blast/' + name)) blOpen('blast/' + name);
+}
+function blJobSelect(id) {
+  var sel = $('#blJob'), js = synJobs();
+  var key = js.map(function (j) { return j.id; }).join() + '|' + id;
+  if (sel.dataset.key === key) return;
+  sel.dataset.key = key;
+  sel.replaceChildren();
+  js.forEach(function (j) { sel.append(h('option', {value: j.id, text: j.title + '（' + fmt.when(j.ended || j.created) + '）'})); });
+  if (id) sel.value = id;
+}
+function blNeed() {
+  var box = $('#blNeed');
+  box.replaceChildren();
+  box.hidden = blTools();
+  if (box.hidden) return;
+  var miss = ['blastn', 'makeblastdb'].filter(function (t) { return !INFO.ext[t]; });
+  var how = INFO.platform === 'macos' ? 'brew install blast' : 'sudo apt install ncbi-blast+';
+  box.append(h('p', null, h('b', {text: '没有找到 NCBI BLAST+'}), '（' + miss.join('、') + '）'),
+    h('p', null, '安装：', h('code', {text: how}), INFO.platform === 'wsl' ? '，或重新运行 install.bat' : '，或 ',
+      INFO.platform === 'wsl' ? null : h('code', {text: 'conda install -c bioconda blast'})),
+    h('p', null, '装在其他文件夹时，在「环境」页添加该文件夹。',
+      h('button', {class: 'btn small', type: 'button', text: '重新查找', onclick: async function () {
+        await saveSettings({path_extra: INFO.path_extra || []}, blTools() ? '已找到 BLAST+' : '没有找到 BLAST+');
+        blNeed(); blCount();
+      }})));
+}
+async function blLoad(id, name) {
+  var my = ++BL.lseq;
+  Object.assign(BL, {job: id, data: null, res: null, rel: null, q: 0, open: null, st: null});
+  $('#blGenomes').replaceChildren(h('p', {class: 'hint', text: '正在读取这个结果的基因组…'}));
+  $('#blRes').hidden = true; $('#blHist').hidden = true; $('#blRun').replaceChildren(); $('#blIntro').hidden = false;
+  try {
+    var d = await api('/api/jobs/' + encodeURIComponent(id) + '/synteny');
+    if (my !== BL.lseq) return;
+    BL.data = d;
+    BL.fasta = store.get('syn.fasta.' + id, null) || {};
+    BL.off = store.get('blast.off.' + id, null) || {};
+    blGenomes();
+    blCount();
+    blPoll(false, name);
+  } catch (e) {
+    if (my !== BL.lseq) return;
+    $('#blGenomes').replaceChildren(h('p', {class: 'hint err-text', text: e.message}));
+  }
+}
+function blGenomes() {
+  var box = $('#blGenomes');
+  box.replaceChildren();
+  BL.data.genomes.forEach(function (g) {
+    var id = 'blG_' + g.name.replace(/[^\w-]/g, '_'), fa = g.fasta || BL.fasta[g.name];
+    var cb = h('input', {type: 'checkbox', id: id, checked: !BL.off[g.name], onchange: function () {
+      if (cb.checked) delete BL.off[g.name]; else BL.off[g.name] = 1;
+      store.set('blast.off.' + BL.job, BL.off); blCount();
+    }});
+    var total = g.seqs.reduce(function (t, s) { return t + s[1]; }, 0);
+    box.append(h('div', {class: 'bl-g'}, cb, h('label', {for: id, text: g.label === g.name ? g.name : g.name + '（' + g.label + '）'}),
+      h('span', {class: 'sz', text: fmt.bp(total) + '，' + g.seqs.length + ' 条序列'}),
+      fa ? (g.fasta ? null : h('span', {class: 'fa'}, 'FASTA：', h('code', {text: baseName(fa)}), ' ',
+        h('button', {class: 'btn small quiet', type: 'button', text: '更换', onclick: function () { blPickFasta(g.name); }}))) :
+        h('span', {class: 'fa warn-text'}, '没有 FASTA 文件 ', h('button', {class: 'btn small', type: 'button', text: '选择 FASTA…', onclick: function () { blPickFasta(g.name); }}))));
+  });
+}
+async function blPickFasta(g) {
+  var r = await Picker.open({mode: 'file', kind: 'fasta', title: '选择基因组 ' + g + ' 的 FASTA 文件'});
+  if (!r) return;
+  BL.fasta[g] = r[0];
+  store.set('syn.fasta.' + BL.job, BL.fasta);
+  if (SY.job === BL.job) SY.fasta = BL.fasta;
+  blGenomes(); blCount();
+}
+function blWanted() {
+  return BL.data ? BL.data.genomes.filter(function (g) { return !BL.off[g.name]; }) : [];
+}
+function blQueryInfo() {      // quick count of the pasted sequences
+  var t = $('#blSeq').value, n = 0, len = 0, cur = false;
+  t.split(/\r?\n/).forEach(function (l) {
+    l = l.trim();
+    if (!l || l[0] === ';') return;
+    if (l[0] === '>') { n++; cur = true; return; }
+    if (!cur) { n++; cur = true; }
+    len += l.replace(/[\s\d\-.*~]/g, '').length;
+  });
+  return [n, len];
+}
+function blCount() {
+  var q = blQueryInfo(), want = blWanted(), run = !!(BL.st && BL.st.running);
+  var nofa = want.filter(function (g) { return !g.fasta && !BL.fasta[g.name]; });
+  $('#blCount').textContent = (q[0] ? q[0] + ' 条序列，' + fmt.bp(q[1]) : '') + (q[0] && BL.file ? ' 和 ' : '') +
+    (BL.file ? '文件 ' + baseName(BL.file) : '') + (want.length ? '' : (q[0] || BL.file ? '；' : '') + '没有选择基因组');
+  $('#blGo').disabled = run || !blTools() || !want.length || !!nofa.length || (!q[0] && !BL.file);
+  $('#blGo').textContent = run ? '正在搜索…' : '开始 BLAST';
+}
+function blTaskList() {
+  var box = $('#blTasks'), cur = store.get('blast.task', 'megablast');
+  box.replaceChildren();
+  BL_TASKS.forEach(function (t) {
+    var inp = h('input', {type: 'radio', name: 'blTask', value: t[0], checked: t[0] === cur, onchange: function () {
+      store.set('blast.task', t[0]); syncChoices(box);
+    }});
+    box.append(h('label', {class: 'choice' + (t[0] === cur ? ' on' : '')}, inp, h('b', {text: t[0]}), h('small', {text: t[1]})));
+  });
+}
+async function blPickFile() {
+  var r = await Picker.open({mode: 'file', kind: 'fasta', title: '选择查询序列的 FASTA 文件'});
+  if (!r) return;
+  BL.file = r[0];
+  if (!$('#blName').dataset.touched) $('#blName').value = baseName(r[0]).replace(/\.gz$/i, '').replace(/\.(fa|fasta|fna|fas|fsa|txt|seq)$/i, '').replace(/[^\w.\-㐀-鿿]+/g, '_') || 'blast';
+  blFileShow(); blCount();
+}
+function blFileShow() {
+  var box = $('#blFile');
+  box.replaceChildren();
+  if (BL.file) box.append(h('code', {text: baseName(BL.file), title: displayPath(BL.file)}),
+    h('button', {class: 'btn small quiet', type: 'button', text: '移除', 'aria-label': '移除序列文件 ' + baseName(BL.file),
+      onclick: function () { BL.file = null; blFileShow(); blCount(); }}));
+}
+function blErr(m) { $('#blErr').hidden = !m; $('#blErr').textContent = m || ''; }
+async function blStart(ev) {
+  ev.preventDefault();
+  var evs = $('#blEv').value.trim(), ev1 = Number(evs), idy = Number($('#blId').value.trim() || '0'), mx = Number($('#blMax').value.trim() || '50');
+  var name = $('#blName').value.trim();
+  $('#blEv').setAttribute('aria-invalid', ev1 > 0 ? 'false' : 'true');
+  $('#blId').setAttribute('aria-invalid', idy >= 0 && idy <= 100 ? 'false' : 'true');
+  $('#blMax').setAttribute('aria-invalid', mx >= 1 && mx <= 10000 && Math.round(mx) === mx ? 'false' : 'true');
+  if (!(ev1 > 0)) { blErr('E 值上限应为大于 0 的数字，例如 1e-5'); $('#blEv').focus(); return; }
+  if (!(idy >= 0 && idy <= 100)) { blErr('最低 identity 应在 0 到 100 之间'); $('#blId').focus(); return; }
+  if (!(mx >= 1 && mx <= 10000 && Math.round(mx) === mx)) { blErr('每个基因组的位置数应为 1 到 10000 之间的整数'); $('#blMax').focus(); return; }
+  if (!/[A-Za-z0-9㐀-鿿]/.test(name)) { blErr('请填写保存的文件夹名'); $('#blName').focus(); return; }
+  blErr('');
+  $('#blGo').disabled = true;
+  try {
+    BL.st = await api('/api/jobs/' + encodeURIComponent(BL.job) + '/blast', {genomes: blWanted().map(function (g) { return g.name; }),
+      text: $('#blSeq').value, file: BL.file, task: ($('input[name=blTask]:checked') || {}).value || 'megablast', evalue: evs,
+      min_identity: idy, max_hits: mx, dust: $('#blDust').checked, name: name, fasta: BL.fasta});
+    blRun();
+    blPoll(true);
+  } catch (e) { blErr(e.message); blCount(); }
+}
+function blPoll(watch, name) {
+  clearTimeout(BL.timer);
+  var job = BL.job, my = ++BL.seq;
+  (async function tick() {
+    var st;
+    try { st = await api('/api/jobs/' + encodeURIComponent(job) + '/blast'); }
+    catch (e) { if (my === BL.seq) BL.timer = setTimeout(tick, 2000); return; }
+    if (my !== BL.seq || job !== BL.job) return;
+    var was = !!(BL.st && BL.st.running);
+    BL.st = st.started ? st : null;
+    BL.hist = st.searches || [];
+    blRun();
+    blHistory();
+    if (st.running) { BL.timer = setTimeout(tick, 500); return; }
+    if ((watch || was) && st.result) {
+      toast('BLAST 完成：' + st.result.queries + ' 条序列，' + st.result.loci + ' 个命中位置');
+      blOpen(st.rel);
+    } else if ((watch || was) && st.error) toast('BLAST 没有完成：' + st.error, {err: true});
+    else if (name) blOpen('blast/' + name);
+    else if (!BL.res && st.searches && st.searches.length) blOpen(st.searches[0].rel);
+  })();
+}
+async function blCancel() {
+  try { await api('/api/jobs/' + encodeURIComponent(BL.job) + '/blast_cancel', {}); } catch (e) { toast(e.message, {err: true}); }
+}
+function blRun() {
+  var box = $('#blRun'), st = BL.st;
+  box.replaceChildren();
+  blCount();
+  if (!st) return;
+  if (st.running) {
+    var t = Math.max(1, st.total || 1), fr = st.phase === 'db' ? 0.4 * st.done / t : 0.4 + 0.6 * st.done / t;
+    box.append(h('div', {class: 'panel sb-run', role: 'status'},
+      h('progress', {max: '1', value: String(fr), 'aria-label': 'BLAST 的进度'}),
+      h('span', {text: (st.phase === 'db' ? '正在为 ' + st.genome + ' 建立 BLAST 数据库' : st.done < st.total ? '正在搜索 ' + st.genome :
+        '正在整理结果') + '：' + Math.min(st.done + 1, st.total) + ' / ' + st.total + '…'}),
+      h('button', {class: 'btn small quiet', type: 'button', text: '取消', onclick: blCancel})));
+  } else if (st.error) {
+    box.append(h('p', {class: 'panel err-text', role: 'alert', text: 'BLAST 没有完成：' + st.error}));
+  }
+}
+function blHistory() {
+  var box = $('#blHistList'), list = BL.hist || [];
+  box.replaceChildren();
+  $('#blHist').hidden = !list.length;
+  list.forEach(function (x) {
+    box.append(h('li', null, h('button', {type: 'button', 'aria-current': BL.rel === x.rel ? 'true' : 'false', onclick: function () { blOpen(x.rel, true); }},
+      h('b', {text: x.name}), h('span', {text: fmt.when(x.created)}),
+      h('span', {text: x.queries + ' 条序列，' + x.loci + ' 个位置，' + x.task + '，' + (x.genomes || []).join('、')}))));
+  });
+}
+async function blOpen(rel, scroll) {
+  var my = ++BL.lseq;
+  try {
+    var r = await fetch(BL.data.files + encPath(rel) + '/hits.json', {credentials: 'same-origin'});
+    if (!r.ok) throw new Error('无法读取结果（' + r.status + '）');
+    var d = await r.json();
+    if (my !== BL.lseq) return;
+    BL.res = d; BL.rel = rel; BL.q = 0; BL.open = null;
+    var first = d.found.findIndex(function (f) { return f.some(Boolean); });
+    if (first > 0) BL.q = first;
+    $('#blIntro').hidden = true;
+    var name = rel.replace(/^blast\//, '');
+    if (location.hash !== '#blast/' + encodeURIComponent(BL.job) + '/' + encodeURIComponent(name))
+      history.replaceState(null, '', '#blast/' + encodeURIComponent(BL.job) + '/' + encodeURIComponent(name));
+    blResult();
+    blHistory();
+    if (scroll) $('#blRes').scrollIntoView({block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  } catch (e) {
+    if (my === BL.lseq) toast(e.message, {err: true});
+  }
+}
+function blLabel(g) { var G = (BL.data.genomes || []).find(function (x) { return x.name === g; }); return G && G.label !== g ? g + '（' + G.label + '）' : g; }
+function blEv(e) { return e === 0 ? '0.0' : e >= 0.01 ? String(+e.toPrecision(2)) : e.toExponential(1).replace(/\.0e/, 'e'); }
+function blResult() {
+  var box = $('#blRes'), d = BL.res;
+  box.replaceChildren();
+  box.hidden = false;
+  var url = function (f) { return BL.data.files + encPath(BL.rel + '/' + f); };
+  var nohit = d.queries.length - d.found.filter(function (f) { return f.some(Boolean); }).length;
+  box.append(h('h2', {id: 'h-bl-res', text: BL.rel.replace(/^blast\//, '')}),
+    h('p', {class: 'bl-meta', text: d.queries.length + ' 条序列，' + d.genomes.join('、') + '；' + d.task + '，E ≤ ' + blEv(d.evalue) +
+      (d.min_identity ? '，identity ≥ ' + d.min_identity + '%' : '') + '；共 ' + d.loci.length + ' 个位置、' + d.hsps.length + ' 个 HSP' +
+      (nohit ? '；' + nohit + ' 条序列没有命中' : '') + (d.blast ? '（BLAST+ ' + d.blast + '）' : '')}),
+    h('div', {class: 'sb-btns'},
+      h('a', {class: 'btn small', href: url('loci.tsv'), download: 'loci.tsv', text: '下载 loci.tsv'}),
+      h('a', {class: 'btn small', href: url('hits.tsv'), download: 'hits.tsv', text: '下载 hits.tsv（HSP）'}),
+      h('button', {class: 'btn small', type: 'button', text: '打开文件夹', onclick: function () { openPath(BL.data.outdir + '/' + BL.rel); }})));
+  var qs = h('div', {class: 'bl-qs', role: 'group', 'aria-label': '查询序列'});
+  d.queries.forEach(function (q, i) {
+    var f = d.found[i], any = f.some(Boolean);
+    qs.append(h('button', {class: 'bl-q' + (any ? '' : ' none'), type: 'button', 'aria-pressed': i === BL.q ? 'true' : 'false', title: q.title,
+      onclick: function () { BL.q = i; BL.open = null; blResult(); }},
+      h('b', {text: q.name}), h('small', {text: any ? d.genomes.map(function (g, k) { return g + ' ' + f[k]; }).join(' · ') : '没有命中（' + fmt.bp(q.length) + '）'})));
+  });
+  if (d.queries.length > 1) box.append(qs);
+  var q = d.queries[BL.q], loci = d.loci.filter(function (lc) { return lc.q === BL.q; });
+  if (!loci.length) {
+    box.append(h('p', {class: 'hint', text: q.name + '（' + fmt.bp(q.length) + '）没有命中'}));
+    return;
+  }
+  box.append(blMap(loci));
+  // the hit loci of one genome -> the batch extraction of the synteny page
+  var gs = d.genomes.filter(function (g) { return d.loci.some(function (lc) { return lc.genome === g; }); });
+  var gsel = h('select', {class: 'inp', 'aria-label': '命中位置所在的基因组'}, gs.map(function (g) { return h('option', {value: g, text: g}); }));
+  var best = h('input', {type: 'checkbox', checked: true});
+  box.append(h('div', {class: 'bl-tools'}, h('span', {text: '把'}), gsel, h('span', {text: '中的命中位置'}),
+    h('label', {class: 'check'}, best, h('span', {text: '每条序列只取得分最高的一个'})),
+    h('button', {class: 'btn small', type: 'button', text: '送到批量提取',
+      onclick: function () { blToBatch(gsel.value, best.checked); }})));
+  var tb = h('tbody'), sel = null;
+  loci.forEach(function (lc) {
+    var on = BL.open === lc.id;
+    if (on) sel = lc;
+    var btn = h('button', {type: 'button', 'aria-pressed': on ? 'true' : 'false', text: lc.hsps.length + ' 个 HSP',
+      'aria-label': '查看 ' + lc.genome + ' ' + regText(lc) + ' 的比对', onclick: function () {
+        BL.open = BL.open === lc.id ? null : lc.id; blResult();
+        var dt = $('#blDet');
+        if (dt) dt.scrollIntoView({block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+      }});
+    tb.append(h('tr', {class: on ? 'sel' : '', id: 'blL' + lc.id},
+      h('td', {text: blLabel(lc.genome)}), h('td', {class: 'pos', text: regText(lc)}),
+      h('td', {class: 'st' + (lc.strand === '-' ? ' r' : ''), text: lc.strand === '-' ? '反向' : '同向'}),
+      h('td', {class: 'num', text: lc.identity.toFixed(1) + '%'}), h('td', {class: 'num', text: lc.qcov.toFixed(lc.qcov >= 99.95 ? 0 : 1) + '%'}),
+      h('td', {class: 'num', text: blEv(lc.evalue)}), h('td', {class: 'num', text: Math.round(lc.bitscore)}), h('td', {class: 'act'}, btn)));
+  });
+  box.append(h('div', {class: 'sb-tbl-wrap'}, h('table', {class: 'sb-tbl bl-tbl', 'aria-label': q.name + ' 的命中位置'},
+    h('thead', null, h('tr', null, ['基因组', '位置', '方向', 'identity', '覆盖查询', 'E 值', '得分（bits）', '比对'].map(function (t, i) {
+      return h('th', {scope: 'col', class: i >= 3 && i <= 6 ? 'num' : null, text: t});
+    }))), tb)));
+  if (loci.length >= d.max_hits) box.append(h('p', {class: 'hint sb-more', text: '每个基因组只列出得分最高的 ' + d.max_hits + ' 个位置'}));
+  if (sel) box.append(blDetail(sel));
+}
+function blMap(loci) {      // the genomes as rows of sequences, the hits as marks
+  var d = BL.res, W = Math.max(480, Math.round($('#blRes').getBoundingClientRect().width) - 46), LW = 92, RH = 34, rows = [];
+  d.genomes.forEach(function (g) {
+    var G = BL.data.genomes.find(function (x) { return x.name === g; });
+    if (!G) return;
+    var hits = loci.filter(function (lc) { return lc.genome === g; }), hitSeq = new Set(hits.map(function (lc) { return lc.seq; }));
+    var total = G.seqs.reduce(function (t, s) { return t + s[1]; }, 0);
+    var shown = G.seqs.filter(function (s) { return hitSeq.has(s[0]) || s[1] >= 0.01 * total; });
+    if (shown.length > 60) shown = shown.filter(function (s) { return hitSeq.has(s[0]); }).concat(shown.filter(function (s) { return !hitSeq.has(s[0]); })
+      .sort(function (a, b) { return b[1] - a[1]; }).slice(0, Math.max(0, 60 - hitSeq.size)));
+    shown.sort(function (a, b) { return G.seqs.indexOf(a) - G.seqs.indexOf(b); });
+    rows.push({g: g, seqs: shown, hits: hits, other: G.seqs.length - shown.length});
+  });
+  var H = rows.length * RH + 8, svg = S('svg', {viewBox: '0 0 ' + W + ' ' + H, height: String(H), role: 'img', 'aria-label': '命中位置在各基因组中的分布'});
+  rows.forEach(function (r, i) {
+    var y = 6 + i * RH, gap = 3, len = r.seqs.reduce(function (t, s) { return t + s[1]; }, 0), avail = W - LW - gap * Math.max(0, r.seqs.length - 1);
+    svg.append(S('text', {class: 'gl', x: '0', y: String(y + 13)}, r.g));
+    if (r.other) svg.append(S('text', {class: 'sl', x: '0', y: String(y + 26)}, '另有 ' + r.other + ' 条短序列'));
+    var x = LW, at = {};
+    r.seqs.forEach(function (s) {
+      var w = Math.max(1, avail * s[1] / len);
+      at[s[0]] = [x, w, s[1]];
+      var rect = S('rect', {class: 'sq', x: x.toFixed(1), y: String(y + 6), width: w.toFixed(1), height: '9', rx: '2'});
+      rect.append(S('title', null, s[0] + '（' + fmt.bp(s[1]) + '）'));
+      svg.append(rect);
+      if (w > 36) svg.append(S('text', {class: 'sl', x: (x + 1).toFixed(1), y: String(y + 27)}, s[0].length > w / 6 ? s[0].slice(0, Math.max(1, Math.floor(w / 6) - 1)) + '…' : s[0]));
+      x += w + gap;
+    });
+    r.hits.forEach(function (lc) {
+      var a = at[lc.seq];
+      if (!a) return;
+      var x0 = a[0] + a[1] * (lc.start - 1) / a[2], w = Math.max(3, a[1] * (lc.end - lc.start + 1) / a[2]);
+      var m = S('rect', {class: 'hit ' + (lc.strand === '-' ? 'r' : 'f') + (BL.open === lc.id ? ' on' : ''), x: Math.min(x0, a[0] + a[1] - w).toFixed(1),
+        y: String(y + 2), width: w.toFixed(1), height: '17', rx: '1', 'data-l': String(lc.id)});
+      m.append(S('title', null, r.g + ' ' + regText(lc) + '，' + (lc.strand === '-' ? '反向' : '同向') + '，identity ' + lc.identity.toFixed(1) + '%，覆盖查询 ' + lc.qcov + '%'));
+      svg.append(m);
+    });
+  });
+  svg.addEventListener('click', function (ev) {
+    var t = ev.target.closest && ev.target.closest('.hit');
+    if (!t) return;
+    BL.open = +t.dataset.l;
+    blResult();
+    var row = $('#blL' + BL.open);
+    if (row) row.scrollIntoView({block: 'nearest'});
+  });
+  return h('div', {class: 'bl-map'}, svg, h('div', {class: 'bl-key', 'aria-hidden': 'true'},
+    h('span', null, h('i', {class: 'kf'}), '同向'), h('span', null, h('i', {class: 'kr'}), '反向')));
+}
+function blAln(hp) {        // BLAST-like text of an HSP: Query / Sbjct lines of 60 columns
+  var W = 60, q = hp.qseq, s = hp.sseq, out = [], qp = hp.qstart, sd = hp.sstart <= hp.send ? 1 : -1, sp = hp.sstart;
+  var pad = String(Math.max(hp.qend, hp.sstart, hp.send)).length, sp0 = '       ' + ' '.repeat(pad) + '  ';
+  var lp = function (n) { n = String(n); return ' '.repeat(pad - n.length) + n; };
+  for (var i = 0; i < q.length; i += W) {
+    var qa = q.slice(i, i + W), sa = s.slice(i, i + W), mid = '';
+    for (var k = 0; k < qa.length; k++) mid += qa[k] !== '-' && sa[k] !== '-' && qa[k].toUpperCase() === sa[k].toUpperCase() ? '|' : ' ';
+    var qn = qa.replace(/-/g, '').length, sn = sa.replace(/-/g, '').length, qe = qp + qn - 1, se = sp + sd * (sn - 1);
+    out.push('Query  ' + lp(qp) + '  ' + qa + '  ' + qe, sp0 + mid, 'Sbjct  ' + lp(sp) + '  ' + sa + '  ' + se, '');
+    qp = qe + 1; sp = se + sd;
+  }
+  return out.join('\n');
+}
+function blDetail(lc) {
+  var d = BL.res, box = h('div', {class: 'bl-det', id: 'blDet'});
+  box.append(h('h3', {text: d.queries[lc.q].name + ' → ' + blLabel(lc.genome) + ' ' + regText(lc) + '（' + (lc.strand === '-' ? '反向' : '同向') + '）'}));
+  box.append(h('div', {class: 'btns'},
+    h('button', {class: 'btn small primary', type: 'button', text: '在共线性图中查看',
+      onclick: function () { SY.pending = {job: BL.job, sel: [lc.genome, lc.seq, lc.start, lc.end]}; go('synteny/' + encodeURIComponent(BL.job)); }})));
+  lc.hsps.forEach(function (k, i) {
+    var hp = d.hsps[k], same = hp.length - hp.mismatches - hp.gaps;
+    box.append(h('div', {class: 'bl-hsp'},
+      h('p', {text: 'HSP ' + (i + 1) + '：查询 ' + hp.qstart + '–' + hp.qend + ' → ' + hp.seq + ':' + fmtPos(hp.sstart) + '–' + fmtPos(hp.send) +
+        '（' + (hp.strand === '-' ? '反向' : '同向') + '），identity ' + hp.identity.toFixed(1) + '%（' + same + '/' + hp.length + '），gaps ' + hp.gaps +
+        '，E = ' + blEv(hp.evalue) + '，' + Math.round(hp.bitscore) + ' bits'}),
+      h('pre', {tabindex: '0', 'aria-label': 'HSP ' + (i + 1) + ' 的比对', text: blAln(hp)})));
+  });
+  return box;
+}
+function blToBatch(g, best) {
+  var d = BL.res, lines = [], k = 0;
+  d.queries.forEach(function (q, i) {
+    var L = d.loci.filter(function (lc) { return lc.q === i && lc.genome === g; });
+    if (best) L = L.slice(0, 1);
+    L.forEach(function (lc, j) {
+      k++;
+      lines.push(lc.seq + ':' + lc.start + '-' + lc.end + (lc.strand === '-' ? '(-)' : '') + ' ' + q.name + (L.length > 1 ? '_' + (j + 1) : ''));
+    });
+  });
+  if (!k) { toast(g + ' 中没有命中位置', {err: true}); return; }
+  SY.pending = {job: BL.job, batch: {genome: g, text: lines.join('\n') + '\n', name: BL.rel.replace(/^blast\//, '') + '_' + g}};
+  go('synteny/' + encodeURIComponent(BL.job));
+}
+function buildBlast() {
+  blTaskList();
+  $('#blJob').addEventListener('change', function () { go('blast/' + encodeURIComponent($('#blJob').value)); });
+  $('#blForm').addEventListener('submit', blStart);
+  $('#blFileBtn').addEventListener('click', blPickFile);
+  $('#blSeq').addEventListener('input', blCount);
+  $('#blName').addEventListener('input', function () { $('#blName').dataset.touched = '1'; });
+}
+
+// ---------------------------------------------------------------- environment
+// ---------------------------------------------------------------- NVIDIA GPU (environment page, GPU options)
+function gpuUsable() {
+  var g = INFO.gpu || {};
+  return !!(INFO.cuda && g.devices && g.devices.some(function (d) { return /^ok/.test(d.kernels || 'ok'); }));
+}
+function gpuName() {
+  var g = INFO.gpu || {};
+  if (g.devices && g.devices.length) return g.devices[0].name + (g.devices.length > 1 ? ' 等 ' + g.devices.length + ' 块' : '');
+  return (INFO.gpus[0] || '').replace(/^GPU \d+:\s*/, '').replace(/\s*\(UUID.*$/, '') || 'NVIDIA GPU';
+}
+function gpuSummary() {
+  var r = (INFO.gpu_test || {}).result;
+  if (gpuUsable()) return gpuName() + (r ? (r.ok ? '，自检通过' : '，自检没有通过') : '');
+  if (INFO.cuda) return '已启用 CUDA，但没有可用的 GPU';
+  return INFO.gpus.length ? '检测到 ' + gpuName() + '，但这个版本没有启用 GPU' : '只使用 CPU';
+}
+var GPU_FAIL = {'no-cuda': '这个 GenoAstra 没有启用 GPU', 'no-device': 'CUDA 没有找到 GPU', 'no-kernels': '没有为这块 GPU 编译，请重新运行安装程序',
+  'gpu-disabled': 'GPU 不能使用', 'gpu-failed': 'GPU 在检测中出错（结果已由 CPU 完成）', 'mismatch': 'GPU 的结果与 CPU 不同',
+  'gpu-unused': '没有比对在 GPU 上完成', 'error': '检测没有完成'};
+function renderGpu() {
+  var box = $('#envGpu'), g = INFO.gpu || {};
+  box.replaceChildren();
+  if (INFO.platform === 'macos') { box.append(h('p', {class: 'hint', text: 'macOS 不支持 CUDA'})); return; }
+  if (!INFO.cuda) {
+    if (INFO.gpus.length) {
+      box.append(h('p', null, '检测到 ', h('b', {text: gpuName()}), '，这个版本没有启用 GPU。'),
+        h('p', {class: 'gpu-advice', text: INFO.platform === 'wsl' ? '重新运行 install.bat 可以启用（需要联网）。' :
+          '安装 CUDA Toolkit 后重新运行 gui/install.sh 可以启用。'}));
+    } else {
+      box.append(h('p', {class: 'hint', text: INFO.platform === 'wsl' ? '没有检测到 NVIDIA 显卡。有显卡时，更新驱动并运行 wsl --update，再重新运行 install.bat。' : '只使用 CPU'}));
+    }
+    return;
+  }
+  var devs = g.devices || [];
+  if (!devs.length) {
+    box.append(h('p', {class: 'err-text', text: 'CUDA 没有找到可用的 GPU' + (g.error ? '：' + g.error : '')}),
+      h('p', {class: 'gpu-advice', text: INFO.platform === 'wsl' ? '更新 NVIDIA 驱动，运行 wsl --update，再重新启动 GenoAstra。' : '请检查 NVIDIA 驱动（nvidia-smi）。'}));
+    return;
+  }
+  var ul = h('ul', {class: 'gpu-list'});
+  devs.forEach(function (d) {
+    var ok = /^ok/.test(d.kernels || 'ok');
+    ul.append(h('li', null, h('b', {text: d.name}),
+      h('span', {text: '计算能力 ' + (d.cc || '?') + '，显存 ' + fmt.bytes((d.memory_mib || 0) * 1048576) +
+        (d.free_mib != null ? '（可用 ' + fmt.bytes(d.free_mib * 1048576) + '）' : '')}),
+      ok ? null : h('span', {class: 'err-text', text: '这个 GenoAstra 没有为这块 GPU 编译：请重新运行安装程序'})));
+  });
+  box.append(ul);
+  var meta = ['CUDA ' + (g.runtime || '?') + (g.driver ? '，驱动支持到 CUDA ' + g.driver : '')];
+  if (g.wsl) meta.push('WSL 2');
+  box.append(h('p', {class: 'hint', text: meta.join('，')}),
+    h('div', {class: 'gpu-test', id: 'gpuTest', role: 'status'}));
+  renderGpuTest();
+}
+function renderGpuTest() {
+  var box = $('#gpuTest');
+  if (!box) return;
+  var T = INFO.gpu_test || {}, r = T.result;
+  box.replaceChildren(h('button', {class: 'btn small', type: 'button', id: 'gpuTestBtn', disabled: !!T.running,
+    text: T.running ? '正在检测…' : r ? '重新检测' : '检测 GPU', onclick: startGpuTest}));
+  if (T.running) box.append(h('span', {class: 'hint', text: '约半分钟'}));
+  else if (r && r.ok) box.append(h('span', {class: 'tag yes', text: '自检通过'}), h('span', {text: (r.alignments || 0) + ' 个比对与 CPU 一致；GPU ' +
+    r.gpu_seconds + ' 秒，CPU ' + r.cpu_seconds + ' 秒' + (r.finished ? '（' + fmt.when(r.finished) + '）' : '')}));
+  else if (r) box.append(h('span', {class: 'tag bad', text: '自检没有通过'}), h('span', {text: (GPU_FAIL[r.status] || r.status || '') + (r.message ? '：' + r.message : '')}),
+    h('p', {class: 'gpu-advice', style: 'flex-basis:100%;margin:0', text: '比对会改用 CPU，结果不受影响。'}));
+}
+async function startGpuTest() {
+  try { INFO.gpu_test = await api('/api/gpu_test', {}); } catch (e) { toast(e.message, {err: true}); return; }
+  renderGpuTest();
+  pollGpuTest();
+}
+function pollGpuTest() {
+  clearTimeout(pollGpuTest.t);
+  pollGpuTest.t = setTimeout(async function () {
+    try { INFO.gpu_test = await api('/api/gpu_test'); } catch (e) { return pollGpuTest(); }
+    if (INFO.gpu_test.running) { renderGpuTest(); return pollGpuTest(); }
+    renderEnv();
+    var r = INFO.gpu_test.result;
+    toast(r && r.ok ? 'GPU 自检通过' : 'GPU 自检没有通过', r && r.ok ? {} : {err: true});
+  }, 2000);
+}
+function renderEnv() {
+  $('#ver').textContent = INFO.version;
+  $('#railFoot').textContent = INFO.platform_label + (INFO.machine ? '，' + INFO.machine : '');
+  var kv = $('#envKv');
+  kv.replaceChildren();
+  function row(k, v) { kv.append(h('dt', {text: k}), h('dd', null, v)); }
+  row('版本', 'GenoAstra ' + INFO.version);
+  row('系统', INFO.platform_label + (INFO.machine ? '（' + INFO.machine + '）' : ''));
+  row('处理器', INFO.cpus + ' 个线程');
+  if (INFO.mem) row('内存', fmt.bytes(INFO.mem));
+  row('比对引擎', ENGINE_ORDER.map(function (e) {
+    var ok = INFO.engines.indexOf(e) >= 0;
+    return h('span', {class: 'tag ' + (ok ? 'yes' : 'no'), title: ok ? '' : missingEngine(e), text: ENGINE[e][0] + (ok ? '' : '（没有包含）')});
+  }));
+  row('GPU', gpuSummary());
+  row('程序', h('span', null, ['nucmer', 'mumsyn', 'delta-filter', 'show-coords'].map(function (t) {
+    return h('span', {style: 'display:block'}, h('code', {text: INFO.tools[t] ? INFO.tools[t] : t + '：没有找到'}));
+  })));
+  renderGpu();
+  if ((INFO.gpu_test || {}).running) pollGpuTest();
+  var tools = $('#envTools');
+  tools.replaceChildren();
+  ['mafft', 'iqtree', 'astral', 'bpp', 'busco', 'miniprot', 'blastn', 'makeblastdb'].forEach(function (t) {
+    tools.append(h('span', {text: toolName(t)}), INFO.ext[t] ? h('code', {text: INFO.ext[t]}) : h('span', {class: 'miss', text: '没有找到'}));
+  });
+  $('#envWork').textContent = displayPath(INFO.workdir);
+  $('#envWorkReset').hidden = INFO.workdir === INFO.default_workdir;
+  $('#envPath').value = (INFO.path_extra || []).join('\n');
+  var note = $('#envNote'), lines = [];
+  if (INFO.platform === 'wsl') lines.push('Windows 的文件在 /mnt/c、/mnt/d 下，界面中显示为 C:\\、D:\\。大基因组放在 Linux 主目录中读写更快。');
+  else if (INFO.platform === 'macos') {
+    lines.push('第一次访问「文稿」「桌面」「下载」时，请允许「终端」访问。');
+    if (INFO.machine === 'arm64') lines.push('需要 minimap2、Winnowmap2 时，用 install-macos.sh --rosetta 安装 x86-64 版本。');
+  }
+  note.hidden = !lines.length;
+  note.replaceChildren(h('h2', {text: '说明', style: 'font-size:15px;margin:0 0 10px;color:var(--ink)'}));
+  lines.forEach(function (t) { note.append(h('p', {text: t})); });
+}
+function bindEnv() {
+  $('#envWorkBtn').addEventListener('click', async function () {
+    var r = await Picker.open({mode: 'dir', title: '选择结果文件夹', start: INFO.workdir});
+    if (r) saveSettings({workdir: r[0]});
+  });
+  $('#envWorkReset').addEventListener('click', function () { saveSettings({workdir: null}); });
+  $('#envPathSave').addEventListener('click', function () {
+    saveSettings({path_extra: $('#envPath').value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean)}, '已保存');
+  });
+  $('#envQuit').addEventListener('click', function (ev) {
+    var running = JOBS.some(function (j) { return j.status === 'running' || j.status === 'queued'; });
+    confirmClick(ev.currentTarget, running ? '有任务在运行，退出会停止它们。确认退出？' : '确认退出？', function () {
+      api('/api/quit', {}).then(function () {
+        clearTimeout(jobsTimer);
+        document.body.append(h('div', {class: 'gone'}, h('div', null, h('h1', {text: 'GenoAstra 已退出', style: 'font-size:22px'}),
+          h('p', {class: 'hint', text: '可以关闭这个页面。'}))));
+      });
+    });
+  });
+}
+async function saveSettings(b, msg) {
+  try { INFO = await api('/api/settings', b); renderEnv(); dest('p'); dest('m'); toast(msg || '已保存'); }
+  catch (e) { toast(e.message, {err: true}); }
+}
+
+// ---------------------------------------------------------------- start
+async function init() {
+  for (var i = 0; ; i++) {
+    try { INFO = await api('/api/info'); break; }
+    catch (e) {
+      if (/令牌|403/.test(e.message)) { document.body.replaceChildren(h('div', {class: 'gone'}, h('div', null, h('h1', {text: '请用启动时显示的链接打开 GenoAstra', style: 'font-size:20px'}), h('p', {class: 'hint', text: e.message})))); return; }
+      await sleep(Math.min(1000 + 500 * i, 5000));
+    }
+  }
+  renderEnv(); bindEnv(); buildPair(); buildMulti(); buildImport(); buildSynteny(); buildBlast();
+  await refreshJobs();
+  route();
+}
+init();
+})();
+</script>
+</body>
+</html>

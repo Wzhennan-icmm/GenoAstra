@@ -1,0 +1,28 @@
+// resources of GenoAstra-Setup.exe (build-setup.py fills in @...@)
+1 ICON "@ICON@"
+1 24 "@MANIFEST@"
+1 VERSIONINFO
+FILEVERSION @VERNUM@
+PRODUCTVERSION @VERNUM@
+FILEOS 0x40004
+FILETYPE 0x1
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "080404b0"
+    BEGIN
+      VALUE "CompanyName", "GenoAstra"
+      VALUE "FileDescription", "GenoAstra 安装程序"
+      VALUE "FileVersion", "@VERSION@"
+      VALUE "InternalName", "GenoAstra-Setup"
+      VALUE "LegalCopyright", "MUMmer: Artistic License 2.0"
+      VALUE "OriginalFilename", "GenoAstra-Setup-@VERSION@.exe"
+      VALUE "ProductName", "GenoAstra"
+      VALUE "ProductVersion", "@VERSION@"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x0804, 1200
+  END
+END
