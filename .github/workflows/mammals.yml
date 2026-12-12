@@ -1,4 +1,4 @@
-name: Five-genome synteny example
+name: Refine human–mouse synteny with denser seeds in repeat-masked DNA
 on:
   workflow_dispatch:
   push:
@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        pair: [hg38-mm39, hg38-panTro6, panTro6-gorGor6, gorGor6-rheMac10]
+        pair: [hg38-mm39]
     steps:
       - uses: actions/checkout@v4
         with:

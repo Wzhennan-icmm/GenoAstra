@@ -22,6 +22,8 @@ MD5 = {
 }
 PAIRS = ["hg38-mm39", "hg38-panTro6", "panTro6-gorGor6", "gorGor6-rheMac10"]
 TILE = 1_000_000
+MOUSE_TILE = 50_000
+MASK = bytes.maketrans(b"acgt", b"NNNN")
 
 
 def names(db):
@@ -39,7 +41,7 @@ def valid(path, db):
         return hashlib.file_digest(fd, "md5").hexdigest() == MD5[db]
 
 
-def prepare(db, query):
+def prepare(db, query, mouse, tile):
     src = Path(db + ".fa.gz")
     for server in ("hgdownload.soe.ucsc.edu", "hgdownload-euro.soe.ucsc.edu"):
         if valid(src, db):
@@ -55,7 +57,8 @@ def prepare(db, query):
     else:
         raise RuntimeError(f"Download or MD5 verification failed for {src}")
     print("Verified", src, MD5[db])
-    target = Path(db + (".tiles.fa" if query else ".chrom.fa"))
+    suffix = ".masked" if mouse else ""
+    target = Path(db + suffix + (".tiles.fa" if query else ".chrom.fa"))
     sizes = {}
     with target.open("wb") as out, gzip.open(src, "rb") as fa:
         def emit(key, buf):
@@ -64,10 +67,12 @@ def prepare(db, query):
             if key in sizes or not buf:
                 raise ValueError(key)
             sizes[key] = len(buf)
+            if mouse:
+                buf = buf.translate(MASK)
             if query:
-                for pos in range(0, len(buf), TILE):
+                for pos in range(0, len(buf), tile):
                     out.write(f">{key}:{pos}\n".encode())
-                    out.write(buf[pos:pos + TILE])
+                    out.write(buf[pos:pos + tile])
                     out.write(b"\n")
             else:
                 out.write(f">{key}\n".encode())
@@ -96,16 +101,17 @@ def main():
     parser.add_argument("--threads", type=int, default=4)
     args = parser.parse_args()
     a, b = args.pair.split("-")
+    mouse = b == "mm39"
+    tile = MOUSE_TILE if mouse else TILE
     with concurrent.futures.ThreadPoolExecutor(2) as pool:
-        ref = pool.submit(prepare, a, False)
-        qry = pool.submit(prepare, b, True)
+        ref = pool.submit(prepare, a, False, mouse, tile)
+        qry = pool.submit(prepare, b, True, mouse, tile)
         fa, left = ref.result()
         fb, right = qry.result()
     # One genome-wide index. Wider windows reduce memory on a 16 GiB CPU runner.
     # Tiling the query bounds single-thread working sets and leaves no gaps.
-    mouse = b == "mm39"
     preset = "asm20" if mouse or b == "rheMac10" else "asm10"
-    opts = ("-k 15 -w 65 -f 12 -g 4000 -r 500,5000" if mouse else
+    opts = ("-k 13 -w 23 -f 50 -g 2500 -r 300,3000 -s 120" if mouse else
             "-k 19 -w 75 -f 12 -g 5000 -r 500,10000")
     raw = Path(args.pair + ".tiles.paf")
     cmd = [args.nucmer, "--aligner", "minimap2", "--preset", preset,
@@ -131,7 +137,7 @@ def main():
             count += 1
     if not count:
         raise RuntimeError("No alignments")
-    meta = dict(target=a, query=b, command=cmd, tile=TILE, records=count,
+    meta = dict(target=a, query=b, command=cmd, tile=tile, hardmask=mouse, records=count,
                 md5={a: MD5[a], b: MD5[b]}, sizes={a: left, b: right})
     (out / (args.pair + ".json")).write_text(json.dumps(meta, indent=2) + "\n")
     print(args.pair, count, "primary alignment records")
