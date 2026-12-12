@@ -2,6 +2,10 @@
 
 **GenoAstra: a unified framework for genome alignment and interactive comparative analysis**
 
+[![Five aligned chromosome tracks from rhesus macaque through gorilla, chimpanzee and human to mouse](examples/mammals/synteny.svg)](examples/mammals/README.md)
+
+[Full-size SVG](examples/mammals/synteny.svg) · [Human chromosome 2](examples/mammals/chr2.svg) · [Reproduce this figure](examples/mammals/README.md)
+
 **4.0.1-gpu26** · [中文使用指南](README.zh-CN.md) · [Downloads](https://github.com/Wzhennan-icmm/GenoAstra/releases) · [Example PAF](examples/genoastra-demo.paf) · [License](LICENSE.md)
 
 GenoAstra compares genome assemblies and lets you explore the resulting alignments in a browser. Start with FASTA assemblies or existing alignments, zoom from a genome-wide dot plot to an interval, find its counterparts in other assemblies and export the corresponding sequences. The program records commands, parameters and input checksums alongside the results.
@@ -17,8 +21,6 @@ GenoAstra extends [MUMmer 4.0.1](https://github.com/mummer4/mummer) with optiona
 | An NVIDIA workstation or server | [Check CUDA and assign GPUs](#use-gpus) |
 
 ## Chromosome synteny across five mammals
-
-![Five aligned chromosome tracks from rhesus macaque through gorilla, chimpanzee and human to mouse](examples/mammals/synteny.svg)
 
 **Follow human chromosome 2.** The ribbons above it lead to two chimpanzee chromosomes, 2A and 2B. [Zoom in on the three ape assemblies](examples/mammals/chr2.svg) to see their separate paths. Follow the same human chromosome downward to find 21 blocks on seven mouse chromosomes.
 

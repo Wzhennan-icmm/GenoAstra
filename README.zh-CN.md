@@ -1,5 +1,9 @@
 # GenoAstra 中文使用指南
 
+[![恒河猴、大猩猩、黑猩猩、人和小鼠的五行染色体共线性图](examples/mammals/synteny.svg)](examples/mammals/README.zh-CN.md)
+
+[查看原图](examples/mammals/synteny.svg) · [人 2 号染色体局部图](examples/mammals/chr2.svg) · [五物种比对与绘图教程](examples/mammals/README.zh-CN.md)
+
 **4.0.1-gpu26** · [English](README.md) · [图形界面](README_GUI.md) · [比对引擎与参数](README_ALIGNERS.md) · [CUDA](README_GPU.md) · [多基因组分析](README_LASTZ_MUMSYN.md)
 
 GenoAstra 基于 MUMmer 4.0.1，可从组装序列开始比对，也可直接查看已有结果。下方的五物种实例展示如何从染色体全景追踪到局部区段。
@@ -13,8 +17,6 @@ GenoAstra 基于 MUMmer 4.0.1，可从组装序列开始比对，也可直接查
 | 习惯点选文件和参数 | `genoastra gui` | 本机或服务器安装 |
 
 ## 五种哺乳动物的染色体共线性图
-
-![恒河猴、大猩猩、黑猩猩、人和小鼠的五行染色体共线性图](examples/mammals/synteny.svg)
 
 **从人的 2 号染色体开始看。** 沿着色带向上，可以看到黑猩猩的 2A 和 2B 分别对应人 2 号染色体的不同区段。[打开三物种局部图](examples/mammals/chr2.svg)可以看清这两组对应关系。从人 2 号染色体向下看，21 个区块连到了小鼠的 7 条染色体。
 
