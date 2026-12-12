@@ -25,3 +25,5 @@ jobs:
       - name: Check the GUI, mixed engines and cache isolation
         if: ${{ !cancelled() }}
         run: python3 gpu_tests/lastz_repeat_frontends.py .
+      - name: Compare LASTZ modes on homologous human and chimpanzee intervals
+        run: python3 gpu_tests/lastz_repeat_mammals.py .
