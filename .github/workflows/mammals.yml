@@ -1,0 +1,40 @@
+name: Five-genome synteny example
+on:
+  workflow_dispatch:
+  push:
+    branches: [examples/mammal-synteny]
+    paths:
+      - .github/workflows/mammals.yml
+      - examples/mammals/align.py
+permissions:
+  contents: read
+
+jobs:
+  align:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        pair: [hg38-mm39, hg38-panTro6, panTro6-gorGor6, gorGor6-rheMac10]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build GenoAstra with its integrated minimap2 engine
+        run: |
+          touch aclocal.m4 configure config.h.in Makefile.in src/umd/nucmer_cmdline.hpp
+          bash configure --enable-minimap2 --disable-shared CFLAGS='-O2 -g0' CXXFLAGS='-O2 -g0 -DNDEBUG'
+          make -j4 nucmer
+          python3 scripts/genoastra.py --version
+      - name: Verify UCSC assemblies and align the autosomes and X
+        run: |
+          mkdir data
+          cd data
+          python3 -u ../examples/mammals/align.py ${{ matrix.pair }} --nucmer ../nucmer --threads 4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.pair }}
+          path: data/results/
+          retention-days: 5
+          if-no-files-found: error
