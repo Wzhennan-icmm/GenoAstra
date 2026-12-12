@@ -6,7 +6,7 @@
 |---|---|
 | `nucmer --aligner lastz` | LASTZ 成为 nucmer 的第 4 个比对引擎，`-t N` 多线程，输出 delta / SAM / PAF，MUMmer 下游工具直接可用 |
 | `lastz-mt` | 多线程 LASTZ：命令行与 LASTZ 完全相同，输出 LASTZ 原生格式（MAF、AXT、SAM、PAF、general 等） |
-| `mummer-lastz` | 内置的 LASTZ 1.04.61 原版程序（等同官方 `lastz_32` 构建，目标序列可达约 4 Gbp），供上面两者调用，也可单独使用 |
+| `mummer-lastz` | 基于 LASTZ 1.04.61 的 `lastz_32` 构建，目标序列上限约 4 Gbp。GenoAstra 新增可选的 `--seed-quantile`，默认关闭。 |
 | `nucmer --multi` / `--genome-dir` / `--genome-list` | **多基因组模式**：nucmer 一个参数导入多个基因组，自动完成两两比对并绘制共线性图（内部调用 mumsyn） |
 | `nucmer --multi … --loci N --locus-len L` | **物种树**：比对完成后随机抽取 N 个长 L 的同源位点，MAFFT 比对、串联，IQ-TREE 建树 |
 | `mumsyn` | 多对多比对：输入多个基因组，自动两两比对、构建共线性块，并画出类似 JCVI 的共线性图 |
@@ -55,7 +55,7 @@ LASTZ 本身是单线程程序，而且它的全部运行状态都放在 500 多
 
 | 选项 | 处理 |
 |---|---|
-| `--chain`、`--maxwordcount` | 不拆分目标序列（LASTZ 在全部目标序列上一起做链接 / 统计词频） |
+| `--chain`、`--maxwordcount`、`--seed-quantile` | 不拆分目标序列（LASTZ 在全部目标序列上一起做链接 / 统计词频） |
 | `--queryhsplimit`、`--queryhspbest`、`--querydepth`、`--anyornone`、`--hspthresh=top…`、`--gappedthresh=top…` | 不拆分目标序列和链（依赖一条查询序列的全部比对） |
 | `--masking`、`--census`、`--self`、`--infer`、`--targetcapsule`、`--writesegments` 等，以及未知选项 | 单进程运行 |
 | 输出格式 `segments` | 不拆分目标序列（HSP 按发现顺序输出） |
@@ -83,6 +83,7 @@ nucmer --aligner lastz -t 16 --paf out.paf -p out ref.fa qry.fa
 |---|---|
 | `-t N` | 并行的 LASTZ 工作进程数 |
 | `--preset` | `default`（LASTZ 默认参数，默认值）或 `fast`（`--notransition --step=20`） |
+| `--lastz-repeat MODE` | 参考端种子词频过滤，可选 `off`（默认）、`auto` 或分位数。详见[自动过滤高频种子](#自动过滤高频种子) |
 | `--engine-opts "…"` | 任意 LASTZ 选项；另有 `--unmask`：对两个输入都使用 `[unmask]`（软屏蔽的小写碱基也用于取种子）。`--format`、`--output` 不允许（输出由 nucmer 负责） |
 | `--tmpdir DIR` | 临时文件目录（切分后的序列块与各作业输出），默认 `$TMPDIR` 或 `/tmp` |
 | `--paf FILE` | 另外输出 PAF |
@@ -94,6 +95,45 @@ nucmer --aligner lastz -t 16 --paf out.paf -p out ref.fa qry.fa
 - LASTZ 默认把小写（软屏蔽）碱基排除在取种子之外（延伸可以穿过）；需要时用 `--engine-opts "--unmask"`。
 - 序列名按 FASTA 标题的第一个词（MUMmer 的规则），与 LASTZ 自己的命名规则（遇到 `|`、`:` 截断）无关，任何标题都不会出错。
 - 已验证：delta 中每条比对的坐标和错误数（错配 + 缺口列）与 LASTZ 自身报告的完全相同；`-t 1` 与 `-t N` 的 delta 逐字节相同；`--paf` 与 `lastz --format=paf` 逐字节相同。
+
+---
+
+### 自动过滤高频种子
+
+在高重复基因组上，许多种子可以命中大量位置。用 `--lastz-repeat auto` 可在主种子搜索前排除参考端出现频率极高的种子，保留原始序列用于延伸。默认 `off`。图形界面选择 LASTZ 后可勾选「自动过滤 LASTZ 高频种子」。本功能随 `main` 源码提供，旧版 v4.0.1-gpu26 安装包不含此选项。请从同一源码构建 `nucmer`、`mummer-lastz` 和脚本。若设置了 `MUMMER_LASTZ`，请核对它指向的版本。
+
+```bash
+# 单组比对，保留对照
+nucmer --aligner lastz -t 1 -p baseline --paf baseline.paf ref.fa qry.fa
+nucmer --aligner lastz -t 1 --lastz-repeat auto -p filtered --paf filtered.paf ref.fa qry.fa
+
+# 多基因组模式中每一对独立统计
+genoastra run --aligner lastz --lastz-repeat auto --pairs adjacent \
+  -t 1 -j 1 -o synteny --formats svg A=A.fa B=B.fa C=C.fa
+```
+
+- `auto` 对应 `0.9998`。也可显式指定 0 到 1 之间的分位数，不含两端。分位数越小，过滤通常越强。建议先比较默认与自动两组结果。
+- 设 D 为索引中实际出现的不同种子词数量。把这些词的频次从小到大排列，取第 `max(1, floor(q × D))` 项为阈值。仅剔除频次严格大于阈值的词，保留并列值。若索引为空或所有词频次相同，均不删除。该分位数不等于被过滤碱基的比例。
+- 算法借鉴 Winnowmap2 的高频词统计思路，直接统计 LASTZ 使用的索引键。种子模式、步长和软掩蔽都会影响结果。这里采用阈值过滤，未采用加权 minimizer 采样。不会输出重复区 BED，也不保证比对位置唯一。
+- 标准错误和多基因组任务的 `pairs/*.log` 中记录 `distinct`、`cutoff`、`positions`、`removed_words`、`removed_positions`，依次表示不同种子词数、阈值、总索引位置数、移除词数、移除位置数。位置可以重叠。
+- 过滤按整份参考计算，每个并行工作进程需要完整参考索引。大基因组建议在 `nucmer` 下从 `-t 1` 开始，在 `genoastra run` 下从 `-t 1 -j 1` 开始，评估内存后再增加并发。
+- 原生工具可用 `lastz-mt -t 1 'ref.fa[multiple]' qry.fa --seed-quantile=0.9998 --format=paf`。请勿与 `--maxwordcount`、`--targetcapsule`、`--segments` 或 `--infer` 同用。
+
+重复序列内部的真匹配可能丢失。由低拷贝侧翼起始的比对仍能穿过重复区。LASTZ 还可能直接报告与完整参考分区完全相同的查询。研究近期复制、旁系同源或多倍体时，建议保留未过滤对照，检查目标区间覆盖与拷贝保留情况。
+
+**人和黑猩猩的区间对照**。选用 UCSC 人 hg38 chr2 `[10,000,000, 10,200,000)` 作参考，黑猩猩 panTro6 chr2A `[9,600,000, 10,800,000)` 作查询，坐标从 0 开始、左闭右开。三组均使用 1 个 CPU 工作进程及 `--unmask --notransition --step=5 --nogapped`，只测试无缺口的种子查找与延伸，按本段参考独立统计种子。
+
+| 设置 | 词频阈值 | 移除种子位置 | PAF 条数 | 参考覆盖 bp | 查询覆盖 bp | 最长参考跨度 bp |
+|---|---:|---:|---:|---:|---:|---:|
+| `off` | — | 0 | 157491 | 199686 | 400020 | 4056 |
+| `auto` | 11 | 116 | 155949 | 199686 | 399887 | 4056 |
+| `0.99` | 3 | 1634 | 90587 | 199686 | 396224 | 4056 |
+
+参考覆盖按 PAF 参考端区间取并集计算。覆盖不代表正确定位。本例只反映所测片段的结果，不能据此推断全基因组加速比或准确率变化。[复现脚本](gpu_tests/lastz_repeat_mammals.py) · [运行记录](https://github.com/Wzhennan-icmm/GenoAstra/actions/runs/48996373165)
+
+参考索引中有 39,997 个种子位置、37,397 种不同的种子词。`auto` 移除了 8 种，`0.99` 移除了 293 种。与 `off` 相比，`0.99` 的 PAF 条数减少了 42.5%，查询端覆盖减少了 3,796 bp。另一次有缺口比对的未过滤对照超过了 180 秒的测试时限，因此这里不报告有缺口比对的速度差异。
+
+[英文说明和验证脚本](README_LASTZ_REPEATS.md) · [Linux 回归测试](https://github.com/Wzhennan-icmm/GenoAstra/actions/workflows/lastz-repeats.yml)
 
 ---
 

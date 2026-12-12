@@ -3,6 +3,11 @@ on:
   push:
     branches: [dev/lastz-repeat-seeds]
   workflow_dispatch:
+    inputs:
+      mammals:
+        description: Download UCSC data for the human–chimpanzee interval comparison (~2 GB)
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -17,13 +22,16 @@ jobs:
         run: |
           touch aclocal.m4 configure config.h.in Makefile.in
           find src -name '*_cmdline.hpp' -exec touch {} +
-          bash configure --disable-shared CFLAGS='-O2 -g0' CXXFLAGS='-O2 -g0 -DNDEBUG'
-          make -j4 nucmer mummer-lastz lastz-mt delta-filter mumsyn genoastra mumsyn-gui
-          ./nucmer --help 2>&1 | grep -F -- --lastz-repeat
+          bash configure --prefix="$RUNNER_TEMP/genoastra" --disable-shared CFLAGS='-O2 -g0' CXXFLAGS='-O2 -g0 -DNDEBUG'
+          make -j4
+          make install
+          "$RUNNER_TEMP/genoastra/bin/nucmer" --help 2>&1 | grep -F -- --lastz-repeat
       - name: Check seed frequency counts, filtering and alignment output
         run: python3 gpu_tests/lastz_repeat_test.py .
       - name: Check the GUI, mixed engines and cache isolation
-        if: ${{ !cancelled() }}
-        run: python3 gpu_tests/lastz_repeat_frontends.py .
+        run: |
+          python3 gpu_tests/lastz_repeat_frontends.py .
+          python3 gpu_tests/lastz_repeat_frontends.py "$RUNNER_TEMP/genoastra/bin"
       - name: Compare LASTZ modes on homologous human and chimpanzee intervals
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.mammals }}
         run: python3 gpu_tests/lastz_repeat_mammals.py .

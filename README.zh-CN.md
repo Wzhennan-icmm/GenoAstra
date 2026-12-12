@@ -132,6 +132,16 @@ nucmer --aligner mummer --chain minimap2-rmq -t 8 -p rmq reference.fa query.fa
 
 `--aligner` 选择整套比对引擎。`--chain` 只替换 MUMmer 锚点的链接或聚类算法。最后一行仍使用 MUMmer 的种子与延伸步骤，不能将该结果记作 minimap2 全流程。
 
+### LASTZ 自动过滤高频种子
+
+从 `main` 源码重新编译 `nucmer` 和配套的 `mummer-lastz` 后即可使用。原 v4.0.1-gpu26 下载包尚未包含此功能。默认关闭。
+
+```bash
+nucmer --aligner lastz --lastz-repeat auto -t 1 -p filtered --paf filtered.paf reference.fa query.fa
+```
+
+程序根据参考序列中的种子出现次数自动设置阈值，过滤高频种子后仍用原序列延伸。重复拷贝较多的区域可能丢失匹配。详见[参数、使用范围与验证方法](README_LASTZ_MUMSYN.md#自动过滤高频种子)。
+
 ## 4. 多基因组共线性与序列提取
 
 用自己的三套近缘组装画带状共线性图时，按希望展示的顺序列出 FASTA 文件。下例使用标准命令行流程。[五物种实例](examples/mammals/README.zh-CN.md)则针对不同物种对单独设置参数，并对查询序列做了分片。
