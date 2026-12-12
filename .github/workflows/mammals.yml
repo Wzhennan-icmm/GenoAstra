@@ -1,11 +1,6 @@
-name: Refine human–mouse synteny with denser seeds in repeat-masked DNA
+name: Five-genome synteny example
 on:
   workflow_dispatch:
-  push:
-    branches: [examples/mammal-synteny]
-    paths:
-      - .github/workflows/mammals.yml
-      - examples/mammals/align.py
 permissions:
   contents: read
 
@@ -16,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        pair: [hg38-mm39]
+        pair: [hg38-mm39, hg38-panTro6, panTro6-gorGor6, gorGor6-rheMac10]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,5 +31,30 @@ jobs:
         with:
           name: ${{ matrix.pair }}
           path: data/results/
+          retention-days: 5
+          if-no-files-found: error
+
+  plot:
+    needs: align
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          path: pairs
+          pattern: '*-*'
+          merge-multiple: true
+      - name: Chain alignments and draw the two synteny plots
+        run: |
+          python3 examples/mammals/blocks.py pairs --out example/tables
+          python3 examples/mammals/plot.py --tables example/tables --out example
+          cat example/tables/summary.tsv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mammal-synteny
+          path: example/
           retention-days: 5
           if-no-files-found: error

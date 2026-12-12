@@ -2,7 +2,7 @@
 
 **4.0.1-gpu26** · [English](README.md) · [图形界面](README_GUI.md) · [比对引擎与参数](README_ALIGNERS.md) · [CUDA](README_GPU.md) · [多基因组分析](README_LASTZ_MUMSYN.md)
 
-GenoAstra 基于 MUMmer 4.0.1，可从组装序列开始比对，也可直接查看已有结果。以下示例从一张点图开始，再介绍如何比较两套或多套组装、定位候选重排并导出对应序列。
+GenoAstra 基于 MUMmer 4.0.1，可从组装序列开始比对，也可直接查看已有结果。下方的五物种实例展示如何从染色体全景追踪到局部区段。
 
 | 手头材料 | 推荐入口 | 需要的软件 |
 |---|---|---|
@@ -11,6 +11,21 @@ GenoAstra 基于 MUMmer 4.0.1，可从组装序列开始比对，也可直接查
 | 两套 FASTA 组装 | `nucmer` | 已安装的比对程序 |
 | 多套 FASTA 组装，需要共线性图和对应区间 | `genoastra run`、`genoastra extract` | 已安装的比对程序 |
 | 习惯点选文件和参数 | `genoastra gui` | 本机或服务器安装 |
+
+## 五种哺乳动物的染色体共线性图
+
+![恒河猴、大猩猩、黑猩猩、人和小鼠的五行染色体共线性图](examples/mammals/synteny.svg)
+
+**从人的 2 号染色体开始看。** 沿着色带向上，可以看到黑猩猩的 2A 和 2B 分别对应人 2 号染色体的不同区段。[打开三物种局部图](examples/mammals/chr2.svg)可以看清这两组对应关系。从人 2 号染色体向下看，21 个区块连到了小鼠的 7 条染色体。
+
+GenoAstra 对五套 UCSC 参考组装的常染色体和 X 染色体做了四组相邻物种比对，共绘制 **645 个共线性区块**。每条色带表示由多段 DNA 比对串联出的区间，内部可能有较长的未比对区间，尤其是人鼠这一行。深色描边表示相对方向相反。详细参数和数据来源见[完整示例](examples/mammals/README.zh-CN.md)。
+
+```bash
+# 在仓库根目录用 Python 3.9 或更高版本重画两张图
+python3 examples/mammals/plot.py --out mammal-plots
+```
+
+[全图 SVG](examples/mammals/synteny.svg) · [区块坐标](examples/mammals/tables/blocks.tsv) · [从 FASTA 完整复现](examples/mammals/README.zh-CN.md#从-fasta-完整复现)
 
 ## 1. 用四条记录读懂点图
 
@@ -116,6 +131,16 @@ nucmer --aligner mummer --chain minimap2-rmq -t 8 -p rmq reference.fa query.fa
 `--aligner` 选择整套比对引擎。`--chain` 只替换 MUMmer 锚点的链接或聚类算法。最后一行仍使用 MUMmer 的种子与延伸步骤，不能将该结果记作 minimap2 全流程。
 
 ## 4. 多基因组共线性与序列提取
+
+用自己的三套近缘组装画带状共线性图时，按希望展示的顺序列出 FASTA 文件。下例使用标准命令行流程。[五物种实例](examples/mammals/README.zh-CN.md)则针对不同物种对单独设置参数，并对查询序列做了分片。
+
+```bash
+genoastra run -o ribbons --pairs adjacent --aligner minimap2 --preset asm10 \
+  -t 4 -j 1 --color-by chrom --same-scale --orient none --formats svg \
+  A=A.fa B=B.fa C=C.fa
+```
+
+打开 `ribbons/plots/karyotype.svg` 查看 A–B、B–C 两组色带。如果还要计算 A–C，请用 `--pairs all`。带状图只连接相邻的轨道。
 
 下面为三套组装指定稳定的短名称，默认完成三对比对。每个任务使用 8 个线程，同时运行 1 对。扩展到 N 套组装时，全组合共有 `N × (N − 1) / 2` 对。增加 `-j` 前先评估内存、显存及临时空间。
 

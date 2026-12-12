@@ -1,0 +1,5 @@
+target	query	primary	retained	blocks	forward	reverse
+hg38	mm39	153304	65558	324	164	160
+hg38	panTro6	10952	8132	88	63	25
+panTro6	gorGor6	13431	9730	109	72	37
+gorGor6	rheMac10	72866	30101	124	63	61

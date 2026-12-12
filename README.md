@@ -16,6 +16,21 @@ GenoAstra extends [MUMmer 4.0.1](https://github.com/mummer4/mummer) with optiona
 | A region of interest | [Map coordinates and retrieve sequences](#map-an-interval) |
 | An NVIDIA workstation or server | [Check CUDA and assign GPUs](#use-gpus) |
 
+## Chromosome synteny across five mammals
+
+![Five aligned chromosome tracks from rhesus macaque through gorilla, chimpanzee and human to mouse](examples/mammals/synteny.svg)
+
+**Follow human chromosome 2.** The ribbons above it lead to two chimpanzee chromosomes, 2A and 2B. [Zoom in on the three ape assemblies](examples/mammals/chr2.svg) to see their separate paths. Follow the same human chromosome downward to find 21 blocks on seven mouse chromosomes.
+
+GenoAstra aligned the autosomes and X of five UCSC reference assemblies and drew **645 blocks** from four adjacent pairwise comparisons. Each ribbon spans a chain of DNA alignments and can include large gaps, particularly between human and mouse. Dark outlines mark reverse orientation. The tables and code are available in the [worked example](examples/mammals/README.md).
+
+```bash
+# Redraw both figures from the checked-in block coordinates with Python 3.9+
+python3 examples/mammals/plot.py --out mammal-plots
+```
+
+[Full SVG](examples/mammals/synteny.svg) · [Block coordinates](examples/mammals/tables/blocks.tsv) · [Recompute from FASTA](examples/mammals/README.md#recompute-from-fasta)
+
 ## Try the viewer
 
 Download **GenoAstra-Viewer-4.0.1-gpu26.html** from [Releases](https://github.com/Wzhennan-icmm/GenoAstra/releases) and save the [example PAF](examples/genoastra-demo.paf) as plain text. Open the HTML file locally in a recent browser, then select the PAF file. The viewer runs offline. Computing new whole-genome alignments requires the installed software.
@@ -95,6 +110,16 @@ No data yet? Generate a reproducible synthetic pair after installation and inspe
 genoastra simulate -o toy --size 5M --chroms 4 --seed 1
 genoastra run -o toy_run --aligner mummer -t 4 --formats svg A=toy/A.fa B=toy/B.fa
 ```
+
+To connect adjacent rows in your own data, list the FASTA files in the desired order. This is the standard CLI workflow for three related assemblies. The [five-mammal example](examples/mammals/README.md) uses pair-specific settings and query tiling.
+
+```bash
+genoastra run -o ribbons --pairs adjacent --aligner minimap2 --preset asm10 \
+  -t 4 -j 1 --color-by chrom --same-scale --orient none --formats svg \
+  A=A.fa B=B.fa C=C.fa
+```
+
+Open `ribbons/plots/karyotype.svg`. The links represent A–B and B–C. To include the A–C comparison as well, use `--pairs all`. The ribbon view always connects neighboring tracks.
 
 For three real assemblies, give each one a distinct label. This example compares A–B, A–C and B–C. At most two pairs run concurrently, with up to eight alignment threads per pair. Allow CPU and memory headroom for each worker.
 
