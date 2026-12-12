@@ -104,6 +104,16 @@ genoastra dotplot pair.delta -p pair_plot --formats svg
 
 `--aligner` chooses a full alignment engine. With the MUMmer engine, `--chain` changes how anchors are linked. For example, `--aligner mummer --chain minimap2-rmq` retains MUMmer anchors and extension. See the [engine guide](README_ALIGNERS.md) for presets and output options.
 
+### Filter repetitive LASTZ seeds
+
+**Source builds from `main`** can suppress frequent target seed words without changing the DNA used for extension. The option is off by default. Rebuild both `nucmer` and the bundled `mummer-lastz` together. The older v4.0.1-gpu26 release assets predate this option.
+
+```bash
+nucmer --aligner lastz --lastz-repeat auto -t 1 -p filtered --paf filtered.paf ref.fa qry.fa
+```
+
+The filter can reduce matches in duplicated regions. It does not guarantee unique placements. See [thresholds, diagnostics and examples](README_LASTZ_REPEATS.md).
+
 ## Compare multiple assemblies
 
 No data yet? Generate a reproducible synthetic pair after installation and inspect the run report.

@@ -239,7 +239,7 @@ split_policy classify_options(const std::vector<std::string>& opts) {
   };
   // Options depending on all the target sequences: seed word counts, and
   // chaining (a single chain over all the target sequences, per strand)
-  static const std::set<std::string> no_target = { "--maxwordcount", "--chain" };
+  static const std::set<std::string> no_target = { "--maxwordcount", "--seed-quantile", "--chain" };
   // Options depending on all the alignments of a query sequence
   static const std::set<std::string> query_level = {
     "--queryhsplimit", "--queryhsplimit+", "--queryhspbest", "--querydepth", "--anyornone", "--limitperquery"

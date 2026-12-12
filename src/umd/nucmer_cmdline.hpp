@@ -319,6 +319,8 @@ public:
   bool                           aligner_given;
   string                         preset_arg;
   bool                           preset_given;
+  string                         lastz_repeat_arg;
+  bool                           lastz_repeat_given;
   string                         engine_opts_arg;
   bool                           engine_opts_given;
   string                         tmpdir_arg;
@@ -580,6 +582,7 @@ public:
     BATCH_OPT,
     ALIGNER_OPT,
     PRESET_OPT,
+    LASTZ_REPEAT_OPT,
     ENGINE_OPTS_OPT,
     TMPDIR_OPT,
     PRIMARY_ONLY_OPT,
@@ -736,6 +739,7 @@ public:
     ,threads_arg(0), threads_given(false)
     ,aligner_arg("mummer"), aligner_given(false)
     ,preset_arg("asm10"), preset_given(false)
+    ,lastz_repeat_arg(""), lastz_repeat_given(false)
     ,engine_opts_arg(""), engine_opts_given(false)
     ,tmpdir_arg(""), tmpdir_given(false)
     ,primary_only_flag(false)
@@ -895,6 +899,7 @@ public:
     ,threads_arg(0), threads_given(false)
     ,aligner_arg("mummer"), aligner_given(false)
     ,preset_arg("asm10"), preset_given(false)
+    ,lastz_repeat_arg(""), lastz_repeat_given(false)
     ,engine_opts_arg(""), engine_opts_given(false)
     ,tmpdir_arg(""), tmpdir_given(false)
     ,primary_only_flag(false)
@@ -1055,6 +1060,7 @@ public:
       {"threads", 1, 0, 't'},
       {"aligner", 1, 0, ALIGNER_OPT},
       {"preset", 1, 0, PRESET_OPT},
+      {"lastz-repeat", 1, 0, LASTZ_REPEAT_OPT},
       {"engine-opts", 1, 0, ENGINE_OPTS_OPT},
       {"tmpdir", 1, 0, TMPDIR_OPT},
       {"primary-only", 0, 0, PRIMARY_ONLY_OPT},
@@ -1318,6 +1324,10 @@ public:
       case PRESET_OPT:
         preset_given = true;
         preset_arg.assign(optarg);
+        break;
+      case LASTZ_REPEAT_OPT:
+        lastz_repeat_given = true;
+        lastz_repeat_arg.assign(optarg);
         break;
       case ENGINE_OPTS_OPT:
         engine_opts_given = true;
@@ -1945,6 +1955,7 @@ public:
     " -t, --threads=NUM                        Use NUM threads (2, or 32 with --gpu)\n"
     "     --aligner=NAME                       Alignment engine: mummer (MUMs/MEMs, clustering and extension: the original nucmer), minimap2, winnowmap2 or lastz (LASTZ, run by -t parallel worker processes). The output is converted to the delta (or SAM) format of nucmer (mummer)\n"
     "     --preset=NAME                        Preset of --aligner minimap2/winnowmap2: asm5 (divergence ~0.1%), asm10 (~1%, default) or asm20 (~5% and more). Of --aligner lastz: default (LASTZ defaults) or fast (--notransition --step=20) (asm10)\n"
+    "     --lastz-repeat=MODE                  With --aligner lastz, suppress high-frequency target seed words before extension. Use off (default), auto (0.9998), or a distinct-word frequency quantile strictly between 0 and 1. Requires GenoAstra's bundled LASTZ.\n"
     "     --engine-opts=OPTS                   Extra options of the engine. minimap2/winnowmap2: minimap2 syntax, supported: -k -w -f -N -p -m -n -g -r -z -A -B -O -E -s --secondary=no, e.g. \"-N 20 -r 2000\". lastz: LASTZ options, e.g. \"--step=10 --chain --gapped\" (--unmask: [unmask] action on both inputs)\n"
     "     --tmpdir=DIR                         With --aligner lastz, directory of the temporary files (default $TMPDIR or /tmp)\n"
     "     --primary-only                       With --aligner minimap2/winnowmap2, keep only the primary alignments (false)\n"
@@ -2116,6 +2127,7 @@ public:
     os << "threads_given:" << threads_given << " threads_arg:" << threads_arg << "\n";
     os << "aligner_given:" << aligner_given << " aligner_arg:" << aligner_arg << "\n";
     os << "preset_given:" << preset_given << " preset_arg:" << preset_arg << "\n";
+    os << "lastz_repeat_given:" << lastz_repeat_given << " lastz_repeat_arg:" << lastz_repeat_arg << "\n";
     os << "engine_opts_given:" << engine_opts_given << " engine_opts_arg:" << engine_opts_arg << "\n";
     os << "tmpdir_given:" << tmpdir_given << " tmpdir_arg:" << tmpdir_arg << "\n";
     os << "primary_only_flag:" << primary_only_flag << "\n";

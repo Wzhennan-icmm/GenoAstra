@@ -246,6 +246,7 @@ void      dump_position_table       (FILE* f, postable* pt, seed* hitSeed,
                                      int showPositions, int showCounts);
 unspos    count_position_table      (postable* pt);
 void      limit_position_table      (postable* pt, u32 limit, unspos maxChasm);
+void      filter_seed_quantile      (postable* pt, double quantile);
 poscount* position_table_count_distribution (postable* pt);
 u32       find_position_table_limit (postable* pt, float keep);
 

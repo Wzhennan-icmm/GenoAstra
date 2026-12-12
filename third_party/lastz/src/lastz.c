@@ -399,6 +399,7 @@ static const control defaultParams =
 	0,									// numBestHsps
 	0.0,0,false,false,					// maxPairedDepth,maxPairedBases,overlyPairedWarn,overlyPairedKeep
 
+	0.0,								// seedQuantile (GenoAstra)
 	0.0,0,								// wordCountKeep, wordCountLimit
 	0,									// maxWordCountChasm
 	0,									// dynamicMasking
@@ -1212,6 +1213,8 @@ next_target:
 							   (target, 0, target->len,
 								currParams->upperCharToBits, currParams->hitSeed,
 								currParams->step);
+			if (currParams->seedQuantile > 0)
+				filter_seed_quantile (targPositions, currParams->seedQuantile);
 			if (currParams->wordCountKeep > 0)
 				currParams->wordCountLimit = find_position_table_limit
 				                                (targPositions,
@@ -4462,6 +4465,7 @@ static void usage (void)
 	fprintf (helpout, "  --seed=<pattern>       set seed pattern (12of19, 14of22, or general pattern)\n");
 	fprintf (helpout, "                         (default is %s)\n",
 	         defaultSeedString);
+	fprintf (helpout, "  --seed-quantile=<q>    suppress frequent target seed words (0 < q < 1)\n");
 	fprintf (helpout, "  --[no]transition       allow (or don't) one transition in a seed hit\n");
 	fprintf (helpout, "                         (by default %s)\n",
 	         (defaultParams.withTrans == 0)? "the seed must match as is" :
@@ -4546,6 +4550,9 @@ static void all_options (void)
 	fprintf (helpout, "                         (this replaces the query file)\n");
 
 	fprintf (helpout, "  --seed=match<length>   use a word with no gaps instead of a seed pattern\n");
+	fprintf (helpout, "  --seed-quantile=<q>    ignore target words above the frequency at rank\n");
+	fprintf (helpout, "                         max(1,floor(q*distinct words)), keeping all ties\n");
+	fprintf (helpout, "                         (GenoAstra, 0 < q < 1, disabled by default)\n");
 //	fprintf (helpout, "  --seed=half<length>    use space-free half-weight word instead of seed pattern\n");
 	fprintf (helpout, "  --[no]transition[=2]   allow one or two transitions in a seed hit\n");
 	fprintf (helpout, "                         (by default %s)\n",
@@ -5324,6 +5331,7 @@ char*	infControlFilename;
 int		haveXDrop;
 int		haveYDrop;
 int		haveStep;
+static int haveMaxWordCount;
 int		haveGappedOption;
 int		haveHspThreshold;
 int		haveGappedThreshold;
@@ -6517,10 +6525,24 @@ static void parse_options_loop
 			goto next_arg;
 			}
 
+		// GenoAstra: distinct-word quantile, not a fraction of positions.
+		if (strcmp_prefix (arg, "--seed-quantile=") == 0)
+			{
+			double q = strtod (argStr, &scan);
+			if (lzParams->seedQuantile != 0) goto duplicated_option;
+			if ((scan == argStr) || (*scan != 0)
+			 || (strspn (argStr, "0123456789+-.eE") != strlen (argStr))
+			 || (!(q > 0 && q < 1)))
+				suicide ("--seed-quantile must be a number strictly between 0 and 1");
+			lzParams->seedQuantile = q;
+			goto next_arg;
+			}
+
 		// --maxwordcount=<limit>[%][,<chasm>]
 
 		if (strcmp_prefix (arg, "--maxwordcount=") == 0)
 			{
+			haveMaxWordCount = true;
 			argLen = strlen(argStr);
 			scan   = strchr(argStr,',');
 			if (scan != NULL)
@@ -8510,6 +8532,7 @@ static void parse_options
 	haveXDrop             = false;
 	haveYDrop             = false;
 	haveStep              = false;
+	haveMaxWordCount      = false;
 	haveGappedOption      = false;
 	haveHspThreshold      = false;
 	haveGappedThreshold   = false;
@@ -8559,6 +8582,14 @@ static void parse_options
 	                    /* top level       */ true,
 	                    /* allow expanders */ true,
 	                    /* allow include   */ true);
+
+	if (lzParams->seedQuantile > 0)
+		{
+		if (haveMaxWordCount)
+			suicide ("--seed-quantile conflicts with --maxwordcount");
+		if (lzParams->readCapsule || lzParams->anchorsFilename != NULL || lzParams->inferScores)
+			suicide ("--seed-quantile cannot be used with --targetcapsule, --segments or --infer");
+		}
 
 	if (lzParams->outputFilename == NULL)
 		lzParams->outputFile = stdout;
@@ -8655,6 +8686,8 @@ static void parse_options
 	lzParams->targetIsQuantum = false;
 	if ((lzParams->seq1Filename != NULL) && (!lzParams->readCapsule))
 		lzParams->targetIsQuantum = name_spec_is_quantum (lzParams->seq1Filename);
+	if (lzParams->targetIsQuantum && lzParams->seedQuantile > 0)
+		suicide ("--seed-quantile requires a nucleotide target");
 
 	if (lzParams->seq2Filename != NULL)
 		lzParams->queryIsQuantum = name_spec_is_quantum (lzParams->seq2Filename);

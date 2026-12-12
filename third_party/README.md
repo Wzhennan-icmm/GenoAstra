@@ -31,9 +31,11 @@ code:
 - minimap2 and Winnowmap2 are compiled with `-msse4.1` without the SSE2 / SSE4.1
   runtime dispatch: an x86-64 CPU with SSE4.1 is required (any CPU since 2008).
 
-LASTZ: the sources (`lastz/src`) are unmodified; they are built as upstream
-`lastz_32` (32-bit sequence index, targets up to ~4 Gbp) under the name
-`mummer-lastz`.
+GenoAstra builds the bundled LASTZ as `mummer-lastz` using the upstream
+`lastz_32` index size (targets up to about 4 Gbp). GenoAstra modifies
+`lastz/src/lastz.c`, `lastz.h`, `pos_table.c` and `pos_table.h` to support
+the optional [distinct seed-word frequency filter](../README_LASTZ_REPEATS.md).
+The filter is disabled by default. The original MIT license is retained.
 
 Please cite minimap2, Winnowmap2 and LASTZ when you use these options:
 

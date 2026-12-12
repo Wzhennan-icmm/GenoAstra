@@ -1,6 +1,7 @@
 #include <iostream>
 #include <fstream>
 #include <climits>
+#include <cmath>
 #ifdef __APPLE__
 #include <mach-o/dyld.h>
 #endif
@@ -404,6 +405,7 @@ static bool multi_options_given(const nucmer_cmdline& args) {
                                    "--aligner", aligner, "-t", std::to_string(threads), "-j", std::to_string(jobs),
                                    "--pairs", pairs, "--filter", filter };
   if(args.preset_given) { cmd.push_back("--preset"); cmd.push_back(args.preset_arg); }
+  if(args.lastz_repeat_given) { cmd.push_back("--lastz-repeat"); cmd.push_back(args.lastz_repeat_arg); }
   if(args.engine_opts_given) { cmd.push_back("--engine-opts"); cmd.push_back(args.engine_opts_arg); }
   if(args.tmpdir_given) { cmd.push_back("--tmpdir"); cmd.push_back(args.tmpdir_arg); }
   if(args.gpu_flag) cmd.push_back("--gpu");
@@ -613,6 +615,8 @@ int main(int argc, char *argv[]) {
     nucmer_cmdline::error() << "Unknown --aligner '" << aligner_name << "' (mummer, minimap2, winnowmap2 or lastz)";
   }
   const bool lastz = use_alt && alt_opts.engine == mummer::alt::LASTZ;
+  if(args.lastz_repeat_given && !lastz)
+    nucmer_cmdline::error() << "--lastz-repeat requires --aligner lastz";
   if(use_alt) {
     std::string lz_tried;
     if(!lastz && !mummer::alt::available())
@@ -633,6 +637,16 @@ int main(int argc, char *argv[]) {
     alt_opts.primary_only  = args.primary_only_flag;
     alt_opts.min_len       = args.minalign_arg;
     alt_opts.extra         = args.engine_opts_given ? std::string(args.engine_opts_arg) : std::string();
+    if(args.lastz_repeat_given && args.lastz_repeat_arg != "off") {
+      const std::string q = args.lastz_repeat_arg == "auto" ? "0.9998" : std::string(args.lastz_repeat_arg);
+      char* end = nullptr;
+      errno = 0;
+      const double value = std::strtod(q.c_str(), &end);
+      if(errno || q.empty() || *end || q.find_first_not_of("0123456789.+-eE") != std::string::npos ||
+         !std::isfinite(value) || value <= 0 || value >= 1)
+        nucmer_cmdline::error() << "--lastz-repeat expects off, auto or a quantile strictly between 0 and 1";
+      alt_opts.extra += " --seed-quantile=" + q;
+    }
     alt_opts.wm_kmers_file = args.wm_kmers_given ? std::string(args.wm_kmers_arg) : std::string();
     alt_opts.wm_kmer_frac  = args.wm_kmer_frac_arg;
     alt_opts.tmpdir        = args.tmpdir_given ? std::string(args.tmpdir_arg) : std::string();
