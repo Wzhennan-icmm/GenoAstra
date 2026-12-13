@@ -1,0 +1,95 @@
+name: Publish verified GenoAstra 4.0.1-gpu27
+on:
+  push:
+    branches: [publish/genoastra-gpu27]
+    paths: ['.github/workflows/publish-verified-gpu27.yml']
+permissions: {}
+concurrency: publish-genoastra-gpu27
+jobs:
+  publish:
+    if: github.repository == 'Wzhennan-icmm/GenoAstra'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      actions: read
+      contents: write
+    env:
+      GH_REPO: Wzhennan-icmm/GenoAstra
+      TARGET: d1e0a7eb5c5d022ab754879af891b6f89b1e5f8c
+      BASE: 8bb815a51e69bc2496044fe8a8d260fbe95bdaa0
+      RUN_ID: '49123551725'
+      TAG: v4.0.1-gpu27
+    steps:
+      - name: Check the tested revision and retrieve its exact artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GH_REPO/git/ref/heads/main" --jq .object.sha)" = "$TARGET"
+          gh api "repos/$GH_REPO/actions/runs/$RUN_ID" | jq -e --arg target "$TARGET" '.head_sha == $target and .conclusion == "success" and .event == "push"'
+          gh run download "$RUN_ID" -R "$GH_REPO" -n genoastra-4.0.1-gpu27 -D assets
+          cd assets
+          test "$(find . -maxdepth 1 -type f | wc -l)" -eq 4
+          cat > ../expected <<'SUMS'
+          2c6348812ee8ef3af49542be4bf8b8728e2e4b7e30bc30ea22a4ec7356fcebe1  genoastra-4.0.1-gpu27.tar.gz
+          eda46e6c6dd3f1d57902a25c7653c38d6e6124fa580621cfd0cad01780d20eae  GenoAstra-Setup-4.0.1-gpu27.exe
+          fef446b32de40e9948e18a0277b73cca82d3e560bff34008b9cafd9ebd6f333f  GenoAstra-Viewer-4.0.1-gpu27.html
+          SUMS
+          cmp ../expected SHA256SUMS.txt
+          sha256sum --strict -c ../expected
+      - name: Build the incremental patch and verify the complete resulting tree
+        run: |
+          set -euo pipefail
+          patch=genoastra-8bb815a5-to-4.0.1-gpu27.patch
+          git init -q source
+          git -C source fetch -q --no-tags "https://github.com/$GH_REPO.git" "$TARGET" "$BASE"
+          git -C source merge-base --is-ancestor "$BASE" "$TARGET"
+          git -C source diff --binary --full-index "$BASE" "$TARGET" > "assets/$patch"
+          git -C source read-tree "$BASE"
+          git -C source apply --cached --whitespace=nowarn "../assets/$patch"
+          test "$(git -C source write-tree)" = "$(git -C source rev-parse "$TARGET^{tree}")"
+          cd assets
+          sha256sum "$patch" >> SHA256SUMS.txt
+          sha256sum --strict -c SHA256SUMS.txt
+      - name: Publish the tested commit, source, installer, viewer, patch and digests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GH_REPO/git/ref/heads/main" --jq .object.sha)" = "$TARGET"
+          if gh api "repos/$GH_REPO/git/ref/tags/$TAG" --silent 2>/dev/null; then
+            echo "Tag already exists. No release was changed."
+            exit 1
+          fi
+          cat > notes.md <<'NOTES'
+          GenoAstra 4.0.1-gpu27 improves shared-locus sampling, tree inference and the handling of previous results.
+
+          [English guide](https://github.com/Wzhennan-icmm/GenoAstra/blob/v4.0.1-gpu27/README.md) · [中文使用指南](https://github.com/Wzhennan-icmm/GenoAstra/blob/v4.0.1-gpu27/README.zh-CN.md) · [Regression tests](https://github.com/Wzhennan-icmm/GenoAstra/actions/runs/49123551725)
+
+          ### Changes to tree inference
+
+          - Windows with more than one full-length hit in any filtered comparison are excluded by default, even if identities differ. Accepted loci cannot overlap within a sequence in any genome. Use `--locus-min-gap` for additional spacing.
+          - When a deletion touches a window boundary, the projection moves inward to the first or last paired base. Use `--strict-loci` to exclude these windows.
+          - BPP A00 reads both 4.7.0 and 4.8.8 trace headers. For trees with more than ten tips, the program resolves numeric columns using each chain’s population map and checks the clades against the fixed tree.
+          - Tree inference rechecks recorded FASTA checksums, sequence identifiers and extracted lengths. Realign after changing a FASTA.
+          - The concatenated alignment reports variable and parsimony-informative sites regardless of MAFFT letter case. Use `--tree-msa locus` with `--tree-partition`.
+          - Failed reruns preserve the previous results. A successful replacement keeps a backup in `.phylo-previous-*/phylo`. Reports omit trees that conflict with the current inputs.
+
+          ### Validation and interpretation
+
+          Five mammalian X chromosomes yielded 50 loci in each sampling mode. Both modes excluded the previously observed human-to-mouse double hit. IQ-TREE and BPP A01 produced the same unrooted topology. The simulated concatenation recovered 1,011 variable and 392 parsimony-informative sites. A separate 11-species test checked the means of ten tau and ten theta parameters for two chains in each BPP version.
+
+          Uniqueness applies to the supplied filtered alignments. Verify orthology, linkage, chain agreement and effective sample sizes before biological interpretation.
+
+          ### Downloads
+
+          - `genoastra-4.0.1-gpu27.tar.gz` contains the tested source distribution. The standalone HTML viewer opens in a local browser.
+          - The unsigned Windows x64 installer builds GenoAstra under WSL2. Check SHA-256 before use. The packaging check verifies the binary and its embedded source. Windows installation and GPU performance were outside this test.
+          - The incremental patch applies to GenoAstra commit `8bb815a5`. Check with `git apply --check` before use. `SHA256SUMS.txt` covers all four assets.
+
+          ### 中文摘要
+
+          默认剔除多重完整命中，修正插入缺失边界，兼容 BPP 两种版本的 A00 参数表，复核 FASTA 和提取长度，修正串联统计并保护已有树。严格模式还会排除端点落在缺失上的窗口。完整安装请使用源码包或 Windows 安装程序，增量补丁仅适用于 GenoAstra 的 `8bb815a5` 基线。
+          NOTES
+          gh release create "$TAG" -R "$GH_REPO" --target "$TARGET" --title "GenoAstra 4.0.1-gpu27" --notes-file notes.md assets/*
+          gh release view "$TAG" -R "$GH_REPO" --json url,assets,isDraft,isPrerelease,tagName
