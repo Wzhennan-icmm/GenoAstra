@@ -15,7 +15,7 @@ ab,cd=change(root,.023),change(root,.015)
 s={'A':change(ab,.006),'B':change(ab,.006),'C':change(cd,.007),'D':change(cd,.006),'E':change(root,.045)}
 for name,seq in s.items():
     Path(name+'.fa').write_text('>chr1\n'+(rc(seq) if name=='D' else seq)+'\n')
-args=['--strict-loci','--locus-min-gap','125','--loci','20','--locus-len','500','--seed','42','--tree-ref','C','--outgroup','E','--iqtree-model','GTR+G','--formats','svg','-t','2']
+args=['--strict-loci','--locus-min-gap','50','--loci','20','--locus-len','500','--seed','42','--tree-ref','C','--outgroup','E','--iqtree-model','GTR+G','--formats','svg','-t','2']
 inp=[name+'='+name+'.fa' for name in s]
 def run(argv):
     print('CMD', ' '.join(argv),flush=True)
@@ -32,10 +32,10 @@ def stats(mode):
         vv+=len(data)>1
         pp+=sum(n>=2 for n in data.values())>=2
     print('REPORT',mode,x['alignment'],'RECALCULATED',vv,pp,'TREE',x['newick'],'CALL',x['iqtree_cmd'],flush=True)
-    assert x['strict_loci'] and x['locus_min_gap']==125
+    assert x['strict_loci'] and x['locus_min_gap']==50
     assert (x['alignment']['variable'],x['alignment']['parsimony_informative'])==(vv,pp)
     assert x['alignment']['complete']==10000
-    assert vv>0 and pp>0
+    assert (vv,pp)==(1011,392)
     import csv
     rows=list(csv.DictReader((p/'loci.tsv').open(),delimiter='\t'))
     assert len(rows)==100

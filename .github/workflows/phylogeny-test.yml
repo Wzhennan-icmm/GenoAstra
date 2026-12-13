@@ -63,7 +63,7 @@ jobs:
           tar -xf old.tar.gz -C prev-bin
           bpp=$(find prev-bin -name bpp -type f | head -1)
           cp -r fixture/bylocus old
-          genoastra tree -o old --tree-ref C -t 2 --tree-methods bpp --strict-loci --locus-min-gap 125 --loci 20 --locus-len 500 --seed 42 --bpp "$PWD/$bpp" --bpp-burnin 1000 --bpp-nsample 3000 --bpp-runs 2 --formats svg
+          genoastra tree -o old --tree-ref C -t 2 --tree-methods bpp --strict-loci --locus-min-gap 50 --loci 20 --locus-len 500 --seed 42 --bpp "$PWD/$bpp" --bpp-burnin 1000 --bpp-nsample 3000 --bpp-runs 2 --formats svg
           cmp old/phylo/loci.tsv fixture/bylocus/phylo/loci.tsv
           test "$(wc -l < old/phylo/bpp/A00_parameters.tsv)" -eq 9
           head old/phylo/bpp/A00_parameters.tsv

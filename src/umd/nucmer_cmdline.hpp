@@ -1671,7 +1671,6 @@ public:
       case TREE_PARTITION_OPT:
         tree_partition_flag = true;
         break;
-      case OUTGROUP_OPT:
       case STRICT_LOCI_OPT:
         strict_loci_flag = true;
         break;
