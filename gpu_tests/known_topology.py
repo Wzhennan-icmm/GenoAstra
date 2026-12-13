@@ -48,6 +48,12 @@ run(['genoastra','run','-o','bysuper','--aligner','minimap2','--preset','asm20',
 stats('bysuper')
 assert Path('bylocus/phylo/loci.tsv').read_bytes()==Path('bysuper/phylo/loci.tsv').read_bytes()
 print('Identical sampled coordinates for the two interfaces and MSA modes',flush=True)
-run(['genoastra','tree','-o','bylocus','--tree-methods','bpp','--bpp-runs','2','--bpp-burnin','1000','--bpp-sampfreq','2','--bpp-nsample','3000']+args)
-b=json.loads(Path('bylocus/phylo/tree.json').read_text())['methods']['bpp']
+import shutil
+Path('both').mkdir()
+shutil.copytree('bylocus/pairs','both/pairs')
+shutil.copy2('bylocus/mumsyn.json','both/mumsyn.json')
+run(['genoastra','tree','-o','both','--tree-methods','bpp','--bpp-mode','A01','--bpp-runs','2','--bpp-burnin','1000','--bpp-sampfreq','2','--bpp-nsample','3000']+args)
+b=json.loads(Path('both/phylo/tree.json').read_text())['methods']['bpp']
 print('BPP',b['guide_tree'],b['A01'],flush=True)
+assert b['A01']['map_tree']=='(((A,B),(C,D)),E);' and b['A01']['runs_agree']
+assert Path('bylocus/phylo/loci.tsv').read_bytes()==Path('both/phylo/loci.tsv').read_bytes()

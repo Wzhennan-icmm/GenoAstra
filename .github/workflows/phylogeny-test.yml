@@ -35,6 +35,19 @@ jobs:
           echo "$PWD/$(dirname "$bpp")" >> "$GITHUB_PATH"
       - name: Test both commands and MAFFT modes on simulated sequences
         run: python3 -u gpu_tests/known_topology.py
+      - name: Test BPP 4.7.0 with A01 and A00 in an independent directory
+        run: |
+          curl -fsSL --retry 3 -o old.tar.gz https://github.com/bpp/bpp/releases/download/v4.7.0/bpp-4.7.0-linux-x86_64.tar.gz
+          sha256sum old.tar.gz
+          mkdir prev-bin
+          tar -xf old.tar.gz -C prev-bin
+          bpp=$(find prev-bin -name bpp -type f | head -1)
+          "$bpp" --version
+          mkdir byprev
+          cp -r bylocus/pairs bylocus/mumsyn.json byprev/
+          genoastra tree -o byprev --tree-ref C -t 2 --tree-methods bpp --loci 20 --locus-len 500 --seed 42 --bpp "$PWD/$bpp" --bpp-burnin 1000 --bpp-nsample 3000 --bpp-runs 2 --formats svg
+          cat byprev/phylo/tree_methods.tsv
+          head byprev/phylo/bpp/A00_parameters.tsv
       - name: Inspect any errors
         if: failure()
         run: |
@@ -46,5 +59,6 @@ jobs:
           retention-days: 7
           path: |
             by*/phylo/
+            both/phylo/
             by*/mumsyn.json
             by*/pairs/*.filter.delta
