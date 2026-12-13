@@ -19,6 +19,9 @@ def read(name):
 def figure():
     spans = read("strict-intervals.tsv")
     lengths = {r["assembly"]: int(r["chrX_bp"]) for r in read("assemblies.tsv")}
+    flagged = {r["locus"] for r in read("screen.tsv") if int(r["searches_with_other_80_80"]) > 0}
+    assert len(flagged) == 3
+    highlight = "#9c2458"
     trees = read("strict-trees.tsv")
     assert len(trees) == 2 and all(t["RF_bpp"] == "0" for t in trees)
     # The drawing below is specific to this rooted topology. Refuse other trees.
@@ -29,7 +32,7 @@ def figure():
     assert len({(r["locus"], r["assembly"]) for r in spans}) == 250
     svg = ['<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="414" viewBox="0 0 1120 414" role="img" aria-labelledby="title desc">',
            '<title id="title">Shared loci on five mammalian X chromosomes</title>',
-           '<desc id="desc">IQ-TREE and BPP agree on the unrooted topology. Human and chimpanzee group together, then gorilla, rhesus macaque and mouse. Each track marks 50 intervals at their original positions.</desc>',
+           '<desc id="desc">IQ-TREE and BPP agree on the unrooted topology. Human and chimpanzee group together, then gorilla, rhesus macaque and mouse. Each track marks 50 intervals at their original positions. Diamonds flag loci 7, 25 and 46 with additional long matches in the whole-genome screen.</desc>',
            '<rect width="1120" height="414" fill="#ffffff"/>',
            '<g font-family="Arial, Helvetica, sans-serif">']
     add = svg.append
@@ -45,6 +48,8 @@ def figure():
     add('<path d="M24 52H1096" stroke="#cddbe4"/>')
     label(24, 80, "Tree topology", 17, DIM, 600)
     label(382, 80, "Genomic position (Mb)", 17, DIM, 600)
+    add(f'<path d="M754 68l6 6-6 6-6-6Z" fill="{highlight}"/>')
+    label(770, 80, "Extra hit in at least one assembly", 17, highlight, 600)
     y = [123, 175, 227, 279, 331]
     for mb in range(0, 161, 20):
         x = round(pos(mb * 1000000), 2)
@@ -62,6 +67,7 @@ def figure():
         label(158, cy+17, sp, 15, DIM)
         end = pos(lengths[sp])
         add(f'<rect x="382" y="{cy-4}" width="{end-382:.2f}" height="8" rx="4" fill="#cedde5"/>')
+        markers = []
         for row in sorted((r for r in spans if r["assembly"] == sp), key=lambda r: r["strand"]):
             a, b = int(row["start"]), int(row["end"])
             assert 1 <= a <= b <= lengths[sp] and b - a + 1 == int(row["length"])
@@ -71,6 +77,14 @@ def figure():
             yy = cy+1 if reverse else cy-15
             tip = f'{row["locus"]} · {sp} chrX {a:,}–{b:,} ({row["strand"]})'
             add(f'<rect x="{x-1.25:.2f}" y="{yy}" width="2.5" height="14" fill="{color}"><title>{escape(tip)}</title></rect>')
+            if row["locus"] in flagged:
+                # Mark the sampled X interval, not the location of the secondary hit.
+                dy = cy + 9 if reverse else cy - 9
+                markers.append(f'<path d="M{x:.2f} {dy-7}l6 7-6 7-6-7Z" fill="{highlight}" stroke="white" '
+                               f'stroke-width="1"><title>{escape(tip)}</title></path>')
+                if sp == "hg38":
+                    label(round(x, 2), cy-19, row["locus"][-2:], 14, highlight, 700, "middle")
+        svg.extend(markers)
     label(24, 401, "IQ-TREE and BPP agree on all unrooted splits (RF = 0)", 16, INK, 600)
     for x, color, text in [(692, BLUE, "Forward (+)"), (887, ORANGE, "Reverse (−)")]:
         add(f'<rect x="{x}" y="387" width="5" height="14" fill="{color}"/>')

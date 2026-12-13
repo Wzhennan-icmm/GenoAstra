@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="414" viewBox="0 0 1120 414" role="img" aria-labelledby="title desc">
 <title id="title">Shared loci on five mammalian X chromosomes</title>
-<desc id="desc">IQ-TREE and BPP agree on the unrooted topology. Human and chimpanzee group together, then gorilla, rhesus macaque and mouse. Each track marks 50 intervals at their original positions.</desc>
+<desc id="desc">IQ-TREE and BPP agree on the unrooted topology. Human and chimpanzee group together, then gorilla, rhesus macaque and mouse. Each track marks 50 intervals at their original positions. Diamonds flag loci 7, 25 and 46 with additional long matches in the whole-genome screen.</desc>
 <rect width="1120" height="414" fill="#ffffff"/>
 <g font-family="Arial, Helvetica, sans-serif">
 <text x="24" y="34" font-size="25" fill="#102d45" font-weight="700" text-anchor="start">Shared loci on chromosome X</text>
@@ -8,6 +8,8 @@
 <path d="M24 52H1096" stroke="#cddbe4"/>
 <text x="24" y="80" font-size="17" fill="#486276" font-weight="600" text-anchor="start">Tree topology</text>
 <text x="382" y="80" font-size="17" fill="#486276" font-weight="600" text-anchor="start">Genomic position (Mb)</text>
+<path d="M754 68l6 6-6 6-6-6Z" fill="#9c2458"/>
+<text x="770" y="80" font-size="17" fill="#9c2458" font-weight="600" text-anchor="start">Extra hit in at least one assembly</text>
 <path d="M382.0 99V350" stroke="#dce5ea" stroke-dasharray="3 4"/>
 <text x="382.0" y="369" font-size="15" fill="#486276" font-weight="400" text-anchor="middle">0</text>
 <path d="M462.59 99V350" stroke="#dce5ea" stroke-dasharray="3 4"/>
@@ -44,6 +46,7 @@
 <rect x="697.81" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0005 · hg38 chrX 78,685,065–78,686,064 (+)</title></rect>
 <rect x="558.63" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0006 · hg38 chrX 44,144,824–44,145,823 (+)</title></rect>
 <rect x="604.86" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0007 · hg38 chrX 55,617,528–55,618,527 (+)</title></rect>
+<text x="606.11" y="104" font-size="14" fill="#9c2458" font-weight="700" text-anchor="middle">07</text>
 <rect x="595.60" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0008 · hg38 chrX 53,319,457–53,320,456 (+)</title></rect>
 <rect x="778.97" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0009 · hg38 chrX 98,827,500–98,828,499 (+)</title></rect>
 <rect x="929.49" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0010 · hg38 chrX 136,183,312–136,184,311 (+)</title></rect>
@@ -62,6 +65,7 @@
 <rect x="542.32" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0023 · hg38 chrX 40,097,753–40,098,752 (+)</title></rect>
 <rect x="811.05" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0024 · hg38 chrX 106,790,489–106,791,488 (+)</title></rect>
 <rect x="662.27" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0025 · hg38 chrX 69,866,569–69,867,568 (+)</title></rect>
+<text x="663.52" y="104" font-size="14" fill="#9c2458" font-weight="700" text-anchor="middle">25</text>
 <rect x="669.32" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0026 · hg38 chrX 71,616,263–71,617,262 (+)</title></rect>
 <rect x="936.47" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0027 · hg38 chrX 137,915,207–137,916,206 (+)</title></rect>
 <rect x="669.00" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0028 · hg38 chrX 71,535,047–71,536,046 (+)</title></rect>
@@ -83,10 +87,14 @@
 <rect x="980.39" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0044 · hg38 chrX 148,814,740–148,815,739 (+)</title></rect>
 <rect x="875.52" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0045 · hg38 chrX 122,790,162–122,791,161 (+)</title></rect>
 <rect x="880.81" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0046 · hg38 chrX 124,101,362–124,102,361 (+)</title></rect>
+<text x="882.06" y="104" font-size="14" fill="#9c2458" font-weight="700" text-anchor="middle">46</text>
 <rect x="878.25" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0047 · hg38 chrX 123,467,878–123,468,877 (+)</title></rect>
 <rect x="858.22" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0048 · hg38 chrX 118,495,690–118,496,689 (+)</title></rect>
 <rect x="705.82" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0049 · hg38 chrX 80,673,538–80,674,537 (+)</title></rect>
 <rect x="968.33" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0050 · hg38 chrX 145,822,613–145,823,612 (+)</title></rect>
+<path d="M606.11 107l6 7-6 7-6-7Z" fill="#9c2458" stroke="white" stroke-width="1"><title>locus_0007 · hg38 chrX 55,617,528–55,618,527 (+)</title></path>
+<path d="M663.52 107l6 7-6 7-6-7Z" fill="#9c2458" stroke="white" stroke-width="1"><title>locus_0025 · hg38 chrX 69,866,569–69,867,568 (+)</title></path>
+<path d="M882.06 107l6 7-6 7-6-7Z" fill="#9c2458" stroke="white" stroke-width="1"><title>locus_0046 · hg38 chrX 124,101,362–124,102,361 (+)</title></path>
 <text x="158" y="174" font-size="18" fill="#102d45" font-weight="600" text-anchor="start">Chimpanzee</text>
 <text x="158" y="192" font-size="15" fill="#486276" font-weight="400" text-anchor="start">panTro6</text>
 <rect x="382" y="171" width="610.76" height="8" rx="4" fill="#cedde5"/>
@@ -140,6 +148,9 @@
 <rect x="687.29" y="160" width="2.5" height="14" fill="#116c89"><title>locus_0049 · panTro6 chrX 76,075,247–76,076,246 (+)</title></rect>
 <rect x="948.85" y="160" width="2.5" height="14" fill="#116c89"><title>locus_0050 · panTro6 chrX 140,986,792–140,987,791 (+)</title></rect>
 <rect x="983.64" y="176" width="2.5" height="14" fill="#c24c18"><title>locus_0021 · panTro6 chrX 149,622,497–149,623,496 (-)</title></rect>
+<path d="M604.79 159l6 7-6 7-6-7Z" fill="#9c2458" stroke="white" stroke-width="1"><title>locus_0007 · panTro6 chrX 55,290,667–55,291,663 (+)</title></path>
+<path d="M645.00 159l6 7-6 7-6-7Z" fill="#9c2458" stroke="white" stroke-width="1"><title>locus_0025 · panTro6 chrX 65,268,884–65,269,879 (+)</title></path>
+<path d="M862.66 159l6 7-6 7-6-7Z" fill="#9c2458" stroke="white" stroke-width="1"><title>locus_0046 · panTro6 chrX 119,288,360–119,289,358 (+)</title></path>
 <text x="158" y="226" font-size="18" fill="#102d45" font-weight="600" text-anchor="start">Gorilla</text>
 <text x="158" y="244" font-size="15" fill="#486276" font-weight="400" text-anchor="start">gorGor6</text>
 <rect x="382" y="223" width="602.36" height="8" rx="4" fill="#cedde5"/>
@@ -193,6 +204,9 @@
 <rect x="680.37" y="212" width="2.5" height="14" fill="#116c89"><title>locus_0049 · gorGor6 chrX 74,357,341–74,358,340 (+)</title></rect>
 <rect x="942.39" y="212" width="2.5" height="14" fill="#116c89"><title>locus_0050 · gorGor6 chrX 139,384,779–139,385,778 (+)</title></rect>
 <rect x="976.64" y="228" width="2.5" height="14" fill="#c24c18"><title>locus_0021 · gorGor6 chrX 147,885,217–147,886,216 (-)</title></rect>
+<path d="M597.13 211l6 7-6 7-6-7Z" fill="#9c2458" stroke="white" stroke-width="1"><title>locus_0007 · gorGor6 chrX 53,390,228–53,391,223 (+)</title></path>
+<path d="M638.57 211l6 7-6 7-6-7Z" fill="#9c2458" stroke="white" stroke-width="1"><title>locus_0025 · gorGor6 chrX 63,674,830–63,675,825 (+)</title></path>
+<path d="M855.89 211l6 7-6 7-6-7Z" fill="#9c2458" stroke="white" stroke-width="1"><title>locus_0046 · gorGor6 chrX 117,606,408–117,607,407 (+)</title></path>
 <text x="158" y="278" font-size="18" fill="#102d45" font-weight="600" text-anchor="start">Rhesus macaque</text>
 <text x="158" y="296" font-size="15" fill="#486276" font-weight="400" text-anchor="start">rheMac10</text>
 <rect x="382" y="275" width="618.07" height="8" rx="4" fill="#cedde5"/>
@@ -246,6 +260,9 @@
 <rect x="692.71" y="264" width="2.5" height="14" fill="#116c89"><title>locus_0049 · rheMac10 chrX 77,420,523–77,421,522 (+)</title></rect>
 <rect x="952.38" y="264" width="2.5" height="14" fill="#116c89"><title>locus_0050 · rheMac10 chrX 141,864,476–141,865,475 (+)</title></rect>
 <rect x="986.39" y="280" width="2.5" height="14" fill="#c24c18"><title>locus_0021 · rheMac10 chrX 150,304,061–150,305,060 (-)</title></rect>
+<path d="M605.72 263l6 7-6 7-6-7Z" fill="#9c2458" stroke="white" stroke-width="1"><title>locus_0007 · rheMac10 chrX 55,520,328–55,521,314 (+)</title></path>
+<path d="M651.57 263l6 7-6 7-6-7Z" fill="#9c2458" stroke="white" stroke-width="1"><title>locus_0025 · rheMac10 chrX 66,899,232–66,900,227 (+)</title></path>
+<path d="M866.91 263l6 7-6 7-6-7Z" fill="#9c2458" stroke="white" stroke-width="1"><title>locus_0046 · rheMac10 chrX 120,341,568–120,342,567 (+)</title></path>
 <text x="158" y="330" font-size="18" fill="#102d45" font-weight="600" text-anchor="start">Mouse</text>
 <text x="158" y="348" font-size="15" fill="#486276" font-weight="400" text-anchor="start">mm39</text>
 <rect x="382" y="327" width="682.89" height="8" rx="4" fill="#cedde5"/>
@@ -299,6 +316,9 @@
 <rect x="983.68" y="332" width="2.5" height="14" fill="#c24c18"><title>locus_0032 · mm39 chrX 149,631,206–149,632,197 (-)</title></rect>
 <rect x="1015.48" y="332" width="2.5" height="14" fill="#c24c18"><title>locus_0037 · mm39 chrX 157,522,906–157,523,885 (-)</title></rect>
 <rect x="411.35" y="332" width="2.5" height="14" fill="#c24c18"><title>locus_0041 · mm39 chrX 7,593,909–7,594,838 (-)</title></rect>
+<path d="M452.57 315l6 7-6 7-6-7Z" fill="#9c2458" stroke="white" stroke-width="1"><title>locus_0025 · mm39 chrX 17,513,619–17,514,615 (+)</title></path>
+<path d="M548.68 315l6 7-6 7-6-7Z" fill="#9c2458" stroke="white" stroke-width="1"><title>locus_0046 · mm39 chrX 41,364,917–41,365,919 (+)</title></path>
+<path d="M827.13 333l6 7-6 7-6-7Z" fill="#9c2458" stroke="white" stroke-width="1"><title>locus_0007 · mm39 chrX 110,469,330–110,470,302 (-)</title></path>
 <text x="24" y="401" font-size="16" fill="#102d45" font-weight="600" text-anchor="start">IQ-TREE and BPP agree on all unrooted splits (RF = 0)</text>
 <rect x="692" y="387" width="5" height="14" fill="#116c89"/>
 <text x="705" y="400" font-size="16" fill="#486276" font-weight="400" text-anchor="start">Forward (+)</text>

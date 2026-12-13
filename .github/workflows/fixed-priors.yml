@@ -1,38 +1,63 @@
-name: Check the three samples under common BPP priors
+name: Check the copy-review commands against a synthetic duplication
 on:
   push:
     branches: [test/phylo-constant-priors]
 permissions:
   contents: read
-  actions: read
 jobs:
-  refit:
+  example:
     runs-on: ubuntu-24.04
-    timeout-minutes: 22
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/download-artifact@v4
-        with:
-          name: mammal-locus-checks
-          run-id: 49123551725
-          github-token: ${{ github.token }}
-          path: verified
-      - name: Install inference tools
+      - name: Verify example tables and diagnostic tests
+        run: |
+          set -euo pipefail
+          ex=examples/phylogeny
+          bash -n "$ex/reproduce.sh"
+          python3 "$ex/plot.py"
+          git diff --exit-code "$ex/chrX.svg"
+          python3 -B "$ex/copy_audit.py" scripts/mumsyn.py | diff -u "$ex/tables/synthetic.tsv" -
+          python3 -B "$ex/evidence.py" scripts/mumsyn.py | diff -u "$ex/tables/evidence.tsv" -
+      - name: Build both command-line entry points
+        run: |
+          touch aclocal.m4 configure config.h.in Makefile.in
+          find src tests -name '*_cmdline.hpp' -exec touch {} +
+          bash configure --enable-minimap2 --disable-shared CFLAGS='-O2 -g0' CXXFLAGS='-O2 -g0 -DNDEBUG'
+          make -j4 nucmer delta-filter mumsyn genoastra
+          echo "$PWD" >> "$GITHUB_PATH"
+      - name: Run a fresh alignment on a simulated genome with a second copy
         run: |
           sudo apt-get update -qq
-          sudo apt-get install --no-install-recommends -y mafft iqtree
-          curl -fsSL --retry 3 -o bpp.tar.gz https://github.com/bpp/bpp/releases/download/v4.8.8/bpp-4.8.8-linux-x86_64.tar.gz
-          echo '95a479139e1d02327d7a26943004754ce84f8fb0f2360973a3c553f72c91a527  bpp.tar.gz' | sha256sum -c -
-          mkdir bpp-bin
-          tar -xf bpp.tar.gz -C bpp-bin
-          bpp=$(find bpp-bin -name bpp -type f | head -1)
-          "$bpp" --version
-          echo "$PWD/$(dirname "$bpp")" >> "$GITHUB_PATH"
-      - name: Refit using identical priors on all three data sets
+          sudo apt-get install --no-install-recommends -y ncbi-blast+
+          python3 - <<'PY'
+          from pathlib import Path
+          from random import Random
+          rng=Random(153)
+          def dna(n):
+              return ''.join(rng.choices('ACGT',k=n))
+          a=dna(200000)
+          x=list(a[99500:101500])
+          for i in range(0,len(x),47):
+              x[i]='CGTA'['ACGT'.index(x[i])]
+          Path('A.fa').write_text('>chr1\n'+a+'\n')
+          Path('B.fa').write_text('>chr1\n'+a+'\n>chr2\n'+dna(25000)+''.join(x)+dna(25000)+'\n')
+          PY
+          genoastra run -o comparison --aligner minimap2 --pairs ref --filter 1 -t 2 --formats svg A=A.fa B=B.fa
+          ls -l comparison/pairs
+      - name: Exercise both extraction modes and an independent search
         run: |
-          python3 -u examples/phylogeny/refit.py verified/run/phylo examples/phylogeny/tables/screen.tsv fixed --fixed-priors
-          for f in fixed/*/bpp/A00_run1/bpp.ctl; do grep prior "$f"; done
-      - name: Verify the regular refits
-        run: python3 -u examples/phylogeny/refit.py verified/run/phylo examples/phylogeny/tables/screen.tsv refit
+          test -s comparison/pairs/A__B.delta || exit 1
+          genoastra extract -o comparison --region A:chr1:100001-101000 \
+            --all-hits --fasta filtered.fa --table
+          genoastra extract -o comparison --region A:chr1:100001-101000 \
+            --all-alignments --all-hits --fasta candidates.fa --table
+          genoastra blast -o comparison --query candidates.fa --task blastn \
+            --locus-gap 0 --evalue 1e-10 --dest copy-review -t 4
+          head -20 copy-review/loci.tsv
+          grep -c '^>' filtered.fa
+          grep -c '^>' candidates.fa
+          grep -q 'chr1' copy-review/raw/B.tsv
+          grep -q 'chr2' copy-review/raw/B.tsv
