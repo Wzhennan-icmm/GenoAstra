@@ -1,0 +1,84 @@
+name: Shared locus integration test
+on:
+  push:
+    branches: [test/shared-loci-phylogeny]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  phylogeny:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 32
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/cache/restore@v4
+        id: sequences
+        with:
+          path: x
+          key: loci-ucsc-x-v1
+      - name: Verify UCSC assemblies and extract chromosome X
+        if: steps.sequences.outputs.cache-hit != 'true'
+        run: python3 -u gpu_tests/phylo_x.py
+      - uses: actions/cache/save@v4
+        if: steps.sequences.outputs.cache-hit != 'true'
+        with:
+          path: x
+          key: loci-ucsc-x-v1
+      - name: Build unmodified GenoAstra
+        run: |
+          touch aclocal.m4 configure config.h.in Makefile.in
+          find src tests -name '*_cmdline.hpp' -exec touch {} +
+          bash configure --enable-minimap2 --disable-shared CFLAGS='-O2 -g0' CXXFLAGS='-O2 -g0 -DNDEBUG'
+          make -j4 nucmer delta-filter mumsyn genoastra
+          echo "$PWD" >> "$GITHUB_PATH"
+      - name: Align human versus chimpanzee, gorilla, macaque and mouse
+        run: |
+          genoastra run -o run --aligner minimap2 --pairs ref --preset asm20 --filter 1 -t 2 -j 2 --formats svg \
+            --engine-opts="-k 15 -w 15 -f 40 -g 1000 -r 300,2000 -m 50 -s 120 -A 2 -B 4 -O 8,24 -E 2,1" \
+            hg38=x/hg38.fa panTro6=x/panTro6.fa gorGor6=x/gorGor6.fa rheMac10=x/rheMac10.fa mm39=x/mm39.fa
+          for a in run/pairs/*.filter.delta; do echo "$a"; grep -c '^>' "$a" || true; done
+      - name: Install MAFFT, IQ-TREE and BPP
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install --no-install-recommends -y mafft iqtree
+          mafft --version
+          (iqtree2 -version || iqtree -version)
+          curl -fsSL --retry 3 -o bpp.tar.gz https://github.com/bpp/bpp/releases/download/v4.8.8/bpp-4.8.8-linux-x86_64.tar.gz
+          echo '95a479139e1d02327d7a26943004754ce84f8fb0f2360973a3c553f72c91a527  bpp.tar.gz' | sha256sum -c -
+          mkdir bpp-bin
+          tar -xf bpp.tar.gz -C bpp-bin
+          bpp=$(find bpp-bin -name bpp -type f | head -1)
+          "$bpp" --version
+          echo "$PWD/$(dirname "$bpp")" >> "$GITHUB_PATH"
+      - name: Extract 50 shared loci and infer the concatenated ML tree
+        run: |
+          genoastra tree -o run -t 4 --tree-ref hg38 --loci 50 --locus-len 1000 --seed 37 --max-n-frac 0 --tree-methods concat --outgroup mm39 --iqtree-model GTR+G --bootstrap 1000 --formats svg
+          cp -r run/phylo initial
+          cat initial/species_tree.treefile
+      - name: Repeat using IQ-TREE and BPP A01 and A00 on the same loci
+        run: |
+          genoastra tree -o run -t 4 --tree-ref hg38 --loci 50 --locus-len 1000 --seed 37 --max-n-frac 0 --tree-methods concat,bpp --outgroup mm39 --iqtree-model GTR+G --bootstrap 1000 --bpp-runs 2 --bpp-burnin 1000 --bpp-sampfreq 2 --bpp-nsample 3000 --formats svg
+          cmp initial/loci.tsv run/phylo/loci.tsv
+          cmp initial/concat.aln.fa run/phylo/concat.aln.fa
+          cat run/phylo/tree_methods.tsv
+      - name: Inspect outputs
+        if: always()
+        run: |
+          du -sh run/* || true
+          head -n 6 run/phylo/loci.tsv || true
+          tail -n 8 run/pairs/*.log || true
+          for f in run/phylo/bpp/*/bpp.log; do tail -c 900 "$f" || true; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phylogeny
+          retention-days: 7
+          path: |
+            initial/
+            run/phylo/
+            run/mumsyn.json
+            run/pairs/*.log
+            run/pairs/*.filter.delta
+            run/pairs/*.cmd
