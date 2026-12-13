@@ -1,0 +1,66 @@
+name: Audit the published chromosome X windows against complete assemblies
+on:
+  push:
+    branches: [test/phylo-copy-audit]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  search:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        species: [hg38, mm39, gorGor6, rheMac10, panTro6]
+    env:
+      DB: ${{ matrix.species }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: mammal-locus-checks
+          run-id: 49123551725
+          github-token: ${{ github.token }}
+          path: verified
+      - uses: actions/download-artifact@v4
+        if: matrix.species == 'mm39'
+        with:
+          name: phylogeny
+          run-id: 49118928695
+          github-token: ${{ github.token }}
+          path: old
+      - name: Prepare strict loci and the historical positive control
+        run: |
+          python3 -B gpu_tests/export_phylo_queries.py "$DB"
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ncbi-blast+
+          blastn -version
+      - name: Verify the entire assembly and build an independent database
+        run: |
+          set -euo pipefail
+          for host in hgdownload.soe.ucsc.edu hgdownload-euro.soe.ucsc.edu; do
+            if curl -fsSL --retry 2 --max-time 600 -o "$DB.fa.gz" "https://$host/goldenPath/$DB/bigZips/$DB.fa.gz"; then
+              if python3 -c 'import sys,pathlib; sys.path.insert(0,"examples/mammals"); from align import valid; sys.exit(not valid(pathlib.Path(sys.argv[1]+".fa.gz"), sys.argv[1]))' "$DB"; then
+                echo "MD5 verified for $DB"
+                gzip -dc "$DB.fa.gz" | makeblastdb -dbtype nucl -parse_seqids -title "$DB" -out genome -in -
+                blastdbcmd -db genome -info
+                exit 0
+              fi
+            fi
+          done
+          exit 1
+      - name: Search all subjects with soft masking and report long local hits
+        run: |
+          set -euo pipefail
+          blastn -db genome -query queries.fa -task blastn -word_size 11 -dust yes -soft_masking true -evalue 1e-10 -perc_identity 70 -qcov_hsp_perc 50 -max_target_seqs 100000 -num_threads 4 -outfmt '6 qseqid sseqid qlen qstart qend sstart send pident bitscore evalue' -out "$DB.tsv"
+          wc -l "$DB.tsv"
+          awk '($5-$4+1)>=0.8*$3 || $1~/^control-/ {print "HIT",$0}' "$DB.tsv" | head -n 5000 || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blastn-${{ matrix.species }}
+          path: ${{ matrix.species }}.tsv
+          retention-days: 14
