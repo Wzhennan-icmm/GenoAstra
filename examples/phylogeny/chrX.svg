@@ -1,0 +1,327 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="414" viewBox="0 0 1120 414" role="img" aria-labelledby="title desc">
+<title id="title">Shared loci on five mammalian X chromosomes</title>
+<desc id="desc">IQ-TREE and BPP agree on the unrooted topology. Human and chimpanzee group together, then gorilla, rhesus macaque and mouse. Each track marks 50 intervals at their original positions. Diamonds flag loci 7, 25 and 46 with additional long matches in the whole-genome screen.</desc>
+<rect width="1120" height="414" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="24" y="34" font-size="25" fill="#102d45" font-weight="700" text-anchor="start">Shared loci on chromosome X</text>
+<text x="1094" y="32" font-size="18" fill="#116c89" font-weight="600" text-anchor="end">50 loci   /   5 assemblies   /   250 sequences</text>
+<path d="M24 52H1096" stroke="#cddbe4"/>
+<text x="24" y="80" font-size="17" fill="#486276" font-weight="600" text-anchor="start">Tree topology</text>
+<text x="382" y="80" font-size="17" fill="#486276" font-weight="600" text-anchor="start">Genomic position (Mb)</text>
+<path d="M754 68l6 6-6 6-6-6Z" fill="#9c2458"/>
+<text x="770" y="80" font-size="17" fill="#9c2458" font-weight="600" text-anchor="start">Extra hit in at least one assembly</text>
+<path d="M382.0 99V350" stroke="#dce5ea" stroke-dasharray="3 4"/>
+<text x="382.0" y="369" font-size="15" fill="#486276" font-weight="400" text-anchor="middle">0</text>
+<path d="M462.59 99V350" stroke="#dce5ea" stroke-dasharray="3 4"/>
+<text x="462.59" y="369" font-size="15" fill="#486276" font-weight="400" text-anchor="middle">20</text>
+<path d="M543.18 99V350" stroke="#dce5ea" stroke-dasharray="3 4"/>
+<text x="543.18" y="369" font-size="15" fill="#486276" font-weight="400" text-anchor="middle">40</text>
+<path d="M623.76 99V350" stroke="#dce5ea" stroke-dasharray="3 4"/>
+<text x="623.76" y="369" font-size="15" fill="#486276" font-weight="400" text-anchor="middle">60</text>
+<path d="M704.35 99V350" stroke="#dce5ea" stroke-dasharray="3 4"/>
+<text x="704.35" y="369" font-size="15" fill="#486276" font-weight="400" text-anchor="middle">80</text>
+<path d="M784.94 99V350" stroke="#dce5ea" stroke-dasharray="3 4"/>
+<text x="784.94" y="369" font-size="15" fill="#486276" font-weight="400" text-anchor="middle">100</text>
+<path d="M865.53 99V350" stroke="#dce5ea" stroke-dasharray="3 4"/>
+<text x="865.53" y="369" font-size="15" fill="#486276" font-weight="400" text-anchor="middle">120</text>
+<path d="M946.12 99V350" stroke="#dce5ea" stroke-dasharray="3 4"/>
+<text x="946.12" y="369" font-size="15" fill="#486276" font-weight="400" text-anchor="middle">140</text>
+<path d="M1026.71 99V350" stroke="#dce5ea" stroke-dasharray="3 4"/>
+<text x="1026.71" y="369" font-size="15" fill="#486276" font-weight="400" text-anchor="middle">160</text>
+<path d="M146 123H116V175H146" stroke="#102d45" stroke-width="2.7" stroke-linejoin="round" fill="none"/>
+<circle cx="116" cy="149.0" r="3.5" fill="#102d45"/>
+<path d="M116 149.0H87V227H146" stroke="#102d45" stroke-width="2.7" stroke-linejoin="round" fill="none"/>
+<circle cx="87" cy="188.0" r="3.5" fill="#102d45"/>
+<path d="M87 188.0H58V279H146" stroke="#102d45" stroke-width="2.7" stroke-linejoin="round" fill="none"/>
+<circle cx="58" cy="233.5" r="3.5" fill="#102d45"/>
+<path d="M58 233.5H29V331H146" stroke="#102d45" stroke-width="2.7" stroke-linejoin="round" fill="none"/>
+<circle cx="29" cy="282.25" r="3.5" fill="#102d45"/>
+<text x="158" y="122" font-size="18" fill="#102d45" font-weight="600" text-anchor="start">Human</text>
+<text x="158" y="140" font-size="15" fill="#486276" font-weight="400" text-anchor="start">hg38</text>
+<rect x="382" y="119" width="628.75" height="8" rx="4" fill="#cedde5"/>
+<rect x="479.83" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0001 · hg38 chrX 24,589,387–24,590,386 (+)</title></rect>
+<rect x="680.74" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0002 · hg38 chrX 74,448,886–74,449,885 (+)</title></rect>
+<rect x="681.07" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0003 · hg38 chrX 74,531,652–74,532,651 (+)</title></rect>
+<rect x="1003.15" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0004 · hg38 chrX 154,463,761–154,464,760 (+)</title></rect>
+<rect x="697.81" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0005 · hg38 chrX 78,685,065–78,686,064 (+)</title></rect>
+<rect x="558.63" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0006 · hg38 chrX 44,144,824–44,145,823 (+)</title></rect>
+<rect x="604.86" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0007 · hg38 chrX 55,617,528–55,618,527 (+)</title></rect>
+<text x="606.11" y="104" font-size="14" fill="#9c2458" font-weight="700" text-anchor="middle">07</text>
+<rect x="595.60" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0008 · hg38 chrX 53,319,457–53,320,456 (+)</title></rect>
+<rect x="778.97" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0009 · hg38 chrX 98,827,500–98,828,499 (+)</title></rect>
+<rect x="929.49" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0010 · hg38 chrX 136,183,312–136,184,311 (+)</title></rect>
+<rect x="918.58" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0011 · hg38 chrX 133,475,050–133,476,049 (+)</title></rect>
+<rect x="877.43" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0012 · hg38 chrX 123,262,677–123,263,676 (+)</title></rect>
+<rect x="1001.40" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0013 · hg38 chrX 154,029,774–154,030,773 (+)</title></rect>
+<rect x="933.74" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0014 · hg38 chrX 137,237,244–137,238,243 (+)</title></rect>
+<rect x="537.27" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0015 · hg38 chrX 38,844,591–38,845,590 (+)</title></rect>
+<rect x="468.42" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0016 · hg38 chrX 21,757,130–21,758,129 (+)</title></rect>
+<rect x="659.43" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0017 · hg38 chrX 69,162,187–69,163,186 (+)</title></rect>
+<rect x="599.13" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0018 · hg38 chrX 54,195,278–54,196,277 (+)</title></rect>
+<rect x="903.89" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0019 · hg38 chrX 129,829,815–129,830,814 (+)</title></rect>
+<rect x="813.71" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0020 · hg38 chrX 107,449,263–107,450,262 (+)</title></rect>
+<rect x="1002.70" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0021 · hg38 chrX 154,351,500–154,352,499 (+)</title></rect>
+<rect x="481.50" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0022 · hg38 chrX 25,002,217–25,003,216 (+)</title></rect>
+<rect x="542.32" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0023 · hg38 chrX 40,097,753–40,098,752 (+)</title></rect>
+<rect x="811.05" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0024 · hg38 chrX 106,790,489–106,791,488 (+)</title></rect>
+<rect x="662.27" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0025 · hg38 chrX 69,866,569–69,867,568 (+)</title></rect>
+<text x="663.52" y="104" font-size="14" fill="#9c2458" font-weight="700" text-anchor="middle">25</text>
+<rect x="669.32" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0026 · hg38 chrX 71,616,263–71,617,262 (+)</title></rect>
+<rect x="936.47" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0027 · hg38 chrX 137,915,207–137,916,206 (+)</title></rect>
+<rect x="669.00" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0028 · hg38 chrX 71,535,047–71,536,046 (+)</title></rect>
+<rect x="865.81" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0029 · hg38 chrX 120,378,842–120,379,841 (+)</title></rect>
+<rect x="686.12" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0030 · hg38 chrX 75,783,582–75,784,581 (+)</title></rect>
+<rect x="508.61" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0031 · hg38 chrX 31,731,168–31,732,167 (+)</title></rect>
+<rect x="601.40" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0032 · hg38 chrX 54,758,218–54,759,217 (+)</title></rect>
+<rect x="829.01" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0033 · hg38 chrX 111,245,494–111,246,493 (+)</title></rect>
+<rect x="814.78" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0034 · hg38 chrX 107,715,611–107,716,610 (+)</title></rect>
+<rect x="920.61" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0035 · hg38 chrX 133,980,417–133,981,416 (+)</title></rect>
+<rect x="945.23" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0036 · hg38 chrX 140,088,392–140,089,391 (+)</title></rect>
+<rect x="464.03" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0037 · hg38 chrX 20,666,360–20,667,359 (+)</title></rect>
+<rect x="789.21" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0038 · hg38 chrX 101,370,317–101,371,316 (+)</title></rect>
+<rect x="671.40" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0039 · hg38 chrX 72,130,950–72,131,949 (+)</title></rect>
+<rect x="921.41" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0040 · hg38 chrX 134,177,946–134,178,945 (+)</title></rect>
+<rect x="578.49" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0041 · hg38 chrX 49,073,972–49,074,971 (+)</title></rect>
+<rect x="692.83" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0042 · hg38 chrX 77,450,119–77,451,118 (+)</title></rect>
+<rect x="774.17" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0043 · hg38 chrX 97,636,457–97,637,456 (+)</title></rect>
+<rect x="980.39" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0044 · hg38 chrX 148,814,740–148,815,739 (+)</title></rect>
+<rect x="875.52" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0045 · hg38 chrX 122,790,162–122,791,161 (+)</title></rect>
+<rect x="880.81" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0046 · hg38 chrX 124,101,362–124,102,361 (+)</title></rect>
+<text x="882.06" y="104" font-size="14" fill="#9c2458" font-weight="700" text-anchor="middle">46</text>
+<rect x="878.25" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0047 · hg38 chrX 123,467,878–123,468,877 (+)</title></rect>
+<rect x="858.22" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0048 · hg38 chrX 118,495,690–118,496,689 (+)</title></rect>
+<rect x="705.82" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0049 · hg38 chrX 80,673,538–80,674,537 (+)</title></rect>
+<rect x="968.33" y="108" width="2.5" height="14" fill="#116c89"><title>locus_0050 · hg38 chrX 145,822,613–145,823,612 (+)</title></rect>
+<path d="M606.11 107l6 7-6 7-6-7Z" fill="#9c2458" stroke="white" stroke-width="1"><title>locus_0007 · hg38 chrX 55,617,528–55,618,527 (+)</title></path>
+<path d="M663.52 107l6 7-6 7-6-7Z" fill="#9c2458" stroke="white" stroke-width="1"><title>locus_0025 · hg38 chrX 69,866,569–69,867,568 (+)</title></path>
+<path d="M882.06 107l6 7-6 7-6-7Z" fill="#9c2458" stroke="white" stroke-width="1"><title>locus_0046 · hg38 chrX 124,101,362–124,102,361 (+)</title></path>
+<text x="158" y="174" font-size="18" fill="#102d45" font-weight="600" text-anchor="start">Chimpanzee</text>
+<text x="158" y="192" font-size="15" fill="#486276" font-weight="400" text-anchor="start">panTro6</text>
+<rect x="382" y="171" width="610.76" height="8" rx="4" fill="#cedde5"/>
+<rect x="479.63" y="160" width="2.5" height="14" fill="#116c89"><title>locus_0001 · panTro6 chrX 24,539,876–24,540,875 (+)</title></rect>
+<rect x="662.45" y="160" width="2.5" height="14" fill="#116c89"><title>locus_0002 · panTro6 chrX 69,911,119–69,912,118 (+)</title></rect>
+<rect x="662.80" y="160" width="2.5" height="14" fill="#116c89"><title>locus_0003 · panTro6 chrX 69,996,981–69,997,980 (+)</title></rect>
+<rect x="983.98" y="160" width="2.5" height="14" fill="#116c89"><title>locus_0004 · panTro6 chrX 149,706,781–149,707,781 (+)</title></rect>
+<rect x="679.66" y="160" width="2.5" height="14" fill="#116c89"><title>locus_0005 · panTro6 chrX 74,182,783–74,183,782 (+)</title></rect>
+<rect x="558.60" y="160" width="2.5" height="14" fill="#116c89"><title>locus_0006 · panTro6 chrX 44,137,773–44,138,772 (+)</title></rect>
+<rect x="603.54" y="160" width="2.5" height="14" fill="#116c89"><title>locus_0007 · panTro6 chrX 55,290,667–55,291,663 (+)</title></rect>
+<rect x="594.27" y="160" width="2.5" height="14" fill="#116c89"><title>locus_0008 · panTro6 chrX 52,988,635–52,989,640 (+)</title></rect>
+<rect x="760.87" y="160" width="2.5" height="14" fill="#116c89"><title>locus_0009 · panTro6 chrX 94,336,587–94,337,586 (+)</title></rect>
+<rect x="910.13" y="160" width="2.5" height="14" fill="#116c89"><title>locus_0010 · panTro6 chrX 131,378,733–131,379,732 (+)</title></rect>
+<rect x="899.19" y="160" width="2.5" height="14" fill="#116c89"><title>locus_0011 · panTro6 chrX 128,663,903–128,664,903 (+)</title></rect>
+<rect x="858.05" y="160" width="2.5" height="14" fill="#116c89"><title>locus_0012 · panTro6 chrX 118,453,321–118,454,320 (+)</title></rect>
+<rect x="982.68" y="160" width="2.5" height="14" fill="#116c89"><title>locus_0013 · panTro6 chrX 149,384,059–149,385,058 (+)</title></rect>
+<rect x="914.36" y="160" width="2.5" height="14" fill="#116c89"><title>locus_0014 · panTro6 chrX 132,428,814–132,429,813 (+)</title></rect>
+<rect x="536.44" y="160" width="2.5" height="14" fill="#116c89"><title>locus_0015 · panTro6 chrX 38,637,072–38,638,071 (+)</title></rect>
+<rect x="468.32" y="160" width="2.5" height="14" fill="#116c89"><title>locus_0016 · panTro6 chrX 21,732,309–21,733,308 (+)</title></rect>
+<rect x="640.79" y="160" width="2.5" height="14" fill="#116c89"><title>locus_0017 · panTro6 chrX 64,533,896–64,534,895 (+)</title></rect>
+<rect x="597.74" y="160" width="2.5" height="14" fill="#116c89"><title>locus_0018 · panTro6 chrX 53,850,494–53,851,492 (+)</title></rect>
+<rect x="884.29" y="160" width="2.5" height="14" fill="#116c89"><title>locus_0019 · panTro6 chrX 124,964,906–124,965,894 (+)</title></rect>
+<rect x="795.25" y="160" width="2.5" height="14" fill="#116c89"><title>locus_0020 · panTro6 chrX 102,867,323–102,868,327 (+)</title></rect>
+<rect x="481.29" y="160" width="2.5" height="14" fill="#116c89"><title>locus_0022 · panTro6 chrX 24,950,846–24,951,837 (+)</title></rect>
+<rect x="541.49" y="160" width="2.5" height="14" fill="#116c89"><title>locus_0023 · panTro6 chrX 39,891,764–39,892,758 (+)</title></rect>
+<rect x="792.62" y="160" width="2.5" height="14" fill="#116c89"><title>locus_0024 · panTro6 chrX 102,215,441–102,216,440 (+)</title></rect>
+<rect x="643.75" y="160" width="2.5" height="14" fill="#116c89"><title>locus_0025 · panTro6 chrX 65,268,884–65,269,879 (+)</title></rect>
+<rect x="650.86" y="160" width="2.5" height="14" fill="#116c89"><title>locus_0026 · panTro6 chrX 67,034,338–67,035,337 (+)</title></rect>
+<rect x="917.10" y="160" width="2.5" height="14" fill="#116c89"><title>locus_0027 · panTro6 chrX 133,108,710–133,109,709 (+)</title></rect>
+<rect x="650.53" y="160" width="2.5" height="14" fill="#116c89"><title>locus_0028 · panTro6 chrX 66,953,354–66,954,352 (+)</title></rect>
+<rect x="846.86" y="160" width="2.5" height="14" fill="#116c89"><title>locus_0029 · panTro6 chrX 115,675,266–115,676,264 (+)</title></rect>
+<rect x="667.82" y="160" width="2.5" height="14" fill="#116c89"><title>locus_0030 · panTro6 chrX 71,242,459–71,243,455 (+)</title></rect>
+<rect x="508.42" y="160" width="2.5" height="14" fill="#116c89"><title>locus_0031 · panTro6 chrX 31,683,824–31,684,823 (+)</title></rect>
+<rect x="600.03" y="160" width="2.5" height="14" fill="#116c89"><title>locus_0032 · panTro6 chrX 54,419,405–54,420,404 (+)</title></rect>
+<rect x="810.71" y="160" width="2.5" height="14" fill="#116c89"><title>locus_0033 · panTro6 chrX 106,705,568–106,706,567 (+)</title></rect>
+<rect x="796.42" y="160" width="2.5" height="14" fill="#116c89"><title>locus_0034 · panTro6 chrX 103,158,123–103,159,124 (+)</title></rect>
+<rect x="901.25" y="160" width="2.5" height="14" fill="#116c89"><title>locus_0035 · panTro6 chrX 129,175,581–129,176,580 (+)</title></rect>
+<rect x="925.95" y="160" width="2.5" height="14" fill="#116c89"><title>locus_0036 · panTro6 chrX 135,304,133–135,305,132 (+)</title></rect>
+<rect x="463.88" y="160" width="2.5" height="14" fill="#116c89"><title>locus_0037 · panTro6 chrX 20,629,151–20,630,151 (+)</title></rect>
+<rect x="770.99" y="160" width="2.5" height="14" fill="#116c89"><title>locus_0038 · panTro6 chrX 96,847,755–96,848,754 (+)</title></rect>
+<rect x="652.95" y="160" width="2.5" height="14" fill="#116c89"><title>locus_0039 · panTro6 chrX 67,553,847–67,554,846 (+)</title></rect>
+<rect x="902.06" y="160" width="2.5" height="14" fill="#116c89"><title>locus_0040 · panTro6 chrX 129,375,273–129,376,271 (+)</title></rect>
+<rect x="577.82" y="160" width="2.5" height="14" fill="#116c89"><title>locus_0041 · panTro6 chrX 48,908,435–48,909,434 (+)</title></rect>
+<rect x="674.82" y="160" width="2.5" height="14" fill="#116c89"><title>locus_0042 · panTro6 chrX 72,980,519–72,981,518 (+)</title></rect>
+<rect x="756.13" y="160" width="2.5" height="14" fill="#116c89"><title>locus_0043 · panTro6 chrX 93,158,439–93,159,442 (+)</title></rect>
+<rect x="960.87" y="160" width="2.5" height="14" fill="#116c89"><title>locus_0044 · panTro6 chrX 143,969,855–143,970,855 (+)</title></rect>
+<rect x="856.11" y="160" width="2.5" height="14" fill="#116c89"><title>locus_0045 · panTro6 chrX 117,971,377–117,972,376 (+)</title></rect>
+<rect x="861.41" y="160" width="2.5" height="14" fill="#116c89"><title>locus_0046 · panTro6 chrX 119,288,360–119,289,358 (+)</title></rect>
+<rect x="858.88" y="160" width="2.5" height="14" fill="#116c89"><title>locus_0047 · panTro6 chrX 118,658,631–118,659,630 (+)</title></rect>
+<rect x="838.83" y="160" width="2.5" height="14" fill="#116c89"><title>locus_0048 · panTro6 chrX 113,683,169–113,684,179 (+)</title></rect>
+<rect x="687.29" y="160" width="2.5" height="14" fill="#116c89"><title>locus_0049 · panTro6 chrX 76,075,247–76,076,246 (+)</title></rect>
+<rect x="948.85" y="160" width="2.5" height="14" fill="#116c89"><title>locus_0050 · panTro6 chrX 140,986,792–140,987,791 (+)</title></rect>
+<rect x="983.64" y="176" width="2.5" height="14" fill="#c24c18"><title>locus_0021 · panTro6 chrX 149,622,497–149,623,496 (-)</title></rect>
+<path d="M604.79 159l6 7-6 7-6-7Z" fill="#9c2458" stroke="white" stroke-width="1"><title>locus_0007 · panTro6 chrX 55,290,667–55,291,663 (+)</title></path>
+<path d="M645.00 159l6 7-6 7-6-7Z" fill="#9c2458" stroke="white" stroke-width="1"><title>locus_0025 · panTro6 chrX 65,268,884–65,269,879 (+)</title></path>
+<path d="M862.66 159l6 7-6 7-6-7Z" fill="#9c2458" stroke="white" stroke-width="1"><title>locus_0046 · panTro6 chrX 119,288,360–119,289,358 (+)</title></path>
+<text x="158" y="226" font-size="18" fill="#102d45" font-weight="600" text-anchor="start">Gorilla</text>
+<text x="158" y="244" font-size="15" fill="#486276" font-weight="400" text-anchor="start">gorGor6</text>
+<rect x="382" y="223" width="602.36" height="8" rx="4" fill="#cedde5"/>
+<rect x="473.06" y="212" width="2.5" height="14" fill="#116c89"><title>locus_0001 · gorGor6 chrX 22,907,562–22,908,559 (+)</title></rect>
+<rect x="655.54" y="212" width="2.5" height="14" fill="#116c89"><title>locus_0002 · gorGor6 chrX 68,195,137–68,196,136 (+)</title></rect>
+<rect x="655.87" y="212" width="2.5" height="14" fill="#116c89"><title>locus_0003 · gorGor6 chrX 68,277,960–68,278,963 (+)</title></rect>
+<rect x="976.98" y="212" width="2.5" height="14" fill="#116c89"><title>locus_0004 · gorGor6 chrX 147,967,813–147,968,813 (+)</title></rect>
+<rect x="672.42" y="212" width="2.5" height="14" fill="#116c89"><title>locus_0005 · gorGor6 chrX 72,383,746–72,384,744 (+)</title></rect>
+<rect x="551.40" y="212" width="2.5" height="14" fill="#116c89"><title>locus_0006 · gorGor6 chrX 42,350,241–42,351,241 (+)</title></rect>
+<rect x="595.88" y="212" width="2.5" height="14" fill="#116c89"><title>locus_0007 · gorGor6 chrX 53,390,228–53,391,223 (+)</title></rect>
+<rect x="586.86" y="212" width="2.5" height="14" fill="#116c89"><title>locus_0008 · gorGor6 chrX 51,151,660–51,152,664 (+)</title></rect>
+<rect x="753.84" y="212" width="2.5" height="14" fill="#116c89"><title>locus_0009 · gorGor6 chrX 92,591,394–92,592,393 (+)</title></rect>
+<rect x="903.68" y="212" width="2.5" height="14" fill="#116c89"><title>locus_0010 · gorGor6 chrX 129,777,340–129,778,339 (+)</title></rect>
+<rect x="892.78" y="212" width="2.5" height="14" fill="#116c89"><title>locus_0011 · gorGor6 chrX 127,071,595–127,072,595 (+)</title></rect>
+<rect x="851.23" y="212" width="2.5" height="14" fill="#116c89"><title>locus_0012 · gorGor6 chrX 116,761,015–116,762,014 (+)</title></rect>
+<rect x="975.69" y="212" width="2.5" height="14" fill="#116c89"><title>locus_0013 · gorGor6 chrX 147,648,765–147,649,764 (+)</title></rect>
+<rect x="907.98" y="212" width="2.5" height="14" fill="#116c89"><title>locus_0014 · gorGor6 chrX 130,845,398–130,846,397 (+)</title></rect>
+<rect x="529.93" y="212" width="2.5" height="14" fill="#116c89"><title>locus_0015 · gorGor6 chrX 37,022,567–37,023,564 (+)</title></rect>
+<rect x="461.65" y="212" width="2.5" height="14" fill="#116c89"><title>locus_0016 · gorGor6 chrX 20,075,975–20,076,974 (+)</title></rect>
+<rect x="634.32" y="212" width="2.5" height="14" fill="#116c89"><title>locus_0017 · gorGor6 chrX 62,929,878–62,930,880 (+)</title></rect>
+<rect x="590.35" y="212" width="2.5" height="14" fill="#116c89"><title>locus_0018 · gorGor6 chrX 52,016,925–52,017,925 (+)</title></rect>
+<rect x="877.96" y="212" width="2.5" height="14" fill="#116c89"><title>locus_0019 · gorGor6 chrX 123,395,506–123,396,505 (+)</title></rect>
+<rect x="788.06" y="212" width="2.5" height="14" fill="#116c89"><title>locus_0020 · gorGor6 chrX 101,084,935–101,085,946 (+)</title></rect>
+<rect x="474.71" y="212" width="2.5" height="14" fill="#116c89"><title>locus_0022 · gorGor6 chrX 23,316,953–23,317,941 (+)</title></rect>
+<rect x="535.00" y="212" width="2.5" height="14" fill="#116c89"><title>locus_0023 · gorGor6 chrX 38,280,185–38,281,184 (+)</title></rect>
+<rect x="785.44" y="212" width="2.5" height="14" fill="#116c89"><title>locus_0024 · gorGor6 chrX 100,433,985–100,434,984 (+)</title></rect>
+<rect x="637.32" y="212" width="2.5" height="14" fill="#116c89"><title>locus_0025 · gorGor6 chrX 63,674,830–63,675,825 (+)</title></rect>
+<rect x="644.50" y="212" width="2.5" height="14" fill="#116c89"><title>locus_0026 · gorGor6 chrX 65,455,178–65,456,177 (+)</title></rect>
+<rect x="910.74" y="212" width="2.5" height="14" fill="#116c89"><title>locus_0027 · gorGor6 chrX 131,530,880–131,531,885 (+)</title></rect>
+<rect x="644.17" y="212" width="2.5" height="14" fill="#116c89"><title>locus_0028 · gorGor6 chrX 65,373,783–65,374,778 (+)</title></rect>
+<rect x="839.87" y="212" width="2.5" height="14" fill="#116c89"><title>locus_0029 · gorGor6 chrX 113,940,707–113,941,705 (+)</title></rect>
+<rect x="660.85" y="212" width="2.5" height="14" fill="#116c89"><title>locus_0030 · gorGor6 chrX 69,514,030–69,515,029 (+)</title></rect>
+<rect x="501.88" y="212" width="2.5" height="14" fill="#116c89"><title>locus_0031 · gorGor6 chrX 30,060,333–30,061,331 (+)</title></rect>
+<rect x="592.65" y="212" width="2.5" height="14" fill="#116c89"><title>locus_0032 · gorGor6 chrX 52,587,187–52,588,186 (+)</title></rect>
+<rect x="803.35" y="212" width="2.5" height="14" fill="#116c89"><title>locus_0033 · gorGor6 chrX 104,877,399–104,878,399 (+)</title></rect>
+<rect x="789.13" y="212" width="2.5" height="14" fill="#116c89"><title>locus_0034 · gorGor6 chrX 101,349,904–101,350,904 (+)</title></rect>
+<rect x="894.84" y="212" width="2.5" height="14" fill="#116c89"><title>locus_0035 · gorGor6 chrX 127,584,756–127,585,755 (+)</title></rect>
+<rect x="919.31" y="212" width="2.5" height="14" fill="#116c89"><title>locus_0036 · gorGor6 chrX 133,657,197–133,658,196 (+)</title></rect>
+<rect x="457.26" y="212" width="2.5" height="14" fill="#116c89"><title>locus_0037 · gorGor6 chrX 18,987,628–18,988,627 (+)</title></rect>
+<rect x="764.13" y="212" width="2.5" height="14" fill="#116c89"><title>locus_0038 · gorGor6 chrX 95,145,251–95,146,250 (+)</title></rect>
+<rect x="646.17" y="212" width="2.5" height="14" fill="#116c89"><title>locus_0039 · gorGor6 chrX 65,871,330–65,872,333 (+)</title></rect>
+<rect x="895.64" y="212" width="2.5" height="14" fill="#116c89"><title>locus_0040 · gorGor6 chrX 127,781,814–127,782,813 (+)</title></rect>
+<rect x="571.19" y="212" width="2.5" height="14" fill="#116c89"><title>locus_0041 · gorGor6 chrX 47,261,365–47,262,363 (+)</title></rect>
+<rect x="667.36" y="212" width="2.5" height="14" fill="#116c89"><title>locus_0042 · gorGor6 chrX 71,127,940–71,128,939 (+)</title></rect>
+<rect x="749.02" y="212" width="2.5" height="14" fill="#116c89"><title>locus_0043 · gorGor6 chrX 91,395,340–91,396,339 (+)</title></rect>
+<rect x="954.40" y="212" width="2.5" height="14" fill="#116c89"><title>locus_0044 · gorGor6 chrX 142,365,831–142,366,830 (+)</title></rect>
+<rect x="849.32" y="212" width="2.5" height="14" fill="#116c89"><title>locus_0045 · gorGor6 chrX 116,286,846–116,287,844 (+)</title></rect>
+<rect x="854.64" y="212" width="2.5" height="14" fill="#116c89"><title>locus_0046 · gorGor6 chrX 117,606,408–117,607,407 (+)</title></rect>
+<rect x="852.06" y="212" width="2.5" height="14" fill="#116c89"><title>locus_0047 · gorGor6 chrX 116,965,834–116,966,834 (+)</title></rect>
+<rect x="832.18" y="212" width="2.5" height="14" fill="#116c89"><title>locus_0048 · gorGor6 chrX 112,033,618–112,034,628 (+)</title></rect>
+<rect x="680.37" y="212" width="2.5" height="14" fill="#116c89"><title>locus_0049 · gorGor6 chrX 74,357,341–74,358,340 (+)</title></rect>
+<rect x="942.39" y="212" width="2.5" height="14" fill="#116c89"><title>locus_0050 · gorGor6 chrX 139,384,779–139,385,778 (+)</title></rect>
+<rect x="976.64" y="228" width="2.5" height="14" fill="#c24c18"><title>locus_0021 · gorGor6 chrX 147,885,217–147,886,216 (-)</title></rect>
+<path d="M597.13 211l6 7-6 7-6-7Z" fill="#9c2458" stroke="white" stroke-width="1"><title>locus_0007 · gorGor6 chrX 53,390,228–53,391,223 (+)</title></path>
+<path d="M638.57 211l6 7-6 7-6-7Z" fill="#9c2458" stroke="white" stroke-width="1"><title>locus_0025 · gorGor6 chrX 63,674,830–63,675,825 (+)</title></path>
+<path d="M855.89 211l6 7-6 7-6-7Z" fill="#9c2458" stroke="white" stroke-width="1"><title>locus_0046 · gorGor6 chrX 117,606,408–117,607,407 (+)</title></path>
+<text x="158" y="278" font-size="18" fill="#102d45" font-weight="600" text-anchor="start">Rhesus macaque</text>
+<text x="158" y="296" font-size="15" fill="#486276" font-weight="400" text-anchor="start">rheMac10</text>
+<rect x="382" y="275" width="618.07" height="8" rx="4" fill="#cedde5"/>
+<rect x="479.15" y="264" width="2.5" height="14" fill="#116c89"><title>locus_0001 · rheMac10 chrX 24,420,279–24,421,281 (+)</title></rect>
+<rect x="669.05" y="264" width="2.5" height="14" fill="#116c89"><title>locus_0002 · rheMac10 chrX 71,548,558–71,549,549 (+)</title></rect>
+<rect x="669.34" y="264" width="2.5" height="14" fill="#116c89"><title>locus_0003 · rheMac10 chrX 71,619,178–71,620,167 (+)</title></rect>
+<rect x="986.73" y="264" width="2.5" height="14" fill="#116c89"><title>locus_0004 · rheMac10 chrX 150,388,078–150,389,077 (+)</title></rect>
+<rect x="684.69" y="264" width="2.5" height="14" fill="#116c89"><title>locus_0005 · rheMac10 chrX 75,429,471–75,430,467 (+)</title></rect>
+<rect x="558.28" y="264" width="2.5" height="14" fill="#116c89"><title>locus_0006 · rheMac10 chrX 44,058,614–44,059,619 (+)</title></rect>
+<rect x="604.47" y="264" width="2.5" height="14" fill="#116c89"><title>locus_0007 · rheMac10 chrX 55,520,328–55,521,314 (+)</title></rect>
+<rect x="594.54" y="264" width="2.5" height="14" fill="#116c89"><title>locus_0008 · rheMac10 chrX 53,057,580–53,058,592 (+)</title></rect>
+<rect x="766.24" y="264" width="2.5" height="14" fill="#116c89"><title>locus_0009 · rheMac10 chrX 95,669,197–95,670,197 (+)</title></rect>
+<rect x="913.78" y="264" width="2.5" height="14" fill="#116c89"><title>locus_0010 · rheMac10 chrX 132,283,968–132,284,962 (+)</title></rect>
+<rect x="903.54" y="264" width="2.5" height="14" fill="#116c89"><title>locus_0011 · rheMac10 chrX 129,742,452–129,743,777 (+)</title></rect>
+<rect x="862.12" y="264" width="2.5" height="14" fill="#116c89"><title>locus_0012 · rheMac10 chrX 119,462,683–119,463,687 (+)</title></rect>
+<rect x="985.25" y="264" width="2.5" height="14" fill="#116c89"><title>locus_0013 · rheMac10 chrX 150,021,472–150,022,458 (+)</title></rect>
+<rect x="918.16" y="264" width="2.5" height="14" fill="#116c89"><title>locus_0014 · rheMac10 chrX 133,370,142–133,371,140 (+)</title></rect>
+<rect x="536.54" y="264" width="2.5" height="14" fill="#116c89"><title>locus_0015 · rheMac10 chrX 38,662,851–38,663,855 (+)</title></rect>
+<rect x="467.46" y="264" width="2.5" height="14" fill="#116c89"><title>locus_0016 · rheMac10 chrX 21,519,386–21,520,392 (+)</title></rect>
+<rect x="647.47" y="264" width="2.5" height="14" fill="#116c89"><title>locus_0017 · rheMac10 chrX 66,192,633–66,193,635 (+)</title></rect>
+<rect x="598.04" y="264" width="2.5" height="14" fill="#116c89"><title>locus_0018 · rheMac10 chrX 53,924,593–53,925,577 (+)</title></rect>
+<rect x="888.82" y="264" width="2.5" height="14" fill="#116c89"><title>locus_0019 · rheMac10 chrX 126,089,607–126,090,604 (+)</title></rect>
+<rect x="800.59" y="264" width="2.5" height="14" fill="#116c89"><title>locus_0020 · rheMac10 chrX 104,193,686–104,194,704 (+)</title></rect>
+<rect x="480.83" y="264" width="2.5" height="14" fill="#116c89"><title>locus_0022 · rheMac10 chrX 24,837,514–24,838,510 (+)</title></rect>
+<rect x="541.65" y="264" width="2.5" height="14" fill="#116c89"><title>locus_0023 · rheMac10 chrX 39,930,404–39,931,408 (+)</title></rect>
+<rect x="798.09" y="264" width="2.5" height="14" fill="#116c89"><title>locus_0024 · rheMac10 chrX 103,573,738–103,574,732 (+)</title></rect>
+<rect x="650.32" y="264" width="2.5" height="14" fill="#116c89"><title>locus_0025 · rheMac10 chrX 66,899,232–66,900,227 (+)</title></rect>
+<rect x="657.27" y="264" width="2.5" height="14" fill="#116c89"><title>locus_0026 · rheMac10 chrX 68,624,739–68,625,744 (+)</title></rect>
+<rect x="920.95" y="264" width="2.5" height="14" fill="#116c89"><title>locus_0027 · rheMac10 chrX 134,063,171–134,064,170 (+)</title></rect>
+<rect x="656.93" y="264" width="2.5" height="14" fill="#116c89"><title>locus_0028 · rheMac10 chrX 68,540,357–68,541,349 (+)</title></rect>
+<rect x="850.52" y="264" width="2.5" height="14" fill="#116c89"><title>locus_0029 · rheMac10 chrX 116,585,139–116,586,137 (+)</title></rect>
+<rect x="673.86" y="264" width="2.5" height="14" fill="#116c89"><title>locus_0030 · rheMac10 chrX 72,743,283–72,744,282 (+)</title></rect>
+<rect x="508.25" y="264" width="2.5" height="14" fill="#116c89"><title>locus_0031 · rheMac10 chrX 31,641,484–31,642,493 (+)</title></rect>
+<rect x="600.34" y="264" width="2.5" height="14" fill="#116c89"><title>locus_0032 · rheMac10 chrX 54,497,254–54,498,253 (+)</title></rect>
+<rect x="815.77" y="264" width="2.5" height="14" fill="#116c89"><title>locus_0033 · rheMac10 chrX 107,959,814–107,960,816 (+)</title></rect>
+<rect x="801.65" y="264" width="2.5" height="14" fill="#116c89"><title>locus_0034 · rheMac10 chrX 104,457,263–104,458,273 (+)</title></rect>
+<rect x="905.59" y="264" width="2.5" height="14" fill="#116c89"><title>locus_0035 · rheMac10 chrX 130,252,847–130,253,841 (+)</title></rect>
+<rect x="929.93" y="264" width="2.5" height="14" fill="#116c89"><title>locus_0036 · rheMac10 chrX 136,291,395–136,292,395 (+)</title></rect>
+<rect x="463.11" y="264" width="2.5" height="14" fill="#116c89"><title>locus_0037 · rheMac10 chrX 20,440,282–20,441,275 (+)</title></rect>
+<rect x="776.37" y="264" width="2.5" height="14" fill="#116c89"><title>locus_0038 · rheMac10 chrX 98,183,035–98,184,028 (+)</title></rect>
+<rect x="659.56" y="264" width="2.5" height="14" fill="#116c89"><title>locus_0039 · rheMac10 chrX 69,192,268–69,193,255 (+)</title></rect>
+<rect x="906.32" y="264" width="2.5" height="14" fill="#116c89"><title>locus_0040 · rheMac10 chrX 130,433,624–130,434,617 (+)</title></rect>
+<rect x="578.48" y="264" width="2.5" height="14" fill="#116c89"><title>locus_0041 · rheMac10 chrX 49,070,176–49,071,174 (+)</title></rect>
+<rect x="679.51" y="264" width="2.5" height="14" fill="#116c89"><title>locus_0042 · rheMac10 chrX 74,144,216–74,145,211 (+)</title></rect>
+<rect x="761.61" y="264" width="2.5" height="14" fill="#116c89"><title>locus_0043 · rheMac10 chrX 94,519,656–94,520,659 (+)</title></rect>
+<rect x="964.37" y="264" width="2.5" height="14" fill="#116c89"><title>locus_0044 · rheMac10 chrX 144,838,595–144,839,592 (+)</title></rect>
+<rect x="860.15" y="264" width="2.5" height="14" fill="#116c89"><title>locus_0045 · rheMac10 chrX 118,974,838–118,975,837 (+)</title></rect>
+<rect x="865.66" y="264" width="2.5" height="14" fill="#116c89"><title>locus_0046 · rheMac10 chrX 120,341,568–120,342,567 (+)</title></rect>
+<rect x="862.99" y="264" width="2.5" height="14" fill="#116c89"><title>locus_0047 · rheMac10 chrX 119,678,757–119,679,755 (+)</title></rect>
+<rect x="843.19" y="264" width="2.5" height="14" fill="#116c89"><title>locus_0048 · rheMac10 chrX 114,766,054–114,767,066 (+)</title></rect>
+<rect x="692.71" y="264" width="2.5" height="14" fill="#116c89"><title>locus_0049 · rheMac10 chrX 77,420,523–77,421,522 (+)</title></rect>
+<rect x="952.38" y="264" width="2.5" height="14" fill="#116c89"><title>locus_0050 · rheMac10 chrX 141,864,476–141,865,475 (+)</title></rect>
+<rect x="986.39" y="280" width="2.5" height="14" fill="#c24c18"><title>locus_0021 · rheMac10 chrX 150,304,061–150,305,060 (-)</title></rect>
+<path d="M605.72 263l6 7-6 7-6-7Z" fill="#9c2458" stroke="white" stroke-width="1"><title>locus_0007 · rheMac10 chrX 55,520,328–55,521,314 (+)</title></path>
+<path d="M651.57 263l6 7-6 7-6-7Z" fill="#9c2458" stroke="white" stroke-width="1"><title>locus_0025 · rheMac10 chrX 66,899,232–66,900,227 (+)</title></path>
+<path d="M866.91 263l6 7-6 7-6-7Z" fill="#9c2458" stroke="white" stroke-width="1"><title>locus_0046 · rheMac10 chrX 120,341,568–120,342,567 (+)</title></path>
+<text x="158" y="330" font-size="18" fill="#102d45" font-weight="600" text-anchor="start">Mouse</text>
+<text x="158" y="348" font-size="15" fill="#486276" font-weight="400" text-anchor="start">mm39</text>
+<rect x="382" y="327" width="682.89" height="8" rx="4" fill="#cedde5"/>
+<rect x="676.42" y="316" width="2.5" height="14" fill="#116c89"><title>locus_0004 · mm39 chrX 73,377,596–73,378,655 (+)</title></rect>
+<rect x="807.49" y="316" width="2.5" height="14" fill="#116c89"><title>locus_0005 · mm39 chrX 105,905,782–105,906,759 (+)</title></rect>
+<rect x="449.23" y="316" width="2.5" height="14" fill="#116c89"><title>locus_0006 · mm39 chrX 16,994,534–16,995,592 (+)</title></rect>
+<rect x="908.00" y="316" width="2.5" height="14" fill="#116c89"><title>locus_0009 · mm39 chrX 130,850,758–130,851,758 (+)</title></rect>
+<rect x="605.63" y="316" width="2.5" height="14" fill="#116c89"><title>locus_0010 · mm39 chrX 55,809,083–55,810,079 (+)</title></rect>
+<rect x="587.47" y="316" width="2.5" height="14" fill="#116c89"><title>locus_0011 · mm39 chrX 51,301,166–51,302,262 (+)</title></rect>
+<rect x="544.28" y="316" width="2.5" height="14" fill="#116c89"><title>locus_0012 · mm39 chrX 40,584,071–40,585,021 (+)</title></rect>
+<rect x="675.22" y="316" width="2.5" height="14" fill="#116c89"><title>locus_0013 · mm39 chrX 73,078,425–73,079,423 (+)</title></rect>
+<rect x="609.45" y="316" width="2.5" height="14" fill="#116c89"><title>locus_0014 · mm39 chrX 56,756,962–56,757,952 (+)</title></rect>
+<rect x="423.53" y="316" width="2.5" height="14" fill="#116c89"><title>locus_0015 · mm39 chrX 10,617,102–10,618,149 (+)</title></rect>
+<rect x="777.69" y="316" width="2.5" height="14" fill="#116c89"><title>locus_0017 · mm39 chrX 98,511,000–98,511,966 (+)</title></rect>
+<rect x="571.28" y="316" width="2.5" height="14" fill="#116c89"><title>locus_0019 · mm39 chrX 47,284,575–47,285,506 (+)</title></rect>
+<rect x="941.56" y="316" width="2.5" height="14" fill="#116c89"><title>locus_0020 · mm39 chrX 139,178,088–139,179,074 (+)</title></rect>
+<rect x="675.99" y="316" width="2.5" height="14" fill="#116c89"><title>locus_0021 · mm39 chrX 73,270,386–73,271,417 (+)</title></rect>
+<rect x="428.89" y="316" width="2.5" height="14" fill="#116c89"><title>locus_0023 · mm39 chrX 11,946,587–11,947,617 (+)</title></rect>
+<rect x="939.09" y="316" width="2.5" height="14" fill="#116c89"><title>locus_0024 · mm39 chrX 138,565,560–138,566,574 (+)</title></rect>
+<rect x="451.32" y="316" width="2.5" height="14" fill="#116c89"><title>locus_0025 · mm39 chrX 17,513,619–17,514,615 (+)</title></rect>
+<rect x="786.82" y="316" width="2.5" height="14" fill="#116c89"><title>locus_0026 · mm39 chrX 100,775,453–100,776,454 (+)</title></rect>
+<rect x="612.09" y="316" width="2.5" height="14" fill="#116c89"><title>locus_0027 · mm39 chrX 57,412,445–57,413,519 (+)</title></rect>
+<rect x="786.46" y="316" width="2.5" height="14" fill="#116c89"><title>locus_0028 · mm39 chrX 100,685,565–100,686,452 (+)</title></rect>
+<rect x="531.54" y="316" width="2.5" height="14" fill="#116c89"><title>locus_0029 · mm39 chrX 37,421,793–37,422,822 (+)</title></rect>
+<rect x="799.40" y="316" width="2.5" height="14" fill="#116c89"><title>locus_0030 · mm39 chrX 103,899,180–103,900,179 (+)</title></rect>
+<rect x="955.29" y="316" width="2.5" height="14" fill="#116c89"><title>locus_0033 · mm39 chrX 142,585,627–142,586,564 (+)</title></rect>
+<rect x="942.62" y="316" width="2.5" height="14" fill="#116c89"><title>locus_0034 · mm39 chrX 139,442,635–139,443,514 (+)</title></rect>
+<rect x="589.06" y="316" width="2.5" height="14" fill="#116c89"><title>locus_0035 · mm39 chrX 51,697,711–51,698,631 (+)</title></rect>
+<rect x="620.86" y="316" width="2.5" height="14" fill="#116c89"><title>locus_0036 · mm39 chrX 59,588,155–59,589,100 (+)</title></rect>
+<rect x="918.54" y="316" width="2.5" height="14" fill="#116c89"><title>locus_0038 · mm39 chrX 133,466,676–133,467,784 (+)</title></rect>
+<rect x="788.18" y="316" width="2.5" height="14" fill="#116c89"><title>locus_0039 · mm39 chrX 101,113,860–101,114,828 (+)</title></rect>
+<rect x="589.63" y="316" width="2.5" height="14" fill="#116c89"><title>locus_0040 · mm39 chrX 51,838,972–51,839,917 (+)</title></rect>
+<rect x="803.08" y="316" width="2.5" height="14" fill="#116c89"><title>locus_0042 · mm39 chrX 104,810,734–104,811,731 (+)</title></rect>
+<rect x="902.17" y="316" width="2.5" height="14" fill="#116c89"><title>locus_0043 · mm39 chrX 129,403,601–129,404,618 (+)</title></rect>
+<rect x="657.74" y="316" width="2.5" height="14" fill="#116c89"><title>locus_0044 · mm39 chrX 68,741,596–68,742,595 (+)</title></rect>
+<rect x="542.11" y="316" width="2.5" height="14" fill="#116c89"><title>locus_0045 · mm39 chrX 40,046,118–40,047,066 (+)</title></rect>
+<rect x="547.43" y="316" width="2.5" height="14" fill="#116c89"><title>locus_0046 · mm39 chrX 41,364,917–41,365,919 (+)</title></rect>
+<rect x="544.93" y="316" width="2.5" height="14" fill="#116c89"><title>locus_0047 · mm39 chrX 40,745,934–40,746,934 (+)</title></rect>
+<rect x="522.40" y="316" width="2.5" height="14" fill="#116c89"><title>locus_0048 · mm39 chrX 35,152,342–35,153,342 (+)</title></rect>
+<rect x="815.06" y="316" width="2.5" height="14" fill="#116c89"><title>locus_0049 · mm39 chrX 107,783,544–107,784,508 (+)</title></rect>
+<rect x="645.48" y="316" width="2.5" height="14" fill="#116c89"><title>locus_0050 · mm39 chrX 65,697,698–65,698,700 (+)</title></rect>
+<rect x="754.53" y="332" width="2.5" height="14" fill="#c24c18"><title>locus_0001 · mm39 chrX 92,761,193–92,762,182 (-)</title></rect>
+<rect x="795.14" y="332" width="2.5" height="14" fill="#c24c18"><title>locus_0002 · mm39 chrX 102,840,681–102,841,648 (-)</title></rect>
+<rect x="794.74" y="332" width="2.5" height="14" fill="#c24c18"><title>locus_0003 · mm39 chrX 102,742,288–102,743,247 (-)</title></rect>
+<rect x="825.88" y="332" width="2.5" height="14" fill="#c24c18"><title>locus_0007 · mm39 chrX 110,469,330–110,470,302 (-)</title></rect>
+<rect x="988.90" y="332" width="2.5" height="14" fill="#c24c18"><title>locus_0008 · mm39 chrX 150,928,136–150,929,038 (-)</title></rect>
+<rect x="1011.28" y="332" width="2.5" height="14" fill="#c24c18"><title>locus_0016 · mm39 chrX 156,482,114–156,483,136 (-)</title></rect>
+<rect x="985.57" y="332" width="2.5" height="14" fill="#c24c18"><title>locus_0018 · mm39 chrX 150,099,833–150,100,798 (-)</title></rect>
+<rect x="752.84" y="332" width="2.5" height="14" fill="#c24c18"><title>locus_0022 · mm39 chrX 92,342,393–92,343,269 (-)</title></rect>
+<rect x="717.50" y="332" width="2.5" height="14" fill="#c24c18"><title>locus_0031 · mm39 chrX 83,571,423–83,572,393 (-)</title></rect>
+<rect x="983.68" y="332" width="2.5" height="14" fill="#c24c18"><title>locus_0032 · mm39 chrX 149,631,206–149,632,197 (-)</title></rect>
+<rect x="1015.48" y="332" width="2.5" height="14" fill="#c24c18"><title>locus_0037 · mm39 chrX 157,522,906–157,523,885 (-)</title></rect>
+<rect x="411.35" y="332" width="2.5" height="14" fill="#c24c18"><title>locus_0041 · mm39 chrX 7,593,909–7,594,838 (-)</title></rect>
+<path d="M452.57 315l6 7-6 7-6-7Z" fill="#9c2458" stroke="white" stroke-width="1"><title>locus_0025 · mm39 chrX 17,513,619–17,514,615 (+)</title></path>
+<path d="M548.68 315l6 7-6 7-6-7Z" fill="#9c2458" stroke="white" stroke-width="1"><title>locus_0046 · mm39 chrX 41,364,917–41,365,919 (+)</title></path>
+<path d="M827.13 333l6 7-6 7-6-7Z" fill="#9c2458" stroke="white" stroke-width="1"><title>locus_0007 · mm39 chrX 110,469,330–110,470,302 (-)</title></path>
+<text x="24" y="401" font-size="16" fill="#102d45" font-weight="600" text-anchor="start">IQ-TREE and BPP agree on all unrooted splits (RF = 0)</text>
+<rect x="692" y="387" width="5" height="14" fill="#116c89"/>
+<text x="705" y="400" font-size="16" fill="#486276" font-weight="400" text-anchor="start">Forward (+)</text>
+<rect x="887" y="387" width="5" height="14" fill="#c24c18"/>
+<text x="900" y="400" font-size="16" fill="#486276" font-weight="400" text-anchor="start">Reverse (−)</text>
+</g></svg>

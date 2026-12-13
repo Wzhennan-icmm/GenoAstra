@@ -1,0 +1,4 @@
+subset	loci	thetaprior	tauprior	root_mean	low	high	min_ess	max_run_diff
+strict	50	invgamma 3 0.00407	invgamma 3 0.211	0.040049519675	0.032285	0.048633	288	0.0075
+no_long_alternative	47	invgamma 3 0.00407	invgamma 3 0.211	0.05624158	0.04864	0.063286	369	0.0075
+all_expected_found	36	invgamma 3 0.00407	invgamma 3 0.211	0.05539801025	0.047681	0.062998	417	0.025

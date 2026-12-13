@@ -1,5 +1,7 @@
 # GenoAstra 中文使用指南
 
+**主打应用** · [染色体共线性](#五种哺乳动物的染色体共线性图) · [从基因组比对到物种树](#从基因组比对到物种树) · [五物种实操与重复拷贝复核](examples/phylogeny/README.zh-CN.md)
+
 [![恒河猴、大猩猩、黑猩猩、人和小鼠的五行染色体共线性图](examples/mammals/synteny.svg)](examples/mammals/README.zh-CN.md)
 
 [查看原图](examples/mammals/synteny.svg) · [人 2 号染色体局部图](examples/mammals/chr2.svg) · [五物种比对与绘图教程](examples/mammals/README.zh-CN.md)
@@ -14,6 +16,7 @@ GenoAstra 基于 MUMmer 4.0.1，可从组装序列开始比对，也可直接查
 | 一份比对文件，需要可复现的图 | `genoastra dotplot` | 命令行或源码中的 Python 脚本 |
 | 两套 FASTA 组装 | `nucmer` | 已安装的比对程序 |
 | 多套 FASTA 组装，需要共线性图和对应区间 | `genoastra run`、`genoastra extract` | 已安装的比对程序 |
+| 多物种组装，需要提取共有位点、检查重复拷贝并建树 | [五物种实操](examples/phylogeny/README.zh-CN.md) | GenoAstra、MAFFT、IQ-TREE、BPP，另用 BLAST+ 复核 |
 | 习惯点选文件和参数 | `genoastra gui` | 本机或服务器安装 |
 
 ## 五种哺乳动物的染色体共线性图
@@ -28,6 +31,26 @@ python3 examples/mammals/plot.py --out mammal-plots
 ```
 
 [全图 SVG](examples/mammals/synteny.svg) · [区块坐标](examples/mammals/tables/blocks.tsv) · [从 FASTA 完整复现](examples/mammals/README.zh-CN.md#从-fasta-完整复现)
+
+## 从基因组比对到物种树
+
+**剔除存在竞争匹配的位点后，物种树还会保持原来的分支关系吗？** 本例以人的 X 染色体为参考，抽取 50 个各长 1 kb 的共有窗口。GenoAstra 从另外四种哺乳动物中提取对应区间，统一方向后逐位点运行 MAFFT。IQ-TREE 用串联矩阵建树，BPP 用各位点比对结果在多物种溯祖模型下推断物种树。
+
+[![五种哺乳动物的分支关系，以及各物种 X 染色体上 50 个位点的位置和方向](examples/phylogeny/chrX.svg)](examples/phylogeny/README.zh-CN.md)
+
+菱形标出在至少一套组装中发现竞争匹配的位点，图中显示的是原取样位置。以小鼠为外群，人和黑猩猩聚为一支，随后依次与大猩猩、恒河猴汇合。严格模式提取的 **250 条序列**均与原始 FASTA 及记录方向一致。串联矩阵共 **51,996 列**，其中 **11,000 个变异位点**。
+
+| 位点筛选条件 | 位点数 | 比对列数 | 两种方法的无根树 RF 距离 | BPP 根节点 τ 后验均值 |
+|---|---:|---:|---:|---:|
+| X 染色体严格取样 | 50 | 51,996 | 0 | 0.04005 |
+| 剔除在主染色体上另有长匹配的位点 | 47 | 48,975 | 0 | 0.05620 |
+| 进一步要求自搜、正向和反向搜索均找回预期区间 | 36 | 37,014 | 0 | 0.05513 |
+
+**三组数据得到相同的拓扑，参数估计有变化。** 用 BLASTN 独立回搜五套完整组装，发现 3 个位点有竞争匹配，另有 11 个位点的预期匹配未全部达到复核阈值。两轮剔除后均用保留的原始比对重新建树，没有补抽位点。RF 为 0 表示两种方法得到相同的无根树分支划分。表中 BPP 按各组数据设定默认先验。[固定先验和拓扑重算](examples/phylogeny/tables/fixed-priors.tsv)后，三组的根节点 τ 均值依次为 0.04005、0.05624 和 0.05540。τ 以每个位点的替换量计，不能直接换算为年份。
+
+`--strict-loci` 检查过滤后保留的比对记录及窗口端点，单凭这一项无法证明全基因组单拷贝直系同源。全基因组复核是本示例额外执行的步骤。位点均来自 X 染色体，需考虑连锁。
+
+[完整命令与结果解读](examples/phylogeny/README.zh-CN.md) · [250 条坐标](examples/phylogeny/tables/strict-intervals.tsv) · [逐位点复核](examples/phylogeny/tables/screen.tsv) · [两棵树](examples/phylogeny/tables/strict-trees.tsv) · [删点重建结果](examples/phylogeny/tables/refits.tsv) · [六项回归验证](examples/phylogeny/README.zh-CN.md#gpu27-的六项回归验证)
 
 ## 1. 用四条记录读懂点图
 
@@ -179,6 +202,8 @@ genoastra extract -o comparison --region A:Chr1:1200000-1500000 --fasta region.f
 先查看候选对应区间、链方向及覆盖范围，随后再导出含侧翼的 `region.fa`。反向区域按对应方向取反向互补。重复、多倍体或跨断点区域可能有多个候选位置。没有找到对应区间时，应核实组装缺口和过滤条件，再判断是否存在真实缺失。多区域提取、导入已有结果及方法间差异比较见[完整命令说明](README_LASTZ_MUMSYN.md)。
 
 ### 提取共有位点并建树
+
+[五物种实操](examples/phylogeny/README.zh-CN.md)提供从 FASTA 开始的完整命令、全基因组重复拷贝复核和删点重建方法。
 
 参考基因组需要与其余所有基因组都有直接比对。准备好 MAFFT、IQ-TREE 和 [BPP](https://github.com/bpp/bpp/releases)，在上面的三物种比对结果上运行以下命令。
 

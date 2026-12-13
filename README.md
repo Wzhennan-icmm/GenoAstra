@@ -2,6 +2,8 @@
 
 **GenoAstra: a unified framework for genome alignment and interactive comparative analysis**
 
+**Featured applications** · [Chromosome synteny](#chromosome-synteny-across-five-mammals) · [From genome alignments to a species tree](#from-genome-alignments-to-a-species-tree) · [Five-mammal tutorial and copy checks](examples/phylogeny/README.md)
+
 [![Five aligned chromosome tracks from rhesus macaque through gorilla, chimpanzee and human to mouse](examples/mammals/synteny.svg)](examples/mammals/README.md)
 
 [Full-size SVG](examples/mammals/synteny.svg) · [Human chromosome 2](examples/mammals/chr2.svg) · [Reproduce this figure](examples/mammals/README.md)
@@ -17,6 +19,7 @@ GenoAstra extends [MUMmer 4.0.1](https://github.com/mummer4/mummer) with optiona
 | PAF, delta, SAM, BAM or tabular BLAST results | [Open the offline viewer](#try-the-viewer) |
 | Two genome assemblies | [Compare a reference and a query](#compare-two-assemblies) |
 | Three or more assemblies | [Run pairwise comparisons and plot synteny](#compare-multiple-assemblies) |
+| Assemblies for phylogenetic analysis | [Sample shared loci, compare trees and screen for extra copies](examples/phylogeny/README.md) |
 | A region of interest | [Map coordinates and retrieve sequences](#map-an-interval) |
 | An NVIDIA workstation or server | [Check CUDA and assign GPUs](#use-gpus) |
 
@@ -32,6 +35,26 @@ python3 examples/mammals/plot.py --out mammal-plots
 ```
 
 [Full SVG](examples/mammals/synteny.svg) · [Block coordinates](examples/mammals/tables/blocks.tsv) · [Recompute from FASTA](examples/mammals/README.md#recompute-from-fasta)
+
+## From genome alignments to a species tree
+
+**Can the same relationships be recovered after removing loci with competing matches?** GenoAstra sampled 50 shared 1 kb windows on human chromosome X, extracted their counterparts in four other mammals and aligned each locus with MAFFT. IQ-TREE used the concatenated alignment. BPP used the individual loci under the multispecies coalescent.
+
+[![The five-mammal topology with positions and strands of the 50 sampled windows on each X chromosome](examples/phylogeny/chrX.svg)](examples/phylogeny/README.md)
+
+Diamonds mark sampled X positions for loci with an extra hit in at least one assembly. With mouse as the outgroup, human and chimpanzee group together, followed by gorilla and rhesus macaque. In the strict run, all **250 sequences** matched their source FASTAs in the reported orientation. The alignment contained **51,996 columns**, including **11,000 variable sites**.
+
+| Fixed set of loci | Loci | Aligned columns | IQ-TREE vs BPP, unrooted RF | BPP root τ, posterior mean |
+|---|---:|---:|---:|---:|
+| Strict sampling on X | 50 | 51,996 | 0 | 0.04005 |
+| Exclude long alternative hits on primary chromosomes | 47 | 48,975 | 0 | 0.05620 |
+| Also recover all expected matches in both directions and in self-searches | 36 | 37,014 | 0 | 0.05513 |
+
+**The topology stayed the same. The parameter estimates changed.** An independent BLASTN screen of the full assemblies flagged three windows for competing matches. Eleven more lacked at least one expected hit under the search criteria. We refitted both methods without replacing excluded loci. RF = 0 means the two trees agree on their unrooted splits. The table uses data-dependent BPP priors. [Holding the priors and topology fixed](examples/phylogeny/tables/fixed-priors.tsv) still shifted mean root τ from 0.04005 to 0.05624 and 0.05540. τ is measured in substitutions per site.
+
+`--strict-loci` checks retained alignment blocks and window endpoints. It cannot certify genome-wide single-copy orthology. The whole-genome screen is a separate, reproducible step in this example. The five X chromosomes provide a linked, single-chromosome demonstration.
+
+[Run the tutorial](examples/phylogeny/README.md) · [250 coordinates](examples/phylogeny/tables/strict-intervals.tsv) · [50-locus audit](examples/phylogeny/tables/screen.tsv) · [Trees](examples/phylogeny/tables/strict-trees.tsv) · [Refits](examples/phylogeny/tables/refits.tsv) · [Six gpu27 regression checks](examples/phylogeny/README.md#what-gpu27-checks)
 
 ## Try the viewer
 
@@ -156,6 +179,8 @@ The display selects sequences by length and defaults to at most 40 per genome. C
 
 ### Sample shared loci and infer a tree
 
+[Five mammals, from FASTA to the final trees](examples/phylogeny/README.md) includes the exact run settings and a separate whole-genome copy screen.
+
 After the reference has been aligned to every other genome, run MAFFT per locus, concatenate the alignments for IQ-TREE and fit the multispecies coalescent with BPP. Install MAFFT, IQ-TREE and [BPP](https://github.com/bpp/bpp/releases) on your PATH.
 
 ```bash
@@ -178,7 +203,7 @@ genoastra extract -o toy_run --region A:Chr1:100001-120000 \
   --flank 2000 --fasta region.fa --table > region.tsv
 ```
 
-The FASTA export orients reverse-strand counterparts to match the selected interval. Use `--no-orient` for assembly orientation. For duplicated regions, compare the filtered result with `--all-alignments --all-hits` and inspect secondary placements. A mapped counterpart alone does not establish orthology.
+The FASTA export orients reverse-strand counterparts to match the selected interval. Use `--no-orient` for assembly orientation. For duplicated regions, [compare filtered and raw placements](examples/phylogeny/README.md#adapting-the-workflow-to-other-species). Check that the raw `.delta` exists before using `--all-alignments`. A mapped counterpart alone does not establish orthology.
 
 Have an alignment already? Use `genoastra import --inspect asm.paf` first. For a labeled comparison, run `genoastra import -o imported A:B=asm.paf --genome A=A.fa --genome B=B.fa`. In PAF, A is the target and B is the query. Supply a PAF with a `cg:Z` alignment path for indel-aware mapping. See [comparative analysis](README_LASTZ_MUMSYN.md) for batch BED/GFF3 extraction, MAF import and method comparisons.
 
