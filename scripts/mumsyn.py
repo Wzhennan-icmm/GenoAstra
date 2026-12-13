@@ -3216,7 +3216,7 @@ def need_fasta(genomes, what, hint="mumsyn import --genome NAME=FASTA"):
         die("%s needs the genome sequences: no FASTA file for %s (%s)" % (what, ", ".join(miss), hint))
 
 
-def _tree_inputs(out, state, ref, building=False):
+def _tree_inputs(out, state, ref, building=False, allow_missing=False):
     """Fingerprint exactly the reference-star alignments used by sample_loci."""
     if state.get("alignment_pending") or state.get("failed_pairs"):
         raise ValueError("the alignment run is incomplete; rerun the failed pairs before building a tree")
@@ -3232,7 +3232,9 @@ def _tree_inputs(out, state, ref, building=False):
         digest = expected.get("sha256")
         # Re-read the bytes before sampling. A copied results directory may
         # still be plotted from its recorded inputs without the large FASTAs.
-        if building or (path and os.path.isfile(path)):
+        if not allow_missing or (path and os.path.isfile(path)):
+            if not path or not os.path.isfile(path):
+                raise ValueError("missing FASTA for %s" % name)
             actual = file_record(path, None if building or os.name == "nt" else expected)["sha256"]
             if digest and digest != actual:
                 raise ValueError("FASTA checksum changed for %s; realign before building a tree" % name)
@@ -3264,7 +3266,7 @@ def _current_tree(out, state):
             tree = json.load(f)
         names = [g["name"] for g in state["genomes"]]
         ref = tree.get("ref") or names[0]
-        inputs = _tree_inputs(out, state, ref)
+        inputs = _tree_inputs(out, state, ref, allow_missing=True)
         if "inputs" in tree:
             if inputs != tree["inputs"]:
                 raise ValueError("genomes or reference alignments have changed")
@@ -3312,7 +3314,11 @@ def do_tree(args, state):
     staged = tempfile.mkdtemp(prefix=".phylo-build-", dir=args.out)
     try:
         info = _build_tree(args, state, staged)
-        if _tree_inputs(args.out, state, args.tree_ref or names[0]) != inputs:
+        try:
+            current = _tree_inputs(args.out, state, args.tree_ref or names[0])
+        except (OSError, ValueError) as e:
+            die(str(e))
+        if current != inputs:
             die("alignment inputs changed during tree inference; please realign")
         # Update both absolute command paths and relative BPP run paths.
         info = json.loads(json.dumps(info).replace(os.path.basename(staged), "phylo"))
@@ -4054,14 +4060,64 @@ def bpp_parameter_key(header, clades, back):
     return m.group(1), frozenset(back[n] for n in hits[0])
 
 
+def bpp_node_map(path, clades, back):
+    """Resolve unlabeled trace columns from this chain's BPP ancestry matrix.
+
+    With >10 tips, BPP omits labels. A 1 at (i,j) means that node j
+    is ancestral to i, including itself. Do not assume an internal node order.
+    """
+    log_path = os.path.join(os.path.dirname(path), "bpp.log")
+    n, total = len(back), len(clades)
+    marker = "Map of populations and ancestors (1 in map indicates ancestor):"
+    rows = None
+    try:
+        with open(log_path, errors="replace") as f:
+            for line in f:
+                # Earlier control-file attempts can share this log.
+                if line.startswith("# ") and " --cfile bpp.ctl " in line:
+                    rows = None
+                elif line.strip() == marker:
+                    rows = []
+                elif rows is not None and len(rows) <= total:
+                    rows.append(line.split())
+    except OSError as e:
+        die("BPP A00: cannot read the population map for numbered columns: %s" % e)
+    if (not rows or len(rows) != total + 1 or
+            rows[0] != ["Species"] + [str(i + 1) for i in range(total)]):
+        die("BPP A00: missing or incomplete population map in %s" % log_path)
+    rows = rows[1:]
+    for i, row in enumerate(rows):
+        if len(row) != total + 2 or row[0] != str(i + 1) or set(row[2:]) - {"0", "1"}:
+            die("BPP A00: invalid population map row %d in %s" % (i + 1, log_path))
+    if {row[1] for row in rows[:n]} != set(back):
+        die("BPP A00: population map tips do not match the fixed tree in %s" % log_path)
+    groups = [frozenset(row[1] for row in rows[:n] if row[j + 2] == "1") for j in range(total)]
+    if (set(groups) != {frozenset(c) for c in clades} or
+            any(groups[i] != {rows[i][1]} for i in range(n)) or
+            any((row[j + 2] == "1") != (groups[i] <= groups[j])
+                for i, row in enumerate(rows) for j in range(total))):
+        die("BPP A00: inconsistent population map for the fixed tree in %s" % log_path)
+    return {i + 1: frozenset(back[tip] for tip in group) for i, group in enumerate(groups)}
+
+
 def bpp_a00_samples(path, clades, back, expected_n, expected_keys=None):
     """Check all node ages and consistent parameter sets before combining chains."""
     header, cols = read_mcmc(path)
     if not cols[0] or len(cols[0]) != expected_n:
         die("BPP A00: expected %d samples in %s, found %d" % (expected_n, path, len(cols[0])))
     samples = {}
+    nodes = None
     for h, values in zip(header, cols):
-        key = bpp_parameter_key(h, clades, back)
+        numbered = re.fullmatch(r"(theta|tau)[:_]([0-9]+)", h)
+        if numbered:
+            if nodes is None:
+                nodes = bpp_node_map(path, clades, back)
+            node = int(numbered.group(2))
+            if node not in nodes:
+                die("BPP A00: unknown node in %s of %s" % (h, path))
+            key = numbered.group(1), nodes[node]
+        else:
+            key = bpp_parameter_key(h, clades, back)
         if key is None:
             continue
         if key in samples:

@@ -1,7 +1,7 @@
 name: Shared loci and release checks
 on:
   push:
-    branches: [test/shared-loci-phylogeny]
+    branches: [test/shared-loci-phylogeny, test/phylo-gpu27]
   workflow_dispatch:
     inputs:
       mammals:
@@ -67,6 +67,9 @@ jobs:
           cmp old/phylo/loci.tsv fixture/bylocus/phylo/loci.tsv
           test "$(wc -l < old/phylo/bpp/A00_parameters.tsv)" -eq 9
           head old/phylo/bpp/A00_parameters.tsv
+      - name: Verify numeric A00 headers for 11 species in BPP 4.8.8 and 4.7.0
+        run: |
+          python3 -B gpu_tests/bpp_many_species.py "$(command -v bpp)" "$(find prev-bin -name bpp -type f | head -1)"
   mammals:
     if: github.event_name == 'push' || inputs.mammals
     runs-on: ubuntu-24.04

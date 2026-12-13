@@ -49,6 +49,30 @@ class ChainChecks(unittest.TestCase):
             m.bpp_parameter_key("tau_7ABC", tips, back)
         self.assertEqual(m.bpp_parameter_key("tau:7:A,BC", tips, back), ("tau", frozenset(["A", "BC"])))
 
+    def test_number_only_nodes(self):
+        # Small version of the unlabeled trace emitted above ten species.
+        # Tip order is different from the guide. Node 5 is the root here.
+        marker = "Map of populations and ancestors (1 in map indicates ancestor):\n"
+        table = (marker + "   Species  1 2 3 4 5\n"
+                 "1 panTro6 1 0 0 1 1\n2 S12 0 1 0 0 1\n3 hg38 0 0 1 1 1\n"
+                 "4 panTro6hg38 0 0 0 1 1\n5 panTro6hg38S12 0 0 0 0 1\n")
+        log = self.root / "bpp.log"
+        log.write_text(table)
+        labeled = self.parse(self.new)
+        for sep in (":", "_"):
+            header = "Gen theta{0}5 tau{0}5 tau{0}4 lnL".format(sep)
+            self.assertEqual(self.parse(header, expected=set(labeled)), labeled)
+        with contextlib.redirect_stderr(io.StringIO()):
+            with self.assertRaises(SystemExit):
+                self.parse(header.replace("tau_4", "tau_6"))
+            for bad in ["", table[:-4], table.replace("1 panTro6", "1 S12"),
+                        table.replace("1 0 0 1 1", "1 0 0 0 1"),
+                        table.replace("0 0 0 1 1", "0 0 0 1 0"),
+                        table + "# bpp --cfile bpp.ctl (control file dialect of BPP 4.8)\n"]:
+                log.write_text(bad)
+                with self.subTest(bad=bad), self.assertRaises(SystemExit):
+                    self.parse(header)
+
     def test_chain_integrity(self):
         for rows in ["", self.rows.splitlines()[0], self.rows + "5 .005\n",
                      self.rows.replace(".010", "bad"), self.rows.replace(".010", "nan")]:

@@ -90,6 +90,16 @@ class TreeState(unittest.TestCase):
         self.assertEqual(self.old.read_text(), 'old\n')
         self.assertEqual(json.loads(self.tree.read_text()), {'old': True})
 
+    def test_missing_input_during_build(self):
+        def lose_fasta(args, state, stage):
+            info = self.build(args, state, stage)
+            (self.out / 'C.fa').unlink()
+            return info
+        with patch.object(m, '_build_tree', lose_fasta), self.assertRaises(SystemExit):
+            m.do_tree(self.args, self.state)
+        self.assertEqual(self.old.read_text(), 'old\n')
+        self.assertEqual(json.loads(self.tree.read_text()), {'old': True})
+
     def test_detect_stale_report(self):
         info = self.commit()
         def hidden(state):
