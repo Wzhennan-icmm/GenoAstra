@@ -122,7 +122,7 @@ def build_stub(version, tmp, files):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--tarball", help="genoastra-VERSION.tar.gz (made by make dist / the release)")
-    ap.add_argument("--version", required=True, help="e.g. 4.0.1-gpu26")
+    ap.add_argument("--version", required=True, help="e.g. 4.0.1-gpu27")
     ap.add_argument("--out", required=True, help="the installer to write")
     ap.add_argument("--launcher-only", action="store_true", help="write only the launcher GenoAstra.exe to --out")
     a = ap.parse_args()

@@ -344,7 +344,7 @@ static std::string find_mumsyn() {
   X(title, "--title") X(width, "--width") X(track_gap, "--track-gap")    \
   X(chrom_gap, "--chrom-gap") X(ribbon_opacity, "--ribbon-opacity")      \
   X(dot_size, "--dot-size") X(dot_line, "--dot-line") X(formats, "--formats") \
-  X(tree_ref, "--tree-ref") X(seed, "--seed") X(max_n_frac, "--max-n-frac") \
+  X(tree_ref, "--tree-ref") X(seed, "--seed") X(max_n_frac, "--max-n-frac") X(locus_min_gap, "--locus-min-gap") \
   X(tree_msa, "--tree-msa") X(mafft, "--mafft") X(mafft_opts, "--mafft-opts") \
   X(iqtree, "--iqtree") X(iqtree_model, "--iqtree-model") X(bootstrap, "--bootstrap") \
   X(outgroup, "--outgroup") X(iqtree_opts, "--iqtree-opts")             \
@@ -364,7 +364,7 @@ static std::string find_mumsyn() {
   X(diff_bp_tolerance, "--diff-bp-tolerance") X(diff_seed, "--diff-seed")     \
   X(diff_delta, "--diff-delta") X(gff, "--gff") X(repeats, "--repeats") X(miniprot, "--miniprot")
 #define MULTI_FLAG_OPTS(X) \
-  X(same_scale, "--same-scale") X(dot_aspect, "--dot-aspect") X(tree_partition, "--tree-partition") \
+  X(same_scale, "--same-scale") X(dot_aspect, "--dot-aspect") X(tree_partition, "--tree-partition") X(strict_loci, "--strict-loci") \
   X(busco_offline, "--busco-offline") X(busco_force, "--busco-force") X(no_diff, "--no-diff") \
   X(unique, "--unique") X(no_protein_check, "--no-protein-check") X(no_denovo_repeats, "--no-denovo-repeats")
 #define MULTI_LIST_OPTS(X) X(chroms, "--chroms") X(highlight, "--highlight")

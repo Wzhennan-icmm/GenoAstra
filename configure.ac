@@ -1,4 +1,4 @@
-AC_INIT([GenoAstra],[4.0.1-gpu26],[https://github.com/Wzhennan-icmm/GenoAstra/issues])
+AC_INIT([GenoAstra],[4.0.1-gpu27],[https://github.com/Wzhennan-icmm/GenoAstra/issues])
 AC_CANONICAL_HOST
 AC_CONFIG_MACRO_DIR([m4])
 AM_INIT_AUTOMAKE([subdir-objects foreign parallel-tests color-tests])

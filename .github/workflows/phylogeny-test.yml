@@ -1,44 +1,42 @@
-name: Shared locus integration test
+name: Shared loci and release checks
 on:
   push:
     branches: [test/shared-loci-phylogeny]
   workflow_dispatch:
+    inputs:
+      mammals:
+        type: boolean
+        description: Validate five UCSC X chromosomes (up to 5 GB of downloads)
+        default: false
 permissions:
   contents: read
-  actions: read
 jobs:
-  phylogeny:
+  integration:
     runs-on: ubuntu-24.04
-    timeout-minutes: 32
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/cache/restore@v4
-        with:
-          path: x
-          key: loci-ucsc-x-v1
-          fail-on-cache-miss: true
-      - name: Retrieve filtered pairwise alignments from the original test
-        uses: actions/download-artifact@v4
-        with:
-          name: phylogeny
-          run-id: 49118928695
-          github-token: ${{ github.token }}
-          path: original
-      - name: Verify inputs and prepare a fresh tree directory
+      - name: Run unit tests and check the bundled browser interface
         run: |
-          mkdir -p run/pairs
-          cp original/run/mumsyn.json run/
-          cp original/run/pairs/*.filter.delta run/pairs/
-          cp -r original/initial initial
+          python3 -B gpu_tests/test_loci_oracle.py
+          python3 -B gpu_tests/tree_state_test.py
+          python3 -B gpu_tests/tree_alignment_test.py
+          python3 -B gpu_tests/bpp_chain_test.py
           python3 - <<'PY'
-          import json, hashlib
-          for g in json.load(open('run/mumsyn.json'))['genomes']:
-              with open(g['path'],'rb') as f:
-                  assert hashlib.file_digest(f,'sha256').hexdigest()==g['file']['sha256']
-              print(g['name'],'FASTA matches the input checksum')
+          import re, pathlib, subprocess
+          html=pathlib.Path("scripts/mumsyn_gui.html").read_text()
+          for text in re.findall(r'<script>(.*?)</script>',html,re.S):
+              subprocess.run(['node','--check'],input=text,text=True,check=True)
           PY
+      - name: Build both command-line entry points
+        run: |
+          touch aclocal.m4 configure config.h.in Makefile.in
+          find src tests -name '*_cmdline.hpp' -exec touch {} +
+          bash configure --enable-minimap2 --disable-shared CFLAGS='-O2 -g0' CXXFLAGS='-O2 -g0 -DNDEBUG'
+          make -j4 nucmer delta-filter mumsyn genoastra
+          echo "$PWD" >> "$GITHUB_PATH"
       - name: Install MAFFT, IQ-TREE and BPP
         run: |
           sudo apt-get update -qq
@@ -52,39 +50,215 @@ jobs:
           bpp=$(find bpp-bin -name bpp -type f | head -1)
           "$bpp" --version
           echo "$PWD/$(dirname "$bpp")" >> "$GITHUB_PATH"
-      - name: Use the original main-branch code with A01 only and two independent chains
+      - name: Verify both MAFFT modes, IQ-TREE and BPP 4.8.8
         run: |
-          python3 scripts/genoastra.py tree -o run -t 4 --tree-ref hg38 --loci 50 --locus-len 1000 --seed 37 --max-n-frac 0 --tree-methods concat,bpp --outgroup mm39 --iqtree-model GTR+G --bootstrap 1000 --bpp-mode A01 --bpp-runs 2 --bpp-burnin 2000 --bpp-sampfreq 2 --bpp-nsample 5000 --formats svg
-          cat run/phylo/tree_methods.tsv
-          head run/phylo/bpp/A01_trees.tsv
-      - name: Compare original sequence, mapped intervals, delta, MAFFT, concatenation and BPP input
-        if: always()
-        run: python3 -u gpu_tests/verify_x.py
-      - name: Sensitivity analysis on columns with a called base in every taxon
-        run: |
-          iq=$(command -v iqtree2 || command -v iqtree)
-          "$iq" -s check/complete.fa --prefix check/complete -m GTR+G -B 1000 -o mm39 -T 4 --seed 37
-          cat check/complete.treefile
-      - name: Confirm independent BPP 4.7.0 A01 and A00 processing with a distance-based guide
+          mkdir fixture
+          cd fixture
+          python3 ../gpu_tests/known_topology.py
+      - name: Verify BPP 4.7.0 on the same loci
         run: |
           curl -fsSL --retry 3 -o old.tar.gz https://github.com/bpp/bpp/releases/download/v4.7.0/bpp-4.7.0-linux-x86_64.tar.gz
           echo '43952a2a931afca1a82b81a3c713e3a16eaf5541dc5e7b970adc4ee0d910f71a  old.tar.gz' | sha256sum -c -
           mkdir prev-bin
           tar -xf old.tar.gz -C prev-bin
           bpp=$(find prev-bin -name bpp -type f | head -1)
-          mkdir old
-          cp -r run/pairs run/mumsyn.json old/
-          python3 scripts/genoastra.py tree -o old -t 4 --tree-ref hg38 --loci 50 --locus-len 1000 --seed 37 --max-n-frac 0 --tree-methods bpp --bpp "$PWD/$bpp" --bpp-runs 2 --bpp-burnin 5000 --bpp-sampfreq 2 --bpp-nsample 12000 --formats svg
-          cmp old/phylo/loci.tsv run/phylo/loci.tsv
-          cmp old/phylo/concat.aln.fa run/phylo/concat.aln.fa
-          cat old/phylo/tree_methods.tsv
+          cp -r fixture/bylocus old
+          genoastra tree -o old --tree-ref C -t 2 --tree-methods bpp --strict-loci --locus-min-gap 125 --loci 20 --locus-len 500 --seed 42 --bpp "$PWD/$bpp" --bpp-burnin 1000 --bpp-nsample 3000 --bpp-runs 2 --formats svg
+          cmp old/phylo/loci.tsv fixture/bylocus/phylo/loci.tsv
+          test "$(wc -l < old/phylo/bpp/A00_parameters.tsv)" -eq 9
           head old/phylo/bpp/A00_parameters.tsv
+  mammals:
+    if: github.event_name == 'push' || inputs.mammals
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/cache/restore@v4
+        id: sequences
+        with:
+          path: x
+          key: loci-ucsc-x-v1
+      - name: Verify UCSC assemblies and extract chromosome X
+        if: steps.sequences.outputs.cache-hit != 'true'
+        run: python3 -u gpu_tests/phylo_x.py
+      - uses: actions/cache/save@v4
+        if: steps.sequences.outputs.cache-hit != 'true'
+        with:
+          path: x
+          key: loci-ucsc-x-v1
+      - name: Restore original inputs where available
+        if: github.event_name == 'push'
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: phylogeny
+          run-id: 49118928695
+          github-token: ${{ github.token }}
+          path: original
+      - name: Prepare fresh work directory and verify reference alignments
+        run: |
+          if test -f original/run/mumsyn.json; then
+            mkdir -p run/pairs
+            cp original/run/mumsyn.json run/
+            cp original/run/pairs/*.filter.delta run/pairs/
+            cp -r original/initial initial
+          else
+            touch aclocal.m4 configure config.h.in Makefile.in
+            find src tests -name '*_cmdline.hpp' -exec touch {} +
+            bash configure --enable-minimap2 --disable-shared CFLAGS='-O2 -g0' CXXFLAGS='-O2 -g0 -DNDEBUG'
+            make -j4 nucmer delta-filter mumsyn genoastra
+            export PATH="$PWD:$PATH"
+            genoastra run -o run --aligner minimap2 --pairs ref --preset asm20 --filter 1 -t 2 -j 2 --formats svg \
+              --engine-opts="-k 15 -w 15 -f 40 -g 1000 -r 300,2000 -m 50 -s 120 -A 2 -B 4 -O 8,24 -E 2,1" \
+              hg38=x/hg38.fa panTro6=x/panTro6.fa gorGor6=x/gorGor6.fa rheMac10=x/rheMac10.fa mm39=x/mm39.fa
+            for a in run/pairs/*.filter.delta; do echo "$a"; grep -c '^>' "$a" || true; done
+          fi
+      - name: Install MAFFT, IQ-TREE and BPP
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install --no-install-recommends -y mafft iqtree
+          mafft --version
+          (iqtree2 -version || iqtree -version)
+          curl -fsSL --retry 3 -o bpp.tar.gz https://github.com/bpp/bpp/releases/download/v4.8.8/bpp-4.8.8-linux-x86_64.tar.gz
+          echo '95a479139e1d02327d7a26943004754ce84f8fb0f2360973a3c553f72c91a527  bpp.tar.gz' | sha256sum -c -
+          mkdir bpp-bin
+          tar -xf bpp.tar.gz -C bpp-bin
+          bpp=$(find bpp-bin -name bpp -type f | head -1)
+          "$bpp" --version
+          echo "$PWD/$(dirname "$bpp")" >> "$GITHUB_PATH"
+      - name: Compare with previous coordinates and test BPP A01 and A00 on 50 loci
+        run: |
+          python3 scripts/genoastra.py tree -o run -t 4 --tree-ref hg38 --loci 50 --locus-len 1000 --seed 37 --max-n-frac 0 --tree-methods concat,bpp --outgroup mm39 --iqtree-model GTR+G --bootstrap 1000 --bpp-runs 2 --bpp-burnin 2000 --bpp-sampfreq 2 --bpp-nsample 5000 --formats svg
+          python3 gpu_tests/verify_x.py
+          cp -r run/phylo standard
+          cp -r check standard-check
+      - name: Resample, verify the strict filter and compare the two species trees
+        run: |
+          python3 scripts/genoastra.py tree -o run -t 4 --tree-ref hg38 --loci 50 --locus-len 1000 --seed 37 --max-n-frac 0 --strict-loci --locus-min-gap 1000 --tree-methods concat,bpp --outgroup mm39 --iqtree-model GTR+G --bootstrap 1000 --bpp-runs 2 --bpp-burnin 5000 --bpp-sampfreq 2 --bpp-nsample 20000 --formats svg
+          python3 gpu_tests/verify_x.py --strict
+          cat run/phylo/tree_methods.tsv
+          cat run/phylo/bpp/A00_parameters.tsv
+          python3 - <<'PY'
+          import json, pathlib
+          for p in ('standard','run/phylo'):
+              j=json.loads(pathlib.Path(p,'tree.json').read_text())
+              b=j['methods']['bpp']
+              print(p, j['alignment'], b['A01']['map_tree'], b['A00']['min_ess'], b['A00']['max_run_diff'])
+              assert j['rf']['concat|bpp']==0 and len(b['A00']['params'])==8 and len(b['A01']['runs'])==2
+              assert b['A01']['map_tree']=='((((hg38,panTro6),gorGor6),rheMac10),mm39);'
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: verified-phylogeny
-          retention-days: 7
+          name: mammal-locus-checks
+          retention-days: 14
           path: |
+            standard/
+            standard-check/
             run/phylo/
             check/
-            old/phylo/
+
+  release_source:
+    name: Verify the source distribution and offline viewer
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    timeout-minutes: 15
+    env:
+      VERSION: 4.0.1-gpu27
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Archive the checked-in source with Git file modes and equal timestamps
+        shell: bash
+        run: |
+          set -euo pipefail
+          stem="genoastra-$VERSION"
+          mkdir assets
+          git -c tar.umask=0022 archive --format=tar --prefix="$stem/" HEAD | gzip -n -6 > "assets/$stem.tar.gz"
+          tar -xzf "assets/$stem.tar.gz" -C "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP/$stem"
+          test -x configure && test -x gui/install.sh
+          grep -F "PACKAGE_VERSION='$VERSION'" configure
+          viewer="$GITHUB_WORKSPACE/assets/GenoAstra-Viewer-$VERSION.html"
+          python3 scripts/build_viewer.py --out "$viewer"
+          grep -Fq "$VERSION" "$viewer"
+          # Test the delivered archive, without regenerating files or touching timestamps.
+          YAGGO=false ./configure --prefix="$RUNNER_TEMP/installed" --disable-shared CFLAGS='-O2 -g0' CXXFLAGS='-O2 -g0 -DNDEBUG'
+          make -j4
+          make install
+          export PATH="$RUNNER_TEMP/installed/bin:$PATH"
+          test "$(genoastra --version)" = "GenoAstra $VERSION"
+          genoastra tree --help > "$RUNNER_TEMP/tree-help.txt"
+          grep -F -- --strict-loci "$RUNNER_TEMP/tree-help.txt"
+          grep -F -- --locus-min-gap "$RUNNER_TEMP/tree-help.txt"
+          python3 gpu_tests/lastz_repeat_test.py .
+          python3 gpu_tests/lastz_repeat_frontends.py "$RUNNER_TEMP/installed/bin"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: checked-source-and-viewer
+          path: assets/
+          if-no-files-found: error
+          retention-days: 3
+
+  release_assets:
+    name: Build and verify the Windows x64 installer and release checksums
+    needs: release_source
+    runs-on: windows-2022
+    permissions:
+      contents: read
+    timeout-minutes: 12
+    env:
+      VERSION: 4.0.1-gpu27
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: checked-source-and-viewer
+          path: assets
+      - name: Build from the exact source archive using MSVC
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $vswhere = Join-Path ([Environment]::GetFolderPath('ProgramFilesX86')) 'Microsoft Visual Studio\Installer\vswhere.exe'
+          $vs = & $vswhere -latest -products '*' -version '[17.0,18.0)' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (-not $vs) { throw 'Visual Studio 2022 C++ tools unavailable' }
+          & (Join-Path $vs 'Common7\Tools\Launch-VsDevShell.ps1') -Arch amd64 -HostArch amd64 -SkipAutomaticLocation
+          $v = $env:VERSION
+          $tarball = "assets/genoastra-$v.tar.gz"
+          tar.exe -xzf $tarball
+          if ($LASTEXITCODE -ne 0) { throw 'Failed to unpack the verified archive' }
+          python "genoastra-$v/gui/windows/setup/build-msvc.py" --version "$v" --tarball "$tarball" --out "assets/GenoAstra-Setup-$v.exe"
+      - name: Validate machine architecture, embedded source, version and checksums
+        shell: python
+        run: |
+          import hashlib, os, struct
+          from pathlib import Path
+          d = Path('assets')
+          v = os.environ['VERSION']
+          src = d / f'genoastra-{v}.tar.gz'
+          exe = d / f'GenoAstra-Setup-{v}.exe'
+          web = d / f'GenoAstra-Viewer-{v}.html'
+          assert set(d.iterdir()) == {src, exe, web}
+          binary = exe.read_bytes()
+          pe = struct.unpack_from('<I', binary, 60)[0]
+          assert binary[:2] == b'MZ' and binary[pe:pe+6] == b'PE\0\0\x64\x86'
+          magic, start, length = struct.unpack('<8sqq', binary[-24:])
+          assert magic == b'MXSETUP1' and start > pe and start + length == len(binary) - 24
+          assert binary[start:-24] == src.read_bytes() and v.encode('utf-16le') in binary[:start]
+          assert v in web.read_text(encoding='utf-8')
+          lines = [hashlib.sha256(p.read_bytes()).hexdigest() + '  ' + p.name for p in sorted([src, exe, web])]
+          (d / 'SHA256SUMS.txt').write_bytes(('\n'.join(lines)+'\n').encode('ascii'))
+          print(*lines, sep='\n')
+      - uses: actions/upload-artifact@v4
+        with:
+          name: genoastra-4.0.1-gpu27
+          path: assets/
+          if-no-files-found: error
+          retention-days: 14
+

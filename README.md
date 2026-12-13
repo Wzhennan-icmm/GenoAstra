@@ -6,7 +6,7 @@
 
 [Full-size SVG](examples/mammals/synteny.svg) · [Human chromosome 2](examples/mammals/chr2.svg) · [Reproduce this figure](examples/mammals/README.md)
 
-**4.0.1-gpu26** · [中文使用指南](README.zh-CN.md) · [Downloads](https://github.com/Wzhennan-icmm/GenoAstra/releases) · [Example PAF](examples/genoastra-demo.paf) · [License](LICENSE.md)
+**4.0.1-gpu27** · [中文使用指南](README.zh-CN.md) · [Downloads](https://github.com/Wzhennan-icmm/GenoAstra/releases) · [Example PAF](examples/genoastra-demo.paf) · [License](LICENSE.md)
 
 GenoAstra compares genome assemblies and lets you explore the resulting alignments in a browser. Start with FASTA assemblies or existing alignments, zoom from a genome-wide dot plot to an interval, find its counterparts in other assemblies and export the corresponding sequences. The program records commands, parameters and input checksums alongside the results.
 
@@ -35,7 +35,7 @@ python3 examples/mammals/plot.py --out mammal-plots
 
 ## Try the viewer
 
-Download **GenoAstra-Viewer-4.0.1-gpu26.html** from [Releases](https://github.com/Wzhennan-icmm/GenoAstra/releases) and save the [example PAF](examples/genoastra-demo.paf) as plain text. Open the HTML file locally in a recent browser, then select the PAF file. The viewer runs offline. Computing new whole-genome alignments requires the installed software.
+Download **GenoAstra-Viewer-4.0.1-gpu27.html** from [Releases](https://github.com/Wzhennan-icmm/GenoAstra/releases) and save the [example PAF](examples/genoastra-demo.paf) as plain text. Open the HTML file locally in a recent browser, then select the PAF file. The viewer runs offline. Computing new whole-genome alignments requires the installed software.
 
 <img src="examples/genoastra-demo.svg" alt="GenoAstra plot of four synthetic alignments. Three segments rise and one slopes down between 480 and 680 kb on the reference." width="510">
 
@@ -46,7 +46,7 @@ The example has four synthetic coordinate records and no FASTA or CIGAR. It supp
 You can reproduce the figure and build the standalone viewer directly from the source directory with Python 3, before compiling the aligners.
 
 ```bash
-python3 scripts/build_viewer.py --out GenoAstra-Viewer-4.0.1-gpu26.html
+python3 scripts/build_viewer.py --out GenoAstra-Viewer-4.0.1-gpu27.html
 python3 scripts/genoastra.py import --inspect examples/genoastra-demo.paf
 python3 scripts/genoastra.py dotplot examples/genoastra-demo.paf \
   -p demo --formats svg --dot-line 4 --title "GenoAstra | Synthetic assembly comparison"
@@ -58,11 +58,11 @@ The inspection should report four alignments and `base_level: false`. Open `demo
 
 ### Linux
 
-Download the versioned `genoastra-4.0.1-gpu26.tar.gz` file. The packaged build includes a generated configure script. Use a C++17 compiler, GNU Make, Python 3, Perl and zlib development headers. The integrated minimap2 and Winnowmap2 modules require an x86-64 CPU with SSE4.1. The configure summary lists enabled modules.
+Download the versioned `genoastra-4.0.1-gpu27.tar.gz` file. The packaged build includes a generated configure script. Use a C++17 compiler, GNU Make, Python 3, Perl and zlib development headers. The integrated minimap2 and Winnowmap2 modules require an x86-64 CPU with SSE4.1. The configure summary lists enabled modules.
 
 ```bash
-tar -xzf genoastra-4.0.1-gpu26.tar.gz
-cd genoastra-4.0.1-gpu26
+tar -xzf genoastra-4.0.1-gpu27.tar.gz
+cd genoastra-4.0.1-gpu27
 ./configure --prefix="$HOME/genoastra"
 make -j4
 make install
@@ -71,17 +71,17 @@ genoastra --version
 command -v nucmer
 ```
 
-Expect `GenoAstra 4.0.1-gpu26` and the path to the newly installed `nucmer`. Keep this installation ahead of other MUMmer installations in your shell. For a developer checkout, install Autoconf, Automake, Libtool, gettext and Yaggo if you need to regenerate the build files. Run `autoreconf -fi` before configuring in that case.
+Expect `GenoAstra 4.0.1-gpu27` and the path to the newly installed `nucmer`. Keep this installation ahead of other MUMmer installations in your shell. For a developer checkout, install Autoconf, Automake, Libtool, gettext and Yaggo if you need to regenerate the build files. Run `autoreconf -fi` before configuring in that case.
 
 Alternatively, `bash gui/install.sh` from the source directory installs under `~/genoastra` and creates a launcher. The helper may install system dependencies. Use `--no-deps` to manage these yourself or `--gpu no` to request a CPU build.
 
 ### Windows and macOS
 
-- **Windows x64**. The unsigned **GenoAstra-Setup-4.0.1-gpu26.exe** builds the included source in WSL2. Verify the source and SHA-256 before opening it. Installation needs network access for dependencies and can request administrator approval for WSL setup. Launch GenoAstra from its shortcut after setup.
+- **Windows x64**. The unsigned **GenoAstra-Setup-4.0.1-gpu27.exe** builds the included source in WSL2. Verify the source and SHA-256 before opening it. Installation needs network access for dependencies and can request administrator approval for WSL setup. Launch GenoAstra from its shortcut after setup.
 - **macOS**. Extract the archive and run `bash gui/install.sh` from the source directory. Use `GenoAstra.command` or `genoastra gui`. Check which engines the build enables on your CPU.
 - **Linux server**. Run `mumsyn-gui --server` and follow its printed SSH forwarding instructions. Open the forwarded local address in your browser. Keep session URLs private.
 
-On Linux, check downloads with `sha256sum -c SHA256SUMS.txt` in the folder containing all release assets. On Windows, use `Get-FileHash -Algorithm SHA256 .\GenoAstra-Setup-4.0.1-gpu26.exe` and compare the digest with its entry in the checksum file.
+On Linux, check downloads with `sha256sum -c SHA256SUMS.txt` in the folder containing all release assets. On Windows, use `Get-FileHash -Algorithm SHA256 .\GenoAstra-Setup-4.0.1-gpu27.exe` and compare the digest with its entry in the checksum file.
 
 ## Compare two assemblies
 
@@ -106,7 +106,7 @@ genoastra dotplot pair.delta -p pair_plot --formats svg
 
 ### Filter repetitive LASTZ seeds
 
-**Source builds from `main`** can suppress frequent target seed words without changing the DNA used for extension. The option is off by default. Rebuild both `nucmer` and the bundled `mummer-lastz` together. The older v4.0.1-gpu26 release assets predate this option.
+**GenoAstra 4.0.1-gpu27** can suppress frequent target seed words without changing the DNA used for extension. The option is off by default. Rebuild both `nucmer` and the bundled `mummer-lastz` together. The older v4.0.1-gpu26 release assets predate this option.
 
 ```bash
 nucmer --aligner lastz --lastz-repeat auto -t 1 -p filtered --paf filtered.paf ref.fa qry.fa
@@ -153,6 +153,20 @@ The second command redraws the existing comparison with a common scale. The thir
 | `pairs/A__B.run.json`, `run_manifest.json`, `run_steps.tsv` | Commands, input identifiers, run status and resource measurements. |
 
 The display selects sequences by length and defaults to at most 40 per genome. Check the plotted subset and denominator before interpreting coverage. Use `--max-chroms` and the length filters to include more scaffolds when appropriate.
+
+### Sample shared loci and infer a tree
+
+After the reference has been aligned to every other genome, run MAFFT per locus, concatenate the alignments for IQ-TREE and fit the multispecies coalescent with BPP. Install MAFFT, IQ-TREE and [BPP](https://github.com/bpp/bpp/releases) on your PATH.
+
+```bash
+genoastra tree -o comparison --tree-ref A --loci 50 --locus-len 1000 \
+  --seed 37 --strict-loci --locus-min-gap 1000 --max-n-frac 0 \
+  --tree-methods concat,bpp --bpp-mode A01,A00 --bpp-runs 2 -t 4
+```
+
+**gpu27 changes default sampling.** If any comparison has multiple filtered alignments covering the whole reference window, GenoAstra skips the window even when identities differ. Endpoints inside deletions move inward to paired columns. `--strict-loci` skips such windows entirely. `--locus-min-gap` applies to each FASTA sequence separately in every genome. Check copy number and linkage independently, especially when comparing haplotypes or polyploids.
+
+Inspect `phylo/loci.tsv`, `phylo/loci/`, `phylo/concat.aln.fa`, `phylo/tree_methods.tsv` and `phylo/bpp/A00_parameters.tsv`. BPP 4.7.0 and 4.8.8 trace headers are supported. Check chain agreement and effective sample sizes before interpreting estimates. Use the default per-locus MAFFT mode for partitions. A failed inference preserves the previous tree. Successful replacements retain the prior directory under `.phylo-previous-*/phylo`. Re-align if an input FASTA checksum changed.
 
 ## Map an interval
 

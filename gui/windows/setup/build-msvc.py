@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Build the native x64 GenoAstra installer in an x64 Native Tools prompt.
 
-    python gui/windows/setup/build-msvc.py --version 4.0.1-gpu26 \
-        --tarball genoastra-4.0.1-gpu26.tar.gz --out GenoAstra-Setup-4.0.1-gpu26.exe
+    python gui/windows/setup/build-msvc.py --version 4.0.1-gpu27 \
+        --tarball genoastra-4.0.1-gpu27.tar.gz --out GenoAstra-Setup-4.0.1-gpu27.exe
 
 Requires Python 3.8+, MSVC (VS 2022) and Windows SDK 10. The executable uses
 the same C sources, manifests, PowerShell scripts and trailer as build-setup.py.

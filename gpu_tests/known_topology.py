@@ -15,7 +15,7 @@ ab,cd=change(root,.023),change(root,.015)
 s={'A':change(ab,.006),'B':change(ab,.006),'C':change(cd,.007),'D':change(cd,.006),'E':change(root,.045)}
 for name,seq in s.items():
     Path(name+'.fa').write_text('>chr1\n'+(rc(seq) if name=='D' else seq)+'\n')
-args=['--loci','20','--locus-len','500','--seed','42','--tree-ref','C','--outgroup','E','--iqtree-model','GTR+G','--formats','svg','-t','2']
+args=['--strict-loci','--locus-min-gap','125','--loci','20','--locus-len','500','--seed','42','--tree-ref','C','--outgroup','E','--iqtree-model','GTR+G','--formats','svg','-t','2']
 inp=[name+'='+name+'.fa' for name in s]
 def run(argv):
     print('CMD', ' '.join(argv),flush=True)
@@ -32,6 +32,10 @@ def stats(mode):
         vv+=len(data)>1
         pp+=sum(n>=2 for n in data.values())>=2
     print('REPORT',mode,x['alignment'],'RECALCULATED',vv,pp,'TREE',x['newick'],'CALL',x['iqtree_cmd'],flush=True)
+    assert x['strict_loci'] and x['locus_min_gap']==125
+    assert (x['alignment']['variable'],x['alignment']['parsimony_informative'])==(vv,pp)
+    assert x['alignment']['complete']==10000
+    assert vv>0 and pp>0
     import csv
     rows=list(csv.DictReader((p/'loci.tsv').open(),delimiter='\t'))
     assert len(rows)==100
@@ -44,7 +48,7 @@ def stats(mode):
     print('Verified all 100 raw sequences and strands',mode,flush=True)
 run(['nucmer','--multi','-p','bylocus','--aligner','minimap2','--preset','asm20','--pairs','all','--bootstrap','1000','--tree-msa','locus']+args+inp)
 stats('bylocus')
-run(['genoastra','run','-o','bysuper','--aligner','minimap2','--preset','asm20','--pairs','all','--bootstrap','0','--tree-msa','concat','--tree-partition']+args+inp)
+run(['genoastra','run','-o','bysuper','--aligner','minimap2','--preset','asm20','--pairs','all','--bootstrap','0','--tree-msa','concat']+args+inp)
 stats('bysuper')
 assert Path('bylocus/phylo/loci.tsv').read_bytes()==Path('bysuper/phylo/loci.tsv').read_bytes()
 print('Identical sampled coordinates for the two interfaces and MSA modes',flush=True)
@@ -52,8 +56,16 @@ import shutil
 Path('both').mkdir()
 shutil.copytree('bylocus/pairs','both/pairs')
 shutil.copy2('bylocus/mumsyn.json','both/mumsyn.json')
-run(['genoastra','tree','-o','both','--tree-methods','bpp','--bpp-mode','A01','--bpp-runs','2','--bpp-burnin','1000','--bpp-sampfreq','2','--bpp-nsample','3000']+args)
+run(['genoastra','tree','-o','both','--tree-methods','bpp','--bpp-mode','A01,A00','--bpp-runs','2','--bpp-burnin','1000','--bpp-sampfreq','2','--bpp-nsample','3000']+args)
 b=json.loads(Path('both/phylo/tree.json').read_text())['methods']['bpp']
+assert len(b['A00']['params'])==8
+print('Verified 8 A00 columns and 2 chains', b['A00']['min_ess'])
 print('BPP',b['guide_tree'],b['A01'],flush=True)
 assert b['A01']['map_tree']=='(((A,B),(C,D)),E);' and b['A01']['runs_agree']
 assert Path('bylocus/phylo/loci.tsv').read_bytes()==Path('both/phylo/loci.tsv').read_bytes()
+
+before=Path("both/phylo/tree.json").read_bytes()
+for flags in [['--tree-msa','concat','--tree-partition'],['--tree-ref','unknown']]:
+    failed=subprocess.run(['genoastra','tree','-o','both']+args+flags)
+    assert failed.returncode and Path("both/phylo/tree.json").read_bytes()==before
+print('Failed reruns did not overwrite prior results')

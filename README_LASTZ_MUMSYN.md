@@ -1,6 +1,6 @@
 # LASTZ 多线程比对、多基因组共线性分析与物种树（mumsyn）
 
-本版本（GenoAstra 4.0.1-gpu26）在 GPU 版 nucmer 与 minimap2 / Winnowmap2 引擎的基础上，新增：
+本版本（GenoAstra 4.0.1-gpu27）在 GPU 版 nucmer 与 minimap2 / Winnowmap2 引擎的基础上，新增：
 
 | 程序 | 作用 |
 |---|---|
@@ -114,7 +114,7 @@ export PATH="$HOME/genoastra-main/bin:$PATH"
 nucmer --help 2>&1 | grep -F -- --lastz-repeat
 ```
 
-在高重复基因组上，许多种子可以命中大量位置。用 `--lastz-repeat auto` 可在主种子搜索前排除参考端出现频率极高的种子，保留原始序列用于延伸。默认 `off`。图形界面选择 LASTZ 后可勾选「自动过滤 LASTZ 高频种子」。本功能随 `main` 源码提供，旧版 v4.0.1-gpu26 安装包不含此选项。请从同一源码构建 `nucmer`、`mummer-lastz` 和脚本。若设置了 `MUMMER_LASTZ`，请核对它指向的版本。
+在高重复基因组上，许多种子可以命中大量位置。用 `--lastz-repeat auto` 可在主种子搜索前排除参考端出现频率极高的种子，保留原始序列用于延伸。默认 `off`。图形界面选择 LASTZ 后可勾选「自动过滤 LASTZ 高频种子」。本功能随 gpu27 提供，旧版 v4.0.1-gpu26 安装包不含此选项。请从同一源码构建 `nucmer`、`mummer-lastz` 和脚本。若设置了 `MUMMER_LASTZ`，请核对它指向的版本。
 
 ```bash
 # 单组比对，保留对照
@@ -325,7 +325,7 @@ mumsyn tree -o syn -t 32 --loci 500 --locus-len 2000 --seed 2
 流程：
 
 1. **抽取位点**：在参考物种（默认第一个基因组，`--tree-ref` 指定）上随机抽取长度为 L 的窗口（互不重叠，随机种子 `--seed`，默认 1，结果可重复）；
-2. **定位同源区**：通过参考物种与其他每个物种的两两比对（默认一对一过滤 `-1`，即直系同源区段），按比对中的插入缺失逐碱基换算出窗口在每个物种中的精确坐标；要求窗口在每个物种中都完整落在同一条比对内，否则换一个窗口；反向比对的区段自动取反向互补，保证所有物种同一方向；
+2. **定位同源区**：通过参考物种与其他每个物种的两两比对（默认一对一过滤 `-1`），按比对中的插入缺失逐碱基换算出窗口在每个物种中的精确坐标；要求窗口在每个物种中都完整落在同一条比对内，否则换一个窗口；反向比对的区段自动取反向互补，保证所有物种同一方向；
 3. **过滤**：任一物种中 N 或简并碱基超过 `--max-n-frac`（默认 5%），或长度不在 0.5–2 倍 L 之间的位点被舍弃；
 4. **比对与串联**：默认 `--tree-msa locus`：**每个位点单独用 MAFFT 比对**，再把各位点按相同顺序串联成超矩阵——同一位点在各物种中严格对齐、互不串位，并输出 `partitions.nex`（每个位点一个分区）；`--tree-msa concat`：先把同一物种的各位点串联，再对串联序列做一次 MAFFT（即"先串联后比对"）；
 5. **建树**：IQ-TREE（自动识别 iqtree3 / iqtree2 / iqtree 1.x 的参数写法），默认 `-m MFP`（ModelFinder 选模型）、`-B 1000` 超快自展（物种数 ≥ 4 时）；`--tree-partition` 使用分区模型；`--outgroup` 指定外类群；
@@ -334,11 +334,13 @@ mumsyn tree -o syn -t 32 --loci 500 --locus-len 2000 --seed 2
 | 参数 | 说明 |
 |---|---|
 | `--loci N` | 位点数（nucmer 与 mumsyn 都有；0 = 不建树） |
-| `--locus-len L` | 每个位点的长度（bp，默认 1000） |
+| `--locus-len L` | 参考窗口长度（bp，默认 1000） |
+| `--strict-loci` | 要求两端均有对应碱基 |
+| `--locus-min-gap BP` | 每条序列内的最小间距，默认 0 |
 | `--tree-opts "…"` | （nucmer）其余建树参数，见下 |
 | `--tree-ref NAME` | 抽取位点的参考物种（默认第一个） |
 | `--seed N` | 随机种子（默认 1） |
-| `--max-n-frac F` | 允许的 N 比例（默认 0.05） |
+| `--max-n-frac F` | 允许的非 ACGT 比例（默认 0.05） |
 | `--tree-msa locus\|concat` | 逐位点比对后串联（默认）/ 先串联后比对 |
 | `--mafft PATH`、`--mafft-opts "…"` | MAFFT 程序与参数（默认 `--auto --quiet`） |
 | `--iqtree PATH`、`--iqtree-model M`、`--bootstrap N`、`--tree-partition`、`--outgroup NAME`、`--iqtree-opts "…"` | IQ-TREE 程序与参数 |
@@ -346,6 +348,16 @@ mumsyn tree -o syn -t 32 --loci 500 --locus-len 2000 --seed 2
 需要 MAFFT 和 IQ-TREE 在 PATH 中（例如 `conda install -c bioconda mafft iqtree`），否则在比对开始前就会报错提示。需要至少 3 个物种，且参考物种要与其他所有物种都比对过（`--pairs all`，或 `--pairs ref` 且参考物种为第一个）。
 
 输出（`phylo/`）：`loci.tsv`（每个位点在每个物种中的序列名、起止、方向、所在比对的 identity）、`loci/locus_NNNN.fa`（未比对）与 `.aln.fa`（MAFFT 结果）、`concat.aln.fa`（串联比对）、`partitions.nex`、`species_tree.treefile` / `.iqtree` / `.log`（IQ-TREE）、`species_tree.svg/png/pdf`；报告中有位点数、串联长度、变异位点、简约信息位点、模型等统计。
+
+### 共有位点质控
+
+gpu27 在每个物种的 `.filter.delta` 中检查完整覆盖参考窗口的比对。多个候选即使相似度不同也会被排除，并继续尝试其他窗口。过滤前丢失的拷贝、跨多个比对片段的重复和未组装的序列仍需另行检查。共有位点可能存在替换和插缺，不能直接视作已验证的单拷贝直系同源位点。
+
+- `--strict-loci` 要求窗口的两个端点都有对应碱基。常规模式将落在缺失区的端点向窗口内裁剪，保留内部插入。每个基因组的同一条序列上都不允许选中的区间相互重叠。
+- `--locus-min-gap 1000` 要求同一条 FASTA 序列内相邻区间之间至少有 1,000 bp 空隙，默认 0。不同 contig 或人为切块的序列独立计算。间距不能证明位点独立。
+- 先核对 FASTA 摘要、标识符和提取长度。早期结果若没有原始摘要则提示警告，建树前仅能对照序列名和长度。重跑使用单独目录，推断成功才替换 `phylo/`，原目录保留为 `.phylo-previous-*/phylo`。未完成的日志可能留在 `.phylo-build-*`。输入或比对变更后，重新绘图时会略过过期的树。
+- MAFFT 输出必须包含全部物种，序列等长且去除缺口后与输入一致。变异列和简约信息列统计兼容大小写。使用 `--tree-partition` 必须选择 `--tree-msa locus` 和串联建树方法。
+- BPP A00 支持 4.7.0 的下划线表头和 4.8.8 的冒号表头。若链缺少节点、样本数不足或参数集合不一致，程序将停止汇总。单链不能评估链间一致性。
 
 ### 6.1 其他系统发生方法：ASTRAL、BPP、一致性因子
 

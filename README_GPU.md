@@ -41,8 +41,8 @@
 本源码包已经生成好 `configure`，不需要 autotools 和 yaggo。
 
 ```bash
-tar xzf genoastra-4.0.1-gpu26.tar.gz
-cd genoastra-4.0.1-gpu26
+tar xzf genoastra-4.0.1-gpu27.tar.gz
+cd genoastra-4.0.1-gpu27
 
 # CUDA 安装在 /usr/local/cuda（默认位置）时：
 ./configure --enable-cuda --prefix=$HOME/opt/genoastra

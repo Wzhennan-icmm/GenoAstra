@@ -114,10 +114,18 @@ def main():
                 assert name==s+'^'+s and seq.upper()==cat[s][i-1:j]
         assert next(t,None)==None
         print('BPP records verified',len(rows))
+    old_dup=(108479739,108480738)
+    assert (old_dup[0] not in intervals or intervals[old_dup[0]][0]!=old_dup[1])
     if Path('initial').is_dir():
-        for file in ['loci.tsv','concat.aln.fa']:
-            assert (Path('initial')/file).read_bytes()==(p/file).read_bytes()
-        print('Repeat TSV and supermatrix byte-identical')
+        before=list(csv.DictReader(Path('initial/loci.tsv').open(),delimiter='\t'))
+        old={r['locus']:(int(r['start']),int(r['end'])) for r in before if r['species']=='hg38'}
+        assert old['locus_0003']==old_dup
+        now={(start,end) for start,(end,locus) in intervals.items()}
+        removed=sorted(lid for lid,span in old.items() if span not in now)
+        print('Previous windows excluded',removed)
+        assert 'locus_0003' in removed
+        if '--strict' in sys.argv:
+            assert {'locus_0023','locus_0025','locus_0030'}<=set(removed)
     starts=sorted(intervals)
     assert all(intervals[i][0]<j for i,j in zip(starts,starts[1:]))
     results=[]
@@ -167,6 +175,11 @@ def main():
             w.writerows(out)
     print('BOUNDARY_CASES',[z for z in results if not z['match']])
     invalid={z['locus'] for z in results if not z['match'] or z['covering_blocks']!=1 or z['left_gap_bp'] or z['right_gap_bp']}
+    if '--strict' in sys.argv:
+        assert len(groups)==50 and not invalid, (len(groups),invalid)
+        assert all(not r['overlaps'] and r['min_spacing']>=1000 for r in per_species)
+    else:
+        assert len(groups)==50 and all(not r['multiple_hits'] and not r['boundary_disagreement'] for r in per_species)
     print('EXCLUDED from sensitivity analysis',sorted(invalid))
     # Optional downstream sensitivity analysis. Use only five-way ACGT columns.
     cleaned={s:[] for s in ids}

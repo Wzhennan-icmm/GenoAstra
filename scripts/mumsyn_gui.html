@@ -709,6 +709,8 @@ pre.code.fa{max-height:220px;overflow:auto;white-space:pre;overflow-wrap:normal}
               <label class="field" style="margin:0"><span class="lab">位点数</span><input class="inp num" id="mLoci" type="number" min="1" value="200"></label>
               <label class="field" style="margin:0"><span class="lab">每个位点的长度（bp）</span><input class="inp num" id="mLocusLen" type="number" min="50" value="1000"></label>
             </div></div>
+            <label class="check"><input id="mStrictLoci" type="checkbox"><span>严格筛选共有位点<small>默认排除有多条比对覆盖的窗口。勾选后还要求两端都有对应碱基。</small></span></label>
+            <label class="field" for="mLocusGap"><span class="lab">同一序列上位点之间的最小间距（bp）</span><input class="inp num" type="number" id="mLocusGap" min="0" step="1" value="0"></label>
             <div id="mTreeMethods"></div>
           </div>
         </section>
@@ -2013,6 +2015,9 @@ function multiPayload(errs) {
   if ($('#mTree').checked) {
     b.loci = intOrNull($('#mLoci').value); b.locus_len = intOrNull($('#mLocusLen').value);
     b.tree_methods = $$('input[name=mMethod]:checked').map(function (i) { return i.value; });
+    b.strict_loci = $('#mStrictLoci').checked;
+    b.locus_min_gap = Number($('#mLocusGap').value);
+    if (!Number.isSafeInteger(b.locus_min_gap) || b.locus_min_gap < 0) errs.push('位点间距应为非负整数');
     if (!b.loci || b.loci < 1) errs.push('物种树：请填写位点数');
     if (!b.tree_methods.length) errs.push('物种树：至少选择一种方法');
     if (gs.length < 3) errs.push('构建物种树至少需要 3 个基因组');

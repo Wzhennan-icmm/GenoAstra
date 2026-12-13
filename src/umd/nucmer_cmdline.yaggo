@@ -335,6 +335,9 @@ option("seed") {
 option("max-n-frac") {
   description "Species tree: max fraction of N / ambiguous bases in a locus (default 0.05)"
   c_string; typestr "FRAC" }
+option("locus-min-gap") {
+  description "Species tree: minimum number of bases between loci on every sequence (default 0)"
+  c_string; typestr "BP" }
 option("tree-msa") {
   description "Species tree: locus (MAFFT on each locus, then concatenation, default) or concat (concatenation, then MAFFT)"
   c_string; typestr "MODE" }
@@ -355,6 +358,9 @@ option("bootstrap") {
   c_string; typestr "NUM" }
 option("tree-partition") {
   description "Species tree: IQ-TREE partition model, one partition per locus"
+  off }
+option("strict-loci") {
+  description "Species tree: also require paired bases at both ends of each unique full-span hit"
   off }
 option("outgroup") {
   description "Species tree: outgroup genome (IQ-TREE -o and root of the tree plot; default: midpoint root)"

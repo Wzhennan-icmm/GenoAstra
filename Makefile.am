@@ -347,6 +347,8 @@ nucmer_SOURCES = src/umd/nucmer_main.cc
 # CUDA engine, compiled with nvcc and linked into nucmer
 EXTRA_DIST += src/gpu/gpu_engine_cuda.cu README_GPU.md README_ALIGNERS.md README_LASTZ_MUMSYN.md \
               gpu_tests/lastz_mumsyn_selftest.sh gpu_tests/gen_synteny_genomes.py \
+              gpu_tests/test_loci_oracle.py gpu_tests/tree_alignment_test.py \
+              gpu_tests/tree_state_test.py gpu_tests/bpp_chain_test.py \
               gpu_tests/lastz_repeat_test.py gpu_tests/lastz_repeat_frontends.py \
               gpu_tests/lastz_repeat_mammals.py README_LASTZ_REPEATS.md \
               examples/mammals/README.md examples/mammals/README.zh-CN.md \

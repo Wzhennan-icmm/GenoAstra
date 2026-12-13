@@ -1739,6 +1739,11 @@ def build_multi(p, env):
             if len(gs) < 3:
                 raise ValueError("构建物种树至少需要 3 个基因组")
             cmd += ["--loci", str(n), "--locus-len", str(int_opt(p.get("locus_len") or 1000, "位点长度", 50))]
+            if p.get("strict_loci"):
+                cmd.append("--strict-loci")
+            gap = int_opt(p.get("locus_min_gap") or 0, "位点间距", 0)
+            if gap:
+                cmd += ["--locus-min-gap", str(gap)]
             if p.get("tree_methods"):
                 cmd += ["--tree-methods", ",".join(p["tree_methods"])]
     if p.get("busco_lineage"):

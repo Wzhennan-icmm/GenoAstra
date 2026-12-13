@@ -2622,7 +2622,8 @@ class DeltaAln(object):
         if run > 0:
             rs.append(rp); qs.append(qo); lens.append(run)
         if not rs:
-            rs, qs, lens = [s1], [0], [1]
+            # Keep the legacy point-lookup sentinel, but mark it as empty.
+            rs, qs, lens = [s1], [0], [0]
         self.rseg, self.qseg, self.lens = rs, qs, lens
 
     def reverse(self):
@@ -2644,6 +2645,33 @@ class DeltaAln(object):
         off = self.s2 - y if self.s2 > self.e2 else y - self.s2
         i = max(0, bisect.bisect_right(self.qseg, off) - 1)
         return self.rseg[i] + max(0, min(off - self.qseg[i], self.lens[i] - 1))
+
+    def project_window(self, lo, hi, from_ref, strict=False):
+        """Project inclusive endpoints *inwards* to the first and last paired
+        columns of the window. The returned span keeps internal insertions."""
+        if from_ref:
+            source, target, name = self.rseg, self.qseg, self.q
+        else:
+            source, target, name = self.qseg, self.rseg, self.r
+            # Query offsets always increase in the direction of the delta.
+            if self.reverse():
+                lo, hi = self.s2 - hi, self.s2 - lo
+            else:
+                lo, hi = lo - self.s2, hi - self.s2
+        i = bisect.bisect_right(source, lo) - 1
+        if i < 0 or source[i] + self.lens[i] <= lo:
+            i += 1
+        j = bisect.bisect_right(source, hi) - 1
+        if i > j:
+            return None
+        left, right = max(lo, source[i]), min(hi, source[j] + self.lens[j] - 1)
+        if left > right or (strict and (left != lo or right != hi)):
+            return None
+        first = target[i] + left - source[i]
+        last = target[j] + right - source[j]
+        if from_ref:
+            first, last = self._qcoord(first), self._qcoord(last)
+        return name, min(first, last), max(first, last), "-" if self.reverse() else "+", self.idy
 
 
 def parse_delta_full(path):
@@ -2690,9 +2718,9 @@ class CoverIndex(object):
             L.sort(key=lambda t: t[0])
             self.by[s] = ([t[0] for t in L], L, max(t[1] - t[0] + 1 for t in L))
 
-    def map(self, seq, ws, we):
-        """(X sequence, start, end, strand) of the R interval [ws, we], if
-        it is inside one alignment (the most identical one)"""
+    def map(self, seq, ws, we, strict=False):
+        """Ambiguous complete hits are never resolved by whole-block identity.
+        Strict mode also requires paired bases at the two window endpoints."""
         if seq not in self.by:
             return None
         starts, L, maxlen = self.by[seq]
@@ -2700,22 +2728,22 @@ class CoverIndex(object):
         best = None
         while i >= 0 and starts[i] >= ws - maxlen:
             lo, hi, a = L[i]
-            if hi >= we and (best is None or a.idy > best.idy):
+            if hi >= we:
+                if best is not None:
+                    return None
                 best = a
             i -= 1
         if best is None:
             return None
-        if self.r_is_ref:
-            x1, x2, xs = best.ref_to_qry(ws), best.ref_to_qry(we), best.q
-        else:
-            x1, x2, xs = best.qry_to_ref(ws), best.qry_to_ref(we), best.r
-        return (xs, min(x1, x2), max(x1, x2), "-" if best.reverse() else "+", best.idy)
+        return best.project_window(ws, we, self.r_is_ref, strict)
 
 
-def extract_regions(path, requests):
+def extract_regions(path, requests, validate=False):
     """Stream a FASTA file once and return {key: sequence} for the requests
-    {seq: [(start, end, key)]} (1-based, inclusive)"""
+    {seq: [(start, end, key)]} (1-based, inclusive). With validate, require
+    distinct FASTA identifiers and an exact-length slice for every request."""
     res = {}
+    seen = set()
     reqs, idx, active, pos = [], 0, [], 0
     bufs = {}
 
@@ -2728,6 +2756,10 @@ def extract_regions(path, requests):
                 finish()
                 h = line[1:].strip()
                 name = h.split()[0] if h else ""
+                if validate:
+                    if not name or name in seen:
+                        die("missing or duplicate FASTA identifier '%s' in %s" % (name, path))
+                    seen.add(name)
                 reqs = sorted(requests.get(name, []))
                 idx, active, pos = 0, [], 0
                 continue
@@ -2751,6 +2783,12 @@ def extract_regions(path, requests):
             active = keep
             pos = hi
         finish()
+    if validate:
+        for seq, spans in requests.items():
+            for a, b, key in spans:
+                if a < 1 or b < a or len(res.get(key, "")) != b - a + 1:
+                    die("cannot extract the complete interval %s:%d-%d from %s; "
+                        "check the FASTA and rerun the alignments" % (seq, a, b, path))
     return res
 
 
@@ -2819,8 +2857,7 @@ def iqtree_major(exe):
 
 
 def sample_loci(state, args, rdir):
-    """Random windows of the reference species covered by one alignment in
-    every other species, their orthologous regions extracted"""
+    """Sample disjoint reference windows with a usable projection in every genome."""
     genomes = state["genomes"]
     names = [g["name"] for g in genomes]
     R = args.tree_ref or names[0]
@@ -2829,6 +2866,11 @@ def sample_loci(state, args, rdir):
     others = [n for n in names if n != R]
     gby = dict((g["name"], g) for g in genomes)
     L = args.locus_len
+    gap = getattr(args, "locus_min_gap", 0)
+    strict = getattr(args, "strict_loci", False)
+    if L < 1 or args.loci < 1 or gap < 0 or not 0 <= args.max_n_frac <= 1:
+        die("--loci and --locus-len must be positive, --locus-min-gap nonnegative, "
+            "and --max-n-frac between 0 and 1")
     # Alignments between R and every other species
     index = {}
     for X in others:
@@ -2845,7 +2887,6 @@ def sample_loci(state, args, rdir):
     seqs = [(n, l) for n, l in gby[R]["seqs"] if l >= L]
     if not seqs:
         die("no sequence of %s is longer than --locus-len %d" % (R, L))
-    total = float(sum(l for _, l in seqs))
     cum = []
     acc = 0
     for n, l in seqs:
@@ -2853,67 +2894,80 @@ def sample_loci(state, args, rdir):
         cum.append(acc)
     rng = random.Random(args.seed)
     want = args.loci
-    ncand = int(want * 1.5) + 20
     max_attempts = 2000 + 300 * want
-    taken = defaultdict(list)  # R seq -> sorted window starts
-    cands = []
-    attempts = 0
-    while len(cands) < ncand and attempts < max_attempts:
-        attempts += 1
-        u = rng.randrange(cum[-1])
-        k = bisect.bisect_right(cum, u)
-        seq = seqs[k][0]
-        ws = u - (cum[k - 1] if k else 0) + 1
-        we = ws + L - 1
-        st = taken[seq]
-        j = bisect.bisect_left(st, ws)
-        if (j < len(st) and st[j] <= we) or (j > 0 and st[j - 1] + L - 1 >= ws):
-            continue  # overlaps a window already taken
-        regions = {R: (seq, ws, we, "+", 100.0)}
-        ok = True
-        for X in others:
-            m = index[X].map(seq, ws, we)
-            if m is None:
-                ok = False
-                break
-            ln = m[2] - m[1] + 1
-            if ln < 0.5 * L or ln > 2.0 * L:
-                ok = False
-                break
-            regions[X] = m
-        if not ok:
-            continue
-        bisect.insort(st, ws)
-        cands.append(regions)
-    log("species tree: %d candidate loci of %d bp on %s (%d random positions tried)" % (len(cands), L, R, attempts))
-    # Extraction (one pass over each genome)
-    seqdata = {}
-    for n in names:
-        req = defaultdict(list)
-        for i, c in enumerate(cands):
-            s, a, b = c[n][0], c[n][1], c[n][2]
-            req[s].append((a, b, i))
-        got = extract_regions(gby[n]["path"], req)
-        for i, c in enumerate(cands):
-            s = got.get(i, "").upper()
-            if c[n][3] == "-":
-                s = revcomp(s)
-            seqdata[(i, n)] = s
+    batch_size = int(want * 1.5) + 20
+    taken = defaultdict(list)  # (species, sequence) -> sorted inclusive intervals
+
+    def available(name, region):
+        seq, a, b = region[:3]
+        intervals = taken.get((name, seq))
+        if not intervals:
+            return True
+        j = bisect.bisect_left(intervals, (a,))
+        return ((j == 0 or intervals[j - 1][1] + gap < a) and
+                (j == len(intervals) or intervals[j][0] > b + gap))
+
+    # Only validated loci reserve intervals. Rejected ambiguous sequences
+    # must not block nearby usable windows. Batch reads keep peak memory
+    # bounded and usually need only a single FASTA pass per species.
+    attempts = candidates = 0
+    tested = set()
     loci = []
-    for i, c in enumerate(cands):
-        good = True
-        for n in names:
-            s = seqdata[(i, n)]
-            if not s or sum(1 for ch in s if ch not in "ACGT") > args.max_n_frac * len(s):
-                good = False
-                break
-        if good:
-            loci.append((c, [(n, seqdata[(i, n)]) for n in names]))
-        if len(loci) == want:
+    while len(loci) < want and attempts < max_attempts and len(tested) < acc:
+        cands = []
+        while len(cands) < batch_size and attempts < max_attempts and len(tested) < acc:
+            attempts += 1
+            u = rng.randrange(acc)
+            if u in tested:
+                continue
+            tested.add(u)
+            k = bisect.bisect_right(cum, u)
+            seq = seqs[k][0]
+            ws = u - (cum[k - 1] if k else 0) + 1
+            we = ws + L - 1
+            regions = {R: (seq, ws, we, "+", 100.0)}
+            if not available(R, regions[R]):
+                continue
+            for X in others:
+                m = index[X].map(seq, ws, we, strict)
+                if m is None or not available(X, m):
+                    break
+                ln = m[2] - m[1] + 1
+                if ln < 0.5 * L or ln > 2.0 * L:
+                    break
+                regions[X] = m
+            else:
+                cands.append(regions)
+        if not cands:
             break
+        candidates += len(cands)
+        seqdata = [[] for _ in cands]
+        for n in names:
+            req = defaultdict(list)
+            for i, c in enumerate(cands):
+                seq, a, b = c[n][:3]
+                req[seq].append((a, b, i))
+            got = extract_regions(gby[n]["path"], req, validate=True)
+            for i, c in enumerate(cands):
+                s = got[i].upper()
+                if sum(ch not in "ACGT" for ch in s) <= args.max_n_frac * len(s):
+                    seqdata[i].append((n, revcomp(s) if c[n][3] == "-" else s))
+        for c, recs in zip(cands, seqdata):
+            if len(recs) != len(names) or not all(available(n, c[n]) for n in names):
+                continue
+            for n in names:
+                seq, a, b = c[n][:3]
+                bisect.insort(taken[(n, seq)], (a, b))
+            loci.append((c, recs))
+            if len(loci) == want:
+                break
+        batch_size = min(batch_size * 2, max(want * 2, 512))
+    log("species tree: %d candidate loci of %d bp on %s (%d random positions tried, "
+        "%d accepted, strict=%s, minimum gap=%d bp)" %
+        (candidates, L, R, attempts, len(loci), strict, gap))
     if len(loci) < want:
-        log("warning: only %d loci found out of %d (genomes too divergent or fragmented alignments: "
-            "try a smaller --locus-len)" % (len(loci), want))
+        log("warning: only %d loci found out of %d after mapping, spacing and sequence filters; "
+            "try a smaller --locus-len or check alignment coverage" % (len(loci), want))
     if not loci:
         die("no locus found")
     ldir = os.path.join(rdir, "loci")
@@ -2939,12 +2993,32 @@ def run_mafft(mafft, opts, src, dst, threads):
     return cmd
 
 
+def checked_alignment(src, dst):
+    """Require one intact, aligned record per input, independent of output order and case."""
+    before = read_fasta_str(src)
+    after = read_fasta_str(dst)
+    expected = dict(before)
+    observed = dict(after)
+    if (len(expected) != len(before) or len(observed) != len(after) or
+            not observed or set(expected) != set(observed)):
+        die("MAFFT returned missing, duplicate or unexpected sequence names in %s" % dst)
+    if len({len(s) for s in observed.values()}) != 1:
+        die("MAFFT returned unequal alignment lengths in %s" % dst)
+    for name, seq in after:
+        raw = expected[name].upper().replace("-", "")
+        if not raw or seq.upper().replace("-", "") != raw:
+            die("MAFFT changed the ungapped sequence of %s in %s" % (name, dst))
+    return [(n, s.upper()) for n, s in after]
+
+
 def alignment_stats(recs):
+    recs = [(name, seq.upper()) for name, seq in recs]
     n = len(recs[0][1]) if recs else 0
-    var = gaps = pinf = 0
+    var = gaps = pinf = complete = 0
     for j in range(n):
         col = [s[j] for _, s in recs]
         bases = [c for c in col if c in "ACGT"]
+        complete += len(bases) == len(col)
         gaps += sum(1 for c in col if c == "-")
         if len(set(bases)) > 1:
             var += 1
@@ -2954,7 +3028,7 @@ def alignment_stats(recs):
             if sum(1 for v in cnt.values() if v >= 2) >= 2:
                 pinf += 1
     cells = n * len(recs)
-    return {"length": n, "variable": var, "parsimony_informative": pinf,
+    return {"length": n, "complete": complete, "variable": var, "parsimony_informative": pinf,
             "gap_pct": round(100.0 * gaps / cells, 2) if cells else 0.0}
 
 
@@ -3102,6 +3176,12 @@ def load_tree_spec(spec, leaves, what):
 
 def tree_tools(args, names, tmethods):
     """The programs needed by the tree methods (checked before any work)"""
+    if not tmethods:
+        die("--tree-methods must contain at least one method")
+    if args.tree_partition and (args.tree_msa != "locus" or "concat" not in tmethods):
+        die("--tree-partition requires --tree-msa locus and the concat tree method")
+    if args.locus_min_gap < 0 or args.locus_len < 1 or not 0 <= args.max_n_frac <= 1:
+        die("check --locus-min-gap (>= 0), --locus-len (> 0) and --max-n-frac (0 to 1)")
     t = {"mafft": find_exe(args.mafft, ["mafft"], "MAFFT")}
     if any(m in tmethods for m in ("concat", "astral", "cf")):
         t["iqtree"] = find_exe(args.iqtree, ["iqtree3", "iqtree2", "iqtree"], "IQ-TREE")
@@ -3111,7 +3191,10 @@ def tree_tools(args, names, tmethods):
         t["bpp"] = find_exe(args.bpp, ["bpp"], "BPP",
                             hint="a binary of https://github.com/bpp/bpp/releases (the bioconda bpp-* packages are Bio++, not BPP)",
                             opt="--bpp")
-        bpp_modes(args)
+        if not bpp_modes(args):
+            die("--bpp-mode must contain A01 or A00")
+        if min(args.bpp_runs, args.bpp_nsample, args.bpp_sampfreq) < 1 or min(args.bpp_loci, args.bpp_burnin) < 0:
+            die("invalid BPP chain, locus or sampling counts")
         smap = read_species_map(args, names)
         if args.bpp_tree:
             load_tree_spec(args.bpp_tree, sorted(set(smap.values())), "--bpp-tree")
@@ -3133,33 +3216,137 @@ def need_fasta(genomes, what, hint="mumsyn import --genome NAME=FASTA"):
         die("%s needs the genome sequences: no FASTA file for %s (%s)" % (what, ", ".join(miss), hint))
 
 
+def _tree_inputs(out, state, ref, building=False):
+    """Fingerprint exactly the reference-star alignments used by sample_loci."""
+    if state.get("alignment_pending") or state.get("failed_pairs"):
+        raise ValueError("the alignment run is incomplete; rerun the failed pairs before building a tree")
+    names = [g["name"] for g in state["genomes"]]
+    if len(names) < 3 or len(set(names)) != len(names):
+        raise ValueError("the species tree requires at least three distinct genome names")
+    if ref not in names:
+        raise ValueError("--tree-ref: unknown genome '%s' (%s)" % (ref, ", ".join(names)))
+    genomes, pairs = [], []
+    for g in state["genomes"]:
+        name, path = g["name"], g.get("path")
+        expected = g.get("file") or {}
+        digest = expected.get("sha256")
+        # Re-read the bytes before sampling. A copied results directory may
+        # still be plotted from its recorded inputs without the large FASTAs.
+        if building or (path and os.path.isfile(path)):
+            actual = file_record(path, None if building or os.name == "nt" else expected)["sha256"]
+            if digest and digest != actual:
+                raise ValueError("FASTA checksum changed for %s; realign before building a tree" % name)
+            if building and not digest:
+                if index_fasta(path) != [list(x) for x in g["seqs"]]:
+                    raise ValueError("FASTA sequence index changed for %s; realign first" % name)
+                log("warning: no original checksum for %s; only sequence IDs and lengths could be verified" % name)
+            digest = actual
+        if not digest:
+            raise ValueError("no verifiable FASTA for %s" % name)
+        genomes.append([name, digest])
+        if name == ref:
+            continue
+        a, b = (ref, name) if [ref, name] in state["pairs"] else (name, ref)
+        if [a, b] not in state["pairs"]:
+            raise ValueError("no alignment between %s and %s; use --pairs ref or all" % (ref, name))
+        fd = pair_prefix(out, a, b) + ".filter.delta"
+        pairs.append([a, b, sha256_file(fd)])
+    return {"genomes": genomes, "pairs": pairs, "method": state.get("method")}
+
+
+def _current_tree(out, state):
+    """Never mix a tree from another alignment run into this report."""
+    path = os.path.join(out, "phylo", "tree.json")
+    if not os.path.isfile(path):
+        return None
+    try:
+        with open(path) as f:
+            tree = json.load(f)
+        names = [g["name"] for g in state["genomes"]]
+        ref = tree.get("ref") or names[0]
+        inputs = _tree_inputs(out, state, ref)
+        if "inputs" in tree:
+            if inputs != tree["inputs"]:
+                raise ValueError("genomes or reference alignments have changed")
+        else:
+            # Legacy trees have no input digest. Require matching taxa and
+            # reject newer alignments or run state, even when labels match.
+            mtime = os.path.getmtime(path)
+            sources = [os.path.join(out, "mumsyn.json")] + [
+                pair_prefix(out, a, b) + ".filter.delta" for a, b, _ in inputs["pairs"]]
+            if any(os.path.getmtime(p) > mtime for p in sources):
+                raise ValueError("legacy tree predates the current alignment run")
+        methods = tree.get("methods") or {"concat": tree}
+        for method, result in methods.items():
+            if result.get("newick"):
+                expected = names
+                if method == "bpp" and result.get("species_map"):
+                    mapping = result["species_map"]
+                    if set(mapping) != set(names):
+                        raise ValueError("BPP individual names differ from the current genomes")
+                    expected = set(mapping.values())
+                if sorted(tree_leaves(parse_newick(result["newick"]))) != sorted(expected):
+                    raise ValueError("tree taxa differ from the current genomes")
+        return tree
+    except (OSError, ValueError, TypeError, AttributeError, KeyError, IndexError, SystemExit) as e:
+        log("warning: omitting stale or invalid species tree in %s (%s)" % (out, e))
+        return None
+
+
 def do_tree(args, state):
-    """Random loci -> per locus MAFFT (or MAFFT on the concatenation) ->
-    concatenation + IQ-TREE, gene trees + ASTRAL, gene and site concordance
-    factors, BPP (multispecies coalescent)"""
+    """Build in a private sibling and switch only after every method succeeded."""
     need_fasta(state["genomes"], "the species tree")
     names = [g["name"] for g in state["genomes"]]
     if len(names) < 3:
         log("species tree: at least 3 genomes are needed, skipped")
         return None
-    rdir = os.path.join(args.out, "phylo")
-    os.makedirs(rdir, exist_ok=True)
+    if args.outgroup and args.outgroup not in names:
+        die("--outgroup: unknown genome '%s'" % args.outgroup)
+    try:
+        inputs = _tree_inputs(args.out, state, args.tree_ref or names[0], building=True)
+    except (OSError, ValueError) as e:
+        die(str(e))
+    final = os.path.join(args.out, "phylo")
+    if os.path.islink(final) or (os.path.exists(final) and not os.path.isdir(final)):
+        die("refusing to replace a symlink or non-directory: %s" % final)
+    staged = tempfile.mkdtemp(prefix=".phylo-build-", dir=args.out)
+    try:
+        info = _build_tree(args, state, staged)
+        if _tree_inputs(args.out, state, args.tree_ref or names[0]) != inputs:
+            die("alignment inputs changed during tree inference; please realign")
+        # Update both absolute command paths and relative BPP run paths.
+        info = json.loads(json.dumps(info).replace(os.path.basename(staged), "phylo"))
+        info["inputs"] = inputs
+        with open(os.path.join(staged, "tree.json"), "w") as f:
+            json.dump(info, f, indent=1)
+        backup = None
+        if os.path.exists(final):
+            backup = tempfile.mkdtemp(prefix=".phylo-previous-", dir=args.out)
+            os.replace(final, os.path.join(backup, "phylo"))
+        try:
+            os.replace(staged, final)
+        except BaseException:
+            if backup and not os.path.exists(final):
+                os.replace(os.path.join(backup, "phylo"), final)
+                os.rmdir(backup)
+            raise
+    except BaseException:
+        if os.path.isdir(staged) and os.listdir(staged):
+            log("species tree: incomplete results and diagnostic logs retained in %s" % staged)
+        elif os.path.isdir(staged):
+            os.rmdir(staged)
+        raise
+    if backup:
+        log("species tree: previous results saved in %s" % backup)
+    log("species tree: results in %s" % final)
+    return info
+
+
+def _build_tree(args, state, rdir):
+    names = [g["name"] for g in state["genomes"]]
     tmethods = resolve_tree_methods(args)
     tools = tree_tools(args, names, tmethods)
     mafft = tools["mafft"]
-    # results of a previous tree
-    ldir0 = os.path.join(rdir, "loci")
-    if os.path.isdir(ldir0):
-        for f in os.listdir(ldir0):
-            if re.match(r"locus_\d+\.(fa|aln\.fa|aln\.fa\.log)$", f):
-                os.remove(os.path.join(ldir0, f))
-    for f in os.listdir(rdir):
-        p = os.path.join(rdir, f)
-        if f in ("loci.tsv", "concat.fa", "concat.aln.fa", "concat.aln.fa.log", "partitions.nex", "tree.json",
-                 "tree_methods.tsv") or f.startswith("species_tree."):
-            os.remove(p)
-        elif f in ("genetrees", "astral", "concordance", "bpp") and os.path.isdir(p):
-            shutil.rmtree(p)
     loci, names, R = sample_loci(state, args, rdir)
     threads = max(1, args.threads)
     ldir = os.path.join(rdir, "loci")
@@ -3176,6 +3363,9 @@ def do_tree(args, state):
                               os.path.join(ldir, l + ".aln.fa"), 1) for l in loci]
             for fu in futs:
                 mafft_cmd = fu.result()
+        if msa == "concat" and "concat" in tmethods:
+            for l in loci:
+                checked_alignment(os.path.join(ldir, l + ".fa"), os.path.join(ldir, l + ".aln.fa"))
         mafft_cmd = mafft_cmd[:-1] + ["phylo/loci/locus_NNNN.fa"]
     if msa == "concat" and "concat" in tmethods:
         # concatenate the raw loci, then a single MAFFT alignment
@@ -3187,6 +3377,7 @@ def do_tree(args, state):
         write_fasta(raw, [(n, "".join(recs[n])) for n in names])
         log("species tree: MAFFT on the concatenation of %d loci (%d threads)" % (len(loci), threads))
         cmd = run_mafft(mafft, args.mafft_opts, raw, aln, threads)
+        write_fasta(aln, checked_alignment(raw, aln))
         mafft_cmd = (mafft_cmd + ["+"] if mafft_cmd else []) + cmd
     else:
         msa = "locus"
@@ -3195,11 +3386,10 @@ def do_tree(args, state):
         charsets = []
         pos = 1
         for l in loci:
-            recs = dict(read_fasta_str(os.path.join(ldir, l + ".aln.fa")))
+            recs = dict(checked_alignment(os.path.join(ldir, l + ".fa"), os.path.join(ldir, l + ".aln.fa")))
             ln = len(next(iter(recs.values())))
             for n in names:
-                s = recs.get(n)
-                concat[n].append(s.upper() if s else "-" * ln)
+                concat[n].append(recs[n])
             charsets.append((l, pos, pos + ln - 1))
             pos += ln
         write_fasta(aln, [(n, "".join(concat[n])) for n in names])
@@ -3213,6 +3403,8 @@ def do_tree(args, state):
     st = alignment_stats(read_fasta_str(aln))
     ntaxa = len(names)
     info = {"loci": len(loci), "locus_len": args.locus_len, "ref": R, "seed": args.seed, "msa": msa,
+            "strict_loci": args.strict_loci, "locus_min_gap": args.locus_min_gap,
+            "max_n_frac": args.max_n_frac, "requested_loci": args.loci,
             "alignment": st, "model": "", "iqtree": "", "iqtree_cmd": "", "mafft_cmd": " ".join(mafft_cmd),
             "newick": None, "outgroup": args.outgroup or "", "bootstrap": 0, "tree_methods": tmethods,
             "methods": {}}
@@ -3262,8 +3454,6 @@ def do_tree(args, state):
         if "cf" in info["methods"]:
             f.write("cf\t%s\t%s\t%s\n" % (TREE_METHOD_NAMES["cf"], "\t".join("" for _ in trees),
                                           info["methods"]["cf"]["newick"]))
-    with open(os.path.join(rdir, "tree.json"), "w") as f:
-        json.dump(info, f, indent=1)
     if len(trees) > 1:
         log("species trees: " + "; ".join("%s vs %s RF %s" % (a, b, "n/a (other leaves)" if rf["%s|%s" % (a, b)] is None
                                                                else rf["%s|%s" % (a, b)])
@@ -3804,17 +3994,22 @@ def parse_bpp_a01(path):
 
 
 def read_mcmc(path):
+    """Read one BPP chain. Never silently pool partial or malformed rows."""
     with open(path) as f:
         header = f.readline().split()
+        if not header:
+            die("BPP A00: empty MCMC header in %s" % path)
         cols = [[] for _ in header]
-        for line in f:
+        for line_no, line in enumerate(f, 2):
             p = line.split()
-            if len(p) != len(header):
+            if not p:
                 continue
+            if len(p) != len(header):
+                die("BPP A00: incomplete MCMC row at %s:%d" % (path, line_no))
             try:
                 vals = [float(v) for v in p]
             except ValueError:
-                continue
+                die("BPP A00: non-numeric MCMC row at %s:%d" % (path, line_no))
             for k, v in enumerate(vals):
                 cols[k].append(v)
     return header, cols
@@ -3838,6 +4033,51 @@ def concat_of(s, names):
     return rec(0, names)
 
 
+def bpp_parameter_key(header, clades, back):
+    """Resolve a trace column to the original species names on the fixed tree."""
+    if not re.match(r"^(theta|tau)[:_]", header):
+        return None
+    # Current BPP separates the node number and all descendant tips.
+    m = re.fullmatch(r"(theta|tau):[0-9]+:(.+)", header)
+    if m:
+        tips = m.group(2).split(",")
+        hits = [c for c in clades if len(c) == len(tips) and set(c) == set(tips)]
+    else:
+        # Legacy BPP concatenates labels. bpp_safe_names guarantees that the
+        # first tip starts with a letter or underscore, even for numeric IDs.
+        m = re.fullmatch(r"(theta|tau)_[0-9]+([A-Za-z_].*)", header)
+        if not m:
+            die("BPP A00: malformed parameter column %s" % header)
+        hits = [c for c in clades if concat_of(m.group(2), c)]
+    if len(hits) != 1:
+        die("BPP A00: %s clade in column %s" % ("ambiguous" if hits else "unknown", header))
+    return m.group(1), frozenset(back[n] for n in hits[0])
+
+
+def bpp_a00_samples(path, clades, back, expected_n, expected_keys=None):
+    """Check all node ages and consistent parameter sets before combining chains."""
+    header, cols = read_mcmc(path)
+    if not cols[0] or len(cols[0]) != expected_n:
+        die("BPP A00: expected %d samples in %s, found %d" % (expected_n, path, len(cols[0])))
+    samples = {}
+    for h, values in zip(header, cols):
+        key = bpp_parameter_key(h, clades, back)
+        if key is None:
+            continue
+        if key in samples:
+            die("BPP A00: duplicate parameter %s in %s" % (h, path))
+        if not all(math.isfinite(v) and v >= 0 for v in values):
+            die("BPP A00: invalid sample in column %s of %s" % (h, path))
+        samples[key] = values
+    # Some models integrate out theta. Tau is required at every internal node.
+    ages = {frozenset(back[n] for n in tips) for tips in clades if len(tips) > 1}
+    if not ages or {tips for kind, tips in samples if kind == "tau"} != ages:
+        die("BPP A00: tau columns do not match the internal nodes of the fixed tree in %s" % path)
+    if expected_keys is not None and set(samples) != expected_keys:
+        die("BPP A00: parameter columns differ between chains in %s" % path)
+    return samples
+
+
 def hpd95(x):
     x = sorted(x)
     n = len(x)
@@ -3853,12 +4093,14 @@ def hpd95(x):
 def ess(x):
     """Effective sample size, batch means"""
     n = len(x)
+    if not n or min(x) == max(x):
+        return 0.0  # No variation, even if rounding the mean produces a tiny variance.
     if n < 20:
         return float(n)
     mean = sum(x) / n
     var = sum((v - mean) ** 2 for v in x) / (n - 1)
     if var <= 0:
-        return float(n)
+        return 0.0  # A constant trace cannot establish mixing.
     b = int(math.sqrt(n))
     m = n // b
     bm = [sum(x[i * b:(i + 1) * b]) / b for i in range(m)]
@@ -3900,7 +4142,7 @@ def run_bpp(args, exe, loci, ldir, names, rdir, threads, concat):
             f.write("%d %d\n\n" % (len(names), L))
             w = max(len(iname[g]) for g in names) * 2 + 4
             for g in names:
-                f.write("%s  %s\n" % (("%s^%s" % (iname[g], iname[g])).ljust(w), recs.get(g, "?" * L)))
+                f.write("%s  %s\n" % (("%s^%s" % (iname[g], iname[g])).ljust(w), recs[g]))
             f.write("\n")
     with open(os.path.join(bdir, "imap.txt"), "w") as f:
         for g in names:
@@ -4007,13 +4249,13 @@ def run_bpp(args, exe, loci, ldir, names, rdir, threads, concat):
                       "trees": [[t + ";", round(p, 4)] for t, p in ranked[:10]], "n_trees": len(ranked),
                       "runs": [{"dir": r["dir"], "map_tree": tops[k] + ";", "map_pp": round(r["probs"][tops[k]], 4)}
                                for k, r in enumerate(per_run)],
-                      "runs_agree": len(set(tops)) == 1, "max_clade_pp_diff": round(max(diffs) if diffs else 0.0, 4),
+                      "runs_agree": runs > 1 and len(set(tops)) == 1, "max_clade_pp_diff": round(max(diffs) if diffs else 0.0, 4),
                       "clades": [[",".join(sorted(cl)), round(p, 4)] for cl, p in sorted(clade_pp.items(),
                                                                                            key=lambda kv: -kv[1])]}
         conv = res["A01"]["runs_agree"] and res["A01"]["max_clade_pp_diff"] <= 0.1
         res["A01"]["converged"] = conv
         log("BPP A01: MAP tree %s (posterior %.3f)%s" % (map_canon + ";", ranked[0][1],
-                                                         "" if conv or runs == 1 else
+                                                         "" if conv else "; single chain: convergence not assessed" if runs == 1 else
                                                          "; WARNING: the runs disagree (more iterations needed)"))
     if "A00" in modes:
         if final is not None:
@@ -4023,25 +4265,19 @@ def run_bpp(args, exe, loci, ldir, names, rdir, threads, concat):
         fixed_b = bpp_tree_string(fixed, lambda x: bname[x])
         rundirs = launch("A00", fixed_b, args.seed * 100 + 51)
         broot = parse_newick(fixed_b)
-        bnodes = [(n, tree_leaves(n)) for n in tree_nodes(broot)]
+        clades = [tree_leaves(n) for n in tree_nodes(broot)]
         samples = defaultdict(list)    # (kind, clade) -> pooled samples
         run_means = defaultdict(list)
         run_ess = defaultdict(list)
+        expected_keys = None
         for rd in rundirs:
-            header, cols = read_mcmc(os.path.join(rd, "out.mcmc.txt"))
-            for k, h in enumerate(header):
-                m = re.match(r"^(theta|tau)_(\d+)(.+)$", h)
-                if not m:
-                    continue
-                node = [lv for n, lv in bnodes if concat_of(m.group(3), lv)]
-                if not node or not cols[k]:
-                    continue
-                key = (m.group(1), frozenset(back.get(x, x) for x in node[0]))
-                samples[key] += cols[k]
-                run_means[key].append(sum(cols[k]) / len(cols[k]))
-                run_ess[key].append(ess(cols[k]))
-        if not samples:
-            die("BPP A00: no tau / theta column in %s" % os.path.join(rundirs[0], "out.mcmc.txt"))
+            chain = bpp_a00_samples(os.path.join(rd, "out.mcmc.txt"), clades, back,
+                                    args.bpp_nsample, expected_keys)
+            expected_keys = set(chain)
+            for key, values in chain.items():
+                samples[key].extend(values)
+                run_means[key].append(sum(values) / len(values))
+                run_ess[key].append(ess(values))
         rate, gtime = args.bpp_rate or 0.0, args.gen_time or 0.0
         params = []
         for (kind, cl), x in sorted(samples.items(), key=lambda kv: (kv[0][0] != "tau", -len(kv[0][1]), sorted(kv[0][1]))):
@@ -4075,7 +4311,7 @@ def run_bpp(args, exe, loci, ldir, names, rdir, threads, concat):
         min_ess = min(p["ess"] for p in params)
         max_diff = max(p["run_diff"] for p in params)
         res["A00"] = {"tree": fixed_src, "params": params, "min_ess": round(min_ess), "max_run_diff": round(max_diff, 4),
-                      "converged": min_ess >= 200 and (runs == 1 or max_diff <= 0.1), "rate": rate, "gen_time": gtime,
+                      "converged": runs > 1 and min_ess >= 200 and max_diff <= 0.1, "rate": rate, "gen_time": gtime,
                       "dirs": [os.path.relpath(r, args.out) for r in rundirs]}
         if final is None:
             final = parse_newick(bpp_tree_string(fixed, lambda x: x))
@@ -4092,7 +4328,8 @@ def run_bpp(args, exe, loci, ldir, names, rdir, threads, concat):
                 n.length = max(0.0, n.parent.age - n.age)
         log("BPP A00: root tau %.4g (95%% HPD %.4g-%.4g), min ESS %.0f%s"
             % (final.age, final.hpd[0], final.hpd[1], min_ess,
-               "" if res["A00"]["converged"] else "; WARNING: low ESS or runs disagree (more iterations needed)"))
+               "" if res["A00"]["converged"] else "; single chain: convergence not assessed" if runs == 1 else
+               "; WARNING: low ESS or runs disagree (more iterations needed)"))
     res["newick"] = to_newick(final, lengths="A00" in modes)
     with open(os.path.join(bdir, "bpp_species_tree.tre"), "w") as f:
         f.write(res["newick"] + "\n")
@@ -7788,11 +8025,8 @@ def do_plot(args, state):
     # dot plots of the pairs (private regions along the axes), all-vs-all grid
     pipeline_dotplots(out, pdir, results, tracks_by, order, args, uniq, emit)
     # species tree (mumsyn run --loci / mumsyn tree)
-    tree = None
-    tj = os.path.join(out, "phylo", "tree.json")
-    if os.path.isfile(tj):
-        with open(tj) as f:
-            tree = json.load(f)
+    tree = _current_tree(out, state)
+    if tree:
         pdir = os.path.join(out, "phylo")
         tm = tree.get("methods")
         if tm is None:  # results of an earlier version
@@ -7897,6 +8131,9 @@ def tree_report_html(tree, figs):
          % (tree["seed"], "每个位点单独 MAFFT 比对" + ("后串联" if tree["msa"] == "locus" else "")
             if tree["msa"] == "locus" else "位点串联后 MAFFT 比对", esc(tree["mafft_cmd"]))]
     rows = []
+    if "complete" in al:
+        h.append("<p class=sub>全部物种均为 A/C/G/T 的列数 %d，筛选模式 %s，同一序列上最小间距 %d bp。</p>" %
+                 (al["complete"], "严格" if tree.get("strict_loci") else "常规", tree.get("locus_min_gap", 0)))
     order = [m for m in ("concat", "astral", "bpp") if m in tm]
     rf = tree.get("rf", {})
     desc = {"concat": (TREE_METHOD_ZH["concat"], "UFBoot (%)"), "astral": (TREE_METHOD_ZH["astral"], "局部后验概率"),
@@ -7950,6 +8187,7 @@ def tree_report_html(tree, figs):
                      "<table><tr><th>运行</th><th>MAP 树</th><th class=num>后验概率</th></tr>%s</table>"
                      "<table><tr><th>后验概率最高的树（合并各条链）</th><th class=num>后验概率</th></tr>%s</table>"
                      % (esc(a01["map_tree"]), a01["map_pp"],
+                        "<b>单链无法评估链间一致性</b>" if b.get("runs") == 1 else
                         ("各条链结果一致（分支后验概率最大差异 %.3f）" % a01["max_clade_pp_diff"]) if a01["converged"] else
                         ("<b>警告：各条链结果不一致（分支后验概率最大差异 %.3f），请增加迭代次数</b>" % a01["max_clade_pp_diff"]),
                         runs, top))
@@ -7974,8 +8212,9 @@ def tree_report_html(tree, figs):
                      "<th class=num>后验均值</th><th class=num>95%% HPD</th><th class=num>最小 ESS</th>"
                      "<th class=num>链间差异</th>%s</tr>%s</table>"
                      "<p class=sub>τ：节点年龄（每位点替换数）；θ = 4Nμ。%s</p>"
-                     % (esc(a00["tree"]), ("收敛良好（最小 ESS %d）" % a00["min_ess"]) if a00["converged"] else
-                        "<b>警告：ESS 低于 200 或链间差异大于 10%%，请增加迭代次数</b>",
+                     % (esc(a00["tree"]), "<b>单链无法评估链间一致性</b>" if b.get("runs") == 1 else
+                        ("收敛良好（最小 ESS %d）" % a00["min_ess"]) if a00["converged"] else
+                        "<b>警告：ESS 低于 200 或链间差异大于 10%，请增加迭代次数</b>",
                         ("<th class=num>年龄 Myr / Ne</th>" if rate else ""), "".join(prow),
                         ("年龄按 %g 替换/位点/年换算%s。" % (rate, "，Ne 按世代时间 %g 年换算" % a00["gen_time"]
                                                        if a00.get("gen_time") else "")) if rate else
@@ -8294,6 +8533,10 @@ def add_tree_args(p):
     t.add_argument("--seed", type=int, default=1, help="random seed (default 1: same loci at each run)")
     t.add_argument("--max-n-frac", type=float, default=0.05,
                    help="max fraction of N / ambiguous bases in a locus of any species (default 0.05)")
+    t.add_argument("--strict-loci", action="store_true",
+                   help="also require paired bases at both ends of each unique full-span hit")
+    t.add_argument("--locus-min-gap", type=int, default=0, metavar="BP",
+                   help="minimum separation of loci on each sequence, in bases (default 0, no overlap)")
     t.add_argument("--tree-msa", choices=["locus", "concat"], default="locus",
                    help="locus: MAFFT on each locus, then concatenation (default); concat: concatenation, then MAFFT")
     t.add_argument("--mafft", help="MAFFT executable (default: mafft in the PATH)")
@@ -12508,12 +12751,17 @@ def run(args):
             state = {"version": VERSION, "method": m["name"], "genomes": genomes,
                      "pairs": [[names[i], names[j]] for i, j in pairs],
                      "run": dict((k, v) for k, v in cfg.items() if k not in ("out", "nucmer", "delta_filter"))}
-            with open(os.path.join(mout, "mumsyn.json"), "w") as f:
-                json.dump(state, f, indent=1)
+            state["alignment_pending"] = True
+            write_json(os.path.join(mout, "mumsyn.json"), state)
             dirs.append((m["name"] if multi else "", mout))
             with man.stage("align " + m["name"]):
                 cfg["index"] = build_indexes(args, genomes, pairs, cfg, man)
                 failed = align_pairs(args, genomes, pairs, cfg, mout)
+            del state["alignment_pending"]
+            if failed:
+                state["failed_pairs"] = [[a, b] for a, b, _ in failed]
+            with open(os.path.join(mout, "mumsyn.json"), "w") as f:
+                json.dump(state, f, indent=1)
             if failed:
                 status = 1
             if failed and len(failed) == len(pairs):
@@ -12613,10 +12861,9 @@ def compare_methods(out, args):
                 r["seconds"] = open(tf).read().strip() if os.path.isfile(tf) else ""
                 r["method"] = m
                 rows.append(r)
-        tj = os.path.join(mout, "phylo", "tree.json")
-        if os.path.isfile(tj):
-            with open(tj) as f:
-                tjs = json.load(f)
+        st = read_json(os.path.join(mout, "mumsyn.json"))
+        tjs = _current_tree(mout, st) if st and st.get("genomes") == top["genomes"] else None
+        if tjs:
             for tmn, r in (tjs.get("methods") or {"concat": {"newick": tjs["newick"]}}).items():
                 if tmn != "cf" and r.get("newick"):
                     trees.setdefault(tmn, {})[m] = r["newick"]

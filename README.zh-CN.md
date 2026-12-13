@@ -4,7 +4,7 @@
 
 [查看原图](examples/mammals/synteny.svg) · [人 2 号染色体局部图](examples/mammals/chr2.svg) · [五物种比对与绘图教程](examples/mammals/README.zh-CN.md)
 
-**4.0.1-gpu26** · [English](README.md) · [图形界面](README_GUI.md) · [比对引擎与参数](README_ALIGNERS.md) · [CUDA](README_GPU.md) · [多基因组分析](README_LASTZ_MUMSYN.md)
+**4.0.1-gpu27** · [English](README.md) · [图形界面](README_GUI.md) · [比对引擎与参数](README_ALIGNERS.md) · [CUDA](README_GPU.md) · [多基因组分析](README_LASTZ_MUMSYN.md)
 
 GenoAstra 基于 MUMmer 4.0.1，可从组装序列开始比对，也可直接查看已有结果。下方的五物种实例展示如何从染色体全景追踪到局部区段。
 
@@ -31,7 +31,7 @@ python3 examples/mammals/plot.py --out mammal-plots
 
 ## 1. 用四条记录读懂点图
 
-1. 从 [Releases](../../releases) 下载 `GenoAstra-Viewer-4.0.1-gpu26.html`。打开[示例 PAF](examples/genoastra-demo.paf)，在 GitHub 文件页下载原始文件。请保留制表符和 `.paf` 后缀。
+1. 从 [Releases](../../releases) 下载 `GenoAstra-Viewer-4.0.1-gpu27.html`。打开[示例 PAF](examples/genoastra-demo.paf)，在 GitHub 文件页下载原始文件。请保留制表符和 `.paf` 后缀。
 2. 在本地浏览器中打开 HTML，将 PAF 拖进页面，点击「查看点图」。这一步无需安装比对程序、Python 或 WSL。
 3. 让参考序列 `ref1` 位于横轴、查询序列 `query1` 位于纵轴。如有需要，用交换轴按钮切换。两条序列的标称长度均为 1 Mb。
 4. 放大参考序列 480–680 kb 区间。图中应有 **3 段正向匹配和 1 段反向匹配**。第三段的斜率与另外三段相反。
@@ -52,7 +52,7 @@ python3 examples/mammals/plot.py --out mammal-plots
 **从源码重建查看器和示例图**。在解压后的源码根目录执行以下命令，使用 Python 3，无需先编译比对程序。
 
 ```bash
-python3 scripts/build_viewer.py --version 4.0.1-gpu26 --out GenoAstra-Viewer-4.0.1-gpu26.html
+python3 scripts/build_viewer.py --version 4.0.1-gpu27 --out GenoAstra-Viewer-4.0.1-gpu27.html
 python3 scripts/genoastra.py dotplot examples/genoastra-demo.paf -p demo --formats svg
 ```
 
@@ -67,8 +67,8 @@ python3 scripts/genoastra.py dotplot examples/genoastra-demo.paf -p demo --forma
 准备支持 C++17 的编译器、GNU Make、Python 3、Perl 和 zlib 开发文件。优先使用带预生成 `configure` 的版本包。重新生成构建文件还需要 Autotools、Libtool、gettext 和 Yaggo。
 
 ```bash
-tar -xzf genoastra-4.0.1-gpu26.tar.gz
-cd genoastra-4.0.1-gpu26
+tar -xzf genoastra-4.0.1-gpu27.tar.gz
+cd genoastra-4.0.1-gpu27
 ./configure --prefix="$HOME/genoastra"
 make -j4
 make install
@@ -78,14 +78,14 @@ command -v nucmer
 genoastra gui --check
 ```
 
-版本应显示 `GenoAstra 4.0.1-gpu26`。检查 `nucmer` 是否来自本次安装的 `bin` 目录。新开终端需重新设置 PATH，或将上述 `export` 行加入自己的 shell 配置。记录配置摘要中启用的引擎。需要 NVIDIA GPU 时，先看第 5 节再配置。
+版本应显示 `GenoAstra 4.0.1-gpu27`。检查 `nucmer` 是否来自本次安装的 `bin` 目录。新开终端需重新设置 PATH，或将上述 `export` 行加入自己的 shell 配置。记录配置摘要中启用的引擎。需要 NVIDIA GPU 时，先看第 5 节再配置。
 
 ### Windows
 
-Windows x64 安装程序 `GenoAstra-Setup-4.0.1-gpu26.exe` 在 WSL2 中构建和运行比对程序。安装程序未签名，请先核验来源和文件摘要。可用 PowerShell 计算摘要，与发布记录逐字符比较。
+Windows x64 安装程序 `GenoAstra-Setup-4.0.1-gpu27.exe` 在 WSL2 中构建和运行比对程序。安装程序未签名，请先核验来源和文件摘要。可用 PowerShell 计算摘要，与发布记录逐字符比较。
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\GenoAstra-Setup-4.0.1-gpu26.exe
+Get-FileHash -Algorithm SHA256 .\GenoAstra-Setup-4.0.1-gpu27.exe
 ```
 
 安装依赖需要联网。首次安装 WSL2 可能需要管理员权限和重启。安装后从桌面启动 GenoAstra，保留启动窗口，在浏览器中进行分析。下文 Bash 命令可在对应的 WSL 发行版中运行。较大的 FASTA 和临时文件宜放在 WSL 的 Linux 文件系统内。
@@ -134,7 +134,7 @@ nucmer --aligner mummer --chain minimap2-rmq -t 8 -p rmq reference.fa query.fa
 
 ### LASTZ 自动过滤高频种子
 
-从 `main` 源码重新编译 `nucmer` 和配套的 `mummer-lastz` 后即可使用。原 v4.0.1-gpu26 下载包尚未包含此功能。默认关闭。
+请使用 gpu27 随附的 nucmer 和 mummer-lastz。原 v4.0.1-gpu26 下载包尚未包含此功能。默认关闭。
 
 ```bash
 nucmer --aligner lastz --lastz-repeat auto -t 1 -p filtered --paf filtered.paf reference.fa query.fa
@@ -177,6 +177,18 @@ genoastra extract -o comparison --region A:Chr1:1200000-1500000 --fasta region.f
 ```
 
 先查看候选对应区间、链方向及覆盖范围，随后再导出含侧翼的 `region.fa`。反向区域按对应方向取反向互补。重复、多倍体或跨断点区域可能有多个候选位置。没有找到对应区间时，应核实组装缺口和过滤条件，再判断是否存在真实缺失。多区域提取、导入已有结果及方法间差异比较见[完整命令说明](README_LASTZ_MUMSYN.md)。
+
+### 提取共有位点并建树
+
+参考基因组需要与其余所有基因组都有直接比对。准备好 MAFFT、IQ-TREE 和 [BPP](https://github.com/bpp/bpp/releases)，在上面的三物种比对结果上运行以下命令。
+
+```bash
+genoastra tree -o comparison --tree-ref A --loci 50 --locus-len 1000 \
+  --seed 37 --strict-loci --locus-min-gap 1000 --max-n-frac 0 \
+  --tree-methods concat,bpp --bpp-mode A01,A00 --bpp-runs 2 -t 4
+```
+
+gpu27 默认排除在任一物种中有多条过滤后比对完整覆盖的窗口。端点落在缺失处时，常规模式向窗口内裁剪，严格模式跳过整个窗口。查看 `phylo/loci.tsv` 中的实际坐标和 `phylo/tree_methods.tsv` 中的树。BPP A00 的结果见 `phylo/bpp/A00_parameters.tsv`，请先核对链间一致性和有效样本量。详见[窗口筛选和结果保护](README_LASTZ_MUMSYN.md#共有位点质控)。
 
 ## 5. 可选的 CUDA 加速
 

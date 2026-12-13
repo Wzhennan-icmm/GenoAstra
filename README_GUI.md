@@ -1,6 +1,6 @@
 # GenoAstra 图形界面（Windows 11 / macOS / Linux）
 
-GenoAstra 4.0.1-gpu26 带有一个图形界面 `mumsyn-gui`：在浏览器中选择基因组文件、设置参数、开始比对，查看运行进度和日志，打开报告、交互式点图和 PDF，在共线性图中选择区域并提取各基因组中对应区域的序列。
+GenoAstra 4.0.1-gpu27 带有一个图形界面 `mumsyn-gui`：在浏览器中选择基因组文件、设置参数、开始比对，查看运行进度和日志，打开报告、交互式点图和 PDF，在共线性图中选择区域并提取各基因组中对应区域的序列。
 
 界面是本机上的一个小网页服务。它只在 `127.0.0.1` 上监听，需要启动时生成的访问令牌，所有数据都留在这台计算机上。比对引擎和命令行版本完全相同；界面运行的每一条命令都可以在「查看命令」和任务的「运行的命令」中看到，可以复制到命令行使用。
 
@@ -17,7 +17,7 @@ GenoAstra 4.0.1-gpu26 带有一个图形界面 `mumsyn-gui`：在浏览器中选
 
 ### Windows 11
 
-1. **GenoAstra-Setup-4.0.1-gpu26.exe** 未进行数字签名。请先确认下载来源并核对 SHA-256 校验值，再双击安装程序，无需解压。
+1. **GenoAstra-Setup-4.0.1-gpu27.exe** 未进行数字签名。请先确认下载来源并核对 SHA-256 校验值，再双击安装程序，无需解压。
 2. 安装向导和普通的 Windows 安装程序一样：「下一步」→ 选择 WSL 中的 Linux 系统、是否使用 NVIDIA GPU、是否创建桌面快捷方式 →「安装」→ 进度条（「显示详细信息」可以看到每一步的输出）→「完成」并启动 GenoAstra。
 3. 安装程序自动完成：在 WSL 中解压源代码；以 WSL 管理员身份安装编译工具、NCBI BLAST+（BLAST 页面使用）和 CUDA 编译器（有 NVIDIA 显卡时）——**不需要输入 Linux 密码**；编译并安装 GenoAstra 到 Linux 主目录下的 `~/genoastra`；在开始菜单和桌面创建「GenoAstra」快捷方式；最后检查图形界面能否启动（有问题时向导直接显示原因）。需要联网，通常 5 到 20 分钟。
 4. 还没有 WSL 时，向导会请求管理员权限安装 WSL 和 Ubuntu。在打开的窗口中设置 Linux 用户名和密码（需要时重启电脑），然后再次双击 Setup.exe。
@@ -35,10 +35,10 @@ networkingMode=mirrored
 autoProxy=true
 ```
 
-**另一种安装方式（命令行窗口）**：把 `genoastra-4.0.1-gpu26.tar.gz` 完整解压，进入 `gui\windows`，双击 **install.bat**。它做的事情和 Setup.exe 相同，但在命令行窗口中运行，安装依赖时需要输入 Linux 密码。解压的文件夹路径中有 `&`、空格等字符也没有关系：安装程序会把源代码复制到 Linux 文件系统中再编译。参数（在 PowerShell 中运行 `install-windows.ps1` 时使用）：`-Distro 名称` 使用其他 WSL 发行版；`-Gpu Auto|On|Off` NVIDIA GPU（默认 Auto：有显卡就启用；`-Cuda` 等于 `-Gpu On`，`-NoGpu` 等于 `-Gpu Off`）；`-NoDeps` 不用 apt-get 安装编译工具。
+**另一种安装方式（命令行窗口）**：把 `genoastra-4.0.1-gpu27.tar.gz` 完整解压，进入 `gui\windows`，双击 **install.bat**。它做的事情和 Setup.exe 相同，但在命令行窗口中运行，安装依赖时需要输入 Linux 密码。解压的文件夹路径中有 `&`、空格等字符也没有关系：安装程序会把源代码复制到 Linux 文件系统中再编译。参数（在 PowerShell 中运行 `install-windows.ps1` 时使用）：`-Distro 名称` 使用其他 WSL 发行版；`-Gpu Auto|On|Off` NVIDIA GPU（默认 Auto：有显卡就启用；`-Cuda` 等于 `-Gpu On`，`-NoGpu` 等于 `-Gpu Off`）；`-NoDeps` 不用 apt-get 安装编译工具。
 
 **自己制作 Setup.exe**（开发者）：在 Linux 中安装 clang 和 lld（Ubuntu：`sudo apt-get install clang lld llvm`），然后运行
-`python3 gui/windows/setup/build-setup.py --tarball genoastra-4.0.1-gpu26.tar.gz --version 4.0.1-gpu26 --out GenoAstra-Setup-4.0.1-gpu26.exe`。
+`python3 gui/windows/setup/build-setup.py --tarball genoastra-4.0.1-gpu27.tar.gz --version 4.0.1-gpu27 --out GenoAstra-Setup-4.0.1-gpu27.exe`。
 Setup.exe 是一个很小的 Windows 程序（不需要 C 运行库），后面附着源代码包；它把安装向导（`setup.ps1`，Windows PowerShell 5.1 + Windows 窗体）写到 `%LOCALAPPDATA%\GenoAstra\setup` 并运行它。
 
 #### NVIDIA GPU（Windows 11）
@@ -109,7 +109,7 @@ bash gui/install.sh            # 安装到 ~/genoastra，并在应用程序菜�
 
 - **比对引擎**：可以多选；多个引擎时每个引擎各比对一次，报告中比较各引擎结果的差异（第 8 节的 `mumsyn diff`）。
 - **比对哪些组合**：全部两两组合、相邻的基因组、都和第一个基因组比对；比对过滤方式（`--filter`）。
-- **物种树**：共线性区域中的随机位点，串联法（IQ-TREE）、ASTRAL、BPP、一致性因子；需要 MAFFT、IQ-TREE 等程序，没有找到的程序会在选项旁注明。
+- **物种树**：在共有区间抽取随机位点，默认排除多条比对完整覆盖的窗口。勾选“严格筛选共有位点”还会排除端点缺失。可设置同一序列上的最小间距。支持串联法（IQ-TREE）、ASTRAL、BPP、一致性因子；需要 MAFFT、IQ-TREE 等程序，没有找到的程序会在选项旁注明。
 - **BUSCO 基因**：谱系数据集名称或路径、离线模式、下载位置。
 - **基因组特有序列**：特有序列、新基因和重复序列；可选基因注释文件夹（`名称.gff3` 等）和重复注释文件夹。
 
@@ -212,7 +212,7 @@ Windows 的启动程序使用的参数：`--login-env` 让比对等程序使用�
 
 ## 5. 独立查看器 GenoAstra-Viewer.html（Windows / macOS / Linux，不需要安装）
 
-`GenoAstra-Viewer-4.0.1-gpu26.html` 是一个单独的网页文件，包含图形界面中查看和提取的功能：导入比对文件、交互式点图、放大、提取序列、批量提取。它不需要安装 GenoAstra、WSL 或 Python，不需要联网，也不运行任何服务：
+`GenoAstra-Viewer-4.0.1-gpu27.html` 是一个单独的网页文件，包含图形界面中查看和提取的功能：导入比对文件、交互式点图、放大、提取序列、批量提取。它不需要安装 GenoAstra、WSL 或 Python，不需要联网，也不运行任何服务：
 
 | 系统 | 打开方式 |
 |---|---|
@@ -267,7 +267,7 @@ mumsyn-gui --server
 它显示类似下面的说明（端口、用户名、服务器地址和访问令牌按实际情况）：
 
 ```
-GenoAstra 4.0.1-gpu26 图形界面已在 node01 上启动（端口 8765）。
+GenoAstra 4.0.1-gpu27 图形界面已在 node01 上启动（端口 8765）。
 
 在你自己的电脑上打开一个终端（Windows：PowerShell；macOS、Linux：终端），运行下面的命令，并让它一直运行：
 

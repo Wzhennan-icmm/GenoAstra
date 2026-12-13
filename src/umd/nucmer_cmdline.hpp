@@ -461,6 +461,8 @@ public:
   bool                           seed_given;
   const char *                   max_n_frac_arg;
   bool                           max_n_frac_given;
+  const char *                   locus_min_gap_arg;
+  bool                           locus_min_gap_given;
   const char *                   tree_msa_arg;
   bool                           tree_msa_given;
   const char *                   mafft_arg;
@@ -474,6 +476,7 @@ public:
   const char *                   bootstrap_arg;
   bool                           bootstrap_given;
   bool                           tree_partition_flag;
+  bool                           strict_loci_flag;
   const char *                   outgroup_arg;
   bool                           outgroup_given;
   const char *                   iqtree_opts_arg;
@@ -657,6 +660,7 @@ public:
     TREE_REF_OPT,
     SEED_OPT,
     MAX_N_FRAC_OPT,
+    LOCUS_MIN_GAP_OPT,
     TREE_MSA_OPT,
     MAFFT_OPT,
     MAFFT_OPTS_OPT,
@@ -664,6 +668,7 @@ public:
     IQTREE_MODEL_OPT,
     BOOTSTRAP_OPT,
     TREE_PARTITION_OPT,
+    STRICT_LOCI_OPT,
     OUTGROUP_OPT,
     IQTREE_OPTS_OPT,
     TREE_METHODS_OPT,
@@ -816,6 +821,7 @@ public:
     ,tree_ref_arg(""), tree_ref_given(false)
     ,seed_arg(""), seed_given(false)
     ,max_n_frac_arg(""), max_n_frac_given(false)
+    ,locus_min_gap_arg(""), locus_min_gap_given(false)
     ,tree_msa_arg(""), tree_msa_given(false)
     ,mafft_arg(""), mafft_given(false)
     ,mafft_opts_arg(""), mafft_opts_given(false)
@@ -823,6 +829,7 @@ public:
     ,iqtree_model_arg(""), iqtree_model_given(false)
     ,bootstrap_arg(""), bootstrap_given(false)
     ,tree_partition_flag(false)
+    ,strict_loci_flag(false)
     ,outgroup_arg(""), outgroup_given(false)
     ,iqtree_opts_arg(""), iqtree_opts_given(false)
     ,tree_methods_arg(""), tree_methods_given(false)
@@ -976,6 +983,7 @@ public:
     ,tree_ref_arg(""), tree_ref_given(false)
     ,seed_arg(""), seed_given(false)
     ,max_n_frac_arg(""), max_n_frac_given(false)
+    ,locus_min_gap_arg(""), locus_min_gap_given(false)
     ,tree_msa_arg(""), tree_msa_given(false)
     ,mafft_arg(""), mafft_given(false)
     ,mafft_opts_arg(""), mafft_opts_given(false)
@@ -983,6 +991,7 @@ public:
     ,iqtree_model_arg(""), iqtree_model_given(false)
     ,bootstrap_arg(""), bootstrap_given(false)
     ,tree_partition_flag(false)
+    ,strict_loci_flag(false)
     ,outgroup_arg(""), outgroup_given(false)
     ,iqtree_opts_arg(""), iqtree_opts_given(false)
     ,tree_methods_arg(""), tree_methods_given(false)
@@ -1137,6 +1146,7 @@ public:
       {"tree-ref", 1, 0, TREE_REF_OPT},
       {"seed", 1, 0, SEED_OPT},
       {"max-n-frac", 1, 0, MAX_N_FRAC_OPT},
+      {"locus-min-gap", 1, 0, LOCUS_MIN_GAP_OPT},
       {"tree-msa", 1, 0, TREE_MSA_OPT},
       {"mafft", 1, 0, MAFFT_OPT},
       {"mafft-opts", 1, 0, MAFFT_OPTS_OPT},
@@ -1144,6 +1154,7 @@ public:
       {"iqtree-model", 1, 0, IQTREE_MODEL_OPT},
       {"bootstrap", 1, 0, BOOTSTRAP_OPT},
       {"tree-partition", 0, 0, TREE_PARTITION_OPT},
+      {"strict-loci", 0, 0, STRICT_LOCI_OPT},
       {"outgroup", 1, 0, OUTGROUP_OPT},
       {"iqtree-opts", 1, 0, IQTREE_OPTS_OPT},
       {"tree-methods", 1, 0, TREE_METHODS_OPT},
@@ -1629,6 +1640,10 @@ public:
         max_n_frac_given = true;
         max_n_frac_arg = optarg;
         break;
+      case LOCUS_MIN_GAP_OPT:
+        locus_min_gap_given = true;
+        locus_min_gap_arg = optarg;
+        break;
       case TREE_MSA_OPT:
         tree_msa_given = true;
         tree_msa_arg = optarg;
@@ -1655,6 +1670,10 @@ public:
         break;
       case TREE_PARTITION_OPT:
         tree_partition_flag = true;
+        break;
+      case OUTGROUP_OPT:
+      case STRICT_LOCI_OPT:
+        strict_loci_flag = true;
         break;
       case OUTGROUP_OPT:
         outgroup_given = true;
@@ -2027,6 +2046,7 @@ public:
     "     --tree-ref=NAME                      Species tree: genome on which the loci are drawn (default: first genome)\n"
     "     --seed=NUM                           Species tree: random seed of the loci (default 1)\n"
     "     --max-n-frac=FRAC                    Species tree: max fraction of N / ambiguous bases in a locus (default 0.05)\n"
+    "     --locus-min-gap=BP                   Species tree: minimum number of bases between loci on every sequence (default 0)\n"
     "     --tree-msa=MODE                      Species tree: locus (MAFFT on each locus, then concatenation, default) or concat (concatenation, then MAFFT)\n"
     "     --mafft=PATH                         Species tree: MAFFT executable (default: mafft in the PATH)\n"
     "     --mafft-opts=OPTS                    Species tree: MAFFT options (default \"--auto --quiet\")\n"
@@ -2034,6 +2054,7 @@ public:
     "     --iqtree-model=MODEL                 Species tree: IQ-TREE model, -m (default MFP: ModelFinder)\n"
     "     --bootstrap=NUM                      Species tree: IQ-TREE ultrafast bootstrap replicates (default 1000, 0: none)\n"
     "     --tree-partition                     Species tree: IQ-TREE partition model, one partition per locus (false)\n"
+    "     --strict-loci                        Species tree: also require paired bases at both ends of each unique full-span hit (false)\n"
     "     --outgroup=NAME                      Species tree: outgroup genome (IQ-TREE -o and root of the tree plot; default: midpoint root)\n"
     "     --iqtree-opts=OPTS                   Species tree: other IQ-TREE options\n"
     "     --tree-methods=LIST                  Species tree: methods, comma separated, or all: concat (concatenation + IQ-TREE, default), astral (one IQ-TREE gene tree per locus + ASTRAL), bpp (BPP, multispecies coalescent: A01 species tree, A00 divergence times and population sizes), cf (gene / site concordance factors, IQ-TREE)\n"
@@ -2204,6 +2225,7 @@ public:
     os << "tree_ref_given:" << tree_ref_given << " tree_ref_arg:" << tree_ref_arg << "\n";
     os << "seed_given:" << seed_given << " seed_arg:" << seed_arg << "\n";
     os << "max_n_frac_given:" << max_n_frac_given << " max_n_frac_arg:" << max_n_frac_arg << "\n";
+    os << "locus_min_gap_given:" << locus_min_gap_given << " locus_min_gap_arg:" << locus_min_gap_arg << "\n";
     os << "tree_msa_given:" << tree_msa_given << " tree_msa_arg:" << tree_msa_arg << "\n";
     os << "mafft_given:" << mafft_given << " mafft_arg:" << mafft_arg << "\n";
     os << "mafft_opts_given:" << mafft_opts_given << " mafft_opts_arg:" << mafft_opts_arg << "\n";
@@ -2211,6 +2233,7 @@ public:
     os << "iqtree_model_given:" << iqtree_model_given << " iqtree_model_arg:" << iqtree_model_arg << "\n";
     os << "bootstrap_given:" << bootstrap_given << " bootstrap_arg:" << bootstrap_arg << "\n";
     os << "tree_partition_flag:" << tree_partition_flag << "\n";
+    os << "strict_loci_flag:" << strict_loci_flag << "\n";
     os << "outgroup_given:" << outgroup_given << " outgroup_arg:" << outgroup_arg << "\n";
     os << "iqtree_opts_given:" << iqtree_opts_given << " iqtree_opts_arg:" << iqtree_opts_arg << "\n";
     os << "tree_methods_given:" << tree_methods_given << " tree_methods_arg:" << tree_methods_arg << "\n";
