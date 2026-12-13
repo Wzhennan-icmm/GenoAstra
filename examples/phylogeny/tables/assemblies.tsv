@@ -1,0 +1,6 @@
+assembly	chrX_bp	chrX_uppercase_sha256	archive_md5	url
+mm39	169476592	f390f2240516d89b5f8aeacc118338978391612bc73c3ad40b59fb66f16f465c	41ace1b7157b98b393746aef5d1287a8	https://hgdownload.soe.ucsc.edu/goldenPath/mm39/bigZips/mm39.fa.gz
+hg38	156040895	260e84eb34ad65e2375bfc04a200614d824f2408b477d581d7725e1377efbed5	1c9dcaddfa41027f17cd8f7a82c7293b	https://hgdownload.soe.ucsc.edu/goldenPath/hg38/bigZips/hg38.fa.gz
+panTro6	151576176	b3aaaad1b10d4343a0f85fe3d052a4922f611500d2fc77255ed1c69dbd121871	e8c43676e041465ca687400c8e52ba9b	https://hgdownload.soe.ucsc.edu/goldenPath/panTro6/bigZips/panTro6.fa.gz
+gorGor6	149490469	4249abcaedba3345fdb80a7d4d13e5c106ed43615f9c4be7d244ca3cac782045	bae4990b5617ec61a488389e1c2c9da6	https://hgdownload.soe.ucsc.edu/goldenPath/gorGor6/bigZips/gorGor6.fa.gz
+rheMac10	153388924	12b9acea15ad1f1afcfcf3ed954699bd20b1778c2adeb36ab0dca3f8ff28b5b8	704053b75131c042f09ef4bae0b1a5ab	https://hgdownload.soe.ucsc.edu/goldenPath/rheMac10/bigZips/rheMac10.fa.gz

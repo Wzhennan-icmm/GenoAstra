@@ -1,0 +1,8 @@
+case	standard_accepted_of_4	strict_accepted_of_4
+unique	4	4
+two_full	0	0
+second_filtered_out	4	4
+second_split_500_500	4	4
+two_references_one_target	4	4
+second_absent_from_both_deltas	4	4
+same_record_twice	0	0

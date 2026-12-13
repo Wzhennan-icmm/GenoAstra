@@ -1,0 +1,3 @@
+subset	loci	length	complete	variable	parsimony_informative	gap_pct	iqtree	bpp	pp	rf	min_ess	max_run_diff
+no_long_alternative	47	48975	44714	10440	560	4.16	(((hg38:0.0029640476,panTro6:0.0032253827)100:0.0013788579,gorGor6:0.0046561435)100:0.0091329776,rheMac10:0.0209334742,mm39:0.2703607157);	((((hg38,panTro6),gorGor6),rheMac10),mm39);	1	0	336	0.0225
+all_expected_found	36	37014	34590	7409	383	2.94	(((hg38:0.0032021472,panTro6:0.0028697184)100:0.0012577838,gorGor6:0.0042693963)100:0.0079002495,rheMac10:0.0194746279,mm39:0.2431135675);	((((hg38,panTro6),gorGor6),rheMac10),mm39);	1	0	365	0.0101

@@ -1,0 +1,81 @@
+name: Verify the published phylogeny tutorial
+on:
+  push:
+    branches: [test/phylo-example]
+permissions:
+  contents: read
+jobs:
+  example:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify example tables and diagnostic tests
+        run: |
+          set -euo pipefail
+          ex=examples/phylogeny
+          bash -n "$ex/reproduce.sh"
+          python3 "$ex/plot.py"
+          git diff --exit-code "$ex/chrX.svg"
+          python3 -B "$ex/copy_audit.py" scripts/mumsyn.py | diff -u "$ex/tables/synthetic.tsv" -
+          python3 -B "$ex/evidence.py" scripts/mumsyn.py | diff -u "$ex/tables/evidence.tsv" -
+      - name: Build both command-line entry points
+        run: |
+          touch aclocal.m4 configure config.h.in Makefile.in
+          find src tests -name '*_cmdline.hpp' -exec touch {} +
+          bash configure --enable-minimap2 --disable-shared CFLAGS='-O2 -g0' CXXFLAGS='-O2 -g0 -DNDEBUG'
+          make -j4 nucmer delta-filter mumsyn genoastra
+          echo "$PWD" >> "$GITHUB_PATH"
+      - name: Install MAFFT, IQ-TREE and BPP
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install --no-install-recommends -y mafft iqtree
+          mafft --version
+          (iqtree2 -version || iqtree -version)
+          curl -fsSL --retry 3 -o bpp.tar.gz https://github.com/bpp/bpp/releases/download/v4.8.8/bpp-4.8.8-linux-x86_64.tar.gz
+          echo '95a479139e1d02327d7a26943004754ce84f8fb0f2360973a3c553f72c91a527  bpp.tar.gz' | sha256sum -c -
+          mkdir bpp-bin
+          tar -xf bpp.tar.gz -C bpp-bin
+          bpp=$(find bpp-bin -name bpp -type f | head -1)
+          "$bpp" --version
+          echo "$PWD/$(dirname "$bpp")" >> "$GITHUB_PATH"
+      - name: Reproduce both original runs directly from FASTA
+        run: |
+          bash examples/phylogeny/reproduce.sh
+          head run/phylo/bpp/A00_parameters.tsv
+          head run/phylo/tree_methods.tsv
+      - name: Check that wrong sampling is rejected and refit strict subsets
+        run: |
+          ex=examples/phylogeny
+          if python3 "$ex/refit.py" standard "$ex/tables/screen.tsv" wrong 2>err; then exit 1; fi
+          grep "Locus coordinates differ" err
+          python3 -u "$ex/refit.py" run/phylo "$ex/tables/screen.tsv" refit
+          for d in refit/*; do head "$d/bpp/A00_parameters.tsv"; done
+          for f in run/phylo/bpp/A00_run1/bpp.ctl refit/*/bpp/A00_run1/bpp.ctl; do if test -f "$f"; then grep prior "$f"; fi; done
+  search:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Download the five complete UCSC archives
+        run: python3 -u gpu_tests/phylo_x.py
+      - name: Reconstruct the 250 queries from coordinates and repeat all searches
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install --no-install-recommends -y ncbi-blast+
+          blastn -version
+          ex=examples/phylogeny
+          python3 -B "$ex/search.py" . hits --threads 4
+          python3 -B "$ex/audit.py" "$ex/tables/strict-intervals.tsv" hits results
+          diff -u "$ex/tables/screen.tsv" results/screen.tsv
+          diff -u "$ex/tables/searches.tsv" results/searches.tsv
+          python3 - <<'PY'
+          import pathlib
+          for line in pathlib.Path('examples/phylogeny/tables/selected-hsps.tsv').read_text().splitlines()[1:]:
+              t,hsp=line.split('\t',1)
+              assert hsp in pathlib.Path('hits',t+'.tsv').read_text().splitlines()
+          PY

@@ -1,0 +1,8 @@
+case	filter_full	raw_full	raw_chain	raw_back_chain	fasta	fasta_back
+unique	1	1	1	1	1	1
+two_full	2	2	2	1	2	1
+second_filtered_out	1	2	2	1	2	1
+second_split_500_500	1	1	2	1	2	1
+two_references_one_target	1	1	1	2	1	2
+second_absent_from_both_deltas	1	1	1	1	2	1
+same_record_twice	1	1	1	1	1	1
