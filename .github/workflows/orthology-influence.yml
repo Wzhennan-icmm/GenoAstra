@@ -1,0 +1,37 @@
+name: Inspect the topology change on fixed alignments
+on:
+  push:
+    branches: [test/orthology-influence]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  combinations:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: strict-trees
+          run-id: 49203738319
+          github-token: ${{ github.token }}
+          path: prior
+      - uses: actions/download-artifact@v4
+        with:
+          name: checked-oryzeae
+          run-id: 49215086470
+          github-token: ${{ github.token }}
+          path: run/phylo
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install --no-install-recommends -y iqtree
+          python3 -Bu bench/influence.py
+          python3 bench/pack.py influence.tsv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ortho-subsets
+          path: influence.tsv
+          retention-days: 7
