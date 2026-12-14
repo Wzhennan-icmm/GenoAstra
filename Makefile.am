@@ -322,7 +322,7 @@ script_local_subst = sed -e 's,[@]PERL[@],$(PERL),g' \
 $(python_scripts) $(patsubst %,.libs/%,$(python_scripts)): Makefile
 
 # Supporting modules
-script_lib_DATA = scripts/Foundation.pm scripts/tandem-repeat.awk scripts/dotplot_view.js scripts/mumsyn_gui.html
+script_lib_DATA = scripts/Foundation.pm scripts/tandem-repeat.awk scripts/dotplot_view.js scripts/mumsyn_gui.html scripts/genoastra_orthology.py
 EXTRA_DIST += $(script_lib_DATA)
 
 # Standalone viewer: one HTML file opened in a browser on Windows, macOS or Linux, without installation (dot plot,

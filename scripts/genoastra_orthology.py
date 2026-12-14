@@ -563,3 +563,75 @@ def flanks(candidates, ref, files, outdir, flank_bp, radius):
                                  flank_bp, radius])
                 keep[idx] &= ok
     return keep
+
+def validate_options(args, names=None):
+    """Validate settings before invoking any external tools."""
+    extra = {}
+    for value in args.orthology_fasta:
+        name, sep, path = value.partition("=")
+        if not sep or not name or not path or name in extra or (names is not None and name not in names):
+            raise ValueError("--orthology-fasta needs a known, unique NAME=FILE: " + value)
+        if not Path(path).is_file():
+            raise ValueError("Missing orthology FASTA " + path)
+        extra[name] = str(Path(path).resolve())
+    if not 1 <= args.orthology_min_loci <= args.loci:
+        raise ValueError("--orthology-min-loci must be positive and no greater than --loci")
+    if not (50 <= args.orthology_coverage <= 100 and 70 <= args.copy_identity <= 100):
+        raise ValueError("Require coverage in [50,100] and copy identity in [70,100] (percent)")
+    if not 1 <= args.flank_bp <= args.flank_radius:
+        raise ValueError("Require 1 <= --flank-bp <= --flank-radius")
+    if args.orthology != "flanked" and (args.flank_bp, args.flank_radius) != (1000, 50000):
+        raise ValueError("Flank thresholds require --orthology flanked")
+    for exe in ("blastn", "makeblastdb"):
+        if not shutil.which(exe):
+            raise ValueError("Install NCBI BLAST+ for --orthology (%s missing)" % exe)
+    return extra
+
+
+def select(candidates, ref, paths, args, outdir, deltas, blocks, params, extra):
+    """Apply successive exclusion criteria without replacing or renaming sampled loci."""
+    outdir = Path(outdir)
+    outdir.mkdir(parents=True, exist_ok=True)
+    mode = args.orthology
+    ids = ["locus_%04d" % (i+1) for i in range(len(candidates))]
+    regions = []
+    for lid, (genomes, _) in zip(ids, candidates):
+        for sp, (seq, lo, hi, strand, idy) in genomes.items():
+            regions.append(dict(locus=lid, species=sp, sequence=seq, start=lo, end=hi,
+                                strand=strand, length=hi-lo+1, alignment_identity="%.2f" % idy))
+    write_table(outdir / "candidates.tsv", regions)
+    sources = dict(paths)
+    sources.update(extra)
+    states = screen(candidates, sources, ref, outdir, threads=max(1, args.threads),
+                    aligned_paths={n: paths[n] for n in extra},
+                    coverage=args.orthology_coverage, identity=args.copy_identity)
+    block_ok = [None] * len(ids)
+    flank_ok = [None] * len(ids)
+    if mode in ("synteny", "flanked"):
+        block_ok = context(candidates, ref, blocks, outdir)
+    if mode == "flanked":
+        flank_ok = flanks(candidates, ref, deltas, outdir, args.flank_bp, args.flank_radius)
+    decisions, keep = [], []
+    for i, lid in enumerate(ids):
+        reason = states[i]
+        if reason == "supported":
+            reason = ("no_block" if block_ok[i] is False else
+                      "weak_flanks" if flank_ok[i] is False else "kept")
+        if reason == "kept":
+            keep.append(i)
+        decisions.append(dict(locus=lid, sequence_screen=states[i],
+                              block="NA" if block_ok[i] is None else int(block_ok[i]),
+                              flanks="NA" if flank_ok[i] is None else int(flank_ok[i]),
+                              reason=reason, kept=int(reason == "kept")))
+    write_table(outdir / "decisions.tsv", decisions)
+    stats = json.loads((outdir / "screen.json").read_text())
+    stats.update(mode=mode, minimum_loci=args.orthology_min_loci, retained=len(keep),
+                 decisions=dict(Counter(r["reason"] for r in decisions)), blocks=params,
+                 flank_bp=args.flank_bp if mode == "flanked" else None,
+                 flank_radius=args.flank_radius if mode == "flanked" else None)
+    (outdir / "summary.json").write_text(json.dumps(stats, indent=2) + "\n")
+    if len(keep) < args.orthology_min_loci:
+        raise ValueError("Orthology screen retained %d/%d candidates, below minimum %d. "
+                         "Inspect %s or increase --loci." %
+                         (len(keep), len(ids), args.orthology_min_loci, outdir / "decisions.tsv"))
+    return keep

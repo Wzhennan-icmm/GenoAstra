@@ -2856,6 +2856,79 @@ def iqtree_major(exe):
     return v[0], text
 
 
+def _write_blocks(path, a, b, blocks):
+    with open(path, "w") as f:
+        f.write("#%s_seq\tstart\tend\t%s_seq\tstart\tend\tstrand\talignments\taligned_bp\tidentity\n" % (a, b))
+        for bl in blocks:
+            f.write("%s\t%d\t%d\t%s\t%d\t%d\t%s\t%d\t%d\t%.2f\n" % (bl["r"], bl["rs"], bl["re"], bl["q"], bl["qs"],
+                                                                 bl["qe"], bl["strand"], bl["n"], bl["aligned"],
+                                                                 bl["idy"]))
+
+
+def _orthology_module():
+    """Use the same helper in a source tree, a build directory and make install."""
+    import importlib.util
+    base = os.path.dirname(os.path.realpath(__file__)) if LIB_DIR.startswith("@") else LIB_DIR
+    path = os.path.join(base, "genoastra_orthology.py")
+    if not os.path.isfile(path):
+        die("missing orthology module at %s; reinstall GenoAstra" % path)
+    spec = importlib.util.spec_from_file_location("genoastra_orthology", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def _orthology_settings(args, names=None):
+    if getattr(args, "orthology", "off") == "off":
+        if (getattr(args, "orthology_fasta", None) or getattr(args, "orthology_min_loci", 1) != 1
+                or getattr(args, "orthology_coverage", 80) != 80 or getattr(args, "copy_identity", 80) != 80
+                or getattr(args, "flank_bp", 1000) != 1000 or getattr(args, "flank_radius", 50000) != 50000):
+            die("orthology options require --orthology reciprocal, synteny or flanked")
+        return {}
+    try:
+        return _orthology_module().validate_options(args, names)
+    except (OSError, ValueError) as exc:
+        die(str(exc))
+
+
+def _orthology_select(state, args, rdir, ref, loci):
+    genomes = {g["name"]: g for g in state["genomes"]}
+    paths = {n: g["path"] for n, g in genomes.items()}
+    extra = _orthology_settings(args, genomes)
+    deltas, files, params = {}, {}, {}
+    folder = os.path.join(rdir, "orthology")
+    os.makedirs(folder, exist_ok=True)
+    # A fresh 'run' infers trees before plotting. Recompute from the verified
+    # filtered delta so a stale plot cannot determine which loci enter the MSA.
+    try:
+        with tempfile.TemporaryDirectory(dir=folder) as tmp:
+            for name in genomes:
+                if name == ref:
+                    continue
+                a, b = (ref, name) if [ref, name] in state["pairs"] else (name, ref)
+                fd = pair_prefix(args.out, a, b) + ".filter.delta"
+                deltas[name] = (fd, a == ref)
+                if args.orthology in ("synteny", "flanked"):
+                    lengths = [sum(x[1] for x in genomes[n]["seqs"]) for n in (a, b)]
+                    gap, span = auto_block_params(*lengths)
+                    gap = args.block_gap or gap
+                    span = args.min_block if args.min_block is not None else span
+                    params[name] = dict(max_gap=gap, min_block=span, min_alignments=args.min_block_alns)
+                    chain = build_blocks(parse_delta(fd), gap, span, args.min_block_alns)
+                    tab = os.path.join(tmp, "%d.blocks.tsv" % len(files))
+                    _write_blocks(tab, a, b, chain)
+                    files[name] = (tab, a == ref)
+                    del chain
+            log("orthology: screening %d candidates against %d assemblies (%s)" %
+                (len(loci), len(paths), args.orthology))
+            keep = _orthology_module().select(loci, ref, paths, args, folder, deltas, files, params, extra)
+    except (OSError, ValueError, RuntimeError, subprocess.CalledProcessError) as exc:
+        die("orthology: %s" % exc)
+    log("orthology: retained %d/%d candidates before MAFFT. See phylo/orthology/decisions.tsv" %
+        (len(keep), len(loci)))
+    return keep
+
+
 def sample_loci(state, args, rdir):
     """Sample disjoint reference windows with a usable projection in every genome."""
     genomes = state["genomes"]
@@ -2867,7 +2940,8 @@ def sample_loci(state, args, rdir):
     gby = dict((g["name"], g) for g in genomes)
     L = args.locus_len
     gap = getattr(args, "locus_min_gap", 0)
-    strict = getattr(args, "strict_loci", False)
+    screening = getattr(args, "orthology", "off") != "off"
+    strict = screening or getattr(args, "strict_loci", False)
     if L < 1 or args.loci < 1 or gap < 0 or not 0 <= args.max_n_frac <= 1:
         die("--loci and --locus-len must be positive, --locus-min-gap nonnegative, "
             "and --max-n-frac between 0 and 1")
@@ -2970,17 +3044,22 @@ def sample_loci(state, args, rdir):
             "try a smaller --locus-len or check alignment coverage" % (len(loci), want))
     if not loci:
         die("no locus found")
+    keep = list(range(len(loci)))
+    if screening:
+        index.clear()
+        keep = _orthology_select(state, args, rdir, R, loci)
     ldir = os.path.join(rdir, "loci")
     os.makedirs(ldir, exist_ok=True)
     with open(os.path.join(rdir, "loci.tsv"), "w") as f:
         f.write("locus\tspecies\tsequence\tstart\tend\tstrand\tlength\talignment_identity\n")
-        for k, (c, recs) in enumerate(loci):
+        for k in keep:
+            c, recs = loci[k]
             lid = "locus_%04d" % (k + 1)
             write_fasta(os.path.join(ldir, lid + ".fa"), recs)
             for n in names:
                 s, a, b, strand, idy = c[n]
                 f.write("%s\t%s\t%s\t%d\t%d\t%s\t%d\t%.2f\n" % (lid, n, s, a, b, strand, b - a + 1, idy))
-    return ["locus_%04d" % (k + 1) for k in range(len(loci))], names, R
+    return ["locus_%04d" % (k + 1) for k in keep], names, R
 
 
 def run_mafft(mafft, opts, src, dst, threads):
@@ -3278,6 +3357,10 @@ def _current_tree(out, state):
                 pair_prefix(out, a, b) + ".filter.delta" for a, b, _ in inputs["pairs"]]
             if any(os.path.getmtime(p) > mtime for p in sources):
                 raise ValueError("legacy tree predates the current alignment run")
+        for name, meta in (tree.get("orthology") or {}).get("extra_fastas", {}).items():
+            src = meta["path"]
+            if os.path.isfile(src) and file_record(src, meta if os.name != "nt" else None)["sha256"] != meta["sha256"]:
+                raise ValueError("orthology FASTA changed for " + name)
         methods = tree.get("methods") or {"concat": tree}
         for method, result in methods.items():
             if result.get("newick"):
@@ -3308,6 +3391,8 @@ def do_tree(args, state):
         inputs = _tree_inputs(args.out, state, args.tree_ref or names[0], building=True)
     except (OSError, ValueError) as e:
         die(str(e))
+    extra = _orthology_settings(args, names)
+    sources = {n: file_record(os.path.abspath(p)) for n, p in extra.items()}
     final = os.path.join(args.out, "phylo")
     if os.path.islink(final) or (os.path.exists(final) and not os.path.isdir(final)):
         die("refusing to replace a symlink or non-directory: %s" % final)
@@ -3323,6 +3408,14 @@ def do_tree(args, state):
         # Update both absolute command paths and relative BPP run paths.
         info = json.loads(json.dumps(info).replace(os.path.basename(staged), "phylo"))
         info["inputs"] = inputs
+        if getattr(args, "orthology", "off") != "off":
+            for name, path in extra.items():
+                if sha256_file(path) != sources[name]["sha256"]:
+                    die("orthology FASTA changed during inference for " + name)
+            with open(os.path.join(staged, "orthology", "summary.json")) as fh:
+                info["orthology"] = json.load(fh)
+            info["orthology"]["extra_fastas"] = sources
+            info["strict_loci"] = True
         with open(os.path.join(staged, "tree.json"), "w") as f:
             json.dump(info, f, indent=1)
         backup = None
@@ -7995,13 +8088,7 @@ def do_plot(args, state):
         st["block_cov_a_pct"] = round(100.0 * st["block_cov_a"] / disp_a, 2) if disp_a else 0.0
         st["block_cov_b_pct"] = round(100.0 * st["block_cov_b"] / disp_b, 2) if disp_b else 0.0
         results["%s__%s" % (a, b)] = {"blocks": blocks, "stats": st, "alns": alns}
-        # blocks table
-        with open(pair_prefix(out, a, b) + ".blocks.tsv", "w") as f:
-            f.write("#%s_seq\tstart\tend\t%s_seq\tstart\tend\tstrand\talignments\taligned_bp\tidentity\n" % (a, b))
-            for bl in blocks:
-                f.write("%s\t%d\t%d\t%s\t%d\t%d\t%s\t%d\t%d\t%.2f\n" % (bl["r"], bl["rs"], bl["re"], bl["q"], bl["qs"],
-                                                                     bl["qe"], bl["strand"], bl["n"], bl["aligned"],
-                                                                     bl["idy"]))
+        _write_blocks(pair_prefix(out, a, b) + ".blocks.tsv", a, b, blocks)
         bps = block_breakpoints(blocks)
         write_breakpoints(pair_prefix(out, a, b) + ".breakpoints.tsv", bps, a, b)
         st["breakpoints_a"] = sum(1 for x in bps if x["on"] == "A")
@@ -8591,6 +8678,21 @@ def add_tree_args(p):
                    help="max fraction of N / ambiguous bases in a locus of any species (default 0.05)")
     t.add_argument("--strict-loci", action="store_true",
                    help="also require paired bases at both ends of each unique full-span hit")
+    t.add_argument("--orthology", choices=["off", "reciprocal", "synteny", "flanked"], default="off",
+                   help="screen candidates before MAFFT (NCBI BLAST+). Any active mode implies --strict-loci. "
+                        "synteny also requires compatible blocks, flanked further requires both neighborhoods")
+    t.add_argument("--orthology-fasta", action="append", default=[], metavar="NAME=FILE",
+                   help="FASTA superset including unplaced records for one genome (repeatable, gzip allowed)")
+    t.add_argument("--orthology-min-loci", type=int, default=1, metavar="N",
+                   help="abort safely below N retained loci (default 1). --loci is the pre-screen count")
+    t.add_argument("--orthology-coverage", type=float, default=80, metavar="PCT",
+                   help="minimum coverage of query and expected interval (50-100, default 80)")
+    t.add_argument("--copy-identity", type=float, default=80, metavar="PCT",
+                   help="minimum competing HSP identity (70-100, default 80)")
+    t.add_argument("--flank-bp", type=int, default=1000,
+                   help="minimum paired bases on each side in flanked mode (default 1000)")
+    t.add_argument("--flank-radius", type=int, default=50000,
+                   help="maximum distance on each axis in flanked mode (default 50000)")
     t.add_argument("--locus-min-gap", type=int, default=0, metavar="BP",
                    help="minimum separation of loci on each sequence, in bases (default 0, no overlap)")
     t.add_argument("--tree-msa", choices=["locus", "concat"], default="locus",
@@ -12490,6 +12592,8 @@ def main():
     p.add_argument("-o", "--out", required=True, help="output directory of 'mumsyn run'")
     add_plot_args(p)
     args = ap.parse_args()
+    if hasattr(args, "orthology"):
+        _orthology_settings(args)
     if not args.cmd:
         ap.print_help()
         return 1
