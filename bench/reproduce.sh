@@ -35,9 +35,16 @@ python3 -u bench/fit.py
 python3 -u bench/prepare.py --full
 python3 -u bench/audit.py run/phylo input screen --ref Osat --threads 4
 python3 -u bench/fit.py --screen
+python3 -u bench/fit.py --context
 python3 -u bench/chromosomes.py
 PYTHONPATH=. python3 -u bench_tables.py
 sites=$(python3 -c 'import json;print(json.load(open("result/strict/info.json"))["sites"]["length"])')
 nloci=$(python3 -c 'import json;print(json.load(open("result/strict/info.json"))["loci"])')
 python3 bench/plot.py --tables tables --out figures --min-aligned 250000 --loci "$nloci" --sites "$sites" --model GTR+G --pdf
 python3 bench/plot.py --tables tables --out figures/all --only synteny --pdf
+for set in strict no_competition supported block block_same; do
+    mkdir -p "tables/$set"
+    cp tables/assemblies.tsv tables/summary.tsv "result/$set/tree.nwk" "tables/$set/"
+    read -r n m < <(python3 -c 'import json,sys; g=json.load(open(sys.argv[1]));print(g["loci"],g["sites"]["length"])' "result/$set/info.json")
+    python3 bench/plot.py --tables "tables/$set" --out "figures/$set" --only tree --loci "$n" --sites "$m" --model GTR+F+G4 --pdf
+done

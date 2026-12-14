@@ -1,0 +1,47 @@
+name: Evaluate synteny context for the Oryzeae tree
+on:
+  push:
+    branches: [test/oryzeae-context]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  context:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: strict-trees
+          run-id: 49203738319
+          github-token: ${{ github.token }}
+          path: .
+      - uses: actions/download-artifact@v4
+        with:
+          name: plant-refits
+          run-id: 49203738319
+          github-token: ${{ github.token }}
+          path: .
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: pair-Osat__*
+          merge-multiple: true
+          run-id: 49203493258
+          github-token: ${{ github.token }}
+          path: runs
+      - name: Refit fixed windows with nested synteny criteria
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install --no-install-recommends -y mafft iqtree
+          python3 -u bench/fit.py --context
+          python3 bench/pack.py 'screen/block_context.tsv' 'result/block*/kept.txt' 'result/block*/tree.nwk' 'result/block*/info.json' 'result/*/species_tree.iqtree'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: block-context
+          path: |
+            screen/block_context.tsv
+            result/block*
+          retention-days: 7

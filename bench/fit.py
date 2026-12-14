@@ -52,7 +52,36 @@ def report(what,ids,tree=None):
     (dest/'info.json').write_text(json.dumps(info,indent=2)+'\n')
     (dest/'tree.nwk').write_text(tree.strip()+'\n')
     print('TREE',json.dumps(info),flush=True)
-if '--screen' not in sys.argv:
+if '--context' in sys.argv:
+    # Block envelopes are derived from the same alignments. Test consistency,
+    # without treating them as independent evidence of orthology.
+    regions={(r['locus'],r['species']):r for r in rows}
+    passing=set(Path('result/supported/kept.txt').read_text().split())
+    assert passing<=set(loci)
+    hits={l:[] for l in loci}
+    records=[]
+    for sp in names[1:]:
+        tag='Osat__'+sp
+        with Path('runs',tag,'pairs',tag+'.blocks.tsv').open() as h:
+            next(h)
+            env=[r.split() for r in h if r.strip()]
+        assert env
+        for lid in loci:
+            a,b=refs[lid],regions[lid,sp]
+            supported=[int(z[8]) for z in env if z[0]==a['sequence'] and z[3]==b['sequence'] and z[6]==b['strand']
+                       and int(z[1])<=int(a['start'])<=int(a['end'])<=int(z[2])
+                       and int(z[4])<=int(b['start'])<=int(b['end'])<=int(z[5])]
+            same=a['sequence']==b['sequence']
+            hits[lid].append((bool(supported),same))
+            records.append([lid,sp,int(lid in passing),int(same),len(supported),max(supported,default=0)])
+    with open('screen/block_context.tsv','w') as out:
+        w=csv.writer(out,delimiter='\t',lineterminator='\n')
+        w.writerow(['locus','query','passed_screen','same_number','covering_blocks','max_aligned_bp'])
+        w.writerows(records)
+    for variant in ('block','block_same'):
+        ids=[l for l in loci if l in passing and all(ok and (same or variant=='block') for ok,same in hits[l])]
+        report(variant,ids)
+elif '--screen' not in sys.argv:
     report('strict',loci,orig)
 else:
     for variant in ('no_competition','supported'):
