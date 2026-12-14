@@ -1,0 +1,104 @@
+{
+  "Osat": {
+    "assembly": "Osat",
+    "species": "oryza_sativa",
+    "url": "https://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/release-62/fasta/oryza_sativa/dna/Oryza_sativa.IRGSP-1.0.dna.toplevel.fa.gz",
+    "sha256": "abe7b2ecd9eb545f106886063c79a7b39a764e4394a36688da4621c3a00158b2",
+    "nseq": 63,
+    "size": 114731629
+  },
+  "Oruf": {
+    "assembly": "Oruf",
+    "species": "oryza_rufipogon",
+    "url": "https://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/release-62/fasta/oryza_rufipogon/dna/Oryza_rufipogon.OR_W1943.dna.toplevel.fa.gz",
+    "sha256": "d926c01d72a2d78ff3779d94d167a02e5dac42f3ab1ccd346ae82ac52c6c8824",
+    "nseq": 12,
+    "size": 102351936
+  },
+  "Oniv": {
+    "assembly": "Oniv",
+    "species": "oryza_nivara",
+    "url": "https://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/release-62/fasta/oryza_nivara/dna/Oryza_nivara.Oryza_nivara_v1.0.dna.toplevel.fa.gz",
+    "sha256": "61d83bfccb4a28f09f598d3c95efe8c56af4874a1354847b30d4709461e18537",
+    "nseq": 12,
+    "size": 96668777
+  },
+  "Obar": {
+    "assembly": "Obar",
+    "species": "oryza_barthii",
+    "url": "https://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/release-62/fasta/oryza_barthii/dna/Oryza_barthii.O.barthii_v1.dna.toplevel.fa.gz",
+    "sha256": "1aabd969b96970340ff0c66ef4cb45ebf23ab439ed68b2b9389b92cd28b5e2b2",
+    "nseq": 12,
+    "size": 94144352
+  },
+  "Ogla": {
+    "assembly": "Ogla",
+    "species": "oryza_glaberrima",
+    "url": "https://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/release-62/fasta/oryza_glaberrima/dna/Oryza_glaberrima.Oryza_glaberrima_V1.dna.toplevel.fa.gz",
+    "sha256": "47656130fabc58ccde6f7a6227b033b31401535c3400f67e8517ea69204f427b",
+    "nseq": 1951,
+    "size": 94488011
+  },
+  "Oglu": {
+    "assembly": "Oglu",
+    "species": "oryza_glumipatula",
+    "url": "https://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/release-62/fasta/oryza_glumipatula/dna/Oryza_glumipatula.Oryza_glumaepatula_v1.5.dna.toplevel.fa.gz",
+    "sha256": "05addcfa1d9ee2bafa1f7531fcf7573271f1536bab703c5376533a27bc32250a",
+    "nseq": 12,
+    "size": 95139935
+  },
+  "Olon": {
+    "assembly": "Olon",
+    "species": "oryza_longistaminata",
+    "url": "https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/009/805/545/GCA_009805545.1_ASM980554v1/GCA_009805545.1_ASM980554v1_genomic.fna.gz",
+    "sha256": "758b4943c931ae91f0709095fc8b52a4220687d29462b4150d1045cc9fc35790",
+    "nseq": 1009,
+    "size": 112761752,
+    "aliases": {
+      "CM020178.1": "1",
+      "CM020179.1": "2",
+      "CM020180.1": "3",
+      "CM020181.1": "4",
+      "CM020182.1": "5",
+      "CM020183.1": "6",
+      "CM020184.1": "7",
+      "CM020185.1": "8",
+      "CM020186.1": "9",
+      "CM020187.1": "10",
+      "CM020188.1": "11",
+      "CM020189.1": "12"
+    }
+  },
+  "Omer": {
+    "assembly": "Omer",
+    "species": "oryza_meridionalis",
+    "url": "https://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/release-62/fasta/oryza_meridionalis/dna/Oryza_meridionalis.Oryza_meridionalis_v1.3.dna.toplevel.fa.gz",
+    "sha256": "bf8f51b106ec6f8f5f67ce491c3890bccbd85423a935364bb0b15b78c43cc9cb",
+    "nseq": 12,
+    "size": 80642458
+  },
+  "Opun": {
+    "assembly": "Opun",
+    "species": "oryza_punctata",
+    "url": "https://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/release-62/fasta/oryza_punctata/dna/Oryza_punctata.Oryza_punctata_v1.2.dna.toplevel.fa.gz",
+    "sha256": "a1b0471df8531df0eda6c31ff3d335c2ef9e5706a4301213c5709a75b021edc9",
+    "nseq": 12,
+    "size": 120654402
+  },
+  "Obra": {
+    "assembly": "Obra",
+    "species": "oryza_brachyantha",
+    "url": "https://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/release-62/fasta/oryza_brachyantha/dna/Oryza_brachyantha.Oryza_brachyantha.v1.4b.dna.toplevel.fa.gz",
+    "sha256": "819e40581e187791e145b115a8cd454385b752d9636d9750d029897084f31b2e",
+    "nseq": 7485,
+    "size": 76003030
+  },
+  "Lper": {
+    "assembly": "Lper",
+    "species": "leersia_perrieri",
+    "url": "https://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/release-62/fasta/leersia_perrieri/dna/Leersia_perrieri.Lperr_V1.4.dna.toplevel.fa.gz",
+    "sha256": "b72d8323034e93cce1180cf652a532ac1e84f7be1a5dab25a42a2f0898726184",
+    "nseq": 12,
+    "size": 82568203
+  }
+}
