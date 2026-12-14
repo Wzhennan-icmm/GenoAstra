@@ -1,0 +1,128 @@
+name: Verify the Oryzeae phylogeny and test for extra copies
+on:
+  push:
+    branches: [test/oryzeae-inference]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  tree:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 42
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: oryzeae-input
+          run-id: 49203168566
+          github-token: ${{ github.token }}
+          path: ref
+      - uses: actions/download-artifact@v4
+        with:
+          name: w11-input
+          run-id: 49203302953
+          github-token: ${{ github.token }}
+          path: ref
+      - name: Verify all 132 nuclear chromosomes
+        run: |
+          python3 -u bench/prepare.py
+          sudo apt-get update -qq
+          sudo apt-get install --no-install-recommends -y mafft iqtree
+          mafft --version
+          (iqtree2 -version || iqtree -version)
+      - name: Wait for all ten comparisons to the reference
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in {1..110}; do
+            jobs=$(gh api repos/Wzhennan-icmm/GenoAstra/actions/runs/49203493258/jobs?per_page=60 --jq '.jobs[]|select(.name|contains("Osat__"))|.conclusion')
+            printf '%s\n' "$jobs" | sort | uniq -c
+            if [[ "$(grep -c success <<< "$jobs")" = 10 ]]; then exit 0; fi
+            if grep -Eq 'failure|cancelled|timed_out' <<< "$jobs"; then exit 1; fi
+            sleep 15
+          done
+          exit 1
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: pair-Osat__*
+          merge-multiple: true
+          run-id: 49203493258
+          github-token: ${{ github.token }}
+          path: runs
+      - name: Verify pair checksums and analyze strict shared loci
+        run: |
+          ls -lh runs/Osat__Oniv/
+          python3 -u bench/combine.py
+          python3 scripts/genoastra.py tree -o run --tree-ref Osat --loci 100 --locus-len 1000 --seed 37 --strict-loci --locus-min-gap 10000 --max-n-frac 0 --tree-msa locus --tree-methods concat --outgroup Lper --iqtree-model GTR+G --bootstrap 1000 --formats svg --block-gap 250000 --min-block 100000 -t 4
+          python3 -u bench/fit.py
+          python3 bench/pack.py 'run/phylo/loci.tsv' 'run/phylo/partitions.nex' 'run/phylo/species_tree.iqtree' 'result/strict/*'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: strict-trees
+          retention-days: 7
+          path: |
+            run/phylo
+            run/.phylo-build-*/species_tree.stdout
+            result/strict
+  verify:
+    runs-on: ubuntu-24.04
+    needs: tree
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        target: [Osat, Oruf, Oniv, Obar, Ogla, Oglu, Olon, Omer, Opun, Obra, Lper]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: strict-trees
+      - name: Check the unaligned sequences against the full source assembly
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install --no-install-recommends -y ncbi-blast+
+          blastn -version
+          python3 -u bench/prepare.py --full ${{ matrix.target }}
+          python3 -u bench/audit.py run/phylo input screen --ref Osat --target ${{ matrix.target }} --threads 4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: screen-${{ matrix.target }}
+          path: screen
+          retention-days: 5
+  refit:
+    runs-on: ubuntu-24.04
+    needs: verify
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: strict-trees
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: screen-*
+          path: screen
+          merge-multiple: true
+      - name: Check and refit nested subsets without resampling
+        run: |
+          python3 -u bench/audit.py run/phylo input screen --ref Osat --merge
+          sudo apt-get update -qq
+          sudo apt-get install --no-install-recommends -y mafft iqtree
+          python3 -u bench/fit.py --screen
+          python3 bench/pack.py 'screen/summary.json' 'screen/screen.tsv' 'screen/searches.tsv' 'result/*/info.json' 'result/*/kept.txt' 'result/*/tree.nwk'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: plant-refits
+          path: |
+            screen
+            result
+          retention-days: 7
