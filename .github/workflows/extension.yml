@@ -51,7 +51,9 @@ jobs:
           path: ref
       - name: Verify reference and all additional assemblies
         run: |
-          sudo apt-get update -qq
+          mkdir -p "$RUNNER_TEMP/ubuntu-only"
+          cp /etc/apt/sources.list.d/ubuntu.sources "$RUNNER_TEMP/ubuntu-only/"
+          sudo apt-get -o Dir::Etc::sourceparts="$RUNNER_TEMP/ubuntu-only" update -qq
           sudo apt-get install -y --no-install-recommends mafft minimap2 ncbi-blast+ iqtree
           cp verified_w97/South2.fa.gz verified_w97/South2.json added/
           python3 bench/prepare.py --full Osat
