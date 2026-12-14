@@ -12,14 +12,28 @@ def fetch(k):
     if k=='South2':
         url='https://download.cncb.ac.cn/gwh/Plants/Oryza_glumipatula_og%EF%BC%8C_GWHESRB00000000/GWHESRB00000000.genome.fasta.gz'
         import time
-        for attempt in range(15):
-            offset=dst.stat().st_size if dst.exists() else 0
-            print("RESUME",offset,flush=True)
-            p=subprocess.run(['curl','--http1.1','-fsSL','--connect-timeout','25','--max-time','210','-C','-',url,'-o',str(dst)])
-            if p.returncode==0:break
-            if p.returncode==33:break
-            time.sleep(2)
-        else:raise ValueError("Interrupted transfers")
+        def part(a,b):
+            f=dst.with_suffix('.chunk'+str(a))
+            for i in range(4):
+                rec=subprocess.run(['curl','-fsSL','--http1.1','-D','-','--connect-timeout','15','--max-time','65','-r',str(a)+'-'+str(b),url,'-o',str(f)],stdout=subprocess.PIPE)
+                header=rec.stdout.decode(errors='ignore')
+                m=re.search('content-range: bytes (\\d+)-(\\d+)/(\\d+)',header,re.I)
+                if not rec.returncode and m and (int(m[1]),int(m[2]))==(a,b) and f.stat().st_size==b-a+1:
+                    print("RANGE",a,b,flush=True)
+                    return f,int(m[3])
+                if not rec.returncode and not m:raise ValueError('Range not available')
+                time.sleep(i+1)
+            raise ValueError('Could not retrieve chunk '+str(a))
+        size=1024*1024
+        f,total=part(0,size-1)
+        print('RANGE total',total)
+        assert 100e6<total<200e6
+        with dst.open('wb') as out, ThreadPoolExecutor(3) as pool:
+            out.write(f.read_bytes())
+            for path,n in pool.map(lambda a:part(a,min(a+size,total)-1),range(size,total,size)):
+                assert n==total
+                out.write(path.read_bytes())
+        assert dst.stat().st_size==total
         md5=None
     else:
         base='https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/'+'/'.join([ac[4:7],ac[7:10],ac[10:13]])+'/'

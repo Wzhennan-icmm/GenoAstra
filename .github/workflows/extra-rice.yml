@@ -20,4 +20,6 @@ jobs:
           name: rice-w97
           retention-days: 2
           compression-level: 0
-          path: added
+          path: |
+            added/South2.fa.gz
+            added/South2.json
