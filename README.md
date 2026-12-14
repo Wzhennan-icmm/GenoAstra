@@ -54,6 +54,8 @@ Diamonds mark sampled X positions for loci with an extra hit in at least one ass
 
 `--strict-loci` checks retained alignment blocks and window endpoints. It cannot certify genome-wide single-copy orthology. The whole-genome screen is a separate, reproducible step in this example. The five X chromosomes provide a linked, single-chromosome demonstration.
 
+**Optional pre-MAFFT screening.** Add `--orthology reciprocal` to `genoastra run` or `genoastra tree` to screen for competing matches and require the expected intervals in both search directions. Use `--orthology synteny` to also require block support, or `--orthology flanked` to check both neighborhoods. These modes require NCBI BLAST+ and imply strict sampling. If the alignment excluded scaffolds, add `--orthology-fasta NAME=full.fa.gz` for each larger assembly. Inspect `phylo/orthology/decisions.tsv` and the retained sample size before interpreting a tree. [Method, limits and tests](ORTHOLOGY.md)
+
 [Run the tutorial](examples/phylogeny/README.md) · [250 coordinates](examples/phylogeny/tables/strict-intervals.tsv) · [50-locus audit](examples/phylogeny/tables/screen.tsv) · [Trees](examples/phylogeny/tables/strict-trees.tsv) · [Refits](examples/phylogeny/tables/refits.tsv) · [Six gpu27 regression checks](examples/phylogeny/README.md#what-gpu27-checks)
 
 ## Try the viewer

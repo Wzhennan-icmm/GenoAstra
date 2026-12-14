@@ -50,6 +50,10 @@ python3 examples/mammals/plot.py --out mammal-plots
 
 `--strict-loci` 检查过滤后保留的比对记录及窗口端点，单凭这一项无法证明全基因组单拷贝直系同源。全基因组复核是本示例额外执行的步骤。位点均来自 X 染色体，需考虑连锁。
 
+**建树前的重复拷贝复核**　在 `genoastra run` 或 `genoastra tree` 中增加 `--orthology reciprocal`，程序会在 MAFFT 之前检查本物种额外匹配和跨物种双向投影。`--orthology synteny` 进一步要求两个区间落在同一共线性区块的对应范围中。`--orthology flanked` 还要求左右邻域均有足够的共线比对。三种模式均需 NCBI BLAST+，自动启用严格取样。若最初只比对染色体，可重复用 `--orthology-fasta 物种代号=完整组装.fa.gz` 补充未定位序列。默认关闭，保持原有命令行为。
+
+[筛选方法、参数和测试](ORTHOLOGY.md) · `--loci` 指复核前的候选数量，程序不会补抽以达到该数量。用 `--orthology-min-loci` 设置建树所需的最少保留数。每个窗口的去留原因见 `phylo/orthology/decisions.tsv`。单拷贝结果仍可能受不同祖先拷贝独立丢失影响，多倍体物种需额外核实亚基因组归属。
+
 [完整命令与结果解读](examples/phylogeny/README.zh-CN.md) · [250 条坐标](examples/phylogeny/tables/strict-intervals.tsv) · [逐位点复核](examples/phylogeny/tables/screen.tsv) · [两棵树](examples/phylogeny/tables/strict-trees.tsv) · [删点重建结果](examples/phylogeny/tables/refits.tsv) · [六项回归验证](examples/phylogeny/README.zh-CN.md#gpu27-的六项回归验证)
 
 ## 1. 用四条记录读懂点图
