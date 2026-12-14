@@ -1,0 +1,78 @@
+name: Resample Oryzeae without reusing the original loci
+on:
+  push:
+    branches: [test/oryzeae-independent]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  tree:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: oryzeae-input
+          run-id: 49203168566
+          github-token: ${{ github.token }}
+          path: ref
+      - uses: actions/download-artifact@v4
+        with:
+          name: w11-input
+          run-id: 49203302953
+          github-token: ${{ github.token }}
+          path: ref
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: pair-Osat__*
+          merge-multiple: true
+          run-id: 49203493258
+          github-token: ${{ github.token }}
+          path: runs
+      - name: Prepare verified alignment inputs
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install --no-install-recommends -y mafft iqtree ncbi-blast+
+          python3 -u bench/prepare.py
+          python3 -u bench/prepare.py --full Osat Ogla Obra Olon
+          python3 -u bench/combine.py
+          df -h .
+      - uses: actions/download-artifact@v4
+        with:
+          name: checked-oryzeae
+          run-id: 49215086470
+          github-token: ${{ github.token }}
+          path: prior
+      - name: Draw an independent panel with 10 kb separation across all taxa
+        run: |
+          python3 -Bu bench/rice_resample.py --old prior/orthology/candidates.tsv --pool 650 --count 180 --seed 42037 --out run --extra Osat=input/Osat.fa --extra Ogla=input/Ogla.fa --extra Olon=input/Olon.fa --extra Obra=input/Obra.fa --threads 4
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: independent-matrices
+          retention-days: 7
+          path: run/resample
+      - name: Fit ML trees for all primary and nested panels
+        run: |
+          export IQ=$(command -v iqtree2 || command -v iqtree)
+          "$IQ" --version
+          for d in synteny flanked strict strict_synteny strict_flanked; do
+            inp=run/resample/$d
+            "$IQ" -s $inp/concat.aln.fa --prefix $inp/iq -T 4 -m GTR+G -o Lper --seed 37 -B 1000 > $inp/iq.stdout || { tail -n 30 $inp/iq.stdout; exit 1; }
+            echo "FIT $d $(cat $inp/iq.treefile)"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: independent-fits
+          retention-days: 7
+          path: |
+            run/resample/*/iq.*
+            run/resample/*/stats.json
+      - name: Save portable matrices and quality checks
+        run: |
+          cd run/resample
+          python3 ../../bench/pack.py 'synteny/concat.aln.fa' 'strict/concat.aln.fa' '*/partitions.nex' '*/kept.txt' '*/stats.json' '*/iq.treefile' '*/iq.iqtree' '*.tsv' 'resample.json' 'orthology/*.json' 'orthology/decisions.tsv' 'orthology/screen.tsv'
