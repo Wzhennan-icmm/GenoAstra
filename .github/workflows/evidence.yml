@@ -1,0 +1,25 @@
+name: Export per-genome homologous interval evidence for the independent panel
+on:
+  push:
+    branches: [test/oryzeae-audit-intervals]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  topologies:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: independent-matrices
+          run-id: 49228422075
+          github-token: ${{ github.token }}
+          path: data
+      - name: Export screening tables
+        run: |
+          cd data
+          python3 ../bench/pack.py 'orthology/flanks.tsv' 'orthology/block_context.tsv' 'orthology/searches.tsv' 'orthology/screen.json' 'orthology/candidates.tsv'
