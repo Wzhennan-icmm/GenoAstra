@@ -12,10 +12,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: python3 -Bu bench/fetch_rice.py
+      - run: |
+          python3 -Bu bench/fetch_rice.py South2
+          test -s added/South2.json
       - uses: actions/upload-artifact@v4
         with:
-          name: rice-supplement
+          name: rice-w97
           retention-days: 2
           compression-level: 0
           path: added

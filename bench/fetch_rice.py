@@ -11,7 +11,15 @@ def fetch(k):
     dst=Path('added')/(k+'.fa.gz')
     if k=='South2':
         url='https://download.cncb.ac.cn/gwh/Plants/Oryza_glumipatula_og%EF%BC%8C_GWHESRB00000000/GWHESRB00000000.genome.fasta.gz'
-        curl(url,dst)
+        import time
+        for attempt in range(15):
+            offset=dst.stat().st_size if dst.exists() else 0
+            print("RESUME",offset,flush=True)
+            p=subprocess.run(['curl','--http1.1','-fsSL','--connect-timeout','25','--max-time','210','-C','-',url,'-o',str(dst)])
+            if p.returncode==0:break
+            if p.returncode==33:break
+            time.sleep(2)
+        else:raise ValueError("Interrupted transfers")
         md5=None
     else:
         base='https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/'+'/'.join([ac[4:7],ac[7:10],ac[10:13]])+'/'
