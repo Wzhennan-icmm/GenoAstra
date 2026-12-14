@@ -1,0 +1,21 @@
+name: Check available AA rice assemblies
+on:
+  push:
+    branches: [test/oryzeae-assemblies]
+permissions:
+  contents: read
+jobs:
+  assemblies:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -Bu bench/fetch_rice.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rice-supplement
+          retention-days: 2
+          compression-level: 0
+          path: added
