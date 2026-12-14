@@ -1,0 +1,46 @@
+name: Align Oryzeae nuclear chromosomes
+on:
+  push:
+    branches: [test/oryzeae-pairs]
+permissions:
+  contents: read
+jobs:
+  plant:
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        pair: [Osat__Oruf, Osat__Oniv, Osat__Obar, Osat__Ogla, Osat__Oglu, Osat__Olon, Osat__Omer, Osat__Opun, Osat__Obra, Osat__Lper, Oruf__Oniv, Oniv__Obar, Obar__Ogla, Ogla__Oglu, Oglu__Olon, Olon__Omer, Omer__Opun, Opun__Obra, Obra__Lper]
+    env:
+      PAIR: ${{ matrix.pair }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile GenoAstra gpu27
+        run: |
+          touch aclocal.m4 configure config.h.in Makefile.in
+          find src tests -name '*_cmdline.hpp' -exec touch {} +
+          bash configure --enable-minimap2 --disable-shared CFLAGS='-O2 -g0' CXXFLAGS='-O2 -g0 -DNDEBUG' > configure.log
+          make -j4 nucmer delta-filter mumsyn genoastra > build.log
+          echo "$PWD" >> "$GITHUB_PATH"
+          ./genoastra --version
+      - name: Check pinned input archives
+        run: python3 -u bench/prepare.py ${PAIR/__/ }
+      - name: Align chromosomes, project collinear blocks and measure coverage
+        run: |
+          python3 -u bench/pair.py ${PAIR/__/ } || { tail -40 runs/*/pairs/*.log; exit 1; }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pair-${{ matrix.pair }}
+          retention-days: 5
+          path: |
+            runs/*/stats.json
+            runs/*/mumsyn.json
+            runs/*/pairs/*.filter.delta
+            runs/*/pairs/*.blocks.tsv
+            runs/*/pairs/*.log
+            runs/*/pairs/*.run.json
