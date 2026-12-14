@@ -1,0 +1,22 @@
+name: Verify ten Oryzeae genome archives
+on:
+  push:
+    branches: [test/oryzeae-data]
+permissions:
+  contents: read
+jobs:
+  get:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -u bench/discover.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: oryzeae-input
+          path: ref
+          compression-level: 0
+          retention-days: 3
