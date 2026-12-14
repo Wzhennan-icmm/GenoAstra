@@ -1,0 +1,33 @@
+name: Refit rice phylogenies while withholding each reference chromosome
+on:
+  push:
+    branches: [test/oryzeae-holdout-chrom]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  topologies:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: independent-matrices
+          run-id: 49228422075
+          github-token: ${{ github.token }}
+          path: data
+      - name: Fit leave-one-chromosome-out ML trees
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends iqtree
+          python3 -Bu bench/jackknife.py
+          python3 bench/pack.py 'chromosome/jackknife.tsv' 'chromosome/*/*/ml.iqtree'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: redo-ml
+          path: chromosome
+          retention-days: 7
