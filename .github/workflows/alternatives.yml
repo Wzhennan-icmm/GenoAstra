@@ -1,0 +1,45 @@
+name: Compare the three Oryzeae splits using the same background and whole-locus resampling
+on:
+  push:
+    branches: [test/oryzeae-alternatives]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  topologies:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: strict-trees
+          run-id: 49203738319
+          github-token: ${{ github.token }}
+          path: prior
+      - uses: actions/download-artifact@v4
+        with:
+          name: checked-oryzeae
+          run-id: 49215086470
+          github-token: ${{ github.token }}
+          path: old
+      - uses: actions/download-artifact@v4
+        with:
+          name: independent-matrices
+          run-id: 49228422075
+          github-token: ${{ github.token }}
+          path: data
+      - name: Compare the three alternatives
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends iqtree
+          python3 -Bu bench/au_rice.py
+          python3 bench/pack.py 'evidence/*/au.iqtree' 'evidence/*/alternatives.nwk' 'evidence/*/scores.json' 'evidence/*/per_window.tsv'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: checked-alternatives
+          path: evidence
+          retention-days: 7
