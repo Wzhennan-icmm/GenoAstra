@@ -1,0 +1,74 @@
+name: BPP A01 prior sensitivity and original unscreened control
+on:
+  push:
+    branches: [test/oryzeae-controls]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  posterior:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {tag: orig100, model: JC69, seed: 40100, theta: 0.002}
+          - {tag: orig31Wide, model: JC69, seed: 40200, theta: 0.02}
+          - {tag: orig34Wide, model: JC69, seed: 40300, theta: 0.02}
+    env:
+      TAG: ${{ matrix.tag }}
+      IN: prior/run/phylo
+      IDS: --ids selected.txt
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: strict-trees
+          run-id: 49203738319
+          github-token: ${{ github.token }}
+          path: prior
+      - uses: actions/download-artifact@v4
+        with:
+          name: checked-oryzeae
+          run-id: 49215086470
+          github-token: ${{ github.token }}
+          path: old
+      - name: Select original loci by saved identifiers
+        run: |
+          python3 - <<'PY'
+          import os, csv, pathlib
+          tag = os.environ["TAG"]
+          dec = list(csv.DictReader(open("old/orthology/decisions.tsv"),delimiter="\t"))
+          ids = [r['locus'] for r in dec if tag=='orig100' or r['kept']=='1' or ('34' in tag and r['reason']=='weak_flanks') or ('32' in tag and r['locus']=='locus_0057')]
+          assert len(ids)==(100 if tag=="orig100" else int(tag[4:6]))
+          pathlib.Path("selected.txt").write_text("\n".join(ids)+"\n")
+          PY
+      - name: Install verified BPP 4.8.8
+        run: |
+          curl -fsSL --retry 3 -o bpp.tar.gz https://github.com/bpp/bpp/releases/download/v4.8.8/bpp-4.8.8-linux-x86_64.tar.gz
+          echo '95a479139e1d02327d7a26943004754ce84f8fb0f2360973a3c553f72c91a527  bpp.tar.gz' | sha256sum -c -
+          mkdir bpp-bin
+          tar -xf bpp.tar.gz -C bpp-bin
+          bpp=$(find bpp-bin -name bpp -type f | head -1)
+          "$bpp" --version
+          echo "$PWD/$(dirname "$bpp")" >> "$GITHUB_PATH"
+      - name: Four outgroup-constrained A01 chains
+        run: |
+          python3 -Bu bench/rice_bpp.py --fasta "$IN/concat.aln.fa" --partitions "$IN/partitions.nex" $IDS --out "$TAG" --chains 4 --jobs 4 --seed ${{ matrix.seed }} --model ${{ matrix.model }} --integrate-theta --theta ${{ matrix.theta }} --root --burnin 5000 --nsample 10000 --sampfreq 2
+      - name: Collect chain diagnostics
+        if: always()
+        run: |
+          for d in "$TAG"/chain*; do
+            test -f "$d/bpp.log" && tail -n 10 "$d/bpp.log" | cut -c1-190 || true
+            test -f "$d/out.mcmc.txt" && wc -l "$d/out.mcmc.txt" || true
+          done
+          python3 bench/pack.py "$TAG/*.json" "$TAG/*.tsv" "$TAG/*.nwk" "$TAG/chain*/bpp.ctl" "$TAG/chain*/status.json" "$TAG/binary.sha256" "$TAG/root.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a01-${{ matrix.tag }}
+          path: ${{ matrix.tag }}
+          retention-days: 14
