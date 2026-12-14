@@ -1,78 +1,29 @@
-name: Check packaging on Ubuntu and Apple toolchains
-
+name: Review legacy macOS test results
 on:
   push:
     branches: [test/orthology-portability]
 permissions:
   contents: read
+  actions: read
 jobs:
-  build:
+  review:
     runs-on: ubuntu-24.04
+    timeout-minutes: 3
     steps:
-      - uses: actions/checkout@v3
-      - name: dependencies
-        run: |
-          sudo apt-get update
-          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y yaggo gettext swig python3-dev ruby-dev libperl-dev
-      - name: Test candidate filtering and the flank oracle
-        run: |
-          for t in orthology_test orthology_blocks orthology_flanks; do python3 -B gpu_tests/$t.py; done
-      - name: autotools
-        run: autoreconf -fi
-      - name: configure
-        run: ./configure --enable-all-binding --enable-swig
-
-      - name: make
-        run: make -j$(nproc)
-
-      - name: make check
-        run: make -j$(nproc) check
-      - name: Check logs
-        if: failure()
-        uses: actions/upload-artifact@v4
+      - uses: actions/download-artifact@v4
         with:
-          name: checklog-${{ runner.os }}
-          path: "**/*tests/*.log"
-
-      - name: make distcheck
-        run: make -j$(nproc) distcheck
-      - name: Distcheck logs
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: distchecklog
-          path: |
-            **/*tests/*.log
-            **/*tests/**/tee.*
-
-      - name: Distribution tar ball
-        uses: actions/upload-artifact@v4
-        with:
-          name: disttarball
-          path: "genoastra-*.tar.gz"
-
-  testmacos:
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v3
-      - name: dependencies
-        run: |
-          brew install autoconf automake libtool md5sha1sum
-          gem install yaggo
-      - name: Test candidate filtering and the flank oracle
-        run: |
-          for t in orthology_test orthology_blocks orthology_flanks; do python3 -B gpu_tests/$t.py; done
-      - name: autotools
-        run: autoreconf -fi
-      - name: configure
-        run: ./configure CC=clang CXX=clang++
-      - name: make
-        run: make -j$(sysctl -n hw.ncpu)
-      - name: make check
-        run: make -j$(sysctl -n hw.ncpu) check
-      - name: Check logs
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: checklog-${{ runner.os }}
-          path: "**/*tests/*.log"
+          name: checklog-macOS
+          run-id: 49215460622
+          github-token: ${{ github.token }}
+          path: checks
+      - run: |
+          python3 - <<'PY'
+          import pathlib,re
+          for path in sorted(pathlib.Path('checks').rglob('*.log')):
+              data=path.read_text(errors='replace')
+              if 'FAIL' not in data: continue
+              txt=data.splitlines()
+              print('SOURCE',path,len(txt))
+              for t in [v for v in txt if re.search('FAIL|ERROR|Error|fatal|error|expected|failed|Cannot|not found|not permitted|Killed|mismatch',v)][:12]+txt[-14:]:
+                  print('CHECK',t[:180])
+          PY
