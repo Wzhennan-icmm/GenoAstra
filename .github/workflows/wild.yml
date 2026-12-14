@@ -1,0 +1,21 @@
+name: Validate two new species from the EE and GG rice lineages
+on:
+  push:
+    branches: [test/oryzeae-wild]
+permissions:
+  contents: read
+jobs:
+  assemblies:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -Bu bench/fetch_wild.py Oaus Omey && test -s added/Omey.json && test -s added/Oaus.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rice-EE-GG
+          retention-days: 2
+          compression-level: 0
+          path: added
