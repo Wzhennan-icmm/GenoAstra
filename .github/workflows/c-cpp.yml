@@ -68,26 +68,32 @@ jobs:
             gmake -j $(sysctl -n hw.ncpu) check
 
   testmacos:
-    runs-on: macos-latest
+    # Match GCC 14 to the macOS 15 SDK. test_md5 expects GNU stdin handling.
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v3
       - name: dependencies
         run: |
-          brew install autoconf automake libtool md5sha1sum
+          brew install autoconf automake libtool coreutils
+          echo "$(brew --prefix coreutils)/libexec/gnubin" >> "$GITHUB_PATH"
+          echo "SDKROOT=$(DEVELOPER_DIR=/Applications/Xcode_16.4.app/Contents/Developer xcrun --show-sdk-path)" >> "$GITHUB_ENV"
+          gcc-14 --version
           gem install yaggo
       - name: autotools
         run: autoreconf -fi
       - name: configure
-        run: ./configure CC=clang CXX=clang++
+        run: ./configure CC=gcc-14 CXX=g++-14 CFLAGS="-O2 -isysroot $SDKROOT" CXXFLAGS="-O2 -isysroot $SDKROOT"
       - name: make
         run: make -j$(sysctl -n hw.ncpu)
       - name: make check
-        run: make -j$(sysctl -n hw.ncpu) check
+        run: |
+          md5sum --version
+          make -j$(sysctl -n hw.ncpu) check || { head -n 120 test-suite.log; exit 1; }
       - name: Check logs
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: checklog
+          name: checklog-macos
           path: "**/*tests/*.log"
 
   orthology:
@@ -113,6 +119,8 @@ jobs:
           bash configure --prefix="$RUNNER_TEMP/installed" --disable-shared --enable-minimap2 CFLAGS='-O2 -g0' CXXFLAGS='-O2 -g0 -DNDEBUG' > configure.log
           make -j4 nucmer delta-filter install-binSCRIPTS install-script_libDATA > build.log
           echo "$PWD" >> "$GITHUB_PATH"
+      - name: Test differential loss and co-duplicated sequence with nucmer
+        run: python3 -Bu gpu_tests/orthology_loss.py
       - name: Verify both run and tree, injected copies, and failed reruns
         run: |
           python3 -Bu gpu_tests/orthology_cli.py "$RUNNER_TEMP/installed/bin/genoastra"

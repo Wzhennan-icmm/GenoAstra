@@ -50,14 +50,29 @@ All coordinates are 1-based inclusive. See `phylo/orthology/` for
 
 ## Validation and limits
 
-Run the following checks from the source checkout. The final command needs an installed build with the minimap2 backend plus MAFFT, IQ-TREE 2 and BLAST+.
+Run the following checks from the source checkout. The simulated searches require BLAST+. Put GenoAstra's `nucmer` and `delta-filter` on PATH for the differential-loss experiment. The final command also needs an installed build with the minimap2 backend plus MAFFT and IQ-TREE 2.
 
 ```bash
 for test in orthology_test orthology_blocks orthology_flanks orthology_truth orthology_gradient
 do
   python3 -B "gpu_tests/$test.py"
 done
+python3 -B gpu_tests/orthology_loss.py
 python3 -B gpu_tests/orthology_cli.py "$(command -v genoastra)"
 ```
 
 The constructed tests separate detectable duplicate placements from ancestry. When ancestral paralogs are differentially lost, each genome can contain just one remaining match at a different ancestral locus. Sequence checks alone can pass such windows. Even conserved neighborhood evidence may be uninformative after whole-genome duplication. With polyploid, phased or redundant assemblies, define the biological unit of comparison first and use independent gene-family or subgenome evidence for ambiguous cases. These checks favor rejection of ambiguity over automatic ortholog assignment. They do not classify haplotigs, establish duplication events or guarantee one-to-one descent.
+
+### Differential-loss stress test
+
+For a reproducible check of failure modes, `orthology_loss.py` uses 50 preselected 1 kb windows in three simulated assemblies. It aligns the assemblies with nucmer and delta-filter, checks that all prescribed intervals are covered and runs BLAST+, block and flank checks on those candidates. Blocks must span at least 5 kb. Each side needs 1,000 paired bases. A disrupted side keeps a 100 bp matching margin. The table shows numbers **retained** per ten windows, not an accuracy estimate for real species.
+
+| Simulated relationship | Reciprocal | Synteny | Flanked |
+|---|---:|---:|---:|
+| Same locus, both sides conserved | 10 | 10 | 10 |
+| Same locus, one side rearranged | 10 | 10 | 0 |
+| Different ancestral copies, neither side conserved | 10 | 0 | 0 |
+| Different ancestral copies, one side conserved | 10 | 10 | 0 |
+| Different ancestral copies, both sides conserved | 10 | 10 | 10 |
+
+Two-sided filtering removes the one-sided paralogs in this construction, but also rejects the rearranged orthologs. A copied block with both flanks conserved still passes. For phylogenies, predefine the main filter and compare nested sets with stable locus IDs. Report any sensitive splits instead of choosing cutoffs to obtain a preferred tree.

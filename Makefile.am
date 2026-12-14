@@ -352,7 +352,7 @@ EXTRA_DIST += src/gpu/gpu_engine_cuda.cu README_GPU.md README_ALIGNERS.md README
               ORTHOLOGY.md gpu_tests/orthology_test.py \
               gpu_tests/orthology_blocks.py gpu_tests/orthology_flanks.py \
               gpu_tests/orthology_cli.py gpu_tests/orthology_truth.py \
-              gpu_tests/orthology_mammals.py gpu_tests/orthology_gradient.py \
+              gpu_tests/orthology_mammals.py gpu_tests/orthology_gradient.py gpu_tests/orthology_loss.py \
               gpu_tests/lastz_repeat_test.py gpu_tests/lastz_repeat_frontends.py \
               gpu_tests/lastz_repeat_mammals.py README_LASTZ_REPEATS.md \
               examples/mammals/README.md examples/mammals/README.zh-CN.md \
