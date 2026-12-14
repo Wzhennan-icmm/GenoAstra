@@ -1,0 +1,78 @@
+name: Matched-window additions and South American assembly replacement
+on:
+  push:
+    branches: [test/oryzeae-extension]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  extra:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: strict-trees
+          run-id: 49203738319
+          github-token: ${{ github.token }}
+          path: prior
+      - uses: actions/download-artifact@v4
+        with:
+          name: checked-oryzeae
+          run-id: 49215086470
+          github-token: ${{ github.token }}
+          path: old
+      - uses: actions/download-artifact@v4
+        with:
+          name: independent-matrices
+          run-id: 49228422075
+          github-token: ${{ github.token }}
+          path: data
+      - uses: actions/download-artifact@v4
+        with:
+          name: rice-supplement
+          run-id: 49228799276
+          github-token: ${{ github.token }}
+          path: added
+      - uses: actions/download-artifact@v4
+        with:
+          name: rice-w97
+          run-id: 49228913007
+          github-token: ${{ github.token }}
+          path: verified_w97
+      - uses: actions/download-artifact@v4
+        with:
+          name: oryzeae-input
+          run-id: 49203168566
+          github-token: ${{ github.token }}
+          path: ref
+      - name: Verify reference and all additional assemblies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends mafft minimap2 ncbi-blast+ iqtree
+          cp verified_w97/South2.fa.gz verified_w97/South2.json added/
+          python3 bench/prepare.py --full Osat
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,csv,json
+          for name in ['NH281','NH271','CW09','OgluRS3','South2']:
+              f=Path('added',name+'.fa.gz')
+              a=json.loads(Path('added',name+'.json').read_text())
+              assert a['archive_sha256']==hashlib.file_digest(f.open('rb'),'sha256').hexdigest()
+          ids=[x['locus'] for x in csv.DictReader(open('old/orthology/decisions.tsv'),delimiter='\t') if x['kept']=='1' or x['reason']=='weak_flanks']
+          assert len(ids)==34
+          Path('old34.txt').write_text('\n'.join(ids)+'\n')
+          PY
+      - name: Compare identical subsets and alignment columns in all four designs
+        run: |
+          python3 -Bu bench/extend.py --align prior/run/phylo --ids old34.txt --second-align data/synteny --ref input/Osat.fa --extra NH281=added/NH281.fa.gz --extra NH271=added/NH271.fa.gz --extra CW09=added/CW09.fa.gz --extra OgluRS3=added/OgluRS3.fa.gz --extra South2=added/South2.fa.gz --out extension --threads 4
+          python3 bench/pack.py 'added/*.json' 'extension/*.tsv' 'extension/*.json' 'extension/orthology/*.tsv' 'extension/orthology/*.json' 'extension/*/*/ml.treefile' 'extension/*/*/ml.iqtree' 'extension/*/*/partitions.nex' 'extension/*/combined/concat.aln.fa' 'extension/*/added/concat.aln.fa'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: extended-assemblies
+          path: extension
+          retention-days: 7
