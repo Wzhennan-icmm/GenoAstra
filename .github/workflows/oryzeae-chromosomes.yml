@@ -1,0 +1,45 @@
+name: Assess sensitivity to dropping a whole chromosome
+on:
+  push:
+    branches: [test/oryzeae-chromosomes]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stability:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Confirm the strict-locus analysis finished successfully
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash -n bench/reproduce.sh
+          python3 -B bench/test_audit.py
+          for i in {1..80}; do
+            status=$(gh api repos/Wzhennan-icmm/GenoAstra/actions/runs/49203738319/jobs --jq '.jobs[]|select(.name=="tree")|.conclusion')
+            if [[ "$status" = success ]]; then exit 0; fi
+            if [[ "$status" = failure ]]; then exit 1; fi
+            sleep 15
+          done
+          exit 1
+      - uses: actions/download-artifact@v4
+        with:
+          name: strict-trees
+          run-id: 49203738319
+          github-token: ${{ github.token }}
+          path: .
+      - name: Infer the tree after each chromosome omission
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install --no-install-recommends -y mafft iqtree
+          python3 -u bench/chromosomes.py
+          python3 bench/pack.py 'leave_out/trees.tsv'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chromosome-replicates
+          path: leave_out/trees.tsv
+          retention-days: 7
