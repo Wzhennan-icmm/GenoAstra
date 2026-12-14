@@ -1,0 +1,25 @@
+name: Compare neighborhoods under simulated reciprocal loss
+on:
+  push:
+    branches: [test/orthology-loss]
+permissions:
+  contents: read
+jobs:
+  area:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build native programs
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ncbi-blast+
+          touch aclocal.m4 configure config.h.in Makefile.in
+          find src tests -name '*_cmdline.hpp' -exec touch {} +
+          bash configure --disable-shared CFLAGS='-O2 -g0' CXXFLAGS='-O2 -g0 -DNDEBUG' > configure.log
+          make -j4 nucmer delta-filter > build.log
+          echo "$PWD" >> "$GITHUB_PATH"
+      - name: Check projections and compare retained counts
+        run: python3 -Bu gpu_tests/orthology_loss.py
