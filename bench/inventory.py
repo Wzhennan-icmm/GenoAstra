@@ -2,8 +2,9 @@ from pathlib import Path
 import csv,subprocess,hashlib,json,collections
 url='https://ftp.ncbi.nlm.nih.gov/genomes/genbank/plant/assembly_summary.txt'
 data=subprocess.check_output(['curl','-sfSL','--max-time','140','--retry','2',url])
-header=[l for l in data.decode().splitlines() if l.startswith('# assembly_accession')][0].lstrip('# ').split('\t')
-rows=[dict(zip(header,l.split('\t'))) for l in data.decode().splitlines() if not l.startswith('#') and l.split('\t')[7].split()[0] in ('Oryza','Leersia')]
+print('HEADER', data[:270])
+header=[l for l in data.decode().splitlines() if 'assembly_accession\tbioproject' in l][0].lstrip('# ').split('\t')
+rows=[dict(zip(header,l.split('\t'))) for l in data.decode().splitlines() if len(l.split('\t'))>8 and not l.startswith('#') and l.split('\t')[7].split()[0] in ('Oryza','Leersia')]
 fields='assembly_accession bioproject biosample organism_name infraspecific_name isolate refseq_category assembly_level genome_rep seq_rel_date asm_name submitter ftp_path genome_size'.split()
 assert len(rows)>100
 with Path('ncbi.tsv').open('w') as f:
