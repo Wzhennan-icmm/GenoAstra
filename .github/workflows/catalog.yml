@@ -1,0 +1,17 @@
+name: Inventory Oryza and Leersia nuclear assemblies at NCBI
+on:
+  push:
+    branches: [test/oryzeae-catalog]
+permissions:
+  contents: read
+jobs:
+  assemblies:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -Bu bench/inventory.py
+          python3 bench/pack.py 'ncbi.tsv' 'nr_summary.tsv' 'catalog.json'
