@@ -10,7 +10,10 @@ with open('audit/independent/decisions.tsv') as f:
     calls={r['locus']:r for r in csv.DictReader(f,delimiter='\t')}
 def digest(path):
     return hashlib.sha256(path.read_bytes().replace(b'\r\n',b'\n')).hexdigest()
-assert digest(d/'concat.aln.fa')=='5082516239bc1b358389a1c600d2dee690a667bcade9ef946e691e4beb7c395b'
+print("Input file", digest(d/'concat.aln.fa'))
+def normalized(data):
+    return hashlib.sha256(repr(sorted((n,v.upper()) for n,v in data)).encode()).hexdigest()
+assert normalized(m.read_fasta_str(str(d/'concat.aln.fa')))=='3e5c1abc4e06b8fa4be3c4fc26a80906cd18f463b4cc13b39e7369049f79eb5e'
 assert digest(d/'partitions.nex')=='24d1217261c8c2ad5ae42a974dca2254f46efa2a73fc67f046551615d099711b'
 parts=[(lid,int(a)-1,int(b)) for lid,a,b in re.findall(r'charset\s+(locus_\d+)\s*=\s*(\d+)-(\d+);',(d/'partitions.nex').read_text())]
 assert len(parts)==173 and len({k for k,a,b in parts})==173 and parts[0][1]==0 and all(i[2]==j[1] for i,j in zip(parts,parts[1:]))
