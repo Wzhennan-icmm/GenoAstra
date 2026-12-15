@@ -136,11 +136,18 @@ if __name__ == "__main__":
     parser.add_argument("out", type=Path)
     parser.add_argument("--archive", type=Path)
     parser.add_argument("--threads", type=int, default=4)
+    parser.add_argument("--auto", action="store_true", help="use the adaptive competing identity threshold")
     args = parser.parse_args()
     candidates = sample(args.sample)
     args.out.mkdir(parents=True, exist_ok=False)
     with tempfile.TemporaryDirectory() as scratch:
         path = archive(args.target, args.archive, scratch)
         states = orthology.screen(candidates, {args.target: path}, REF, args.out,
-                                  threads=args.threads, targets=[args.target])
+                                  threads=args.threads, targets=[args.target], auto=args.auto)
     compare(args.target, args.out, states)
+    if args.target == "mm39":
+        check = next(r for r in rows(args.out / "searches.tsv")
+                     if r["locus"] == "locus_0007" and r["source"] == "hg38")
+        print("MOUSE_WITNESS", json.dumps(check))
+        assert check["expected"] == "1" and check["other_location"].startswith("chr15:")
+        assert int(check["other_qbp"]) == int(check["qlen"])
