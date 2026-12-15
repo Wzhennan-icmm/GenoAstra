@@ -208,12 +208,34 @@ async function testRibbonPalettes(page, dl) {
       forward: css('#synSvg .rb.f:not(.diff)').fill, reverse: css('#synSvg .rb.r:not(.diff)').fill, projection: css('#synSvg .pj.r').fill,
       keyF: css('.syn-legend .lg-f').backgroundColor, keyR: css('.syn-legend .lg-r').backgroundColor};
   })()`);
+  async function readExport(palette) {
+    await page.click("#synExportSvg");
+    const output = path.join(dl, "synteny-" + palette + ".svg");
+    for (let i = 0; i < 100 && !fs.existsSync(output); i++) await sleep(100);
+    const exported = fs.readFileSync(output, "utf8");
+    const saved = await page.eval(`(() => {
+      const doc = new DOMParser().parseFromString(${JSON.stringify(exported)}, "image/svg+xml");
+      return {root: doc.documentElement.localName,
+        paths: [...doc.querySelectorAll('path')].map(p => [p.getAttribute('class'), p.getAttribute('d')]),
+        colors: [...doc.querySelectorAll('path')].map(p => p.getAttribute('fill')),
+        swatches: [...doc.querySelectorAll('svg > rect')].slice(1).map(r =>
+          [r.getAttribute('fill'), r.getAttribute('fill-opacity'), r.getAttribute('opacity')]),
+        legend: [...doc.querySelectorAll('text')].map(t => t.textContent)};
+    })()`);
+    ok(saved.root === "svg" && !exported.includes("var(") && !exported.includes("rgba("), "standalone SVG parses without external styles");
+    return saved;
+  }
   const before = await snapshot();
   await page.click("#synRibbonLabels");
   ok(await page.eval(`${boxes}.every(b => !b.checked) && document.querySelectorAll('.syn-legend i').length === 4 &&
     [...document.querySelectorAll('#synSvg .rb')].every(p => getComputedStyle(p).fill ===
     getComputedStyle(document.querySelector(p.classList.contains('r') ? '.lg-r' : '.lg-f')).backgroundColor)`),
     "two colors restored without losing the current view");
+  const two = await readExport("meadow");
+  ok(two.swatches.length === 4 && ["同向", "反向", "所选区域", "对应区域"].every(t => two.legend.includes(t)) &&
+     JSON.stringify(two.paths) === JSON.stringify(before.paths) &&
+     before.paths.every(([cls], i) => two.colors[i] === (cls.split(" ").includes("r") ? before.reverse : before.forward)),
+     "two-color SVG has the correct paths, fills and legend");
   await page.click("#synRibbonLabels");
   await choose("syn", "dusk");
   const after = await snapshot();
@@ -222,33 +244,20 @@ async function testRibbonPalettes(page, dl) {
      "switch updates ribbons, projected inversion and legend");
   ok(after.selection === before.selection && JSON.stringify(after.paths) === JSON.stringify(before.paths),
      "switch preserves all ribbon paths and the selected block");
-  await page.click("#synExportSvg");
-  const output = path.join(dl, "synteny-dusk.svg");
-  for (let i = 0; i < 100 && !fs.existsSync(output); i++) await sleep(100);
-  const exported = fs.readFileSync(output, "utf8");
-  const saved = await page.eval(`(() => {
-    const doc = new DOMParser().parseFromString(${JSON.stringify(exported)}, "image/svg+xml");
-    return {root: doc.documentElement.localName,
-      paths: [...doc.querySelectorAll('path')].map(p => [p.getAttribute('class'), p.getAttribute('d')]),
-      colors: [...doc.querySelectorAll('path')].map(p => p.getAttribute('fill')),
-      swatches: [...doc.querySelectorAll('svg > rect')].slice(1).map(r =>
-        [r.getAttribute('fill'), r.getAttribute('fill-opacity'), r.getAttribute('opacity')]),
-      legend: [...doc.querySelectorAll('text')].map(t => t.textContent)};
-  })()`);
-  ok(saved.root === "svg" && !exported.includes("var("), "standalone SVG parses without external styles");
+  const saved = await readExport("dusk");
   ok(JSON.stringify(saved.paths) === JSON.stringify(after.paths), "export preserves all displayed ribbon paths");
   const colors = ["rgb(137, 120, 184)", "rgb(211, 161, 53)", "rgb(77, 146, 161)", "rgb(190, 88, 102)"];
   ok(colors.every(c => saved.colors.includes(c)) && after.paths.every(([cls], i) => {
     const tokens = cls.split(" ");
     return saved.colors[i] === colors[(tokens.includes("diff") ? 2 : 0) + Number(tokens.includes("r"))];
   }), "export uses all four selected colors for ribbons and projections");
-  ok(["同名同向", "同名倒位", "异名同向", "异名倒位", "所选区域", "对应区域"].every(t => saved.legend.includes(t)),
+  ok(["同名同向", "同名反向", "异名同向", "异名反向", "所选区域", "对应区域"].every(t => saved.legend.includes(t)),
      "export has the complete legend");
   const keys = saved.swatches;
   ok(keys.length === 6 && colors.every((c, i) => keys[i][0] === c && Number(keys[i][2]) === 0.55) &&
-     keys[4][0] === "none" && keys[5][0] === colors[0] && Number(keys[5][1]) === 0.2 && !exported.includes("rgba("),
+     keys[4][0] === "none" && keys[5][0] === colors[0] && Number(keys[5][1]) === 0.2,
      "standalone legend preserves colors and transparency for SVG 1.1");
-  if (failures) console.log(JSON.stringify({after, saved, head: exported.slice(0, 500)}));
+  if (failures) console.log(JSON.stringify({after, saved}));
   await page.shot("synteny-dusk", true);
 
   await page.s("Page.reload");

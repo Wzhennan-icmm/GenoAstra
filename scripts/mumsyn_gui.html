@@ -927,7 +927,7 @@ pre.code.fa{max-height:220px;overflow:auto;white-space:pre;overflow-wrap:normal}
             <div class="syn-tip" id="synTip" hidden></div>
           </div>
           <div class="syn-key">
-            <div class="syn-legend" aria-label="共线性图图例"></div>
+            <div class="syn-legend" aria-label="共线性图图例" title="方向以当前显示为准。仅凭反向比对不能判定染色体倒位。"></div>
             <button class="btn small" type="button" id="synExportSvg" disabled>导出当前视图 SVG</button>
           </div>
         </div>
@@ -2274,7 +2274,7 @@ function buildRibbonPalettes() {
   var menus = $$('.ribbon-picker select'), checks = $$('.ribbon-picker input[type=checkbox]');
   function apply(id, labels) {
     var p = RIBBON_PALETTES.find(function (c) { return c[0] === id; }) || RIBBON_PALETTES[0];
-    var names = labels ? ['同名同向', '同名倒位', '异名同向', '异名倒位'] : ['同向', '倒位'];
+    var names = labels ? ['同名同向', '同名反向', '异名同向', '异名反向'] : ['同向', '反向'];
     menus.forEach(function (menu) {
       menu.value = p[0];
       var chips = $('.swatches', menu.parentNode);
