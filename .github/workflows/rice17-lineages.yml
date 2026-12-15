@@ -1,0 +1,156 @@
+name: Rice 17 - BPP A01 with one lineage per assembly
+on:
+  push:
+    branches: [test/rice17-lineages]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  new1:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 95
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: r17-phylo
+          run-id: 49497705396
+          github-token: ${{ github.token }}
+          path: input
+      - name: Rice 17 - four multispecies coalescent chains on phy17
+        run: |
+          curl -fsSL --retry 3 -o bpp.tar.gz https://github.com/bpp/bpp/releases/download/v4.8.8/bpp-4.8.8-linux-x86_64.tar.gz
+          echo '95a479139e1d02327d7a26943004754ce84f8fb0f2360973a3c553f72c91a527  bpp.tar.gz' | sha256sum -c -
+          mkdir bpp-bin
+          tar -xf bpp.tar.gz -C bpp-bin
+          bpp=$(find bpp-bin -name bpp -type f | head -1)
+          "$bpp" --version
+          export PATH="$PWD/$(dirname "$bpp"):$PATH"
+          echo '73d9e4b45f4936b9c612d7e1d5e930d3ee3ed08ad83fcae29198b954efe0453a  input/phy17/17/concat.aln.fa' | sha256sum -c -
+          python3 -Bu rice17/lineages.py --fasta input/phy17/17/concat.aln.fa --partitions input/phy17/partitions.nex --root --integrate-theta --out new1 --chains 4 --jobs 4 --seed 180100 --starts ABCX --offset 0 --model JC69 --burnin 5000 --nsample 10000 --sampfreq 2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r17-lineages-new1
+          retention-days: 30
+          path: |
+            new1/
+            rice17/
+      - name: Export compressed result tables with SHA-256
+        if: always()
+        run: |
+          python3 -Bu rice17/pack.py 'new1/*.json' 'new1/*.tsv' 'new1/*.nwk' 'new1/chain*/bpp.ctl' 'new1/chain*/status.json' 'new1/binary.sha256' 'new1/imap.txt' 'new1/root.txt' 'new1/selected.nex' 'new1/chain*/trace.tsv'
+  new2:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 95
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: r17-phylo
+          run-id: 49497705396
+          github-token: ${{ github.token }}
+          path: input
+      - name: Rice 17 - four multispecies coalescent chains on phy17
+        run: |
+          curl -fsSL --retry 3 -o bpp.tar.gz https://github.com/bpp/bpp/releases/download/v4.8.8/bpp-4.8.8-linux-x86_64.tar.gz
+          echo '95a479139e1d02327d7a26943004754ce84f8fb0f2360973a3c553f72c91a527  bpp.tar.gz' | sha256sum -c -
+          mkdir bpp-bin
+          tar -xf bpp.tar.gz -C bpp-bin
+          bpp=$(find bpp-bin -name bpp -type f | head -1)
+          "$bpp" --version
+          export PATH="$PWD/$(dirname "$bpp"):$PATH"
+          echo '73d9e4b45f4936b9c612d7e1d5e930d3ee3ed08ad83fcae29198b954efe0453a  input/phy17/17/concat.aln.fa' | sha256sum -c -
+          python3 -Bu rice17/lineages.py --fasta input/phy17/17/concat.aln.fa --partitions input/phy17/partitions.nex --root --integrate-theta --out new2 --chains 4 --jobs 4 --seed 180200 --starts BCXA --offset 5 --model JC69 --burnin 5000 --nsample 10000 --sampfreq 2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r17-lineages-new2
+          retention-days: 30
+          path: |
+            new2/
+            rice17/
+      - name: Export compressed result tables with SHA-256
+        if: always()
+        run: |
+          python3 -Bu rice17/pack.py 'new2/*.json' 'new2/*.tsv' 'new2/*.nwk' 'new2/chain*/bpp.ctl' 'new2/chain*/status.json' 'new2/binary.sha256' 'new2/imap.txt' 'new2/root.txt' 'new2/selected.nex' 'new2/chain*/trace.tsv'
+  old1:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 95
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: r17-matched
+          run-id: 49497641678
+          github-token: ${{ github.token }}
+          path: input
+      - name: Rice 17 - four multispecies coalescent chains on matched
+        run: |
+          curl -fsSL --retry 3 -o bpp.tar.gz https://github.com/bpp/bpp/releases/download/v4.8.8/bpp-4.8.8-linux-x86_64.tar.gz
+          echo '95a479139e1d02327d7a26943004754ce84f8fb0f2360973a3c553f72c91a527  bpp.tar.gz' | sha256sum -c -
+          mkdir bpp-bin
+          tar -xf bpp.tar.gz -C bpp-bin
+          bpp=$(find bpp-bin -name bpp -type f | head -1)
+          "$bpp" --version
+          export PATH="$PWD/$(dirname "$bpp"):$PATH"
+          echo 'eac6c13b485c1435d6f53c1040dc155d4ce59d497356b06215c7e39bf882b9f7  input/matched/17/concat.aln.fa' | sha256sum -c -
+          python3 -Bu rice17/lineages.py --fasta input/matched/17/concat.aln.fa --partitions input/matched/partitions.nex --root --integrate-theta --out old1 --chains 4 --jobs 4 --seed 181100 --starts ABCX --offset 0 --model JC69 --burnin 5000 --nsample 10000 --sampfreq 2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r17-lineages-old1
+          retention-days: 30
+          path: |
+            old1/
+            rice17/
+      - name: Export compressed result tables with SHA-256
+        if: always()
+        run: |
+          python3 -Bu rice17/pack.py 'old1/*.json' 'old1/*.tsv' 'old1/*.nwk' 'old1/chain*/bpp.ctl' 'old1/chain*/status.json' 'old1/binary.sha256' 'old1/imap.txt' 'old1/root.txt' 'old1/selected.nex' 'old1/chain*/trace.tsv'
+  old2:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 95
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: r17-matched
+          run-id: 49497641678
+          github-token: ${{ github.token }}
+          path: input
+      - name: Rice 17 - four multispecies coalescent chains on matched
+        run: |
+          curl -fsSL --retry 3 -o bpp.tar.gz https://github.com/bpp/bpp/releases/download/v4.8.8/bpp-4.8.8-linux-x86_64.tar.gz
+          echo '95a479139e1d02327d7a26943004754ce84f8fb0f2360973a3c553f72c91a527  bpp.tar.gz' | sha256sum -c -
+          mkdir bpp-bin
+          tar -xf bpp.tar.gz -C bpp-bin
+          bpp=$(find bpp-bin -name bpp -type f | head -1)
+          "$bpp" --version
+          export PATH="$PWD/$(dirname "$bpp"):$PATH"
+          echo 'eac6c13b485c1435d6f53c1040dc155d4ce59d497356b06215c7e39bf882b9f7  input/matched/17/concat.aln.fa' | sha256sum -c -
+          python3 -Bu rice17/lineages.py --fasta input/matched/17/concat.aln.fa --partitions input/matched/partitions.nex --root --integrate-theta --out old2 --chains 4 --jobs 4 --seed 181200 --starts BCXA --offset 5 --model JC69 --burnin 5000 --nsample 10000 --sampfreq 2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r17-lineages-old2
+          retention-days: 30
+          path: |
+            old2/
+            rice17/
+      - name: Export compressed result tables with SHA-256
+        if: always()
+        run: |
+          python3 -Bu rice17/pack.py 'old2/*.json' 'old2/*.tsv' 'old2/*.nwk' 'old2/chain*/bpp.ctl' 'old2/chain*/status.json' 'old2/binary.sha256' 'old2/imap.txt' 'old2/root.txt' 'old2/selected.nex' 'old2/chain*/trace.tsv'
