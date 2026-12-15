@@ -9,13 +9,15 @@ import gzip
 import hashlib
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import tempfile
 from typing import NamedTuple
 
 RC = bytes.maketrans(b"ACGTRYKMSWBDHVN", b"TGCAYRMKSWVHDBN")
-FORMAT = "qseqid sseqid qlen qstart qend sstart send pident bitscore evalue"
+FORMAT = "qseqid sseqid qlen qstart qend sstart send pident bitscore evalue btop"
+_BTOP = re.compile(r"\d+|[A-Za-z-]{2}")
 OPTS = ("-task blastn -word_size 11 -dust yes -soft_masking true "
         "-evalue 1e-10 -perc_identity 70 -qcov_hsp_perc 20").split()
 
@@ -104,6 +106,7 @@ class HSP(NamedTuple):
     y: int
     ident: float
     bits: float
+    btop: str = ""
 
 
 class PathHit(NamedTuple):
@@ -113,25 +116,79 @@ class PathHit(NamedTuple):
     pieces: int
     start: int
     end: int
+    shared_bp: int = 0
 
 
 def overlap(x, y, lo, hi):
     return max(0, min(y, hi) - max(x, lo) + 1)
 
 
-def qualifying_paths(parts, length, expected=None, coverage=80):
+def _clip_expected(h, lo, hi):
+    """Clip to the outermost paired columns inside the predicted target.
+
+    Both axes already increase, including on the negative strand. BTOP
+    encodes matching runs as integers and differences as query/target pairs.
+    As in BLAST span coverage, internal indels advance their respective axes.
+    """
+    if h.y < lo or h.x > hi:
+        return None
+    if not h.btop:
+        # Older callers may supply just the six HSP fields. A partial,
+        # unequal-length hit cannot be placed accurately without its gaps.
+        if lo <= h.x and h.y <= hi:
+            return h
+        if h.b - h.a != h.y - h.x:
+            return None
+        left, right = max(0, lo - h.x), max(0, h.y - hi)
+        return HSP(h.a + left, h.b - right, h.x + left, h.y - right, h.ident, h.bits)
+    q, t, offset = h.a, h.x, 0
+    first = None
+    for token in _BTOP.finditer(h.btop):
+        op = token.group()
+        if token.start() != offset or op == "--":
+            raise ValueError("Malformed BLAST BTOP")
+        offset = token.end()
+        if op[0] == "-":
+            t += 1
+        elif op[-1] == "-":
+            q += 1
+        else:
+            n = int(op) if op.isdigit() else 1
+            start, stop = max(t, lo), min(t + n - 1, hi)
+            if start <= stop:
+                if first is None:
+                    first = (q + start - t, start)
+                last = (q + stop - t, stop)
+            t += n
+            q += n
+    if offset != len(h.btop) or q != h.b + 1 or t != h.y + 1:
+        raise ValueError("BLAST BTOP disagrees with HSP coordinates")
+    if first is not None:
+        return HSP(first[0], last[0], first[1], last[1], h.ident, h.bits)
+    return None
+
+
+def qualifying_paths(parts, length, expected=None, coverage=80, avoid=None):
     """Find single HSPs and local chains with sufficient union query coverage.
 
     Ends must both advance. Each join allows <=20% gap and <=5% overlap on
     each axis, with gap sizes differing by <=15% of query length. Retain
-    non-dominated (query, target) union lengths at each endpoint.
+    non-dominated (query, target) union lengths at each endpoint. For a
+    tandem competitor, at most 20% of the shorter of the target union and
+    the predicted interval may be shared. Inter-HSP gaps do not count.
     """
     order = sorted(parts, key=lambda h: (h.x, h.a, h.y, h.b, h.ident))
     width = max((h.y-h.x+1 for h in order), default=0)
     prior = []
     lo, hi = expected if expected else (1, 0)
+    def contribution(x, y):
+        if avoid:
+            return y - x + 1, overlap(x, y, *avoid)
+        return overlap(x, y, lo, hi), 0
+
     for i, h in enumerate(order):
-        base = PathHit(h.b-h.a+1, overlap(h.x, h.y, lo, hi), h.ident, 1, h.x, h.y)
+        target, shared = contribution(h.x, h.y)
+        base = PathHit(h.b-h.a+1, target, h.ident, 1, h.x, h.y, shared)
         candidates = [base]
         for j in range(i-1, -1, -1):
             g = order[j]
@@ -143,38 +200,51 @@ def qualifying_paths(parts, length, expected=None, coverage=80):
             if (20*min(dq, ds) < -length or 5*max(dq, ds) > length
                     or 20*abs(dq-ds) > 3*length):
                 continue
+            target, shared = contribution(max(h.x, g.y+1), h.y)
             for prev in prior[j]:
                 candidates.append(PathHit(
                     prev.qbp + h.b-max(h.a, g.b+1)+1,
-                    prev.target_bp + overlap(max(h.x, g.y+1), h.y, lo, hi),
-                    min(prev.min_id, h.ident), prev.pieces+1, prev.start, h.y))
+                    prev.target_bp + target, min(prev.min_id, h.ident),
+                    prev.pieces+1, prev.start, h.y, prev.shared_bp + shared))
         keep = []
         for hit in sorted(candidates, key=lambda r: (-r.qbp, -r.target_bp, r.pieces, -r.min_id)):
-            if 100*hit.qbp >= coverage*length and 100*hit.target_bp >= coverage*(hi-lo+1):
+            if (100*hit.qbp >= coverage*length and 100*hit.target_bp >= coverage*(hi-lo+1)
+                    and (not avoid or 5*hit.shared_bp <= min(hit.target_bp, avoid[1]-avoid[0]+1))):
                 yield hit
-            if not keep or hit.target_bp > keep[-1].target_bp:
+            if avoid:
+                # At a common endpoint future additions are identical. A
+                # longer prefix must not suppress a cleaner competing path.
+                if not any(p.shared_bp <= hit.shared_bp and
+                           p.target_bp - 5*p.shared_bp >= hit.target_bp - 5*hit.shared_bp
+                           for p in keep):
+                    keep.append(hit)
+            elif not keep or hit.target_bp > keep[-1].target_bp:
                 keep.append(hit)
         prior.append(keep)
 
 
-def assess(matches, length, region, primary_records=None, coverage=80, identity=80):
+def assess(matches, length, region, primary_records=None, coverage=80, identity=80, auto=False):
     chrom, a, b, strand = region
+    bounds = (a, b) if strand == "+" else (-b, -a)
     expected, disjoint = [], defaultdict(list)
     for seq, h in matches:
         u, v = sorted((abs(h.x), abs(h.y)))
-        shared = overlap(u, v, a, b) if seq == chrom else 0
-        if shared and (h.x < 0) == (strand == "-"):
-            expected.append(h)
-        # A tandem neighbor may extend slightly into the expected site.
-        # Never join across opposite sides of the selected interval.
-        if h.ident >= identity and 5*shared <= min(v-u+1, b-a+1):
+        if seq == chrom and (h.x < 0) == (strand == "-"):
+            clipped = _clip_expected(h, *bounds)
+            if clipped is not None:
+                expected.append(clipped)
+        # A neighbor can extend into the predicted site. Admit HSPs extending
+        # to exactly one side, never the core itself or a bridge across it.
+        if seq != chrom or (u < a) != (v > b):
             disjoint[seq, h.x < 0, seq == chrom and u < a].append(h)
-    bounds = (a, b) if strand == "+" else (-b, -a)
     exp = min(qualifying_paths(expected, length, bounds, coverage),
-              key=lambda h: (h.pieces, -h.qbp, -h.target_bp), default=None)
+              key=lambda h: (h.pieces, -h.qbp, -h.target_bp, -h.min_id), default=None)
+    effective = min(identity, max(70, exp.min_id)) if auto and exp else identity
     primary, aux, single, best = False, False, False, None
     for (seq, reverse, _), parts in disjoint.items():
-        for hit in qualifying_paths(parts, length, coverage=coverage):
+        avoid = ((-b, -a) if reverse else (a, b)) if seq == chrom else None
+        eligible = [h for h in parts if h.ident >= effective]
+        for hit in qualifying_paths(eligible, length, coverage=coverage, avoid=avoid):
             primary |= primary_records is None or seq in primary_records
             aux |= primary_records is not None and seq not in primary_records
             single |= hit.pieces == 1
@@ -187,6 +257,7 @@ def assess(matches, length, region, primary_records=None, coverage=80, identity=
     return {
         "expected": int(exp is not None), "expected_hsps": exp.pieces if exp else 0,
         "expected_qbp": exp.qbp if exp else 0, "expected_target_bp": exp.target_bp if exp else 0,
+        "expected_min_identity": exp.min_id if exp else ".", "effective_copy_identity": effective,
         "other_primary": int(primary), "other_unplaced": int(aux),
         "other_single": int(single), "other_chain_only": int(bool(best) and not single),
         "other_location": best[2] if best else ".", "other_hsps": best[1].pieces if best else 0,
@@ -205,7 +276,8 @@ def write_table(path, rows):
         w.writerows(rows)
 
 
-def _search(target, path, aligned, spans, dna, queries, outdir, threads, coverage, identity):
+def _search(target, path, aligned, spans, dna, queries, outdir, threads, coverage, identity,
+            auto=False):
     with tempfile.TemporaryDirectory(dir=str(outdir)) as td:
         db = Path(td) / "genome"
         aliases, bp, primary = build_db(path, target, spans, dna, db, aligned)
@@ -225,13 +297,13 @@ def _search(target, path, aligned, spans, dna, queries, outdir, threads, coverag
             place = spans[lid, target]
             rows.append(dict(locus=lid, source=sp, target=target, qlen=size,
                              sequence=place.chrom, start=place.lo, end=place.hi, strand=place.strand,
-                             **assess(hits, size, place, primary, coverage, identity)))
+                             **assess(hits, size, place, primary, coverage, identity, auto)))
 
         # Parse query by query, including empty groups. Fail on reordered output.
         hits = []
         with (db.parent / "hits.tsv").open() as f:
             for line in f:
-                q, seq, n, qa, qb, sa, sb, ident, bits, e = line.split()
+                q, seq, n, qa, qb, sa, sb, ident, bits, e, btop = line.split()
                 i = int(q[1:])
                 if q != "q%d" % i or i < len(rows) or i >= len(queries):
                     raise ValueError("Unexpected BLAST query order for " + target)
@@ -242,28 +314,121 @@ def _search(target, path, aligned, spans, dna, queries, outdir, threads, coverag
                 a, b, x, y = map(int, (qa, qb, sa, sb))
                 if a > b:
                     a, b, x, y = b, a, y, x
+                    # Reverse operations, preserving the query/target order
+                    # within each substitution or gap pair.
+                    ops = _BTOP.findall(btop)
+                    if "".join(ops) != btop:
+                        raise ValueError("Malformed BLAST BTOP")
+                    btop = "".join(reversed(ops))
                 if x > y:
                     x, y = -x, -y
                 if int(n) != len(dna[queries[i]]) or a < 1 or b > int(n):
                     raise ValueError("BLAST query coordinates disagree for " + target)
                 if 5*(b-a+1) >= int(n) and float(ident) >= 70:
-                    hits.append((chrom, HSP(a, b, x, y, float(ident), float(bits))))
+                    hits.append((chrom, HSP(a, b, x, y, float(ident), float(bits), btop)))
         while len(rows) < len(queries):
             emit(len(rows), hits)
             hits = []
     return rows, dict(records=len(aliases), bases=bp, extra_records=len(aliases)-len(primary))
 
 
-def _sample(candidates, ref):
+def chain_support(candidates, ref, query, blocks, ref_first):
+    """Locate the selected anchor inside an accepted collinear chain.
+
+    Strict projection already required exactly one full-span alignment with
+    paired endpoints. Thus a member covering both spans must be that same
+    alignment. Check in original file order.
+    """
+    from bisect import bisect_left, bisect_right
+    a, b = (ref, query) if ref_first else (query, ref)
+    groups = defaultdict(list)
+    for i, (regions, _) in enumerate(candidates):
+        x, lo, hi, _, _ = regions[a]
+        y, u, v, _, _ = regions[b]
+        groups[x, y, regions[query][3]].append((lo, hi, u, v, i))
+    starts = {}
+    for key, windows in groups.items():
+        windows.sort()
+        starts[key] = [w[0] for w in windows]
+    members = [0] * len(candidates)
+    for number, block in enumerate(blocks, 1):
+        key = block["r"], block["q"], block["strand"]
+        if key not in groups:
+            continue
+        for h in block["_alns"]:
+            for j in range(bisect_left(starts[key], h.rs), bisect_right(starts[key], h.re)):
+                _, hi, u, v, idx = groups[key][j]
+                if hi <= h.re and h.qs <= u and v <= h.qe:
+                    if members[idx]:
+                        raise ValueError("Multiple full-span chain members for " + query)
+                    members[idx] = number
+    return members
+
+
+def _ids(candidates, ids):
+    if ids is None:
+        return ["locus_%04d" % (i + 1) for i in range(len(candidates))]
+    if len(ids) != len(candidates) or len(set(ids)) != len(ids):
+        raise ValueError("Missing or duplicate candidate IDs")
+    return ids
+
+
+def read_candidates(path, names, ref, index, lengths, gap=0):
+    """Reproject complete GenoAstra tables, preserving their original locus IDs."""
+    import re
+    grouped = {}
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        reader = csv.DictReader(f, delimiter="\t")
+        header = reader.fieldnames or []
+        if len(set(header)) != len(header) or not set(
+                "locus species sequence start end strand".split()) <= set(header):
+            raise ValueError("Expected GenoAstra loci.tsv or candidates.tsv")
+        for line, row in enumerate(reader, 2):
+            lid, sp = row["locus"], row["species"]
+            if (None in row or None in row.values() or not re.fullmatch(r"locus_[0-9]+", lid)
+                    or sp not in names or sp in grouped.get(lid, {})):
+                raise ValueError("Invalid ID, unknown or duplicate species at %s:%s" % (path, line))
+            seq, lo, hi, strand = row["sequence"], int(row["start"]), int(row["end"]), row["strand"]
+            if (strand not in ("+", "-") or (sp == ref and strand != "+")
+                    or not 1 <= lo <= hi <= lengths[sp].get(seq, 0)
+                    or ("length" in row and int(row["length"]) != hi - lo + 1)):
+                raise ValueError("Invalid interval for %s %s" % (lid, sp))
+            grouped.setdefault(lid, {})[sp] = (seq, lo, hi, strand)
+    if not grouped:
+        raise ValueError("No candidate intervals in " + str(path))
+    result, intervals = [], defaultdict(list)
+    for lid, records in grouped.items():
+        if set(records) != set(names):
+            raise ValueError("Incomplete genome set at " + lid)
+        seq, lo, hi, _ = records[ref]
+        regions = {ref: (*records[ref], 100.)}
+        for sp in names:
+            if sp == ref:
+                continue
+            m = index[sp].map(seq, lo, hi, strict=True)
+            if not m or m[:4] != records[sp]:
+                raise ValueError("Candidate differs from unique strict projection at %s %s" % (lid, sp))
+            regions[sp] = m
+        for sp, (chrom, a, b, _, _) in regions.items():
+            intervals[sp, chrom].append((a, b, lid))
+        result.append(regions)
+    for key, group in intervals.items():
+        group.sort()
+        for prev, current in zip(group, group[1:]):
+            if prev[1] + gap >= current[0]:
+                raise ValueError("Overlapping or insufficiently separated candidates %s and %s on %s" %
+                                 (prev[2], current[2], key))
+    return list(grouped), result
+
+
+def _sample(candidates, ref, ids=None):
     if not candidates:
         raise ValueError("No candidate intervals")
     names = list(candidates[0][0])
     if ref not in names or len(names) < 2:
         raise ValueError("Invalid reference or incomplete genome set")
-    spans, dna, loci = {}, {}, []
-    for i, (regions, recs) in enumerate(candidates, 1):
-        lid = "locus_%04d" % i
-        loci.append(lid)
+    spans, dna, loci = {}, {}, _ids(candidates, ids)
+    for lid, (regions, recs) in zip(loci, candidates):
         if set(regions) != set(names) or len(recs) != len(names) or set(dict(recs)) != set(names):
             raise ValueError("Duplicate or missing species for " + lid)
         for name, seq in recs:
@@ -277,11 +442,11 @@ def _sample(candidates, ref):
 
 
 def screen(candidates, paths, ref, outdir, threads=2, targets=None, aligned_paths=None,
-           coverage=80, identity=80):
+           coverage=80, identity=80, auto=False, ids=None):
     """Self, reference -> other and other -> reference. Targets is for tests only."""
     if not (50 <= coverage <= 100 and 70 <= identity <= 100 and threads >= 1):
         raise ValueError("Require 50-100 percent coverage, 70-100 percent identity and positive threads")
-    loci, names, spans, dna = _sample(candidates, ref)
+    loci, names, spans, dna = _sample(candidates, ref, ids)
     outdir = Path(outdir)
     outdir.mkdir(parents=True, exist_ok=True)
     targets = names if targets is None else list(targets)
@@ -293,7 +458,7 @@ def screen(candidates, paths, ref, outdir, threads=2, targets=None, aligned_path
     for target in targets:
         queries = query_set(loci, names, ref, target)
         batch, meta[target] = _search(target, paths[target], (aligned_paths or {}).get(target),
-                                      spans, dna, queries, outdir, threads, coverage, identity)
+                                      spans, dna, queries, outdir, threads, coverage, identity, auto=auto)
         for row in batch:
             groups[row["locus"]].append(row)
     summary, rows, calls = [], [], []
@@ -316,7 +481,7 @@ def screen(candidates, paths, ref, outdir, threads=2, targets=None, aligned_path
     write_table(outdir / "screen.tsv", summary)
     info = dict(reference=ref, targets=meta, searches=len(rows), complete=set(names)==set(targets),
                 loci=len(loci), counts=dict(Counter(calls)), coverage_pct=coverage,
-                competing_identity_pct=identity, blastn_options=OPTS,
+                competing_identity_pct=identity, adaptive_copy_identity=auto, blastn_options=OPTS,
                 blastn=subprocess.check_output(["blastn", "-version"], universal_newlines=True).splitlines()[0])
     (outdir / "screen.json").write_text(json.dumps(info, indent=2) + "\n")
     return calls
@@ -349,7 +514,7 @@ def _context_blocks(path, ref, query, reference_first):
             yield x, lo, hi, y, u, v, strand, length
 
 
-def context(candidates, ref, files, outdir):
+def context(candidates, ref, files, outdir, ids=None):
     """Require a single compatible block envelope for both spans in every pair.
 
     This checks consistency with collinear chains, not individual anchor
@@ -369,6 +534,7 @@ def context(candidates, ref, files, outdir):
             if not chrom or not 1 <= lo <= hi or strand not in ("+", "-"):
                 raise ValueError("Invalid interval for block check")
 
+    ids = _ids(candidates, ids)
     passed = [True] * len(candidates)
     with (Path(outdir) / "block_context.tsv").open("w", encoding="utf-8", newline="") as out:
         w = csv.writer(out, delimiter="\t", lineterminator="\n")
@@ -414,7 +580,7 @@ def context(candidates, ref, files, outdir):
                         reasons[i] = reason
             for i, count in enumerate(counts):
                 passed[i] = passed[i] and count > 0
-                w.writerow(("locus_%04d" % (i + 1), query, int(count > 0), count, lengths[i],
+                w.writerow((ids[i], query, int(count > 0), count, lengths[i],
                             "covered" if count else reasons[i]))
     return passed
 
@@ -538,7 +704,7 @@ def _flank_counts(candidates, ref, query, path, reference_first, radius):
     return [(_flank_chain(left), _flank_chain(right)) for left, right in parts]
 
 
-def flanks(candidates, ref, files, outdir, flank_bp, radius):
+def flanks(candidates, ref, files, outdir, flank_bp, radius, ids=None):
     """Require two-sided local support within the same filtered alignments.
 
     This is contextual evidence, not independent confirmation of orthology.
@@ -550,6 +716,7 @@ def flanks(candidates, ref, files, outdir, flank_bp, radius):
     if not candidates or not files or ref in files or any(
             set(regions) != set(files) | {ref} for regions, _ in candidates):
         raise ValueError("Flank check needs a delta file for every query genome")
+    ids = _ids(candidates, ids)
     keep = [True] * len(candidates)
     with (Path(outdir) / "flanks.tsv").open("w", encoding="utf-8", newline="") as out:
         writer = csv.writer(out, delimiter="\t", lineterminator="\n")
@@ -559,7 +726,7 @@ def flanks(candidates, ref, files, outdir, flank_bp, radius):
             counts = _flank_counts(candidates, ref, query, path, first, radius)
             for idx, (left, right) in enumerate(counts):
                 ok = min(left, right) >= flank_bp
-                writer.writerow(["locus_%04d" % (idx + 1), query, int(ok), left, right,
+                writer.writerow([ids[idx], query, int(ok), left, right,
                                  flank_bp, radius])
                 keep[idx] &= ok
     return keep
@@ -574,26 +741,94 @@ def validate_options(args, names=None):
         if not Path(path).is_file():
             raise ValueError("Missing orthology FASTA " + path)
         extra[name] = str(Path(path).resolve())
-    if not 1 <= args.orthology_min_loci <= args.loci:
-        raise ValueError("--orthology-min-loci must be positive and no greater than --loci")
+    audit = getattr(args, "cmd", None) == "orthology"
+    if args.orthology_min_loci < (0 if audit else 1) or (
+            not getattr(args, "candidates", None) and args.orthology_min_loci > args.loci):
+        raise ValueError("Invalid --orthology-min-loci for the requested sample size")
     if not (50 <= args.orthology_coverage <= 100 and 70 <= args.copy_identity <= 100):
         raise ValueError("Require coverage in [50,100] and copy identity in [70,100] (percent)")
     if not 1 <= args.flank_bp <= args.flank_radius:
         raise ValueError("Require 1 <= --flank-bp <= --flank-radius")
-    if args.orthology != "flanked" and (args.flank_bp, args.flank_radius) != (1000, 50000):
-        raise ValueError("Flank thresholds require --orthology flanked")
+    if args.orthology not in ("flanked", "auto") and (args.flank_bp, args.flank_radius) != (1000, 50000):
+        raise ValueError("Flank thresholds require --orthology flanked or auto")
     for exe in ("blastn", "makeblastdb"):
         if not shutil.which(exe):
             raise ValueError("Install NCBI BLAST+ for --orthology (%s missing)" % exe)
     return extra
 
 
-def select(candidates, ref, paths, args, outdir, deltas, blocks, params, extra):
+def _auto_calls(outdir, ids, ref, anchors):
+    """Require four searches and local context per pair, with no best-hit rescue."""
+    def table(name, fields):
+        entries = {}
+        with (outdir / (name + ".tsv")).open(encoding="utf-8", newline="") as f:
+            for row in csv.DictReader(f, delimiter="\t"):
+                key = tuple(row[k] for k in fields)
+                if key in entries:
+                    raise ValueError("Duplicate %s evidence at %s" % (name, key))
+                entries[key] = row
+        return entries
+
+    hits = table("searches", ("locus", "source", "target"))
+    blocks = table("block_context", ("locus", "query"))
+    sides = table("flanks", ("locus", "query"))
+    if (not anchors or ref in anchors or any(len(x) != len(ids) for x in anchors.values())
+            or len(hits) != (3 * len(anchors) + 1) * len(ids)
+            or len(blocks) != len(sides) or len(sides) != len(anchors) * len(ids)):
+        raise ValueError("Incomplete orthology evidence matrix")
+    calls, by_locus = [], defaultdict(list)
+    for i, lid in enumerate(ids):
+        for sp, members in anchors.items():
+            directions = (("ref_self", ref, ref), ("query_self", sp, sp),
+                          ("forward", ref, sp), ("return", sp, ref))
+            missing, primary, extra = [], [], []
+            try:
+                for label, src, dst in directions:
+                    hit = hits[lid, src, dst]
+                    if not int(hit["expected"]):
+                        missing.append(label)
+                    if int(hit["other_primary"]):
+                        primary.append(label)
+                    if int(hit["other_unplaced"]):
+                        extra.append(label)
+                block = blocks[lid, sp]
+                flank = sides[lid, sp]
+            except KeyError as e:
+                raise ValueError("Missing orthology evidence at " + str(e)) from e
+            failures = []
+            if primary or extra:
+                failures.append("competing")
+            if missing:
+                failures.append("unsupported")
+            if not int(block["supported"]):
+                failures.append("no_block")
+            elif not members[i]:
+                failures.append("outside_chain")
+            if not int(flank["supported"]):
+                failures.append("weak_flanks")
+            status = ("ambiguous_copy" if primary or extra else
+                      "unsupported" if missing else "review" if failures else "putative_1to1")
+            row = dict(locus=lid, query=sp, status=status, reasons=",".join(failures) or ".",
+                       missing=",".join(missing) or ".", competing_primary=",".join(primary) or ".",
+                       competing_extra=",".join(extra) or ".", block=block["reason"],
+                       member_block=members[i], left_paired_bp=flank["left_paired_bp"],
+                       right_paired_bp=flank["right_paired_bp"], required_bp=flank["required_bp"])
+            calls.append(row)
+            by_locus[lid].append(row)
+    write_table(outdir / "calls.tsv", calls)
+    return by_locus
+
+
+def select(candidates, ref, paths, args, outdir, deltas, blocks, params, extra,
+           anchors=None, ids=None):
     """Apply successive exclusion criteria without replacing or renaming sampled loci."""
     outdir = Path(outdir)
     outdir.mkdir(parents=True, exist_ok=True)
     mode = args.orthology
-    ids = ["locus_%04d" % (i+1) for i in range(len(candidates))]
+    ids = _ids(candidates, ids)
+    auto = mode == "auto"
+    if auto and (not anchors or set(anchors) != set(paths) - {ref}):
+        raise ValueError("Missing pairwise chain membership")
     regions = []
     for lid, (genomes, _) in zip(ids, candidates):
         for sp, (seq, lo, hi, strand, idy) in genomes.items():
@@ -604,18 +839,22 @@ def select(candidates, ref, paths, args, outdir, deltas, blocks, params, extra):
     sources.update(extra)
     states = screen(candidates, sources, ref, outdir, threads=max(1, args.threads),
                     aligned_paths={n: paths[n] for n in extra},
-                    coverage=args.orthology_coverage, identity=args.copy_identity)
+                    coverage=args.orthology_coverage, identity=args.copy_identity,
+                    auto=auto, ids=ids)
     block_ok = [None] * len(ids)
     flank_ok = [None] * len(ids)
-    if mode in ("synteny", "flanked"):
-        block_ok = context(candidates, ref, blocks, outdir)
-    if mode == "flanked":
-        flank_ok = flanks(candidates, ref, deltas, outdir, args.flank_bp, args.flank_radius)
+    if mode in ("synteny", "flanked", "auto"):
+        block_ok = context(candidates, ref, blocks, outdir, ids=ids)
+    if mode in ("flanked", "auto"):
+        flank_ok = flanks(candidates, ref, deltas, outdir, args.flank_bp, args.flank_radius, ids=ids)
+    if auto:
+        pairs = _auto_calls(outdir, ids, ref, anchors)
     decisions, keep = [], []
     for i, lid in enumerate(ids):
         reason = states[i]
         if reason == "supported":
             reason = ("no_block" if block_ok[i] is False else
+                      "outside_chain" if auto and not all(v[i] for v in anchors.values()) else
                       "weak_flanks" if flank_ok[i] is False else "kept")
         if reason == "kept":
             keep.append(i)
@@ -623,12 +862,23 @@ def select(candidates, ref, paths, args, outdir, deltas, blocks, params, extra):
                               block="NA" if block_ok[i] is None else int(block_ok[i]),
                               flanks="NA" if flank_ok[i] is None else int(flank_ok[i]),
                               reason=reason, kept=int(reason == "kept")))
+        if auto:
+            failed = [r["query"] for r in pairs[lid] if r["status"] != "putative_1to1"]
+            if bool(failed) != (reason != "kept"):
+                raise ValueError("Inconsistent pair and window decisions at " + lid)
+            decisions[-1].update(status=("putative_1to1" if not failed else
+                                         "ambiguous_copy" if reason == "competing" else
+                                         "unsupported" if reason == "unsupported" else "review"),
+                                 failed_queries=",".join(failed) or ".")
     write_table(outdir / "decisions.tsv", decisions)
     stats = json.loads((outdir / "screen.json").read_text())
     stats.update(mode=mode, minimum_loci=args.orthology_min_loci, retained=len(keep),
                  decisions=dict(Counter(r["reason"] for r in decisions)), blocks=params,
-                 flank_bp=args.flank_bp if mode == "flanked" else None,
-                 flank_radius=args.flank_radius if mode == "flanked" else None)
+                 flank_bp=args.flank_bp if mode in ("flanked", "auto") else None,
+                 flank_radius=args.flank_radius if mode in ("flanked", "auto") else None)
+    if auto:
+        stats["window_status"] = dict(Counter(r["status"] for r in decisions))
+        stats["pair_status"] = dict(Counter(r["status"] for rows in pairs.values() for r in rows))
     (outdir / "summary.json").write_text(json.dumps(stats, indent=2) + "\n")
     if len(keep) < args.orthology_min_loci:
         raise ValueError("Orthology screen retained %d/%d candidates, below minimum %d. "
