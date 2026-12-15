@@ -77,20 +77,37 @@ jobs:
           unzip -q "$RUNNER_TEMP/shell.zip" -d "$RUNNER_TEMP"
           node gpu_tests/gui_e2e_test.js "$url" --palette-only "$RUNNER_TEMP/ribbon-shots" "$RUNNER_TEMP/chrome-headless-shell-linux64/chrome-headless-shell"
       - name: Package the source and Windows WSL2 test installer
-        if: runner.os == 'Linux' && github.event_name == 'push'
+        if: runner.os == 'Linux'
         shell: bash
         run: |
-          if ! (command -v clang && command -v lld-link && command -v llvm-rc && command -v llvm-dlltool); then
-            sudo apt-get update -qq
-            sudo apt-get install -y --no-install-recommends clang lld llvm
-          fi
+          # Automake distributes generated wrappers even when the GUI itself
+          # does not use bindings. Generate the Python and Perl modules too.
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends clang lld llvm swig python3-dev ruby-dev libperl-dev
+          bash configure --enable-swig --enable-all-binding
           version="$(sed -n 's/^PACKAGE_VERSION = //p' Makefile)-palettes-${GITHUB_SHA:0:8}"
           make dist-gzip distdir="genoastra-$version"
           mkdir preview
           mv "genoastra-$version.tar.gz" preview/
           python gui/windows/setup/build-setup.py --version "$version" \
             --tarball "preview/genoastra-$version.tar.gz" --out "preview/GenoAstra-Setup-$version.exe"
-          (cd preview && sha256sum *.tar.gz *.exe > SHA256SUMS)
+          python - <<'PY'
+          from pathlib import Path
+          import struct
+          src = next(Path("preview").glob("*.tar.gz")).read_bytes()
+          exe = next(Path("preview").glob("*.exe")).read_bytes()
+          magic, offset, size = struct.unpack("<8sQQ", exe[-24:])
+          assert exe[:2] == b"MZ" and magic == b"MXSETUP1", "Invalid installer header or trailer"
+          assert size == len(src) and offset + size == len(exe) - 24, "Invalid embedded archive bounds"
+          assert exe[offset:-24] == src, "Installer payload differs from the source archive"
+          PY
+          mkdir "$RUNNER_TEMP/unpacked"
+          tar -xzf "preview/genoastra-$version.tar.gz" -C "$RUNNER_TEMP/unpacked" --strip-components=1
+          for file in scripts/{mumsyn.py,mumsyn-gui.py,mumsyn_gui.html} gui/{install.sh,macos/GenoAstra.command}; do
+            cmp "$file" "$RUNNER_TEMP/unpacked/$file"
+          done
+          (cd "$RUNNER_TEMP/unpacked" && python -B gpu_tests/ribbon_palette_test.py)
+          (cd preview && sha256sum *.tar.gz *.exe > SHA256SUMS && sha256sum -c SHA256SUMS)
       - uses: actions/upload-artifact@v4
         if: runner.os == 'Linux' && github.event_name == 'push'
         with:
