@@ -1,0 +1,82 @@
+name: Rice 17 - independent loci and nested phylogenies
+on:
+  push:
+    branches: [test/rice17-phylo]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  phylo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: oryzeae-input
+          run-id: 49203168566
+          github-token: ${{ github.token }}
+          path: ref
+      - uses: actions/download-artifact@v4
+        with:
+          name: w11-input
+          run-id: 49203302953
+          github-token: ${{ github.token }}
+          path: ref
+      - uses: actions/download-artifact@v4
+        with:
+          name: rice-supplement
+          run-id: 49228799276
+          github-token: ${{ github.token }}
+          path: ref
+      - uses: actions/download-artifact@v4
+        with:
+          name: rice-w97
+          run-id: 49228913007
+          github-token: ${{ github.token }}
+          path: ref
+      - uses: actions/download-artifact@v4
+        with:
+          name: rice-EE-GG
+          run-id: 49230354992
+          github-token: ${{ github.token }}
+          path: ref
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: "pair-Osat__*"
+          merge-multiple: true
+          run-id: 49203493258
+          github-token: ${{ github.token }}
+          path: runs
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: "r17-ref-*"
+          merge-multiple: true
+          run-id: 49496549098
+          github-token: ${{ github.token }}
+          path: runs
+      - name: Rice 17 - independent loci and nested phylogenies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends mafft iqtree ncbi-blast+ librsvg2-bin fonts-liberation
+          df -h .
+          python3 -Bu rice17/prepare.py --full
+          df -h .
+          python3 -Bu rice17/phy17.py --out phy17 --threads 4 --holdout rice17/prior.tsv --jackknife
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r17-phylo
+          retention-days: 30
+          path: |
+            phy17/
+            rice17/
+            nuclear.tsv
+            aliases.tsv
+      - name: Export compressed result tables with SHA-256
+        if: always()
+        run: |
+          python3 -Bu rice17/pack.py 'phy17/*.tsv' 'phy17/*.json' 'phy17/*.pdf' 'phy17/*.svg' 'phy17/*/stats.json' 'phy17/*/iq.treefile' 'phy17/*/splits.tsv' 'phy17/*/iq.iqtree' 'phy17/partitions.nex' 'phy17/17/concat.aln.fa' 'phy17/orthology/*.tsv' 'phy17/orthology/*.json' 'phy17/pool/loci.tsv' 'aliases.tsv' 'nuclear.tsv'
