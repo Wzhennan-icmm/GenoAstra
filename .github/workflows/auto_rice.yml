@@ -1,0 +1,98 @@
+name: Re-evaluate frozen Oryzeae intervals with auto
+on:
+  push:
+    branches: [test/orthology-auto-rice]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recheck:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ matrix.shard == 4 && 'checked-oryzeae' || 'independent-matrices' }}
+          run-id: ${{ matrix.shard == 4 && '49215086470' || '49228422075' }}
+          github-token: ${{ github.token }}
+          path: prior
+      - name: Verify and partition previously sampled, independent windows
+        run: python3 -Bu auto_rice.py select ${{ matrix.shard }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: oryzeae-input
+          run-id: 49203168566
+          github-token: ${{ github.token }}
+          path: ref
+      - uses: actions/download-artifact@v4
+        with:
+          name: w11-input
+          run-id: 49203302953
+          github-token: ${{ github.token }}
+          path: ref
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: pair-Osat__*
+          merge-multiple: true
+          run-id: 49203493258
+          github-token: ${{ github.token }}
+          path: runs
+      - name: Verify archived FASTA and filtered delta checksums
+        run: |
+          mkdir -p "$RUNNER_TEMP/ubuntu-only"
+          cp /etc/apt/sources.list.d/ubuntu.sources "$RUNNER_TEMP/ubuntu-only/"
+          sudo apt-get -o Dir::Etc::sourceparts="$RUNNER_TEMP/ubuntu-only" update -qq
+          sudo apt-get install --no-install-recommends -y ncbi-blast+
+          python3 -Bu bench/prepare.py
+          python3 -Bu bench/prepare.py --full Osat Ogla Obra Olon
+          python3 -Bu bench/combine.py
+          df -h .
+      - name: Re-run BLAST and synteny in standalone mode
+        run: |
+          python3 -Bu scripts/mumsyn.py orthology -o run --tree-ref Osat \
+            --candidates candidates.tsv --max-n-frac 0 --locus-min-gap 10000 \
+            --block-gap 250000 --min-block 100000 --orthology auto -t 4 \
+            --orthology-fasta Osat=input/Osat.fa --orthology-fasta Ogla=input/Ogla.fa \
+            --orthology-fasta Olon=input/Olon.fa --orthology-fasta Obra=input/Obra.fa
+          python3 -Bu auto_rice.py check ${{ matrix.shard }}
+          cd run/orthology
+          python3 ../../bench/pack.py searches.tsv calls.tsv decisions.tsv screen.tsv block_context.tsv flanks.tsv summary.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: auto-shard-${{ matrix.shard }}
+          retention-days: 7
+          path: |
+            run/orthology/*.tsv
+            run/orthology/*.json
+            run/.orthology*/*.tsv
+  compare:
+    needs: recheck
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: auto-shard-*
+          path: shards
+      - name: Validate complete decisions for both panels
+        run: python3 -Bu auto_rice.py compare
+      - uses: actions/upload-artifact@v4
+        with:
+          name: auto-rice-evidence
+          path: evidence
+          retention-days: 7
+      - name: Pack portable reports
+        run: |
+          cd evidence
+          python3 ../bench/pack.py '*/changes.tsv' '*/statistics.json' '*/decisions.tsv' '*/affected.tsv'
