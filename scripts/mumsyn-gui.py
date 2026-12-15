@@ -1584,6 +1584,35 @@ def opt_args(s):
         raise ValueError("其他参数无法解析: %s" % e)
 
 
+def plot_args(p, multi=False):
+    """Karyotype settings for mumsyn import or the nucmer --multi wrapper."""
+    extra = opt_args(p.get("extra"))
+    palette = p.get("ribbon_palette", "classic")
+    if palette not in ("classic", "estuary", "meadow", "dusk", "clay", "accessible"):
+        raise ValueError("未知的桑基图配色")
+    mode = p.get("ribbon_mode", "strand")
+    if mode not in ("strand", "label"):
+        raise ValueError("未知的桑基图着色模式")
+    options = [] if palette == "classic" else ["--ribbon-palette", palette]
+    if mode == "label":
+        options.extend(["--color-by", "label"])
+    if not options or not multi:
+        return options + extra
+    # nucmer uses the last --plot-opts value. Keep explicit plotter overrides last.
+    option = " ".join(options)
+    for i in range(len(extra) - 1, -1, -1):
+        arg = extra[i]
+        if arg == "--plot-opts":
+            if i + 1 == len(extra):
+                raise ValueError("--plot-opts 缺少参数")
+            extra[i + 1] = option + " " + extra[i + 1]
+            return extra
+        if arg.startswith("--plot-opts="):
+            extra[i] = "--plot-opts=" + option + " " + arg.split("=", 1)[1]
+            return extra
+    return ["--plot-opts", option] + extra
+
+
 def need_file(p, what):
     p = norm_path(p)
     if not p or not os.path.isfile(p):
@@ -1768,7 +1797,7 @@ def build_multi(p, env):
         cmd += ["--dotplot-opts", "--dot-color %s" % p["dot_color"]]
     paths, conv = lf_inputs([a.split("=", 1)[1] for a in args], outdir)
     args = ["%s=%s" % (a.split("=", 1)[0], q) for a, q in zip(args, paths)]
-    cmd += opt_args(p.get("extra")) + args
+    cmd += plot_args(p, multi=True) + args
     return {"kind": "multi", "title": "%d 个基因组：%s" % (len(gs), ", ".join(a.split("=", 1)[0] for a in args)),
             "outdir": outdir,
             "name": name, "steps": conv + [{"argv": cmd, "label": "多基因组比对与共线性分析（nucmer --multi）"}],
@@ -1823,7 +1852,7 @@ def build_import(p, env):
         cmd += ["--order", ",".join(order)]
     if p.get("dot_color") and p["dot_color"] != "identity":
         cmd += ["--dot-color", p["dot_color"]]
-    cmd += opt_args(p.get("extra")) + items
+    cmd += plot_args(p) + items
     title = ("导入：%s" % " vs ".join(names)) if len(names) == 2 else "导入 %d 个基因组：%s" % (len(names), ", ".join(names))
     return {"kind": "import", "title": title, "outdir": outdir, "name": name,
             "steps": [{"argv": cmd, "label": "读取比对文件，画共线性图（mumsyn import）"}],

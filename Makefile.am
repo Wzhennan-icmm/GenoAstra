@@ -367,7 +367,7 @@ EXTRA_DIST += src/gpu/gpu_engine_cuda.cu README_GPU.md README_ALIGNERS.md README
               gpu_tests/gen_test_genomes.py gpu_tests/norm_delta.py \
               gpu_tests/busco_categories_test.py gpu_tests/diff_stats_test.py \
               gpu_tests/gen_unique_genomes.py gpu_tests/unique_test.py gpu_tests/unique_truth_check.py gpu_tests/dotplot_test.py gpu_tests/dotplot_html_test.js \
-              gpu_tests/gui_server_test.py gpu_tests/gui_e2e_test.js README_GUI.md \
+              gpu_tests/gui_server_test.py gpu_tests/gui_e2e_test.js gpu_tests/ribbon_palette_test.py README_GUI.md \
               gpu_tests/dotplot_seq_test.js gpu_tests/dotplot_view_e2e.js gpu_tests/import_test.py \
               gpu_tests/extract_test.py gpu_tests/extract_batch_test.py gpu_tests/blast_test.py gpu_tests/blast_stub/blastn \
               gpu_tests/blast_stub/makeblastdb gpu_tests/gpu_windows_test.sh gpu_tests/install_gpu_test.sh \
