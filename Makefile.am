@@ -350,6 +350,8 @@ EXTRA_DIST += src/gpu/gpu_engine_cuda.cu README_GPU.md README_ALIGNERS.md README
               gpu_tests/test_loci_oracle.py gpu_tests/tree_alignment_test.py \
               gpu_tests/tree_state_test.py gpu_tests/bpp_chain_test.py \
               ORTHOLOGY.md gpu_tests/orthology_test.py \
+              gpu_tests/orthology_hsp.py gpu_tests/orthology_delta.py \
+              gpu_tests/orthology_auto.py gpu_tests/orthology_auto_cli.py \
               gpu_tests/orthology_blocks.py gpu_tests/orthology_flanks.py \
               gpu_tests/orthology_cli.py gpu_tests/orthology_truth.py \
               gpu_tests/orthology_mammals.py gpu_tests/orthology_gradient.py gpu_tests/orthology_loss.py \

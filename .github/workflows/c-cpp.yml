@@ -105,11 +105,13 @@ jobs:
           persist-credentials: false
       - name: Dependencies
         run: |
-          sudo apt-get update -qq
+          mkdir -p "$RUNNER_TEMP/ubuntu-only"
+          cp /etc/apt/sources.list.d/ubuntu.sources "$RUNNER_TEMP/ubuntu-only/"
+          sudo apt-get -o Dir::Etc::sourceparts="$RUNNER_TEMP/ubuntu-only" update -qq
           sudo apt-get install --no-install-recommends -y ncbi-blast+ mafft iqtree
       - name: Evaluate screen sensitivity and regressions
         run: |
-          for t in orthology_test orthology_truth orthology_gradient orthology_flanks orthology_blocks test_loci_oracle tree_state_test tree_alignment_test bpp_chain_test; do
+          for t in orthology_test orthology_hsp orthology_delta orthology_auto orthology_truth orthology_gradient orthology_flanks orthology_blocks test_loci_oracle tree_state_test tree_alignment_test bpp_chain_test; do
             python3 -B gpu_tests/$t.py
           done
       - name: Build and stage the installation
@@ -124,3 +126,4 @@ jobs:
       - name: Verify both run and tree, injected copies, and failed reruns
         run: |
           python3 -Bu gpu_tests/orthology_cli.py "$RUNNER_TEMP/installed/bin/genoastra"
+          python3 -Bu gpu_tests/orthology_auto_cli.py "$RUNNER_TEMP/installed/bin/genoastra"

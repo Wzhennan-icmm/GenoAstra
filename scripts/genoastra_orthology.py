@@ -270,7 +270,7 @@ def query_set(loci, names, ref, target):
 
 
 def write_table(path, rows):
-    with path.open("w", newline="") as f:
+    with path.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]), delimiter="\t", lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
@@ -880,7 +880,7 @@ def select(candidates, ref, paths, args, outdir, deltas, blocks, params, extra,
         stats["window_status"] = dict(Counter(r["status"] for r in decisions))
         stats["pair_status"] = dict(Counter(r["status"] for rows in pairs.values() for r in rows))
     (outdir / "summary.json").write_text(json.dumps(stats, indent=2) + "\n")
-    if len(keep) < args.orthology_min_loci:
+    if len(keep) < args.orthology_min_loci and getattr(args, "cmd", None) != "orthology":
         raise ValueError("Orthology screen retained %d/%d candidates, below minimum %d. "
                          "Inspect %s or increase --loci." %
                          (len(keep), len(ids), args.orthology_min_loci, outdir / "decisions.tsv"))

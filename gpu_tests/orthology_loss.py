@@ -62,7 +62,7 @@ def run(folder):
             labels.append((case,rep))
     for sp,records in genomes.items():
         m.write_fasta(str(paths[sp]),records)
-    blocks, deltas={},{}
+    blocks, deltas, anchors = {}, {}, {}
     for q in ["S","O"]:
         subprocess.run(["nucmer","--maxmatch","-p",q,"R.fa",q+".fa"],cwd=folder,check=True)
         fd=folder/(q+".filter.delta")
@@ -75,7 +75,9 @@ def run(folder):
             v=match[0]
             assert v.q==q+str(i) and v.strand=="+" and v.qs<=7501 and v.qe>=8500
         dest=folder/(q+".blocks.tsv")
-        m._write_blocks(dest,"R",q,m.build_blocks(alns,20000,5000))
+        chain = m.build_blocks(alns, 20000, 5000)
+        anchors[q] = ortho.chain_support(candidates, "R", q, chain, True)
+        m._write_blocks(dest, "R", q, chain)
         blocks[q]=(dest,True)
         deltas[q]=(fd,True)
     args=SimpleNamespace(orthology="flanked",threads=2,orthology_coverage=80,copy_identity=80,
@@ -100,6 +102,12 @@ def run(folder):
     assert summary=={"ortholog":[10,10,10,10],"ortholog_rearranged":[10,10,10,0],
                      "loss_isolated":[10,10,0,0],"loss_one_sided":[10,10,10,0],
                      "loss_block":[10,10,10,10]}
+    args.orthology = "auto"
+    selected = ortho.select(candidates, "R", paths, args, folder / "auto", deltas, blocks, {}, {},
+                            anchors=anchors)
+    counts = {case: sum(labels[i][0] == case for i in selected) for case in CASES}
+    print("LOSS_AUTO_RETAINED", json.dumps(counts, sort_keys=True))
+    assert counts == {case: totals[-1] for case, totals in summary.items()}
 
 
 if __name__=="__main__":

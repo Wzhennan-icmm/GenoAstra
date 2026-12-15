@@ -140,6 +140,13 @@ def main(exe):
         assert rows(phy / "loci.tsv") == retained
         assert json.loads((phy / "tree.json").read_text())["loci"] == 18
         assert signature(report) == saved
+        fixed = tree[2:]  # replace --loci 24 with the full, pre-selection table
+        run("tree", [*fixed, "--candidates", "run/orthology/candidates.tsv", "--orthology", "auto", *extra])
+        assert check_report(phy / "orthology", candidates, duplicates) == statuses
+        meta = json.loads((phy / "tree.json").read_text())
+        assert meta["requested_loci"] == 24 and meta["loci"] == 18
+        assert meta["orthology"]["candidate_table"]["sha256"] == hashlib.sha256(
+            (report / "candidates.tsv").read_bytes()).hexdigest()
         print("ORTHOLOGY_AUTO_CLI", json.dumps(dict(candidates=24, competing=6, retained=18,
                                                      calls=len(statuses), zero_retained=True)))
 

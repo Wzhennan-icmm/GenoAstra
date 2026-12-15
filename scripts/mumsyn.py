@@ -3071,6 +3071,9 @@ def sample_loci(state, args, rdir):
         except (OSError, ValueError) as exc:
             die(str(exc))
         index.clear()
+        if getattr(args, "cmd", None) == "tree" and any(
+                c[R][2] - c[R][1] + 1 != L for c in windows):
+            die("tree --candidates requires all reference spans to match --locus-len")
         seqdata = _locus_sequences(windows, gby, names, args.max_n_frac)
         for lid, records in zip(ids, seqdata):
             if len(records) != len(names):
@@ -3523,8 +3526,9 @@ def do_orthology(args):
     dest = os.path.abspath(args.output_dir or os.path.join(args.out, "orthology"))
     if os.path.lexists(dest):
         die("orthology output already exists, choose a fresh --output-dir: " + dest)
-    if os.path.commonpath([os.path.realpath(dest), os.path.realpath(os.path.join(args.out, "phylo"))]) == \
-            os.path.realpath(os.path.join(args.out, "phylo")):
+    phylo = os.path.normcase(os.path.realpath(os.path.join(args.out, "phylo")))
+    target = os.path.normcase(os.path.realpath(dest))
+    if target == phylo or target.startswith(phylo + os.sep):
         die("choose an orthology output directory outside phylo")
     try:
         inputs = _tree_inputs(args.out, state, ref, building=True, minimum=2)
@@ -3557,7 +3561,9 @@ def do_orthology(args):
             os.rename(staged, dest)
     except (OSError, ValueError) as exc:
         die("orthology: %s" % exc)
-    log("orthology: decisions, pair evidence and retained loci in %s" % dest)
+    log("orthology: decisions and retained loci in %s" % dest)
+    if info["retained"] < args.orthology_min_loci:
+        die("orthology: below minimum of %d loci, see %s" % (args.orthology_min_loci, dest))
 
 
 def do_tree(args, state):
@@ -3571,6 +3577,7 @@ def do_tree(args, state):
         die("--outgroup: unknown genome '%s'" % args.outgroup)
     try:
         inputs = _tree_inputs(args.out, state, args.tree_ref or names[0], building=True)
+        table = file_record(args.candidates) if getattr(args, "candidates", None) else None
     except (OSError, ValueError) as e:
         die(str(e))
     extra = _orthology_settings(args, names)
@@ -3596,6 +3603,11 @@ def do_tree(args, state):
                     die("orthology FASTA changed during inference for " + name)
             with open(os.path.join(staged, "orthology", "summary.json")) as fh:
                 info["orthology"] = json.load(fh)
+            if table:
+                if sha256_file(table["path"]) != table["sha256"]:
+                    die("candidate table changed during inference")
+                info["requested_loci"] = info["orthology"]["loci"]
+                info["orthology"]["candidate_table"] = table
             info["orthology"]["extra_fastas"] = sources
             info["strict_loci"] = True
         with open(os.path.join(staged, "tree.json"), "w") as f:
@@ -12779,6 +12791,7 @@ def main():
     add_tree_args(ort, audit=True)
     add_block_args(ort)
     tr = sub.add_parser("tree", help="species tree from the alignments of a previous run (then re-draw)")
+    tr.add_argument("--candidates", help="recheck fixed candidate intervals with --orthology instead of sampling")
     tr.add_argument("-o", "--out", required=True, help="output directory of 'mumsyn run'")
     tr.add_argument("-t", "--threads", type=int, default=4, help="threads (MAFFT jobs, IQ-TREE)")
     add_tree_args(tr)
@@ -12847,7 +12860,10 @@ def main():
         do_orthology(args)
         return 0
     if args.cmd == "tree":
-        if args.loci <= 0:
+        if args.candidates:
+            if args.loci != 0 or args.orthology == "off":
+                die("tree --candidates requires an active --orthology mode and replaces --loci")
+        elif args.loci <= 0:
             die("--loci N is required")
 
         def tree_and_plot(a, st):

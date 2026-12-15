@@ -50,7 +50,15 @@ python3 examples/mammals/plot.py --out mammal-plots
 
 `--strict-loci` 检查过滤后保留的比对记录及窗口端点，单凭这一项无法证明全基因组单拷贝直系同源。全基因组复核是本示例额外执行的步骤。位点均来自 X 染色体，需考虑连锁。
 
-**建树前的重复拷贝复核**　在 `genoastra run` 或 `genoastra tree` 中增加 `--orthology reciprocal`，程序会在 MAFFT 之前检查本物种额外匹配和跨物种双向投影。`--orthology synteny` 进一步要求两个区间落在同一共线性区块的对应范围中。`--orthology flanked` 还要求左右邻域均有足够的共线比对。三种模式均需 NCBI BLAST+，自动启用严格取样。若最初只比对染色体，可重复用 `--orthology-fasta 物种代号=完整组装.fa.gz` 补充未定位序列。默认关闭，保持原有命令行为。
+**自动鉴定候选直系同源区间**　安装 NCBI BLAST+ 后，可以直接复核已有窗口，无需重新建树。将 `Osat` 换成原来的参考物种。若要从原比对重新抽取 200 个窗口，可将 `--candidates 文件名` 换成 `--loci 200`。
+
+```bash
+genoastra orthology -o run --tree-ref Osat --candidates run/phylo/loci.tsv -t 4
+```
+
+独立复核默认使用 `auto`。程序在各物种自身及参考物种与其他物种之间双向搜索竞争拷贝，检查投影比对是否真正参与共线链，并核实两侧共线支持。若原比对只用了染色体，逐个增加 `--orthology-fasta 物种代号=完整组装.fa.gz`，以纳入未定位序列。未提供的序列无法参与复核。
+
+在 `run/orthology/` 查看逐物种证据 `calls.tsv`、逐窗口判定 `decisions.tsv` 及保留区间 `loci.tsv`。仅所有物种都符合条件的候选一对一直系同源窗口会导出 FASTA。使用 `--output-dir 新目录` 可另存复核结果。若要在建树前自动筛选，在 `genoastra run` 或 `genoastra tree` 中加上 `--orthology auto`，这两个命令默认仍关闭筛选。
 
 [筛选方法、参数和测试](ORTHOLOGY.md) · `--loci` 指复核前的候选数量，程序不会补抽以达到该数量。用 `--orthology-min-loci` 设置建树所需的最少保留数。每个窗口的去留原因见 `phylo/orthology/decisions.tsv`。单拷贝结果仍可能受不同祖先拷贝独立丢失影响，多倍体物种需额外核实亚基因组归属。
 
