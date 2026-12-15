@@ -103,7 +103,23 @@ CHROM_STROKE = "#a8a79f"
 SERIES = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#6250d6", "#e34948"]
 FORWARD = SERIES[0]   # collinear (same orientation)
 REVERSE = SERIES[1]   # inverted
-OTHER = "#b5b4ad"      # chromosomes past the 8 categorical slots
+OTHER = "#b5b4ad"      # chromosomes past the palette's categorical slots
+# Karyotype only. The first two swatches also appear in mumsyn_gui.html.
+# In label mode the next two denote different labels (+ and -). In chrom
+# mode all swatches identify first-track chromosomes, in display order.
+RIBBON_PALETTES = {
+    "classic": tuple(SERIES),
+    "estuary": ("#628CB1", "#D58A42", "#488F86", "#AD5266", "#7968A3", "#AC9742",
+                "#365979", "#B47C9A", "#8FA96B", "#96BDD1", "#955B41", "#45515E"),
+    "meadow": ("#479887", "#E59B57", "#607FAC", "#AE526B", "#9CAC53", "#82669B",
+               "#277060", "#BB7345", "#89B8C5", "#584B78", "#A29266", "#394E62"),
+    "dusk": ("#8978B8", "#D3A135", "#4D92A1", "#BE5866", "#5364A1", "#9EAF69",
+             "#684879", "#DB895C", "#5B7F6D", "#C390B6", "#8CAFD4", "#484456"),
+    "clay": ("#C57965", "#38869C", "#8D8850", "#775795", "#D39D46", "#448172",
+             "#9D4D56", "#5876B1", "#9BB479", "#A78370", "#D698AE", "#4E536A"),
+    "accessible": ("#0072B2", "#D55E00", "#009E73", "#CC79A7", "#E69F00", "#56B4E9",
+                   "#595959", "#C7B42C", "#5B458F", "#89421B", "#68B8A7", "#263F54"),
+}
 SEQ_RAMP = ["#cde2fb", "#b7d3f6", "#9ec5f4", "#86b6ef", "#6da7ec", "#5598e7", "#3987e5",
             "#2a78d6", "#256abf", "#1c5cab", "#184f95", "#104281", "#0d366b"]
 FONT = "system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"
@@ -1219,17 +1235,24 @@ def auto_orient_order(tracks, results, args):
                     bot.flip.add(c)
 
 
-def chrom_colors(track):
+def chrom_colors(track, palette=SERIES):
     cols = {}
     for i, c in enumerate(track.chroms):
-        cols[c] = SERIES[i] if i < len(SERIES) else OTHER
+        cols[c] = palette[i] if i < len(palette) else OTHER
     return cols
+
+
+def ribbon_label(seq):
+    """Group chr01, chromosome_1 and 1 for display only. Keep other IDs literal."""
+    m = re.fullmatch(r"(?:chr(?:omosome)?[_.-]?)?0*([0-9]+)", seq, re.I)
+    return m.group(1) if m else seq
 
 
 # ---------------------------------------------------------------------------
 # Karyotype plot
 # ---------------------------------------------------------------------------
 def plot_karyotype(path, tracks, results, args):
+    palette = RIBBON_PALETTES[getattr(args, "ribbon_palette", "classic")]
     n = len(tracks)
     W = args.width
     left = max(110, max(text_w(t.name, 14) for t in tracks) + 30)
@@ -1250,10 +1273,13 @@ def plot_karyotype(path, tracks, results, args):
 
     svg.text(left, 30, args.title or "Synteny between %d genomes" % n, size=17, color=INK, weight="600")
     if args.color_by == "strand":
-        legend(svg, left, 54, [(FORWARD, "collinear"), (REVERSE, "inverted")])
+        legend(svg, left, 54, [(palette[0], "collinear"), (palette[1], "inverted")])
+    elif args.color_by == "label":
+        legend(svg, left, 54, zip(palette, ("same label (+)", "same label (-)",
+                                            "different labels (+)", "different labels (-)")))
     else:
-        svg.text(left, 54, "ribbons colored by the chromosomes of %s (8 colors, then gray), followed through the tracks; "
-                 "inverted blocks outlined" % tracks[0].name, size=12, color=INK2)
+        svg.text(left, 54, "ribbons colored by the chromosomes of %s (%d colors, then gray), followed through the tracks; "
+                 "inverted blocks outlined" % (tracks[0].name, len(palette)), size=12, color=INK2)
 
     # Ribbons. With --color-by chrom, the chromosomes of the first track are
     # painted and the colors are propagated down the tracks through the
@@ -1263,7 +1289,7 @@ def plot_karyotype(path, tracks, results, args):
     svg.add('<g id="ribbons">')
     n_ribbons = 0
     paint = defaultdict(list)  # chromosome of the current upper track -> [(start, end, color)]
-    for c, col in chrom_colors(tracks[0]).items():
+    for c, col in chrom_colors(tracks[0], palette).items():
         paint[c].append((1, tracks[0].lens[c], col))
 
     def painted(c, s, e):
@@ -1301,8 +1327,11 @@ def plot_karyotype(path, tracks, results, args):
             if args.color_by == "chrom":
                 color = painted(b["r"], b["rs"], b["re"])
                 next_paint[b["q"]].append((b["qs"], b["qe"], color))
+            elif args.color_by == "label":
+                different = ribbon_label(b["r"]) != ribbon_label(b["q"])
+                color = palette[2 * different + inverted]
             else:
-                color = REVERSE if inverted else FORWARD
+                color = palette[1] if inverted else palette[0]
             hl = (not highlight) or (b["r"] in highlight) or (b["q"] in highlight)
             op = args.ribbon_opacity if hl else 0.12
             if highlight and not hl:
@@ -8794,8 +8823,11 @@ def add_plot_args(p):
                    help="auto: order the sequences of each track after their synteny with the track above")
     d.add_argument("--orient", choices=["none", "auto"], default="none",
                    help="auto: show reverse complemented the sequences mostly inverted relative to the track above")
-    d.add_argument("--color-by", choices=["strand", "chrom"], default="strand",
-                   help="ribbon colors: strand (collinear / inverted) or chromosome of the first track, followed through the tracks (8 colors, then gray)")
+    d.add_argument("--color-by", choices=["strand", "chrom", "label"], default="strand",
+                   help="ribbons by displayed strand, first-track chromosome, or matching sequence labels "
+                        "and strand (chr01 and 1 match; other non-numeric IDs match literally)")
+    d.add_argument("--ribbon-palette", choices=tuple(RIBBON_PALETTES), default="classic",
+                   help="synteny ribbon palette (default: classic). Does not change dot plots or alignments.")
     d.add_argument("--highlight", action="append", metavar="SEQ", help="highlight the ribbons of these sequences (repeatable)")
     d.add_argument("--same-scale", action="store_true", help="same bp/pixel scale for all the tracks")
     d.add_argument("--title", help="title of the karyotype plot")

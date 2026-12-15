@@ -50,7 +50,7 @@ tmp = tempfile.mkdtemp(prefix="mxg-test-")
 
 
 def write(name, text, gz=False):
-    p = os.path.join(tmp, name)
+    p = os.path.normpath(os.path.join(tmp, name))
     os.makedirs(os.path.dirname(p), exist_ok=True)
     if gz:
         with gzip.open(p, "wb") as f:
@@ -212,6 +212,31 @@ raises(lambda: G.build_import({"files": [{"path": pf, "ref": "A b", "qry": "B"}]
 raises(lambda: G.build_import({"files": []}, env), "至少一个", "import: no file")
 raises(lambda: G.build_import({"files": [{"path": pf, "ref": "A", "qry": "B"}], "genomes": [{"name": "A", "fasta": "/no.fa"}]}, env),
       "FASTA", "import: missing FASTA file")
+
+# Ribbon palettes are independent of dot-plot colors. Multi uses nucmer's forwarding option.
+multi_spec = {"genomes": gs, "dot_color": "strand"}
+import_spec = {"files": [{"path": pf}], "dot_color": "strand"}
+for build, params in ((G.build_multi, multi_spec), (G.build_import, import_spec)):
+    plain = build(params, env)["steps"][-1]["argv"]
+    check(build(dict(params, ribbon_palette="classic"), env)["steps"][-1]["argv"] == plain and
+          not any("--ribbon-palette" in arg for arg in plain), build.__name__ + ": unchanged default")
+    for palette in ("estuary", "meadow", "dusk", "clay", "accessible"):
+        argv = build(dict(params, ribbon_palette=palette), env)["steps"][-1]["argv"]
+        flag, value = (("--plot-opts", "--ribbon-palette " + palette) if build == G.build_multi
+                       else ("--ribbon-palette", palette))
+        i = argv.index(flag)
+        check(argv[i + 1] == value and argv[:i] + argv[i + 2:] == plain, build.__name__ + ": palette " + palette)
+    for bad in ("unknown", "clay --width 10", ["meadow"], None):
+        raises(lambda: build(dict(params, ribbon_palette=bad), env), "桑基图配色", build.__name__ + ": invalid palette")
+for sep in (" ", "="):
+    old_opts = "--order B,A,C --ribbon-palette clay"
+    settings = dict(multi_spec, extra="--plot-opts" + sep + "'" + old_opts + "'")
+    for palette, opts in (("classic", old_opts), ("dusk", "--ribbon-palette dusk " + old_opts)):
+        argv = G.build_multi(dict(settings, ribbon_palette=palette), env)["steps"][-1]["argv"]
+        check(argv[-4] == ("--plot-opts=" if sep == "=" else "") + opts and
+              sum(a.startswith("--plot-opts") for a in argv) == 1, "multi: preserve advanced plot options")
+raises(lambda: G.build_multi(dict(multi_spec, ribbon_palette="clay", extra="--plot-opts"), env),
+       "缺少参数", "multi: incomplete forwarding option")
 
 # ---------------------------------------------------------------- jobs
 state = os.path.join(tmp, "state")

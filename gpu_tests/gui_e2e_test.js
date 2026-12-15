@@ -2,6 +2,7 @@
 // DevTools protocol (Node 22: built-in WebSocket, no npm package).
 //
 //   node gui_e2e_test.js URL GENOME_DIR OUT_DIR [CHROME]
+//   node gui_e2e_test.js URL --palette-only OUT_DIR [CHROME]  (creates its own small PAF fixture)
 //
 // URL: the link printed by mumsyn-gui (with ?token=); GENOME_DIR: A.fa B.fa C.fa (gen_synteny_genomes.py multi);
 // OUT_DIR: screenshots and downloads. Two genomes: file browser, frame, command preview, job, results, the
@@ -19,7 +20,7 @@ const os = require("os");
 const [URL0, GDIR, OUT0, CHROME = "google-chrome"] = process.argv.slice(2);
 const OUT = OUT0 || os.tmpdir();
 if (require.main === module) {
-  if (!URL0 || !GDIR || !OUT0) { console.error("usage: node gui_e2e_test.js URL GENOME_DIR OUT_DIR [CHROME]"); process.exit(2); }
+  if (!URL0 || !GDIR || !OUT0) { console.error("usage: node gui_e2e_test.js URL GENOME_DIR|--palette-only OUT_DIR [CHROME]"); process.exit(2); }
   fs.mkdirSync(OUT, { recursive: true });
 }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -133,6 +134,91 @@ async function waitJob(page, what, ms) {
   return page.wait(`(() => { const s = document.querySelector('#jdStatus'); return s && /done|failed|cancelled/.test(s.className) ? s.className : null; })()`, what, ms);
 }
 
+// Import one forward and one reverse block. This exercises the real server, report and
+// interactive plot without running an aligner or requiring the full genome fixtures.
+async function testRibbonPalettes(page, dl) {
+  const dir = fs.mkdtempSync(path.join(path.resolve(OUT), "palette-"));
+  const fasta = ">Chr1\n" + "ACGT".repeat(5000) + "\n>Chr2\n" + "TGCA".repeat(5000) + "\n";
+  for (const name of ["A.fa", "B.fa"]) fs.writeFileSync(path.join(dir, name), fasta);
+  fs.writeFileSync(path.join(dir, "A_vs_B.paf"), ["+", "-"].map((sign, i) =>
+    [`Chr${i+1}`, 20000, 0, 20000, sign, `Chr${i+1}`, 20000, 0, 20000, 20000, 20000, 60, "cg:Z:20000M"].join("\t") + "\n").join(""));
+
+  const menus = `[...document.querySelectorAll('#mRibbonPalette,#iRibbonPalette,#synRibbonPalette')]`;
+  async function choose(id, value) {
+    await page.eval(`(() => { const s = document.querySelector('#${id}RibbonPalette');
+      s.value = '${value}'; s.dispatchEvent(new Event('change', {bubbles: true})); })()`);
+    ok(await page.eval(`${menus}.every(s => s.value === '${value}')`), `${id}: ${value} synchronized across all three menus`);
+  }
+  async function preview(id) {
+    await page.click('#' + id + 'Preview');
+    await page.wait(`document.querySelector('#cmdDlg').open`, id + " command preview");
+    const cmd = await page.eval(`document.querySelector('#cmdText').textContent`);
+    await page.eval(`document.querySelector('#cmdDlg [data-close]').click()`);
+    return cmd;
+  }
+  ok(await page.eval(`${menus}.length === 3 && ${menus}.every(s => s.value === 'classic' &&
+    [...s.options].map(o => o.value).sort().join() === 'accessible,classic,clay,dusk,estuary,meadow')`), "six palettes, classic by default");
+  await page.click('.nav[data-page=multi]');
+  await page.wait(`!document.querySelector('#page-multi').hidden`, "multi page");
+  await page.click('#mAdd');
+  await pick(page, dir, ["A.fa", "B.fa"]);
+  await page.wait(`document.querySelectorAll('#mTracks .k-seq').length === 4`, "two genomes");
+  await choose("m", "estuary");
+  ok(/--plot-opts.*--ribbon-palette estuary/.test(await preview("m")), "multi forwards the palette to the plotter");
+  await page.click('.nav[data-page=import]');
+  await page.wait(`!document.querySelector('#page-import').hidden`, "import page");
+  await page.click('#iAdd');
+  await pick(page, dir, ["A_vs_B.paf"]);
+  await page.wait(`document.querySelectorAll('#iGenomes .gtrack').length === 2`, "PAF inspected");
+  await page.eval(`document.querySelector('#iFilter').value = 'none'`);
+  await page.type("#iExtra", "--formats svg");
+  await choose("i", "meadow");
+  ok(/--ribbon-palette meadow/.test(await preview("i")), "import forwards the palette");
+  await page.click('#iRun');
+  await page.wait(`location.hash.startsWith('#jobs/')`, "import running");
+  if (!/done/.test(await waitJob(page, "import"))) throw new Error(await page.eval(`document.querySelector('#jdLog').textContent`));
+  const report = await page.wait(`document.querySelector('#jdResults a[href$="report.html"]')?.href`, "report link");
+  const svg = (await (await fetch(report)).text()).match(/<g id="ribbons">([\s\S]*?)<\/g>/);
+  ok(svg && /fill="#479887"/i.test(svg[1]) && /fill="#E59B57"/i.test(svg[1]), "both meadow colors in the saved report");
+
+  await page.click("#jdActions button.primary");
+  await page.wait(`document.querySelector('#synSvg .rb.r') && document.querySelector('#synSvg .rb.f')`, "both strands drawn");
+  await page.click("#synInv");
+  await page.wait(`document.querySelector('#synInv').checked && document.querySelector('#synBlk .blk .inv')`, "inversion listed");
+  await page.click("#synBlk .blk");
+  await page.wait(`document.querySelector('#synSvg .rb.r.sel') && document.querySelector('#synSvg .pj.r')`, "inversion projected");
+  const snapshot = () => page.eval(`(() => {
+    const css = sel => getComputedStyle(document.querySelector(sel));
+    return {paths: [...document.querySelectorAll('#synSvg path')].map(p => [p.getAttribute('class'), p.getAttribute('d')]),
+      selection: document.querySelector('#synSel').textContent,
+      forward: css('#synSvg .rb.f').fill, reverse: css('#synSvg .rb.r').fill, projection: css('#synSvg .pj.r').fill,
+      keyF: css('.syn-legend .lg-f').backgroundColor, keyR: css('.syn-legend .lg-r').backgroundColor};
+  })()`);
+  const before = await snapshot();
+  await choose("syn", "dusk");
+  const after = await snapshot();
+  ok(after.forward !== before.forward && after.reverse !== before.reverse && after.projection !== before.projection &&
+     after.forward !== after.reverse && after.forward === after.keyF && after.reverse === after.keyR,
+     "switch updates ribbons, projected inversion and legend");
+  ok(after.selection === before.selection && JSON.stringify(after.paths) === JSON.stringify(before.paths),
+     "switch preserves all ribbon paths and the selected block");
+  await page.shot("synteny-dusk", true);
+  await page.click("#synExportSvg");
+  const output = path.join(dl, "synteny-dusk.svg");
+  for (let i = 0; i < 100 && !fs.existsSync(output); i++) await sleep(100);
+  const exported = fs.readFileSync(output, "utf8");
+  ok(exported.includes('<svg') && !exported.includes('var(') && after.paths.every(([, d]) => exported.includes('d="' + d + '"')) &&
+     [after.forward, after.reverse].every(color => exported.includes('fill="' + color + '"')) &&
+     exported.includes('同向') && exported.includes('倒位'), "standalone SVG contains the current paths, colors and legend");
+
+  await page.s("Page.reload");
+  await page.wait(`performance.getEntriesByType('navigation')[0].type === 'reload' && document.querySelector('#synSvg .rb.r')`,
+                  "synteny view restored");
+  ok(await page.eval(`${menus}.every(s => s.value === 'dusk')`) &&
+     await page.eval(`getComputedStyle(document.querySelector('#synSvg .rb.r')).fill`) === after.reverse,
+     "chosen palette restored on reload");
+}
+
 module.exports = { startChrome, openPage, pick, waitJob, sleep };
 if (require.main === module) (async () => {
   const { proc, cdp, dir } = await startChrome(CHROME);
@@ -147,6 +233,11 @@ if (require.main === module) (async () => {
     page = await openPage(cdp, URL0, errors);
     await page.wait(`document.querySelector('#ver').textContent.trim().length > 2`, "interface loaded");
     ok(!(await page.eval(`location.search`)).includes("token"), "access token removed from the address bar");
+    if (GDIR === "--palette-only") {
+      await testRibbonPalettes(page, dl);
+      ok(errors.length === 0, "palette interface without page errors " + JSON.stringify(errors));
+      return;
+    }
     ok(await page.eval(`document.querySelectorAll('#pEngines .choice').length === 4`), "pair page: 4 engines listed");
     await page.shot("01_pair_empty");
 
@@ -529,6 +620,7 @@ if (require.main === module) (async () => {
     await sleep(300);
     fs.rmSync(dir, { recursive: true, force: true });
   }
+})().then(() => {
   console.log(failures ? failures + " failure(s)" : "all GUI checks passed");
   process.exit(failures ? 1 : 0);
-})();
+});

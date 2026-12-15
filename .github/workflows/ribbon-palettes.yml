@@ -1,0 +1,93 @@
+name: Synteny ribbon palettes
+
+on:
+  push:
+    branches: [ui/ribbon-palettes]
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/ribbon-palettes.yml
+      - scripts/mumsyn*
+      - gpu_tests/ribbon_palette_test.py
+      - gpu_tests/gui_*test.*
+      - gui/**
+      - Makefile.am
+      - Makefile.in
+
+permissions:
+  contents: read
+
+jobs:
+  palettes:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check the renderer and palettes
+        run: python -B gpu_tests/ribbon_palette_test.py
+      - name: Check the GUI JavaScript
+        shell: python
+        run: |
+          from pathlib import Path
+          import re, subprocess
+          html = Path("scripts/mumsyn_gui.html").read_text(encoding="utf-8")
+          scripts = re.findall(r"<script>(.*?)</script>", html, re.S)
+          assert scripts, "Missing inline GUI script"
+          for script in scripts:
+              subprocess.run(["node", "--check"], input=script.encode(), check=True)
+          subprocess.run(["node", "--check", "gpu_tests/gui_e2e_test.js"], check=True)
+
+      # Windows launches the same Linux service under WSL2.
+      - name: Stage the GUI and exercise it in Chrome
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          prefix="$RUNNER_TEMP/installed"
+          touch aclocal.m4 configure config.h.in Makefile.in
+          find src tests -name '*_cmdline.hpp' -exec touch {} +
+          bash configure --prefix="$prefix" --disable-shared --enable-minimap2 \
+            CFLAGS='-O2 -g0' CXXFLAGS='-O2 -g0 -DNDEBUG'
+          make -j4 nucmer delta-filter show-coords install-binSCRIPTS install-script_libDATA install-viewerDATA
+          install -m755 nucmer delta-filter show-coords "$prefix/bin/"
+          export PATH="$prefix/bin:$PATH"
+          state="$RUNNER_TEMP/ribbon-state"
+          mumsyn-gui --server --background --state-dir "$state" --workdir "$RUNNER_TEMP/results" >/dev/null
+          trap 'mumsyn-gui --stop --state-dir "$state"' EXIT
+          url=$(jq -er .url "$state/server.json")
+          echo "::add-mask::$url"
+          node gpu_tests/gui_e2e_test.js "$url" --palette-only "$RUNNER_TEMP/ribbon-shots" "$(command -v google-chrome)"
+      - name: Package the source and Windows WSL2 test installer
+        if: runner.os == 'Linux' && github.event_name == 'push'
+        shell: bash
+        run: |
+          if ! (command -v clang && command -v lld-link && command -v llvm-rc && command -v llvm-dlltool); then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends clang lld llvm
+          fi
+          version="$(sed -n 's/^PACKAGE_VERSION = //p' Makefile)-palettes-${GITHUB_SHA:0:8}"
+          make dist-gzip distdir="genoastra-$version"
+          mkdir preview
+          mv "genoastra-$version.tar.gz" preview/
+          python gui/windows/setup/build-setup.py --version "$version" \
+            --tarball "preview/genoastra-$version.tar.gz" --out "preview/GenoAstra-Setup-$version.exe"
+          (cd preview && sha256sum *.tar.gz *.exe > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Linux' && github.event_name == 'push'
+        with:
+          name: ribbon-palettes-test-build
+          path: preview/
+          if-no-files-found: error
