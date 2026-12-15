@@ -11,6 +11,40 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 import genoastra_orthology as o
 
 
+def adaptive(root):
+    """Two independently diverged copies. Only one is in the aligned region."""
+    rng = random.Random(72931)
+    def variant(seq, count):
+        v = list(seq)
+        for p in rng.sample(range(len(seq)), count):
+            v[p] = rng.choice("ACGT".replace(v[p], ""))
+        return "".join(v)
+
+    paths = {sp: root / (sp + ".fa") for sp in "AB"}
+    cases = []
+    n = 40
+    with paths["A"].open("w") as a, paths["B"].open("w") as b:
+        for i in range(2*n):
+            name = "l%d" % i
+            seq = "".join(rng.choices("ACGT", k=1000))
+            exp = variant(seq, 240)
+            print(">" + name, seq, sep="\n", file=a)
+            print(">" + name, exp, sep="\n", file=b)
+            if i < n:
+                print(">alt_" + name, variant(seq, 220), sep="\n", file=b)
+            coords = {"A": (name, 1, 1000, "+", 100), "B": (name, 1, 1000, "+", 76)}
+            cases.append((coords, [("A", seq), ("B", exp)]))
+    fixed = o.screen(cases, paths, "A", root/"fixed", threads=2)
+    auto = o.screen(cases, paths, "A", root/"auto", threads=2, auto=True)
+    assert not any(x == "competing" and y != x for x, y in zip(fixed, auto))
+    assert fixed[n:] == auto[n:] and "competing" not in auto[n:]
+    changed = sum(x == "supported" and y == "competing" for x, y in zip(fixed, auto))
+    print("ADAPTIVE", json.dumps(dict(n=n, seed=72931, newly_flagged=changed,
+          fixed=fixed[:n].count("competing"), auto=auto[:n].count("competing"),
+          no_copy_flagged=auto[n:].count("competing"))))
+    assert changed > 0
+
+
 def main():
     rng = random.Random(421927)
     levels = (100, 95, 90, 85, 82, 80, 78, 75, 70, 0)
@@ -49,6 +83,7 @@ def main():
             assert counts[100]==n and counts[0]==0
         assert all(stats[75][p]>=stats[80][p] for p in levels)
         print("DIVERGENCE",json.dumps(dict(n=n, seed=421927, competing=stats)))
+        adaptive(d)
 
 
 if __name__ == "__main__":

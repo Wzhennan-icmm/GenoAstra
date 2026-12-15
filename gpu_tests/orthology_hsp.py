@@ -74,6 +74,16 @@ class Tandem(unittest.TestCase):
                 self.assertEqual(r["other_hsps"], len(parts))
                 self.assertEqual(r["other_location"], f"1:1011-2010({strand})")
 
+    def test_gapped_inner_edge_piece_can_belong_to_a_neighbor(self):
+        trace = "90" + "A-"*20 + "90"
+        for strand, parts in [
+            ("+", [hit(1, 200, 921, 1100, 90, trace), hit(201, 980, 1101, 1880)]),
+            ("-", [hit(1, 780, -1880, -1101), hit(781, 980, -1100, -921, 90, trace)])]:
+            region = s.Region("1", 101, 1100, strand)
+            row = s.assess(parts, 1000, region, auto=True)
+            self.assertEqual((row["other_primary"], row["other_hsps"], row["other_qbp"]), (1, 2, 980))
+            self.assertEqual(row["other_location"], f"1:921-1880({strand})")
+
     def test_tandem_union_not_envelope_or_sum(self):
         region = s.Region("1", 1001, 2000, "+")
         for second, shared, ok in [(501, 180, 1), (501, 181, 0),   # gap, union = 900

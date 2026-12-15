@@ -233,10 +233,17 @@ def assess(matches, length, region, primary_records=None, coverage=80, identity=
             clipped = _clip_expected(h, *bounds)
             if clipped is not None:
                 expected.append(clipped)
-        # A neighbor can extend into the predicted site. Admit HSPs extending
-        # to exactly one side, never the core itself or a bridge across it.
-        if seq != chrom or (u < a) != (v > b):
-            disjoint[seq, h.x < 0, seq == chrom and u < a].append(h)
+        # An edge HSP can lie entirely inside the prediction, yet contribute
+        # <=20% overlap to a qualifying neighboring chain. Try it on either
+        # side, keeping left and right chains separate. Drop only pieces
+        # that alone exceed the maximum shared bases for any legal chain.
+        if seq != chrom:
+            disjoint[seq, h.x < 0, False].append(h)
+        elif 5 * overlap(u, v, a, b) <= b - a + 1:
+            if v <= b:
+                disjoint[seq, h.x < 0, True].append(h)
+            if u >= a:
+                disjoint[seq, h.x < 0, False].append(h)
     exp = min(qualifying_paths(expected, length, bounds, coverage),
               key=lambda h: (h.pieces, -h.qbp, -h.target_bp, -h.min_id), default=None)
     effective = min(identity, max(70, exp.min_id)) if auto and exp else identity
