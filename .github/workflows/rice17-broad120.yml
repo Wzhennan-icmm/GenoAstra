@@ -1,0 +1,160 @@
+name: Rice 17 - 120 widely spaced loci with eight long BPP chains
+on:
+  push:
+    branches: [test/rice17-broad120]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  sample:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: oryzeae-input
+          run-id: 49203168566
+          github-token: ${{ github.token }}
+          path: ref
+      - uses: actions/download-artifact@v4
+        with:
+          name: w11-input
+          run-id: 49203302953
+          github-token: ${{ github.token }}
+          path: ref
+      - uses: actions/download-artifact@v4
+        with:
+          name: rice-supplement
+          run-id: 49228799276
+          github-token: ${{ github.token }}
+          path: ref
+      - uses: actions/download-artifact@v4
+        with:
+          name: rice-w97
+          run-id: 49228913007
+          github-token: ${{ github.token }}
+          path: ref
+      - uses: actions/download-artifact@v4
+        with:
+          name: rice-EE-GG
+          run-id: 49230354992
+          github-token: ${{ github.token }}
+          path: ref
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: "pair-Osat__*"
+          merge-multiple: true
+          run-id: 49203493258
+          github-token: ${{ github.token }}
+          path: runs
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: "r17-ref-*"
+          merge-multiple: true
+          run-id: 49496549098
+          github-token: ${{ github.token }}
+          path: runs
+      - uses: actions/download-artifact@v4
+        with:
+          name: r17-phylo
+          run-id: 49497705396
+          github-token: ${{ github.token }}
+          path: original
+      - name: Disjoint sampling across all 17 assemblies and 12 reference chromosomes
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends mafft ncbi-blast+
+          df -h .
+          python3 -Bu rice17/prepare.py --full
+          python3 -Bu rice17/broad.py
+          (cd panel17 && sha256sum -c inputs.sha256)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r17-broad
+          retention-days: 30
+          path: |
+            panel17/
+            rice17/
+            nuclear.tsv
+            aliases.tsv
+      - name: Export compressed alignment and sampling audit
+        if: always()
+        run: |
+          python3 -Bu rice17/pack.py 'panel17/*.tsv' 'panel17/*.json' 'panel17/partitions.nex' 'panel17/concat.aln.fa' 'panel17/inputs.sha256' 'panel17/orthology/decisions.tsv' 'panel17/orthology/summary.json'
+  large1:
+    needs: sample
+    runs-on: ubuntu-24.04
+    timeout-minutes: 210
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: r17-broad
+          path: input
+      - name: Rice 17 - four multispecies coalescent chains on large
+        run: |
+          curl -fsSL --retry 3 -o bpp.tar.gz https://github.com/bpp/bpp/releases/download/v4.8.8/bpp-4.8.8-linux-x86_64.tar.gz
+          echo '95a479139e1d02327d7a26943004754ce84f8fb0f2360973a3c553f72c91a527  bpp.tar.gz' | sha256sum -c -
+          mkdir bpp-bin
+          tar -xf bpp.tar.gz -C bpp-bin
+          bpp=$(find bpp-bin -name bpp -type f | head -1)
+          "$bpp" --version
+          export PATH="$PWD/$(dirname "$bpp"):$PATH"
+          (cd input/panel17 && sha256sum -c inputs.sha256)
+          python3 -Bu rice17/lineages.py --fasta input/panel17/concat.aln.fa --partitions input/panel17/partitions.nex --root --integrate-theta --out large1 --chains 4 --jobs 4 --seed 192100 --starts ABCX --offset 0 --model JC69 --burnin 10000 --nsample 30000 --sampfreq 2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r17-long-large1
+          retention-days: 30
+          path: |
+            large1/
+            rice17/
+      - name: Export compressed result tables with SHA-256
+        if: always()
+        run: |
+          python3 -Bu rice17/pack.py 'large1/*.json' 'large1/*.tsv' 'large1/*.nwk' 'large1/chain*/bpp.ctl' 'large1/chain*/status.json' 'large1/binary.sha256' 'large1/imap.txt' 'large1/root.txt' 'large1/selected.nex' 'large1/chain*/trace.tsv'
+  large2:
+    needs: sample
+    runs-on: ubuntu-24.04
+    timeout-minutes: 210
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: r17-broad
+          path: input
+      - name: Rice 17 - four multispecies coalescent chains on large
+        run: |
+          curl -fsSL --retry 3 -o bpp.tar.gz https://github.com/bpp/bpp/releases/download/v4.8.8/bpp-4.8.8-linux-x86_64.tar.gz
+          echo '95a479139e1d02327d7a26943004754ce84f8fb0f2360973a3c553f72c91a527  bpp.tar.gz' | sha256sum -c -
+          mkdir bpp-bin
+          tar -xf bpp.tar.gz -C bpp-bin
+          bpp=$(find bpp-bin -name bpp -type f | head -1)
+          "$bpp" --version
+          export PATH="$PWD/$(dirname "$bpp"):$PATH"
+          (cd input/panel17 && sha256sum -c inputs.sha256)
+          python3 -Bu rice17/lineages.py --fasta input/panel17/concat.aln.fa --partitions input/panel17/partitions.nex --root --integrate-theta --out large2 --chains 4 --jobs 4 --seed 192200 --starts BCXA --offset 5 --model JC69 --burnin 10000 --nsample 30000 --sampfreq 2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r17-long-large2
+          retention-days: 30
+          path: |
+            large2/
+            rice17/
+      - name: Export compressed result tables with SHA-256
+        if: always()
+        run: |
+          python3 -Bu rice17/pack.py 'large2/*.json' 'large2/*.tsv' 'large2/*.nwk' 'large2/chain*/bpp.ctl' 'large2/chain*/status.json' 'large2/binary.sha256' 'large2/imap.txt' 'large2/root.txt' 'large2/selected.nex' 'large2/chain*/trace.tsv'
