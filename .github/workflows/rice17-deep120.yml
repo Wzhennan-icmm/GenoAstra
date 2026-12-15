@@ -1,0 +1,84 @@
+name: Rice 17 - 120 loci extended BPP mixing check
+on:
+  push:
+    branches: [test/rice17-deep120]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  deep1201:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: r17-broad
+          run-id: 49509305670
+          github-token: ${{ github.token }}
+          path: input
+      - name: Rice 17 - four multispecies coalescent chains on deep120
+        run: |
+          curl -fsSL --retry 3 -o bpp.tar.gz https://github.com/bpp/bpp/releases/download/v4.8.8/bpp-4.8.8-linux-x86_64.tar.gz
+          echo '95a479139e1d02327d7a26943004754ce84f8fb0f2360973a3c553f72c91a527  bpp.tar.gz' | sha256sum -c -
+          mkdir bpp-bin
+          tar -xf bpp.tar.gz -C bpp-bin
+          bpp=$(find bpp-bin -name bpp -type f | head -1)
+          "$bpp" --version
+          export PATH="$PWD/$(dirname "$bpp"):$PATH"
+          (cd input/panel17 && sha256sum -c inputs.sha256)
+          echo 'b74f633544a6a3970f2d695d12cb97d87825aa5203a83c2b875f0eb647654ba2  input/panel17/concat.aln.fa' | sha256sum -c -
+          python3 -Bu rice17/lineages.py --fasta input/panel17/concat.aln.fa --partitions input/panel17/partitions.nex --root --integrate-theta --out deep1201 --chains 4 --jobs 4 --seed 195100 --starts ABCX --offset 0 --model JC69 --burnin 20000 --nsample 100000 --sampfreq 2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r17-long-deep1201
+          retention-days: 30
+          path: |
+            deep1201/
+            rice17/
+      - name: Export compressed result tables with SHA-256
+        if: always()
+        run: |
+          python3 -Bu rice17/pack.py 'deep1201/*.json' 'deep1201/*.tsv' 'deep1201/*.nwk' 'deep1201/chain*/bpp.ctl' 'deep1201/chain*/status.json' 'deep1201/binary.sha256' 'deep1201/imap.txt' 'deep1201/root.txt' 'deep1201/selected.nex' 'deep1201/chain*/trace.tsv'
+  deep1202:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: r17-broad
+          run-id: 49509305670
+          github-token: ${{ github.token }}
+          path: input
+      - name: Rice 17 - four multispecies coalescent chains on deep120
+        run: |
+          curl -fsSL --retry 3 -o bpp.tar.gz https://github.com/bpp/bpp/releases/download/v4.8.8/bpp-4.8.8-linux-x86_64.tar.gz
+          echo '95a479139e1d02327d7a26943004754ce84f8fb0f2360973a3c553f72c91a527  bpp.tar.gz' | sha256sum -c -
+          mkdir bpp-bin
+          tar -xf bpp.tar.gz -C bpp-bin
+          bpp=$(find bpp-bin -name bpp -type f | head -1)
+          "$bpp" --version
+          export PATH="$PWD/$(dirname "$bpp"):$PATH"
+          (cd input/panel17 && sha256sum -c inputs.sha256)
+          echo 'b74f633544a6a3970f2d695d12cb97d87825aa5203a83c2b875f0eb647654ba2  input/panel17/concat.aln.fa' | sha256sum -c -
+          python3 -Bu rice17/lineages.py --fasta input/panel17/concat.aln.fa --partitions input/panel17/partitions.nex --root --integrate-theta --out deep1202 --chains 4 --jobs 4 --seed 195200 --starts BCXA --offset 5 --model JC69 --burnin 20000 --nsample 100000 --sampfreq 2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r17-long-deep1202
+          retention-days: 30
+          path: |
+            deep1202/
+            rice17/
+      - name: Export compressed result tables with SHA-256
+        if: always()
+        run: |
+          python3 -Bu rice17/pack.py 'deep1202/*.json' 'deep1202/*.tsv' 'deep1202/*.nwk' 'deep1202/chain*/bpp.ctl' 'deep1202/chain*/status.json' 'deep1202/binary.sha256' 'deep1202/imap.txt' 'deep1202/root.txt' 'deep1202/selected.nex' 'deep1202/chain*/trace.tsv'
