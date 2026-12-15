@@ -1,0 +1,67 @@
+name: Rice 17 - verify accessions and chromosome headers
+on:
+  push:
+    branches: [test/rice17-verify]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: oryzeae-input
+          run-id: 49203168566
+          github-token: ${{ github.token }}
+          path: ref
+      - uses: actions/download-artifact@v4
+        with:
+          name: w11-input
+          run-id: 49203302953
+          github-token: ${{ github.token }}
+          path: ref
+      - uses: actions/download-artifact@v4
+        with:
+          name: rice-supplement
+          run-id: 49228799276
+          github-token: ${{ github.token }}
+          path: ref
+      - uses: actions/download-artifact@v4
+        with:
+          name: rice-w97
+          run-id: 49228913007
+          github-token: ${{ github.token }}
+          path: ref
+      - uses: actions/download-artifact@v4
+        with:
+          name: rice-EE-GG
+          run-id: 49230354992
+          github-token: ${{ github.token }}
+          path: ref
+      - name: Check archive hashes and read chromosome labels
+        run: |
+          ls -l ref
+          python3 -Bu rice17/verify.py
+  engines:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build pinned GenoAstra
+        run: |
+          touch aclocal.m4 configure config.h.in Makefile.in
+          find src tests -name '*_cmdline.hpp' -exec touch {} +
+          bash configure --enable-minimap2 --disable-shared CFLAGS='-O2 -g0' CXXFLAGS='-O2 -g0 -DNDEBUG' > configure.log
+          make -j4 nucmer delta-filter mumsyn genoastra > build.log
+          ./genoastra --version
+          tar czf engines.tar.gz nucmer delta-filter mumsyn genoastra
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r17-engines
+          path: engines.tar.gz
+          retention-days: 7
