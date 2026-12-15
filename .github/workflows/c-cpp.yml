@@ -8,7 +8,8 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # This image provides the tested Ruby/SWIG toolchain for all bindings.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v3
       - name: dependencies
@@ -67,24 +68,62 @@ jobs:
             gmake -j $(sysctl -n hw.ncpu) check
 
   testmacos:
-    runs-on: macos-latest
+    # Match GCC 14 to the macOS 15 SDK. test_md5 expects GNU stdin handling.
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v3
       - name: dependencies
         run: |
-          brew install autoconf automake libtool md5sha1sum
+          brew install autoconf automake libtool coreutils
+          echo "$(brew --prefix coreutils)/libexec/gnubin" >> "$GITHUB_PATH"
+          echo "SDKROOT=$(DEVELOPER_DIR=/Applications/Xcode_16.4.app/Contents/Developer xcrun --show-sdk-path)" >> "$GITHUB_ENV"
+          gcc-14 --version
           gem install yaggo
       - name: autotools
         run: autoreconf -fi
       - name: configure
-        run: ./configure CC=gcc-14 CXX=g++-14
+        run: ./configure CC=gcc-14 CXX=g++-14 CFLAGS="-O2 -isysroot $SDKROOT" CXXFLAGS="-O2 -isysroot $SDKROOT"
       - name: make
         run: make -j$(sysctl -n hw.ncpu)
       - name: make check
-        run: make -j$(sysctl -n hw.ncpu) check
+        run: |
+          md5sum --version
+          make -j$(sysctl -n hw.ncpu) check || { head -n 120 test-suite.log; exit 1; }
       - name: Check logs
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: checklog
+          name: checklog-macos
           path: "**/*tests/*.log"
+
+  orthology:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Dependencies
+        run: |
+          mkdir -p "$RUNNER_TEMP/ubuntu-only"
+          cp /etc/apt/sources.list.d/ubuntu.sources "$RUNNER_TEMP/ubuntu-only/"
+          sudo apt-get -o Dir::Etc::sourceparts="$RUNNER_TEMP/ubuntu-only" update -qq
+          sudo apt-get install --no-install-recommends -y ncbi-blast+ mafft iqtree
+      - name: Evaluate screen sensitivity and regressions
+        run: |
+          for t in orthology_test orthology_hsp orthology_delta orthology_auto orthology_truth orthology_gradient orthology_flanks orthology_blocks test_loci_oracle tree_state_test tree_alignment_test bpp_chain_test; do
+            python3 -B gpu_tests/$t.py
+          done
+      - name: Build and stage the installation
+        run: |
+          touch aclocal.m4 configure config.h.in Makefile.in
+          find src tests -name '*_cmdline.hpp' -exec touch {} +
+          bash configure --prefix="$RUNNER_TEMP/installed" --disable-shared --enable-minimap2 CFLAGS='-O2 -g0' CXXFLAGS='-O2 -g0 -DNDEBUG' > configure.log
+          make -j4 nucmer delta-filter install-binSCRIPTS install-script_libDATA > build.log
+          echo "$PWD" >> "$GITHUB_PATH"
+      - name: Test differential loss and co-duplicated sequence with nucmer
+        run: python3 -Bu gpu_tests/orthology_loss.py
+      - name: Verify both run and tree, injected copies, and failed reruns
+        run: |
+          python3 -Bu gpu_tests/orthology_cli.py "$RUNNER_TEMP/installed/bin/genoastra"
+          python3 -Bu gpu_tests/orthology_auto_cli.py "$RUNNER_TEMP/installed/bin/genoastra"

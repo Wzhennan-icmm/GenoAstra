@@ -22,6 +22,7 @@ def main():
         print("GenoAstra " + VERSION)
         print("  genoastra gui                     Open the local interface")
         print("  genoastra run -o DIR A.fa B.fa    Compare assemblies")
+        print("  genoastra orthology -o DIR --loci 100   Audit candidate intervals")
         print("  genoastra dotplot A.paf           Plot an existing alignment")
         print("  genoastra --version               Print the software version")
         print("  genoastra COMMAND --help          Show options for a mumsyn command")

@@ -322,7 +322,7 @@ script_local_subst = sed -e 's,[@]PERL[@],$(PERL),g' \
 $(python_scripts) $(patsubst %,.libs/%,$(python_scripts)): Makefile
 
 # Supporting modules
-script_lib_DATA = scripts/Foundation.pm scripts/tandem-repeat.awk scripts/dotplot_view.js scripts/mumsyn_gui.html
+script_lib_DATA = scripts/Foundation.pm scripts/tandem-repeat.awk scripts/dotplot_view.js scripts/mumsyn_gui.html scripts/genoastra_orthology.py
 EXTRA_DIST += $(script_lib_DATA)
 
 # Standalone viewer: one HTML file opened in a browser on Windows, macOS or Linux, without installation (dot plot,
@@ -349,6 +349,12 @@ EXTRA_DIST += src/gpu/gpu_engine_cuda.cu README_GPU.md README_ALIGNERS.md README
               gpu_tests/lastz_mumsyn_selftest.sh gpu_tests/gen_synteny_genomes.py \
               gpu_tests/test_loci_oracle.py gpu_tests/tree_alignment_test.py \
               gpu_tests/tree_state_test.py gpu_tests/bpp_chain_test.py \
+              ORTHOLOGY.md gpu_tests/orthology_test.py \
+              gpu_tests/orthology_hsp.py gpu_tests/orthology_delta.py \
+              gpu_tests/orthology_auto.py gpu_tests/orthology_auto_cli.py \
+              gpu_tests/orthology_blocks.py gpu_tests/orthology_flanks.py \
+              gpu_tests/orthology_cli.py gpu_tests/orthology_truth.py \
+              gpu_tests/orthology_mammals.py gpu_tests/orthology_gradient.py gpu_tests/orthology_loss.py \
               gpu_tests/lastz_repeat_test.py gpu_tests/lastz_repeat_frontends.py \
               gpu_tests/lastz_repeat_mammals.py README_LASTZ_REPEATS.md \
               examples/mammals/README.md examples/mammals/README.zh-CN.md \
