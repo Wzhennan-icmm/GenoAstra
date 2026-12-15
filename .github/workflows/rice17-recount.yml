@@ -1,0 +1,38 @@
+name: Rice 17 - verify and count posterior trees for 13 species
+on:
+  push:
+    branches: [test/rice17-recount]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recount:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: r17-msc
+          run-id: 49498241818
+          github-token: ${{ github.token }}
+          path: input
+      - name: Rice 17 - verify and count posterior trees for 13 species
+        run: |
+          cp -r input/msc_prior .
+          python3 -Bu rice17/bpp17.py --summarize --out msc_prior
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r17-recount
+          retention-days: 30
+          path: |
+            msc_prior/
+            rice17/
+      - name: Export compressed result tables with SHA-256
+        if: always()
+        run: |
+          python3 -Bu rice17/pack.py 'msc_prior/*.json' 'msc_prior/*.tsv' 'msc_prior/*.nwk' 'msc_prior/chain*/bpp.ctl' 'msc_prior/chain*/status.json' 'msc_prior/binary.sha256' 'msc_prior/imap.txt' 'msc_prior/root.txt' 'msc_prior/selected.nex'

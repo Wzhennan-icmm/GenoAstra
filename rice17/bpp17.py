@@ -254,7 +254,7 @@ def read_chain(d,info,n,clade_cache):
             try:
                 key,clades=parse_tree(plain(line))
                 lengths=BRANCH.findall(line)
-                if len(lengths)!=20:
+                if len(lengths)!=2*(len(NAMES)-1):
                     raise ValueError('Wrong branch count')
                 height.append(tree_height(line))
                 match=THETA.search(line)
