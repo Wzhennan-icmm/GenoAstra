@@ -1,0 +1,72 @@
+name: Rice 17 - anchors
+on:
+  push:
+    branches: [test/rice17-anchors]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  align:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 85
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        batch: ["ref-Oaus","ref-Omey","ref-CW09","ref-NH281","ref-NH271","ref-W97"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: r17-engines
+          run-id: 49496206443
+          github-token: ${{ github.token }}
+          path: tools
+      - uses: actions/download-artifact@v4
+        with:
+          name: oryzeae-input
+          run-id: 49203168566
+          github-token: ${{ github.token }}
+          path: ref
+      - uses: actions/download-artifact@v4
+        if: matrix.batch == 'ref-CW09' || matrix.batch == 'ref-NH281' || matrix.batch == 'ref-NH271'
+        with:
+          name: rice-supplement
+          run-id: 49228799276
+          github-token: ${{ github.token }}
+          path: ref
+      - uses: actions/download-artifact@v4
+        if: matrix.batch == 'ref-W97'
+        with:
+          name: rice-w97
+          run-id: 49228913007
+          github-token: ${{ github.token }}
+          path: ref
+      - uses: actions/download-artifact@v4
+        if: matrix.batch == 'ref-Oaus' || matrix.batch == 'ref-Omey'
+        with:
+          name: rice-EE-GG
+          run-id: 49230354992
+          github-token: ${{ github.token }}
+          path: ref
+      - name: Align normalized, checksum-verified nuclear chromosomes
+        env:
+          BATCH: ${{ matrix.batch }}
+        run: |
+          tar -xzf tools/engines.tar.gz
+          export PATH="$PWD:$PATH"
+          python3 -Bu rice17/batch.py "$BATCH"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r17-${{ matrix.batch }}
+          retention-days: 10
+          path: |
+            runs/*/stats.json
+            runs/*/mumsyn.json
+            runs/*/pairs/*.filter.delta
+            runs/*/pairs/*.blocks.tsv
+            runs/*/pairs/*.log
+            runs/*/pairs/*.run.json
