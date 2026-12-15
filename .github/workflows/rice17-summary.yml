@@ -1,0 +1,88 @@
+name: Rice 17 - validate 136 alignments and plot all 17 genomes
+on:
+  push:
+    branches: [test/rice17-summary]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  summary:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: oryzeae-input
+          run-id: 49203168566
+          github-token: ${{ github.token }}
+          path: ref
+      - uses: actions/download-artifact@v4
+        with:
+          name: w11-input
+          run-id: 49203302953
+          github-token: ${{ github.token }}
+          path: ref
+      - uses: actions/download-artifact@v4
+        with:
+          name: rice-supplement
+          run-id: 49228799276
+          github-token: ${{ github.token }}
+          path: ref
+      - uses: actions/download-artifact@v4
+        with:
+          name: rice-w97
+          run-id: 49228913007
+          github-token: ${{ github.token }}
+          path: ref
+      - uses: actions/download-artifact@v4
+        with:
+          name: rice-EE-GG
+          run-id: 49230354992
+          github-token: ${{ github.token }}
+          path: ref
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: "pair-*"
+          merge-multiple: true
+          run-id: 49203493258
+          github-token: ${{ github.token }}
+          path: runs
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: "r17-ref-*"
+          merge-multiple: true
+          run-id: 49496549098
+          github-token: ${{ github.token }}
+          path: runs
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: "r17-batch*"
+          merge-multiple: true
+          run-id: 49496655094
+          github-token: ${{ github.token }}
+          path: runs
+      - name: Rice 17 - validate 136 alignments and plot all 17 genomes
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends librsvg2-bin fonts-liberation
+          python3 -Bu rice17/prepare.py
+          python3 -Bu rice17/audit.py
+          python3 -Bu rice17/plot17.py --quiet
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r17-summary
+          retention-days: 30
+          path: |
+            results/
+            rice17/
+            nuclear.tsv
+            aliases.tsv
+      - name: Export compressed result tables with SHA-256
+        if: always()
+        run: |
+          python3 -Bu rice17/pack.py 'results/*.tsv' 'results/*.json' 'results/*.md' 'nuclear.tsv' 'aliases.tsv'
