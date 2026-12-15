@@ -1,0 +1,53 @@
+name: Rice 17 - topology tests and AA-only taxon control
+on:
+  push:
+    branches: [test/rice17-tests]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: r17-phylo
+          run-id: 49497705396
+          github-token: ${{ github.token }}
+          path: input
+      - uses: actions/download-artifact@v4
+        with:
+          name: r17-matched
+          run-id: 49497641678
+          github-token: ${{ github.token }}
+          path: older
+      - name: Rice 17 - topology tests and AA-only taxon control
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends iqtree
+          python3 -Bu rice17/extra15.py &
+          p=$!
+          python3 -Bu rice17/au17.py older/matched input/phy17 --out au &
+          q=$!
+          result=0
+          wait "$p" || result=1
+          wait "$q" || result=1
+          exit "$result"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r17-tests
+          retention-days: 30
+          path: |
+            au/
+            extra/
+            rice17/
+      - name: Export compressed result tables with SHA-256
+        if: always()
+        run: |
+          python3 -Bu rice17/pack.py 'au/*/*.json' 'au/*/*.tsv' 'au/*/*.nwk' 'au/*/*.iqtree' 'au/*/*.sitelh' 'extra/*.tsv' 'extra/15/stats.json' 'extra/15/iq.treefile' 'extra/15/splits.tsv' 'extra/15/iq.iqtree'
