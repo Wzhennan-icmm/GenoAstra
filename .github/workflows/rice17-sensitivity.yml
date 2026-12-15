@@ -1,0 +1,39 @@
+name: Rice 17 - refit one tree per deleted window and assess chromosome matching
+on:
+  push:
+    branches: [test/rice17-sensitivity]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  refit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: r17-phylo
+          run-id: 49497705396
+          github-token: ${{ github.token }}
+          path: input
+      - name: Rice 17 - refit one tree per deleted window and assess chromosome matching
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends iqtree
+          python3 -Bu rice17/sensitivity.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r17-sensitivity
+          retention-days: 30
+          path: |
+            sensitivity/
+            rice17/
+      - name: Export compressed result tables with SHA-256
+        if: always()
+        run: |
+          python3 -Bu rice17/pack.py 'sensitivity/*.tsv' 'sensitivity/*/*.json' 'sensitivity/*/*.tsv' 'sensitivity/*/*.treefile' 'sensitivity/*/*.iqtree'
