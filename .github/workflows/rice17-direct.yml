@@ -1,0 +1,58 @@
+name: Rice 17 - independent direct interval projections for all 136 pairs
+on:
+  push:
+    branches: [test/rice17-direct]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: r17-phylo
+          run-id: 49497705396
+          github-token: ${{ github.token }}
+          path: input
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: "pair-*"
+          merge-multiple: true
+          run-id: 49203493258
+          github-token: ${{ github.token }}
+          path: runs
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: "r17-ref-*"
+          merge-multiple: true
+          run-id: 49496549098
+          github-token: ${{ github.token }}
+          path: runs
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: "r17-batch*"
+          merge-multiple: true
+          run-id: 49496655094
+          github-token: ${{ github.token }}
+          path: runs
+      - name: Rice 17 - independent direct interval projections for all 136 pairs
+        run: |
+          python3 -Bu rice17/crosscheck.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r17-direct
+          retention-days: 30
+          path: |
+            crosscheck/
+            rice17/
+      - name: Export compressed result tables with SHA-256
+        if: always()
+        run: |
+          python3 -Bu rice17/pack.py 'crosscheck/*.tsv'
