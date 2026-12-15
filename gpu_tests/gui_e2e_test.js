@@ -146,8 +146,11 @@ async function testRibbonPalettes(page, dl) {
   const dir = fs.mkdtempSync(path.join(path.resolve(OUT), "palette-"));
   const fasta = ">Chr1\n" + "ACGT".repeat(5000) + "\n>Chr2\n" + "TGCA".repeat(5000) + "\n";
   for (const name of ["A.fa", "B.fa"]) fs.writeFileSync(path.join(dir, name), fasta);
-  fs.writeFileSync(path.join(dir, "A_vs_B.paf"), ["+", "-"].map((sign, i) =>
-    [`Chr${i+1}`, 20000, 0, 20000, sign, `Chr${i+1}`, 20000, 0, 20000, 20000, 20000, 60, "cg:Z:20000M"].join("\t") + "\n").join(""));
+  // Include numeric aliases and both directions of links between different labels.
+  const pairs = [["Chr01", "1", "+", 20000], ["Chr2", "2", "-", 20000],
+                 ["Chr3", "4", "+", 16000], ["Chr4", "3", "-", 12000]];
+  fs.writeFileSync(path.join(dir, "A_vs_B.paf"), pairs.map(([q, t, sign, n]) =>
+    [q, 20000, 0, n, sign, t, 20000, 0, n, n, n, 60, "cg:Z:" + n + "M"].join("\t") + "\n").join(""));
 
   const menus = `[...document.querySelectorAll('#mRibbonPalette,#iRibbonPalette,#synRibbonPalette')]`;
   async function choose(id, value) {
@@ -170,7 +173,11 @@ async function testRibbonPalettes(page, dl) {
   await pick(page, dir, ["A.fa", "B.fa"]);
   await page.wait(`document.querySelectorAll('#mTracks .k-seq').length === 4`, "two genomes");
   await choose("m", "estuary");
-  ok(/--plot-opts.*--ribbon-palette estuary/.test(await preview("m")), "multi forwards the palette to the plotter");
+  const boxes = `[...document.querySelectorAll('.ribbon-picker input[type=checkbox]')]`;
+  ok(await page.eval(`${boxes}.length === 3 && ${boxes}.every(b => !b.checked)`), "two colors by default");
+  await page.click("#mRibbonLabels");
+  ok(await page.eval(`${boxes}.every(b => b.checked)`), "four-color mode synchronized across menus");
+  ok(/--plot-opts.*--ribbon-palette estuary --color-by label/.test(await preview("m")), "multi forwards the palette to the plotter");
   await page.click('.nav[data-page=import]');
   await page.wait(`!document.querySelector('#page-import').hidden`, "import page");
   await page.click('#iAdd');
@@ -179,13 +186,14 @@ async function testRibbonPalettes(page, dl) {
   await page.eval(`document.querySelector('#iFilter').value = 'none'`);
   await page.type("#iExtra", "--formats svg");
   await choose("i", "meadow");
-  ok(/--ribbon-palette meadow/.test(await preview("i")), "import forwards the palette");
+  ok(/--ribbon-palette meadow --color-by label/.test(await preview("i")), "import forwards the palette");
   await page.click('#iRun');
   await page.wait(`location.hash.startsWith('#jobs/')`, "import running");
   if (!/done/.test(await waitJob(page, "import"))) throw new Error(await page.eval(`document.querySelector('#jdLog').textContent`));
   const report = await page.wait(`document.querySelector('#jdResults a[href$="report.html"]')?.href`, "report link");
   const svg = (await (await fetch(report)).text()).match(/<g id="ribbons">([\s\S]*?)<\/g>/);
-  ok(svg && /fill="#479887"/i.test(svg[1]) && /fill="#E59B57"/i.test(svg[1]), "both meadow colors in the saved report");
+  ok(svg && ["#479887", "#E59B57", "#607FAC", "#AE526B"].every(c => svg[1].includes('fill="' + c + '"')),
+     "all four meadow colors in the saved report");
 
   await page.click("#jdActions button.primary");
   await page.wait(`document.querySelector('#synSvg .rb.r') && document.querySelector('#synSvg .rb.f')`, "both strands drawn");
@@ -197,10 +205,16 @@ async function testRibbonPalettes(page, dl) {
     const css = sel => getComputedStyle(document.querySelector(sel));
     return {paths: [...document.querySelectorAll('#synSvg path')].map(p => [p.getAttribute('class'), p.getAttribute('d')]),
       selection: document.querySelector('#synSel').textContent,
-      forward: css('#synSvg .rb.f').fill, reverse: css('#synSvg .rb.r').fill, projection: css('#synSvg .pj.r').fill,
+      forward: css('#synSvg .rb.f:not(.diff)').fill, reverse: css('#synSvg .rb.r:not(.diff)').fill, projection: css('#synSvg .pj.r').fill,
       keyF: css('.syn-legend .lg-f').backgroundColor, keyR: css('.syn-legend .lg-r').backgroundColor};
   })()`);
   const before = await snapshot();
+  await page.click("#synRibbonLabels");
+  ok(await page.eval(`${boxes}.every(b => !b.checked) && document.querySelectorAll('.syn-legend i').length === 4 &&
+    [...document.querySelectorAll('#synSvg .rb')].every(p => getComputedStyle(p).fill ===
+    getComputedStyle(document.querySelector(p.classList.contains('r') ? '.lg-r' : '.lg-f')).backgroundColor)`),
+    "two colors restored without losing the current view");
+  await page.click("#synRibbonLabels");
   await choose("syn", "dusk");
   const after = await snapshot();
   ok(after.forward !== before.forward && after.reverse !== before.reverse && after.projection !== before.projection &&
@@ -217,21 +231,31 @@ async function testRibbonPalettes(page, dl) {
     return {root: doc.documentElement.localName,
       paths: [...doc.querySelectorAll('path')].map(p => [p.getAttribute('class'), p.getAttribute('d')]),
       colors: [...doc.querySelectorAll('path')].map(p => p.getAttribute('fill')),
+      swatches: [...doc.querySelectorAll('svg > rect')].slice(1).map(r =>
+        [r.getAttribute('fill'), r.getAttribute('fill-opacity'), r.getAttribute('opacity')]),
       legend: [...doc.querySelectorAll('text')].map(t => t.textContent)};
   })()`);
   ok(saved.root === "svg" && !exported.includes("var("), "standalone SVG parses without external styles");
   ok(JSON.stringify(saved.paths) === JSON.stringify(after.paths), "export preserves all displayed ribbon paths");
-  ok(after.paths.every(([cls], i) => saved.colors[i] === (cls.split(" ").includes("r") ? after.reverse : after.forward)),
-     "export uses the selected color for each ribbon");
-  ok(["同向", "倒位", "所选区域", "对应区域"].every(t => saved.legend.includes(t)), "export has the complete legend");
+  const colors = ["rgb(137, 120, 184)", "rgb(211, 161, 53)", "rgb(77, 146, 161)", "rgb(190, 88, 102)"];
+  ok(colors.every(c => saved.colors.includes(c)) && after.paths.every(([cls], i) => {
+    const tokens = cls.split(" ");
+    return saved.colors[i] === colors[(tokens.includes("diff") ? 2 : 0) + Number(tokens.includes("r"))];
+  }), "export uses all four selected colors for ribbons and projections");
+  ok(["同名同向", "同名倒位", "异名同向", "异名倒位", "所选区域", "对应区域"].every(t => saved.legend.includes(t)),
+     "export has the complete legend");
+  const keys = saved.swatches;
+  ok(keys.length === 6 && colors.every((c, i) => keys[i][0] === c && Number(keys[i][2]) === 0.55) &&
+     keys[4][0] === "none" && keys[5][0] === colors[0] && Number(keys[5][1]) === 0.2 && !exported.includes("rgba("),
+     "standalone legend preserves colors and transparency for SVG 1.1");
   if (failures) console.log(JSON.stringify({after, saved, head: exported.slice(0, 500)}));
   await page.shot("synteny-dusk", true);
 
   await page.s("Page.reload");
   await page.wait(`performance.getEntriesByType('navigation')[0].type === 'reload' && document.querySelector('#synSvg .rb.r')`,
                   "synteny view restored");
-  ok(await page.eval(`${menus}.every(s => s.value === 'dusk')`) &&
-     await page.eval(`getComputedStyle(document.querySelector('#synSvg .rb.r')).fill`) === after.reverse,
+  ok(await page.eval(`${menus}.every(s => s.value === 'dusk') && ${boxes}.every(b => b.checked)`) &&
+     await page.eval(`getComputedStyle(document.querySelector('#synSvg .rb.r:not(.diff)')).fill`) === colors[1],
      "chosen palette restored on reload");
 }
 

@@ -49,9 +49,9 @@ class RibbonTests(unittest.TestCase):
         self.draw("--ribbon-palette", "classic")
         self.assertEqual(self.path.read_bytes(), original)
         html = (SCRIPTS / "mumsyn_gui.html").read_text(encoding="utf-8")
-        rows = re.findall(r"\['([a-z]+)', '[^']+', '(#[\da-fA-F]{6})', '(#[\da-fA-F]{6})'\]", html)
-        self.assertEqual({k: (a, b) for k, a, b in rows},
-                         {k: v[:2] for k, v in m.RIBBON_PALETTES.items()})
+        rows = re.findall(r"\['([a-z]+)', '[^']+', ((?:'#[\da-fA-F]{6}', ){3}'#[\da-fA-F]{6}')\]", html)
+        self.assertEqual({k: tuple(re.findall(r"#[\da-fA-F]{6}", colors)) for k, colors in rows},
+                         {k: v[:4] for k, v in m.RIBBON_PALETTES.items()})
         for name, palette in m.RIBBON_PALETTES.items():
             self.assertEqual(len(set(palette)), len(palette))
             for color in palette:

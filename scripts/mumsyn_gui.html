@@ -81,6 +81,10 @@ select.inp{padding-right:28px}
 .field .row{display:flex;gap:8px;width:100%;align-items:center}
 .ribbon-picker{min-width:0}
 .ribbon-picker .row{gap:10px}
+.ribbon-picker .row select{min-width:0}
+.ribbon-picker .swatches.four{display:grid;grid-template-columns:repeat(2,1fr)}
+.ribbon-picker .swatches.four i{height:9px}
+.ribbon-picker.field .check{margin:5px 0 0}
 .ribbon-picker .swatches{display:flex;flex:none;gap:3px}
 .ribbon-picker i{display:block;width:19px;height:15px;border-radius:3px;box-shadow:inset 0 0 0 1px rgb(0 0 0 / .08)}
 .hint{font-size:12.5px;color:var(--muted);margin:2px 0 0;line-height:1.5}
@@ -307,7 +311,7 @@ dialog::backdrop{background:rgba(10,18,26,.45)}
 
 /* synteny regions */
 .page.wide{max-width:1520px}
-.syn-bar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 22px;margin-bottom:14px}
+.syn-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-bottom:14px}
 .syn-bar .field{margin:0}
 .syn-bar select.inp{width:auto;min-width:240px;max-width:460px}
 .syn-bar .ribbon-picker select.inp{min-width:0;width:142px}
@@ -354,6 +358,11 @@ dialog::backdrop{background:rgba(10,18,26,.45)}
 .syn-legend .lg-f{background:var(--rib-f,var(--fwd-pale));opacity:var(--rib-opacity,1)}
 .syn-legend .lg-r{background:var(--rib-r,var(--rev-pale));opacity:var(--rib-opacity,1)}
 .syn-legend .lg-s{border:2px solid var(--ink)}
+.by-label .rb.diff.f,.by-label .pj.diff.f{fill:var(--rib-df)}
+.by-label .rb.diff.r,.by-label .pj.diff.r{fill:var(--rib-dr)}
+.syn-legend .lg-df{background:var(--rib-df)}
+.syn-legend .lg-dr{background:var(--rib-dr)}
+.syn-legend .lg-df,.syn-legend .lg-dr{opacity:var(--rib-opacity,1)}
 .syn-legend .lg-h{border:2px solid var(--rib-f,var(--fwd));background:var(--rib-soft,var(--fwd-soft))}
 .syn-side{display:flex;flex-direction:column;gap:16px;min-width:0}
 .syn-side .panel{margin:0;padding:16px 18px}
@@ -777,6 +786,7 @@ pre.code.fa{max-height:220px;overflow:auto;white-space:pre;overflow-wrap:normal}
           <div class="field ribbon-picker">
             <label for="mRibbonPalette">桑基图配色</label>
             <div class="row"><select class="inp" id="mRibbonPalette"></select></div>
+            <label class="check" title="chr01 和 1 视为同名。名称相同不能证明直系同源。"><input type="checkbox" id="mRibbonLabels"><span>区分同名与异名序列</span></label>
           </div>
           <div class="field">
             <label for="mExtra">其他参数</label>
@@ -843,6 +853,7 @@ pre.code.fa{max-height:220px;overflow:auto;white-space:pre;overflow-wrap:normal}
           <div class="field ribbon-picker">
             <label for="iRibbonPalette">桑基图配色</label>
             <div class="row"><select class="inp" id="iRibbonPalette"></select></div>
+            <label class="check" title="chr01 和 1 视为同名。名称相同不能证明直系同源。"><input type="checkbox" id="iRibbonLabels"><span>区分同名与异名序列</span></label>
           </div>
           <div class="field">
             <label for="iExtra">其他参数</label>
@@ -901,6 +912,7 @@ pre.code.fa{max-height:220px;overflow:auto;white-space:pre;overflow-wrap:normal}
         <div class="field ribbon-picker">
           <label for="synRibbonPalette">桑基图配色</label>
           <div class="row"><select class="inp" id="synRibbonPalette"></select></div>
+          <label class="check" title="chr01 和 1 视为同名。名称相同不能证明直系同源。"><input type="checkbox" id="synRibbonLabels"><span>区分同名与异名序列</span></label>
         </div>
         <label class="check" id="synOrdW"><input type="checkbox" id="synOrd" checked><span>按共线性排列序列</span></label>
         <nav class="crumbs" id="synCrumbs" aria-label="视图" hidden></nav>
@@ -915,9 +927,7 @@ pre.code.fa{max-height:220px;overflow:auto;white-space:pre;overflow-wrap:normal}
             <div class="syn-tip" id="synTip" hidden></div>
           </div>
           <div class="syn-key">
-            <div class="syn-legend" aria-hidden="true">
-              <span><i class="lg-f"></i>同向</span><span><i class="lg-r"></i>倒位</span><span><i class="lg-s"></i>所选区域</span><span><i class="lg-h"></i>对应区域</span>
-            </div>
+            <div class="syn-legend" aria-label="共线性图图例"></div>
             <button class="btn small" type="button" id="synExportSvg" disabled>导出当前视图 SVG</button>
           </div>
         </div>
@@ -1989,6 +1999,7 @@ function importPayload(errs) {
     genomes: gs.map(function (nm) { return {name: nm, fasta: I.fasta[nm] || null}; }), order: gs,
     filter: $('#iFilter').value, min_identity: $('#iMinIdy').value.trim() || null, min_aln_len: intOrNull($('#iMinLen').value),
     dot_color: $('#iDotColor').value, ribbon_palette: $('#iRibbonPalette').value,
+    ribbon_mode: $('#iRibbonLabels').checked ? 'label' : 'strand',
     extra: $('#iExtra').value, name: $('#iName').value.trim(), parent: I.parent};
   if (b.name && !NAME_RE.test(b.name)) errs.push('名称只能使用字母、数字和 _ . -');
   return b;
@@ -2028,7 +2039,8 @@ function multiPayload(errs) {
   var b = {kind: 'multi', genomes: gs.map(function (g) { return {path: g.path, name: g.name}; }), aligners: al,
     pairs: ($('input[name=mPairs]:checked') || {}).value, filter: $('#mFilter').value, threads: intOrNull($('#mThreads').value),
     gpu: $('#mGpu').checked && !$('#mGpu').disabled, dot_color: $('#mDotColor').value,
-    ribbon_palette: $('#mRibbonPalette').value, extra: $('#mExtra').value,
+    ribbon_palette: $('#mRibbonPalette').value,
+    ribbon_mode: $('#mRibbonLabels').checked ? 'label' : 'strand', extra: $('#mExtra').value,
     name: $('#mName').value.trim(), parent: M.parent};
   if (al.some(function (e) { return e === 'minimap2' || e === 'winnowmap2'; })) b.preset = $('#mPreset').value;
   if (al.indexOf('lastz') >= 0) {
@@ -2245,42 +2257,67 @@ async function pollLog(d) {
 }
 
 // ---------------------------------------------------------------- synteny regions: select, find the counterparts, extract
-// Keep these two strand colors in sync with the karyotype palettes in mumsyn.py.
+// Match mumsyn.ribbon_label and the first four colors of each karyotype palette.
+function ribbonLabel(seq) {
+  var match = /^(?:chr(?:omosome)?[_.-]?)?0*([0-9]+)$/i.exec(seq);
+  return match ? match[1] : seq;
+}
 var RIBBON_PALETTES = [
-  ['classic', '经典蓝橙', '#2a78d6', '#eb6834'],
-  ['estuary', '雾蓝与琥珀', '#628CB1', '#D58A42'],
-  ['meadow', '松绿与杏橙', '#479887', '#E59B57'],
-  ['dusk', '藤紫与月金', '#8978B8', '#D3A135'],
-  ['clay', '赭红与湖蓝', '#C57965', '#38869C'],
-  ['accessible', '蓝与朱红', '#0072B2', '#D55E00']
+  ['classic', '经典蓝橙', '#2a78d6', '#eb6834', '#1baf7a', '#eda100'],
+  ['estuary', '雾蓝与琥珀', '#628CB1', '#D58A42', '#488F86', '#AD5266'],
+  ['meadow', '松绿与杏橙', '#479887', '#E59B57', '#607FAC', '#AE526B'],
+  ['dusk', '藤紫与月金', '#8978B8', '#D3A135', '#4D92A1', '#BE5866'],
+  ['clay', '赭红与湖蓝', '#C57965', '#38869C', '#8D8850', '#775795'],
+  ['accessible', '蓝与朱红', '#0072B2', '#D55E00', '#009E73', '#CC79A7']
 ];
 function buildRibbonPalettes() {
-  var menus = $$('.ribbon-picker select');
-  function apply(id) {
+  var menus = $$('.ribbon-picker select'), checks = $$('.ribbon-picker input[type=checkbox]');
+  function apply(id, labels) {
     var p = RIBBON_PALETTES.find(function (c) { return c[0] === id; }) || RIBBON_PALETTES[0];
+    var names = labels ? ['同名同向', '同名倒位', '异名同向', '异名倒位'] : ['同向', '倒位'];
     menus.forEach(function (menu) {
       menu.value = p[0];
-      var chips = $$('i', menu.parentNode);
-      chips[0].style.backgroundColor = p[2];
-      chips[1].style.backgroundColor = p[3];
+      var chips = $('.swatches', menu.parentNode);
+      chips.classList.toggle('four', labels);
+      chips.replaceChildren();
+      names.forEach(function (name, i) {
+        var chip = h('i', {title: name});
+        chip.style.backgroundColor = p[i + 2];
+        chips.append(chip);
+      });
     });
-    // Change the plot alone. Keep the original light/dark theme for classic.
-    var css = $('.syn-main').style, classic = p[0] === 'classic';
+    checks.forEach(function (box) { box.checked = labels; });
+    var legend = $('.syn-legend'), keys = ['f', 'r', 'df', 'dr'].slice(0, names.length).concat(['s', 'h']);
+    legend.replaceChildren();
+    names.concat(['所选区域', '对应区域']).forEach(function (name, i) {
+      var key = keys[i];
+      legend.append(h('span', {}, h('i', {class: 'lg-' + key}), name));
+    });
+    // Keep light and dark theme defaults in the original two-color view.
+    var main = $('.syn-main'), css = main.style, classic = p[0] === 'classic' && !labels;
+    main.classList.toggle('by-label', labels);
     css.setProperty('--rib-f', classic ? '' : p[2]);
     css.setProperty('--rib-r', classic ? '' : p[3]);
+    css.setProperty('--rib-df', p[4]);
+    css.setProperty('--rib-dr', p[5]);
     css.setProperty('--rib-soft', classic ? '' : p[2] + '33');
     css.setProperty('--rib-opacity', classic ? '' : '.55');
   }
   menus.forEach(function (menu) {
     RIBBON_PALETTES.forEach(function (p) { menu.append(h('option', {value: p[0], text: p[1]})); });
-    menu.parentNode.append(h('span', {class: 'swatches', 'aria-hidden': 'true'},
-      h('i', {title: '同向'}), h('i', {title: '倒位'})));
+    menu.parentNode.append(h('span', {class: 'swatches', 'aria-hidden': 'true'}));
     menu.addEventListener('change', function () {
-      apply(menu.value);
+      apply(menu.value, checks[0].checked);
       store.set('ribbon_palette', menu.value);
     });
   });
-  apply(store.get('ribbon_palette', 'classic'));
+  checks.forEach(function (box) {
+    box.addEventListener('change', function () {
+      apply(menus[0].value, box.checked);
+      store.set('ribbon_labels', box.checked);
+    });
+  });
+  apply(store.get('ribbon_palette', 'classic'), store.get('ribbon_labels', false) === true);
 }
 
 // SY.stack: zoomed views, each {label, byG: {genome: {g, seq, start, end, flip}}, links, linkKey}; none: whole genomes
@@ -2562,7 +2599,8 @@ function synRibbons(gr, lay, i, lv, hl) {
     var xa = spanX(sa, t.a0, t.a1), xb = spanX(sb, t.b0, t.b1);
     var crossed = (xa[1] - xa[0]) * (xb[1] - xb[0]) < 0, d = ribbonPath(xa, xb, yt, yb);
     var sel = SY.sel && SY.sel.kind === 'block' && !lv && SY.sel.t.key === t.key && SY.sel.t.k === t.k;
-    gr.append(S('path', {d: d, class: 'rb ' + (crossed ? 'r' : 'f') + (sel ? ' sel' : ''), 'data-i': SY.rib.length}));
+    gr.append(S('path', {d: d, class: 'rb ' + (crossed ? 'r' : 'f') +
+      (ribbonLabel(t.aseq) !== ribbonLabel(t.bseq) ? ' diff' : '') + (sel ? ' sel' : ''), 'data-i': SY.rib.length}));
     SY.rib.push({t: t, top: top.g, bot: bot.g});
   });
 }
@@ -2581,7 +2619,8 @@ function synProjRibbon(gr, lay, i, hl) {
       var sa = top.bySeq.get(ra.seq), sb = bot.bySeq.get(rb.seq);
       if (!sa || !sb) return;
       var xa = spanX(sa, ra.start, ra.end), xb = ra.strand === rb.strand ? spanX(sb, rb.start, rb.end) : spanX(sb, rb.end, rb.start);
-      gr.append(S('path', {d: ribbonPath(xa, xb, top.y + SYN_BAR, bot.y), class: 'pj ' + ((xa[1] - xa[0]) * (xb[1] - xb[0]) < 0 ? 'r' : 'f')}));
+      gr.append(S('path', {d: ribbonPath(xa, xb, top.y + SYN_BAR, bot.y), class: 'pj ' +
+        ((xa[1] - xa[0]) * (xb[1] - xb[0]) < 0 ? 'r' : 'f') + (ribbonLabel(ra.seq) !== ribbonLabel(rb.seq) ? ' diff' : '')}));
     });
   });
 }
@@ -2634,15 +2673,20 @@ function synExportSvg() {
       labels.append(S('text', {x: 10, y: y + j * 16, 'font-size': size, 'font-weight': weight}, label));
     });
   });
-  var w = Math.max(390, lay.W + left - lay.X0), height = lay.H + 48;
+  var swatches = $$('.syn-legend i');
+  var w = Math.max(20 + swatches.length * 96, lay.W + left - lay.X0), height = lay.H + 48;
   svg.setAttribute('width', w); svg.setAttribute('height', height);
   svg.setAttribute('viewBox', '0 -8 ' + w + ' ' + height);
   plot.setAttribute('transform', 'translate(' + (left - lay.X0) + ' 0)');
   svg.append(S('rect', {x: 0, y: -8, width: w, height: height, fill: theme.backgroundColor}), labels, plot);
-  $$('.syn-legend i').forEach(function (el, i) {
-    var css = getComputedStyle(el), x = 10 + i * 94;
+  swatches.forEach(function (el, i) {
+    var css = getComputedStyle(el), x = 10 + i * 96;
+    // SVG 1.1 editors expect the alpha channel in fill-opacity, separate from the stroke.
+    var fill = css.backgroundColor, rgba = /^rgba\(([^)]+),\s*([\d.]+)\)$/.exec(fill);
+    var alpha = rgba ? Number(rgba[2]) : 1;
+    if (rgba) fill = alpha ? 'rgb(' + rgba[1] + ')' : 'none';
     svg.append(S('rect', {x: x, y: lay.H + 10, width: 18, height: 10, rx: 2,
-      fill: css.backgroundColor, opacity: css.opacity, stroke: css.borderColor, 'stroke-width': css.borderTopWidth}));
+      fill: fill, 'fill-opacity': alpha, opacity: css.opacity, stroke: css.borderTopColor, 'stroke-width': css.borderTopWidth}));
     svg.append(S('text', {x: x + 24, y: lay.H + 20}, el.parentNode.textContent));
   });
   var blob = new Blob([new XMLSerializer().serializeToString(svg)], {type: 'image/svg+xml;charset=utf-8'});

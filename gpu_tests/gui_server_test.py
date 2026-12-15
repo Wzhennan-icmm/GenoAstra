@@ -228,6 +228,14 @@ for build, params in ((G.build_multi, multi_spec), (G.build_import, import_spec)
         check(argv[i + 1] == value and argv[:i] + argv[i + 2:] == plain, build.__name__ + ": palette " + palette)
     for bad in ("unknown", "clay --width 10", ["meadow"], None):
         raises(lambda: build(dict(params, ribbon_palette=bad), env), "桑基图配色", build.__name__ + ": invalid palette")
+    for palette in ("classic", "estuary"):
+        argv = build(dict(params, ribbon_mode="label", ribbon_palette=palette), env)["steps"][-1]["argv"]
+        opts = (["--ribbon-palette", palette] if palette != "classic" else []) + ["--color-by", "label"]
+        forwarded = ["--plot-opts", " ".join(opts)] if build == G.build_multi else opts
+        j = argv.index(forwarded[0])
+        check(argv[j:j+len(forwarded)] == forwarded and argv[:j] + argv[j+len(forwarded):] == plain,
+              build.__name__ + ": label colors with " + palette)
+    raises(lambda: build(dict(params, ribbon_mode="bad"), env), "着色模式", build.__name__ + ": invalid mode")
 for sep in (" ", "="):
     old_opts = "--order B,A,C --ribbon-palette clay"
     settings = dict(multi_spec, extra="--plot-opts" + sep + "'" + old_opts + "'")
@@ -237,6 +245,14 @@ for sep in (" ", "="):
               sum(a.startswith("--plot-opts") for a in argv) == 1, "multi: preserve advanced plot options")
 raises(lambda: G.build_multi(dict(multi_spec, ribbon_palette="clay", extra="--plot-opts"), env),
        "缺少参数", "multi: incomplete forwarding option")
+
+for first, last in ((" ", "="), ("=", " ")):
+    advanced = "--plot-opts" + first + "'--order A,B,C' --plot-opts" + last + "'--width 900'"
+    got = G.plot_args(dict(ribbon_palette="dusk", ribbon_mode="label", extra=advanced), multi=True)
+    expected = advanced.replace("--width", "--ribbon-palette dusk --color-by label --width")
+    check(got == G.opt_args(expected), "multi: only the last --plot-opts value takes effect")
+raises(lambda: G.plot_args(dict(ribbon_mode="label", extra="--plot-opts='--width 900' --plot-opts"), multi=True),
+       "缺少参数", "multi: incomplete final forwarding option")
 
 # ---------------------------------------------------------------- jobs
 state = os.path.join(tmp, "state")

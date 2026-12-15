@@ -1590,13 +1590,18 @@ def plot_args(p, multi=False):
     palette = p.get("ribbon_palette", "classic")
     if palette not in ("classic", "estuary", "meadow", "dusk", "clay", "accessible"):
         raise ValueError("未知的桑基图配色")
-    if palette == "classic":
-        return extra
-    if not multi:
-        return ["--ribbon-palette", palette] + extra
-    # nucmer takes one --plot-opts string. Keep any explicit overrides last.
-    option = "--ribbon-palette " + palette
-    for i, arg in enumerate(extra):
+    mode = p.get("ribbon_mode", "strand")
+    if mode not in ("strand", "label"):
+        raise ValueError("未知的桑基图着色模式")
+    options = [] if palette == "classic" else ["--ribbon-palette", palette]
+    if mode == "label":
+        options.extend(["--color-by", "label"])
+    if not options or not multi:
+        return options + extra
+    # nucmer uses the last --plot-opts value. Keep explicit plotter overrides last.
+    option = " ".join(options)
+    for i in range(len(extra) - 1, -1, -1):
+        arg = extra[i]
         if arg == "--plot-opts":
             if i + 1 == len(extra):
                 raise ValueError("--plot-opts 缺少参数")

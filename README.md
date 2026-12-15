@@ -166,7 +166,7 @@ genoastra run -o ribbons --pairs adjacent --aligner minimap2 --preset asm10 \
 
 Open `ribbons/plots/karyotype.svg`. The links represent A–B and B–C. To include the A–C comparison as well, use `--pairs all`. The ribbon view always connects neighboring tracks.
 
-**Synteny ribbon colors.** In the Linux, Windows 11 (WSL2) and macOS GUI, use **桑基图配色** in the multi-genome, import or synteny view. Recolor an existing view and export its SVG without aligning again. See the [rice comparison](https://github.com/Wzhennan-icmm/GenoAstra/wiki/Rice-phylogenomics#synteny-ribbon-palettes).
+**Synteny ribbon colors.** In the Linux, Windows 11 (WSL2) and macOS GUI, use **桑基图配色** in the multi-genome, import or synteny view. Recolor an existing view and export its SVG without aligning again. Select **区分同名与异名序列** for the four label and orientation classes used in the rice example. See the [rice comparison](https://github.com/Wzhennan-icmm/GenoAstra/wiki/Rice-phylogenomics#synteny-ribbon-palettes).
 
 Use a copy of the results directory (`ribbons-copy` below) and repeat the original filtering, block and ordering options. `plot` rebuilds the block tables and summary as well as the figure.
 

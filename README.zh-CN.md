@@ -189,7 +189,7 @@ genoastra run -o ribbons --pairs adjacent --aligner minimap2 --preset asm10 \
 
 打开 `ribbons/plots/karyotype.svg` 查看 A–B、B–C 两组色带。如果还要计算 A–C，请用 `--pairs all`。带状图只连接相邻的轨道。
 
-在图形界面的「多基因组比对」「导入比对文件」或「共线性区域」中，可以用 **桑基图配色** 切换 6 套颜色。要给已有结果换色，打开「共线性区域」，选好配色后点「导出当前视图 SVG」。切换配色会保留选区，不会重新比对，也不会改变点图。参见[稻属配色对照](https://github.com/Wzhennan-icmm/GenoAstra/wiki/Rice-phylogenomics#synteny-ribbon-palettes)。
+在图形界面的「多基因组比对」「导入比对文件」或「共线性区域」中，可以用 **桑基图配色** 切换 6 套颜色。要给已有结果换色，打开「共线性区域」，选好配色后点「导出当前视图 SVG」。切换配色会保留选区，不会重新比对，也不会改变点图。勾选 **区分同名与异名序列**，可按水稻示例同时区分序列名称和方向，显示四类色带。参见[稻属配色对照](https://github.com/Wzhennan-icmm/GenoAstra/wiki/Rice-phylogenomics#synteny-ribbon-palettes)。
 
 命令行 `plot` 会重建区块表、断点表和统计汇总。请在结果目录的副本（下例为 `ribbons-copy`）上运行，并沿用原来的过滤、区块和排序参数。
 

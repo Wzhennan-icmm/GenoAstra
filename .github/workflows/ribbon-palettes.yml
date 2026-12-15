@@ -51,31 +51,6 @@ jobs:
               subprocess.run(["node", "--check"], input=script.encode(), check=True)
           subprocess.run(["node", "--check", "gpu_tests/gui_e2e_test.js"], check=True)
 
-      # Windows launches the same Linux service under WSL2.
-      - name: Stage the GUI and exercise it in Chrome
-        if: runner.os == 'Linux'
-        shell: bash
-        run: |
-          prefix="$RUNNER_TEMP/installed"
-          touch aclocal.m4 configure config.h.in Makefile.in
-          find src tests -name '*_cmdline.hpp' -exec touch {} +
-          bash configure --prefix="$prefix" --disable-shared --enable-minimap2 \
-            CFLAGS='-O2 -g0' CXXFLAGS='-O2 -g0 -DNDEBUG'
-          make -j4 nucmer delta-filter show-coords install-binSCRIPTS install-script_libDATA install-viewerDATA
-          install -m755 nucmer delta-filter show-coords "$prefix/bin/"
-          export PATH="$prefix/bin:$PATH"
-          state="$RUNNER_TEMP/ribbon-state"
-          mumsyn-gui --server --background --state-dir "$state" --workdir "$RUNNER_TEMP/results" >/dev/null
-          trap 'mumsyn-gui --stop --state-dir "$state"' EXIT
-          url=$(jq -er .url "$state/server.json")
-          echo "::add-mask::$url"
-          # Chrome for Testing provides a dedicated headless shell for automated tests.
-          index=https://googlechromelabs.github.io/chrome-for-testing/last-known-good-versions-with-downloads.json
-          shell_url=$(curl --retry 3 -fsSL "$index" | jq -er '.channels.Stable.downloads["chrome-headless-shell"][] | select(.platform=="linux64") | .url')
-          [[ "$shell_url" == https://storage.googleapis.com/chrome-for-testing-public/* ]]
-          curl --retry 3 -fsSL "$shell_url" -o "$RUNNER_TEMP/shell.zip"
-          unzip -q "$RUNNER_TEMP/shell.zip" -d "$RUNNER_TEMP"
-          node gpu_tests/gui_e2e_test.js "$url" --palette-only "$RUNNER_TEMP/ribbon-shots" "$RUNNER_TEMP/chrome-headless-shell-linux64/chrome-headless-shell"
       - name: Package the source and Windows WSL2 test installer
         if: runner.os == 'Linux'
         shell: bash
@@ -84,6 +59,8 @@ jobs:
           # does not use bindings. Generate the Python and Perl modules too.
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends clang lld llvm swig python3-dev ruby-dev libperl-dev
+          touch aclocal.m4 configure config.h.in Makefile.in
+          find src tests -name '*_cmdline.hpp' -exec touch {} +
           bash configure --enable-swig --enable-all-binding
           version="$(sed -n 's/^PACKAGE_VERSION = //p' Makefile)-palettes-${GITHUB_SHA:0:8}"
           make dist-gzip distdir="genoastra-$version"
@@ -108,6 +85,42 @@ jobs:
           done
           (cd "$RUNNER_TEMP/unpacked" && python -B gpu_tests/ribbon_palette_test.py)
           (cd preview && sha256sum *.tar.gz *.exe > SHA256SUMS && sha256sum -c SHA256SUMS)
+
+      - name: Install and test the GUI service
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          prefix="$RUNNER_TEMP/installed"
+          src="$GITHUB_WORKSPACE"
+          if [[ "$RUNNER_OS" == Linux ]]; then src="$RUNNER_TEMP/unpacked"; fi
+          # Keep the installer's build cache and any profile changes isolated.
+          mkdir -p "$RUNNER_TEMP/test-home"
+          HOME="$RUNNER_TEMP/test-home" CFLAGS="-O1 -g0" CXXFLAGS="-O1 -g0 -DNDEBUG" \
+            bash "$src/gui/install.sh" --prefix "$prefix" --no-deps --no-gpu --no-path --no-launcher -j 4
+          "$prefix/bin/genoastra" plot --help | grep -- '--ribbon-palette'
+          if [[ "$RUNNER_OS" == Linux ]]; then
+            python -B "$src/gpu_tests/gui_server_test.py" "$prefix/bin/mumsyn-gui"
+          fi
+
+      # Windows launches the same Linux service under WSL2.
+      - name: Exercise the installed GUI in Chrome
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          prefix="$RUNNER_TEMP/installed"
+          export PATH="$prefix/bin:$PATH"
+          state="$RUNNER_TEMP/ribbon-state"
+          mumsyn-gui --server --background --state-dir "$state" --workdir "$RUNNER_TEMP/results" >/dev/null
+          trap 'mumsyn-gui --stop --state-dir "$state"' EXIT
+          url=$(jq -er .url "$state/server.json")
+          echo "::add-mask::$url"
+          # Chrome for Testing provides a dedicated headless shell for automated tests.
+          index=https://googlechromelabs.github.io/chrome-for-testing/last-known-good-versions-with-downloads.json
+          shell_url=$(curl --retry 3 -fsSL "$index" | jq -er '.channels.Stable.downloads["chrome-headless-shell"][] | select(.platform=="linux64") | .url')
+          [[ "$shell_url" == https://storage.googleapis.com/chrome-for-testing-public/* ]]
+          curl --retry 3 -fsSL "$shell_url" -o "$RUNNER_TEMP/shell.zip"
+          unzip -q "$RUNNER_TEMP/shell.zip" -d "$RUNNER_TEMP"
+          node "$RUNNER_TEMP/unpacked/gpu_tests/gui_e2e_test.js" "$url" --palette-only "$RUNNER_TEMP/ribbon-shots" "$RUNNER_TEMP/chrome-headless-shell-linux64/chrome-headless-shell"
       - uses: actions/upload-artifact@v4
         if: runner.os == 'Linux' && github.event_name == 'push'
         with:
