@@ -16,5 +16,154 @@
   ],
   "ref-W97": [
     "Osat__W97"
+  ],
+  "batch01": [
+    "Omey__Oaus",
+    "Obar__NH271",
+    "Oglu__W97",
+    "Ogla__Opun"
+  ],
+  "batch02": [
+    "Oruf__Oaus",
+    "Olon__Oaus",
+    "CW09__Olon",
+    "NH281__Olon",
+    "CW09__Lper",
+    "Oglu__Opun"
+  ],
+  "batch03": [
+    "Oruf__Omey",
+    "Olon__Omey",
+    "CW09__Omer",
+    "NH281__Omer",
+    "Oniv__Opun",
+    "Oglu__Obra"
+  ],
+  "batch04": [
+    "CW09__Oaus",
+    "Omer__Oaus",
+    "Oniv__NH281",
+    "Ogla__NH271",
+    "Oniv__Obra",
+    "Oglu__Lper"
+  ],
+  "batch05": [
+    "CW09__Omey",
+    "Omer__Omey",
+    "Oniv__Ogla",
+    "Ogla__W97",
+    "Oniv__Lper",
+    "W97__Opun"
+  ],
+  "batch06": [
+    "Oniv__Oaus",
+    "Opun__Oaus",
+    "Oniv__NH271",
+    "Ogla__Olon",
+    "Obar__Opun",
+    "W97__Obra"
+  ],
+  "batch07": [
+    "Oniv__Omey",
+    "Opun__Omey",
+    "Oniv__Oglu",
+    "Ogla__Omer",
+    "Obar__Obra",
+    "W97__Lper"
+  ],
+  "batch08": [
+    "Obar__Oaus",
+    "Obra__Oaus",
+    "Oniv__W97",
+    "NH271__Oglu",
+    "Obar__Lper",
+    "Olon__Opun"
+  ],
+  "batch09": [
+    "Obar__Omey",
+    "Lper__Oaus",
+    "Oniv__Olon",
+    "NH271__W97",
+    "NH281__Opun",
+    "Olon__Obra"
+  ],
+  "batch10": [
+    "NH281__Oaus",
+    "Obra__Omey",
+    "Oniv__Omer",
+    "NH271__Olon",
+    "NH281__Obra",
+    "Olon__Lper"
+  ],
+  "batch11": [
+    "NH281__Omey",
+    "Lper__Omey",
+    "Obar__NH281",
+    "NH271__Omer",
+    "NH281__Lper",
+    "Omer__Obra"
+  ],
+  "batch12": [
+    "Ogla__Oaus",
+    "Oruf__CW09",
+    "Oruf__Omer",
+    "Obar__Oglu",
+    "Oglu__Omer",
+    "Omer__Lper"
+  ],
+  "batch13": [
+    "Ogla__Omey",
+    "Oruf__Obar",
+    "CW09__Oniv",
+    "Obar__W97",
+    "W97__Olon",
+    "Opun__Lper"
+  ],
+  "batch14": [
+    "NH271__Oaus",
+    "Oruf__NH281",
+    "CW09__Obar",
+    "Obar__Olon",
+    "W97__Omer"
+  ],
+  "batch15": [
+    "NH271__Omey",
+    "Oruf__Ogla",
+    "CW09__NH281",
+    "Obar__Omer",
+    "Oruf__Opun",
+    "Ogla__Obra"
+  ],
+  "batch16": [
+    "Oglu__Oaus",
+    "Oruf__NH271",
+    "CW09__Ogla",
+    "NH281__Ogla",
+    "Oruf__Obra",
+    "Ogla__Lper"
+  ],
+  "batch17": [
+    "Oglu__Omey",
+    "Oruf__Oglu",
+    "CW09__NH271",
+    "NH281__NH271",
+    "Oruf__Lper",
+    "NH271__Opun"
+  ],
+  "batch18": [
+    "W97__Oaus",
+    "Oruf__W97",
+    "CW09__Oglu",
+    "NH281__Oglu",
+    "CW09__Opun",
+    "NH271__Obra"
+  ],
+  "batch19": [
+    "W97__Omey",
+    "Oruf__Olon",
+    "CW09__W97",
+    "NH281__W97",
+    "CW09__Obra",
+    "NH271__Lper"
   ]
 }

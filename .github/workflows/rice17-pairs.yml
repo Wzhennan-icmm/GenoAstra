@@ -1,0 +1,78 @@
+name: Rice 17 - pairs
+on:
+  push:
+    branches: [test/rice17-pairs]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  align:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 85
+    strategy:
+      fail-fast: false
+      max-parallel: 19
+      matrix:
+        batch: ["batch01","batch02","batch03","batch04","batch05","batch06","batch07","batch08","batch09","batch10","batch11","batch12","batch13","batch14","batch15","batch16","batch17","batch18","batch19"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: r17-engines
+          run-id: 49496206443
+          github-token: ${{ github.token }}
+          path: tools
+      - uses: actions/download-artifact@v4
+        with:
+          name: oryzeae-input
+          run-id: 49203168566
+          github-token: ${{ github.token }}
+          path: ref
+      - uses: actions/download-artifact@v4
+        if: matrix.batch == 'batch02' || matrix.batch == 'batch03' || matrix.batch == 'batch06' || matrix.batch == 'batch08' || matrix.batch == 'batch09' || matrix.batch == 'batch10' || matrix.batch == 'batch13' || matrix.batch == 'batch14' || matrix.batch == 'batch19'
+        with:
+          name: w11-input
+          run-id: 49203302953
+          github-token: ${{ github.token }}
+          path: ref
+      - uses: actions/download-artifact@v4
+        if: matrix.batch == 'batch01' || matrix.batch == 'batch02' || matrix.batch == 'batch03' || matrix.batch == 'batch04' || matrix.batch == 'batch05' || matrix.batch == 'batch06' || matrix.batch == 'batch08' || matrix.batch == 'batch09' || matrix.batch == 'batch10' || matrix.batch == 'batch11' || matrix.batch == 'batch12' || matrix.batch == 'batch13' || matrix.batch == 'batch14' || matrix.batch == 'batch15' || matrix.batch == 'batch16' || matrix.batch == 'batch17' || matrix.batch == 'batch18' || matrix.batch == 'batch19'
+        with:
+          name: rice-supplement
+          run-id: 49228799276
+          github-token: ${{ github.token }}
+          path: ref
+      - uses: actions/download-artifact@v4
+        if: matrix.batch == 'batch01' || matrix.batch == 'batch05' || matrix.batch == 'batch06' || matrix.batch == 'batch07' || matrix.batch == 'batch08' || matrix.batch == 'batch09' || matrix.batch == 'batch13' || matrix.batch == 'batch14' || matrix.batch == 'batch18' || matrix.batch == 'batch19'
+        with:
+          name: rice-w97
+          run-id: 49228913007
+          github-token: ${{ github.token }}
+          path: ref
+      - uses: actions/download-artifact@v4
+        with:
+          name: rice-EE-GG
+          run-id: 49230354992
+          github-token: ${{ github.token }}
+          path: ref
+      - name: Align normalized, checksum-verified nuclear chromosomes
+        env:
+          BATCH: ${{ matrix.batch }}
+        run: |
+          tar -xzf tools/engines.tar.gz
+          export PATH="$PWD:$PATH"
+          python3 -Bu rice17/batch.py "$BATCH"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r17-${{ matrix.batch }}
+          retention-days: 10
+          path: |
+            runs/*/stats.json
+            runs/*/mumsyn.json
+            runs/*/pairs/*.filter.delta
+            runs/*/pairs/*.blocks.tsv
+            runs/*/pairs/*.log
+            runs/*/pairs/*.run.json
