@@ -48,10 +48,16 @@ class CDP {
 
 async function startChrome(chrome) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "mxg-chrome-"));
-  const p = spawn(chrome || process.env.MXG_CHROME || "google-chrome", ["--headless=new", "--no-sandbox", "--disable-gpu", "--no-first-run", "--no-default-browser-check",
-    "--remote-debugging-port=0", "--user-data-dir=" + dir, "--window-size=1400,1000", "about:blank"], { stdio: "ignore" });
+  let diagnostics = "";
+  const p = spawn(chrome || process.env.MXG_CHROME || "google-chrome", ["--headless", "--no-sandbox", "--disable-gpu", "--no-first-run", "--no-default-browser-check",
+    "--remote-debugging-port=0", "--user-data-dir=" + dir, "--window-size=1400,1000", "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
+  p.stderr.on("data", data => { diagnostics = (diagnostics + data).slice(-2000); });
   const f = path.join(dir, "DevToolsActivePort");
-  for (let i = 0; i < 100 && !fs.existsSync(f); i++) await sleep(100);
+  for (let i = 0; i < 300 && p.exitCode === null && !fs.existsSync(f); i++) await sleep(100);
+  if (!fs.existsSync(f)) {
+    p.kill();
+    throw new Error("Chrome did not start: " + diagnostics);
+  }
   const [port, wsPath] = fs.readFileSync(f, "utf8").trim().split("\n");
   const ws = new WebSocket("ws://127.0.0.1:" + port + wsPath);
   await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });

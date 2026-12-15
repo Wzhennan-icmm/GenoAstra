@@ -69,7 +69,13 @@ jobs:
           trap 'mumsyn-gui --stop --state-dir "$state"' EXIT
           url=$(jq -er .url "$state/server.json")
           echo "::add-mask::$url"
-          node gpu_tests/gui_e2e_test.js "$url" --palette-only "$RUNNER_TEMP/ribbon-shots" "$(command -v google-chrome)"
+          # Chrome for Testing provides a dedicated headless shell for automated tests.
+          index=https://googlechromelabs.github.io/chrome-for-testing/last-known-good-versions-with-downloads.json
+          shell_url=$(curl --retry 3 -fsSL "$index" | jq -er '.channels.Stable.downloads["chrome-headless-shell"][] | select(.platform=="linux64") | .url')
+          [[ "$shell_url" == https://storage.googleapis.com/chrome-for-testing-public/* ]]
+          curl --retry 3 -fsSL "$shell_url" -o "$RUNNER_TEMP/shell.zip"
+          unzip -q "$RUNNER_TEMP/shell.zip" -d "$RUNNER_TEMP"
+          node gpu_tests/gui_e2e_test.js "$url" --palette-only "$RUNNER_TEMP/ribbon-shots" "$RUNNER_TEMP/chrome-headless-shell-linux64/chrome-headless-shell"
       - name: Package the source and Windows WSL2 test installer
         if: runner.os == 'Linux' && github.event_name == 'push'
         shell: bash
