@@ -189,13 +189,15 @@ genoastra run -o ribbons --pairs adjacent --aligner minimap2 --preset asm10 \
 
 打开 `ribbons/plots/karyotype.svg` 查看 A–B、B–C 两组色带。如果还要计算 A–C，请用 `--pairs all`。带状图只连接相邻的轨道。
 
-在图形界面的「多基因组比对」「导入比对文件」或「共线性区域」中，可以用 **桑基图配色** 切换 6 套颜色。要给已有结果换色，打开「共线性区域」，选好配色后点「导出当前视图 SVG」。切换配色会保留选区，不会重新比对，也不会改变点图。参见[稻属配色对照](https://github.com/Wzhennan-icmm/GenoAstra/wiki/Rice-phylogenomics)。
+在图形界面的「多基因组比对」「导入比对文件」或「共线性区域」中，可以用 **桑基图配色** 切换 6 套颜色。要给已有结果换色，打开「共线性区域」，选好配色后点「导出当前视图 SVG」。切换配色会保留选区，不会重新比对，也不会改变点图。参见[稻属配色对照](https://github.com/Wzhennan-icmm/GenoAstra/wiki/Rice-phylogenomics#synteny-ribbon-palettes)。
+
+命令行 `plot` 会重建区块表、断点表和统计汇总。请在结果目录的副本（下例为 `ribbons-copy`）上运行，并沿用原来的过滤、区块和排序参数。
 
 ```bash
-genoastra plot -o ribbons --ribbon-palette estuary --color-by label --formats svg
+genoastra plot -o ribbons-copy --ribbon-palette estuary --color-by label --formats svg
 ```
 
-`run`、`import` 和 `plot` 均支持 `--ribbon-palette`。六种可选值为 `classic`（默认）、`estuary`、`meadow`、`dusk`、`clay`、`accessible`。`--color-by strand` 按显示方向着色，`label` 还区分序列名是否相同，`chrom` 沿首行染色体传递颜色。数字标签 chr01 和 1 会按同号显示，同号本身不能证明直系同源。`plot` 会重新生成结果目录里的图，若要保留旧图请先另存。
+`run`、`import` 和 `plot` 均支持 `--ribbon-palette`。六种可选值为 `classic`（默认）、`estuary`、`meadow`、`dusk`、`clay`、`accessible`。`--color-by strand` 按显示方向着色，`label` 还区分序列名是否相同，`chrom` 沿首行染色体传递颜色。数字标签 chr01 和 1 会按同号显示，同号本身不能证明直系同源。
 
 下面为三套组装指定稳定的短名称，默认完成三对比对。每个任务使用 8 个线程，同时运行 1 对。扩展到 N 套组装时，全组合共有 `N × (N − 1) / 2` 对。增加 `-j` 前先评估内存、显存及临时空间。
 

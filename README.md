@@ -166,13 +166,15 @@ genoastra run -o ribbons --pairs adjacent --aligner minimap2 --preset asm10 \
 
 Open `ribbons/plots/karyotype.svg`. The links represent A–B and B–C. To include the A–C comparison as well, use `--pairs all`. The ribbon view always connects neighboring tracks.
 
-**Synteny ribbon colors.** In the Linux, Windows 11 (WSL2) and macOS GUI, use **桑基图配色** in the multi-genome, import or synteny view. Recolor an existing view and export its SVG without aligning again. See the [rice comparison](https://github.com/Wzhennan-icmm/GenoAstra/wiki/Rice-phylogenomics).
+**Synteny ribbon colors.** In the Linux, Windows 11 (WSL2) and macOS GUI, use **桑基图配色** in the multi-genome, import or synteny view. Recolor an existing view and export its SVG without aligning again. See the [rice comparison](https://github.com/Wzhennan-icmm/GenoAstra/wiki/Rice-phylogenomics#synteny-ribbon-palettes).
+
+Use a copy of the results directory (`ribbons-copy` below) and repeat the original filtering, block and ordering options. `plot` rebuilds the block tables and summary as well as the figure.
 
 ```bash
-genoastra plot -o ribbons --ribbon-palette estuary --color-by label --formats svg
+genoastra plot -o ribbons-copy --ribbon-palette estuary --color-by label --formats svg
 ```
 
-The same options work with `run` and `import`. Choose `classic` (default), `estuary`, `meadow`, `dusk`, `clay` or `accessible`. The default `strand` mode uses two colors. The `label` mode adds two for different sequence labels and treats numeric names such as chr01 and 1 as equal. Labels alone do not establish orthology. The `chrom` mode follows the first track's colors through successive tracks, with 8 colors in classic and 12 in the new palettes, then gray. The `plot` command regenerates the figures in the existing directory. Copy any previous export you want to keep.
+The same options work with `run` and `import`. Choose `classic` (default), `estuary`, `meadow`, `dusk`, `clay` or `accessible`. The default `strand` mode uses two colors. The `label` mode adds two for different sequence labels and treats numeric names such as chr01 and 1 as equal. Labels alone do not establish orthology. The `chrom` mode follows the first track's colors through successive tracks, with 8 colors in classic and 12 in the new palettes, then gray.
 
 For three real assemblies, give each one a distinct label. This example compares A–B, A–C and B–C. At most two pairs run concurrently, with up to eight alignment threads per pair. Allow CPU and memory headroom for each worker.
 

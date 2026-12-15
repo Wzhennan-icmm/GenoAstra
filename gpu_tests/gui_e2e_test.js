@@ -208,14 +208,24 @@ async function testRibbonPalettes(page, dl) {
      "switch updates ribbons, projected inversion and legend");
   ok(after.selection === before.selection && JSON.stringify(after.paths) === JSON.stringify(before.paths),
      "switch preserves all ribbon paths and the selected block");
-  await page.shot("synteny-dusk", true);
   await page.click("#synExportSvg");
   const output = path.join(dl, "synteny-dusk.svg");
   for (let i = 0; i < 100 && !fs.existsSync(output); i++) await sleep(100);
   const exported = fs.readFileSync(output, "utf8");
-  ok(exported.includes('<svg') && !exported.includes('var(') && after.paths.every(([, d]) => exported.includes('d="' + d + '"')) &&
-     [after.forward, after.reverse].every(color => exported.includes('fill="' + color + '"')) &&
-     exported.includes('同向') && exported.includes('倒位'), "standalone SVG contains the current paths, colors and legend");
+  const saved = await page.eval(`(() => {
+    const doc = new DOMParser().parseFromString(${JSON.stringify(exported)}, "image/svg+xml");
+    return {root: doc.documentElement.localName,
+      paths: [...doc.querySelectorAll('path')].map(p => [p.getAttribute('class'), p.getAttribute('d')]),
+      colors: [...doc.querySelectorAll('path')].map(p => p.getAttribute('fill')),
+      legend: [...doc.querySelectorAll('text')].map(t => t.textContent)};
+  })()`);
+  ok(saved.root === "svg" && !exported.includes("var("), "standalone SVG parses without external styles");
+  ok(JSON.stringify(saved.paths) === JSON.stringify(after.paths), "export preserves all displayed ribbon paths");
+  ok(after.paths.every(([cls], i) => saved.colors[i] === (cls.split(" ").includes("r") ? after.reverse : after.forward)),
+     "export uses the selected color for each ribbon");
+  ok(["同向", "倒位", "所选区域", "对应区域"].every(t => saved.legend.includes(t)), "export has the complete legend");
+  if (failures) console.log(JSON.stringify({after, saved, head: exported.slice(0, 500)}));
+  await page.shot("synteny-dusk", true);
 
   await page.s("Page.reload");
   await page.wait(`performance.getEntriesByType('navigation')[0].type === 'reload' && document.querySelector('#synSvg .rb.r')`,
