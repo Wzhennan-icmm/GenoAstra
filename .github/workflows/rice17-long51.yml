@@ -1,0 +1,82 @@
+name: Rice 17 - 51 loci longer BPP controls
+on:
+  push:
+    branches: [test/rice17-long51]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  ref511:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 210
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: r17-phylo
+          run-id: 49497705396
+          github-token: ${{ github.token }}
+          path: input
+      - name: Rice 17 - four multispecies coalescent chains on ref51
+        run: |
+          curl -fsSL --retry 3 -o bpp.tar.gz https://github.com/bpp/bpp/releases/download/v4.8.8/bpp-4.8.8-linux-x86_64.tar.gz
+          echo '95a479139e1d02327d7a26943004754ce84f8fb0f2360973a3c553f72c91a527  bpp.tar.gz' | sha256sum -c -
+          mkdir bpp-bin
+          tar -xf bpp.tar.gz -C bpp-bin
+          bpp=$(find bpp-bin -name bpp -type f | head -1)
+          "$bpp" --version
+          export PATH="$PWD/$(dirname "$bpp"):$PATH"
+          echo '73d9e4b45f4936b9c612d7e1d5e930d3ee3ed08ad83fcae29198b954efe0453a  input/phy17/17/concat.aln.fa' | sha256sum -c -
+          python3 -Bu rice17/lineages.py --fasta input/phy17/17/concat.aln.fa --partitions input/phy17/partitions.nex --root --integrate-theta --out ref511 --chains 4 --jobs 4 --seed 191100 --starts ABCX --offset 0 --model JC69 --burnin 10000 --nsample 30000 --sampfreq 2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r17-long-ref511
+          retention-days: 30
+          path: |
+            ref511/
+            rice17/
+      - name: Export compressed result tables with SHA-256
+        if: always()
+        run: |
+          python3 -Bu rice17/pack.py 'ref511/*.json' 'ref511/*.tsv' 'ref511/*.nwk' 'ref511/chain*/bpp.ctl' 'ref511/chain*/status.json' 'ref511/binary.sha256' 'ref511/imap.txt' 'ref511/root.txt' 'ref511/selected.nex' 'ref511/chain*/trace.tsv'
+  ref512:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 210
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: r17-phylo
+          run-id: 49497705396
+          github-token: ${{ github.token }}
+          path: input
+      - name: Rice 17 - four multispecies coalescent chains on ref51
+        run: |
+          curl -fsSL --retry 3 -o bpp.tar.gz https://github.com/bpp/bpp/releases/download/v4.8.8/bpp-4.8.8-linux-x86_64.tar.gz
+          echo '95a479139e1d02327d7a26943004754ce84f8fb0f2360973a3c553f72c91a527  bpp.tar.gz' | sha256sum -c -
+          mkdir bpp-bin
+          tar -xf bpp.tar.gz -C bpp-bin
+          bpp=$(find bpp-bin -name bpp -type f | head -1)
+          "$bpp" --version
+          export PATH="$PWD/$(dirname "$bpp"):$PATH"
+          echo '73d9e4b45f4936b9c612d7e1d5e930d3ee3ed08ad83fcae29198b954efe0453a  input/phy17/17/concat.aln.fa' | sha256sum -c -
+          python3 -Bu rice17/lineages.py --fasta input/phy17/17/concat.aln.fa --partitions input/phy17/partitions.nex --root --integrate-theta --out ref512 --chains 4 --jobs 4 --seed 191200 --starts BCXA --offset 5 --model JC69 --burnin 10000 --nsample 30000 --sampfreq 2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r17-long-ref512
+          retention-days: 30
+          path: |
+            ref512/
+            rice17/
+      - name: Export compressed result tables with SHA-256
+        if: always()
+        run: |
+          python3 -Bu rice17/pack.py 'ref512/*.json' 'ref512/*.tsv' 'ref512/*.nwk' 'ref512/chain*/bpp.ctl' 'ref512/chain*/status.json' 'ref512/binary.sha256' 'ref512/imap.txt' 'ref512/root.txt' 'ref512/selected.nex' 'ref512/chain*/trace.tsv'
