@@ -1,0 +1,45 @@
+name: Rice 17 - overlap of the two prior expanded panels
+on:
+  push:
+    branches: [test/rice17-matched]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  matched:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: extended-assemblies
+          run-id: 49231942180
+          github-token: ${{ github.token }}
+          path: extAA
+      - uses: actions/download-artifact@v4
+        with:
+          name: extended-deep
+          run-id: 49231669815
+          github-token: ${{ github.token }}
+          path: extEE
+      - name: Rice 17 - overlap of the two prior expanded panels
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends iqtree
+          python3 -Bu rice17/matched.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r17-matched
+          retention-days: 30
+          path: |
+            matched/
+            rice17/
+      - name: Export compressed result tables with SHA-256
+        if: always()
+        run: |
+          python3 -Bu rice17/pack.py 'matched/*.tsv' 'matched/*.json' 'matched/*.nex' 'matched/*/iq.treefile' 'matched/*/splits.tsv' 'matched/*/stats.json' 'matched/*/iq.iqtree' 'matched/17/concat.aln.fa'
