@@ -1,0 +1,53 @@
+name: Rice 17 - check per-site likelihoods at IQ-TREE output precision
+on:
+  push:
+    branches: [test/rice17-au]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  au:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: r17-phylo
+          run-id: 49497705396
+          github-token: ${{ github.token }}
+          path: input
+      - uses: actions/download-artifact@v4
+        with:
+          name: r17-matched
+          run-id: 49497641678
+          github-token: ${{ github.token }}
+          path: older
+      - uses: actions/download-artifact@v4
+        with:
+          name: r17-tests
+          run-id: 49501428342
+          github-token: ${{ github.token }}
+          path: previous
+      - name: Rice 17 - check per-site likelihoods at IQ-TREE output precision
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends iqtree
+          cp -r previous/au .
+          python3 -Bu rice17/au17.py older/matched --out au --parse-only
+          python3 -Bu rice17/au17.py input/phy17 --out au
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r17-au
+          retention-days: 30
+          path: |
+            au/
+            rice17/
+      - name: Export compressed result tables with SHA-256
+        if: always()
+        run: |
+          python3 -Bu rice17/pack.py 'au/*/*.json' 'au/*/*.tsv' 'au/*/*.nwk' 'au/*/*.iqtree' 'au/*/*.sitelh'

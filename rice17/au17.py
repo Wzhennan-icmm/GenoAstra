@@ -143,11 +143,15 @@ def site_scores(path, n, tests):
     vals, checks = {}, []
     # IQ-TREE prints LL with finite precision. Allow small cumulative rounding,
     # then verify the relative contrasts using a separate total-difference check.
-    tol = 0.005 + n*0.0000005
+    report_bound = 0.0005
     for i, (t, row) in enumerate(zip("ABC", data[-3:]), len(data)-2):
         vals[t] = list(map(float, row[1:]))
         observed = math.fsum(vals[t])
         expected = tests[t]["lnL"]
+        # IQ-TREE 2.0.7 emits six significant digits per site. Sum each
+        # value's maximum rounding error; zero is the exact log(1).
+        tol = report_bound + math.fsum(0.5*10**(math.floor(math.log10(abs(v)))-5)
+                                      for v in vals[t] if v)
         error = observed-expected
         if not math.isfinite(error) or abs(error) > tol:
             raise ValueError(f"Candidate {t} row {row[0]} sum={observed} report={expected} tol={tol}")
