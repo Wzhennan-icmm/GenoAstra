@@ -7,6 +7,10 @@ import csv,sys,subprocess,hashlib
 from concurrent.futures import ThreadPoolExecutor
 from introgression import alignment
 # Sister pair A,B and external relative C, with candidate allele exchange B-C.
+followup={
+ 'Q18':('gibbon3','Ngab Nsik Ncon',0.008),
+ 'Q18alt':('gibbon3','Ncon Nsik Ngab',0.008),
+}
 trios={
  'genera':('gibbon3','Hleu Ssyn Hmol',0.016),
  'Nomascus':('gibbon3','Nleu Nsik Ngab',0.008),
@@ -15,7 +19,7 @@ trios={
 }
 def run(g,model,src,wd,exe,long_run=False,extra=False):
     if extra:long_run=True
-    key,taxa,prior=trios[g]
+    key,taxa,prior=(followup if g in followup else trios)[g]
     seq,loci=alignment(src/key)
     a,b,c=taxa.split()
     folder=wd/g

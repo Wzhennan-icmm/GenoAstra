@@ -4,16 +4,17 @@ from pathlib import Path
 import csv,gzip,sys
 import numpy as np
 from monitor import write,num,quality
-from network import trios
+from network import trios,followup
 src,dest=map(Path,sys.argv[1:3]);dest.mkdir(exist_ok=True,parents=True)
 extra='--extra' in sys.argv
-long_run='--long' in sys.argv or extra
+post='--followup' in sys.argv
+long_run='--long' in sys.argv or extra or post
 nc=4 if long_run else 2
 stats=[];focus=[]
-for tag,(_,taxa,_) in trios.items():
+for tag,(_,taxa,_) in (followup if post else trios).items():
     for model in ('MSC','forward','reverse','prior'):
         if extra and (tag,model) not in [('genera','reverse'),('south','forward'),('south','reverse'),('southAlt','reverse')]:continue
-        if long_run and model=='MSC' and tag!='southAlt':continue
+        if long_run and not post and model=='MSC' and tag!='southAlt':continue
         tables=[]
         for i in range(1,nc+1):
             p=src/tag/(model+str(i))/'out.mcmc.txt.gz'
