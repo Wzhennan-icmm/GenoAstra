@@ -1,0 +1,54 @@
+name: Validate the complete local convergence figure and the stored input archives
+on:
+  push:
+    branches: [examples/primate-55]
+    paths: ['.github/workflows/msc-audit-fig.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  report:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          d=examples/primates/conflict
+          (cd "$d/results" && sha256sum --quiet --check SHA256SUMS)
+          for z in "$d"/results/*.zip; do unzip -q "$z" -d audit; done
+          for h in audit/PrimateConflict/*.sha256; do (cd audit && sha256sum --quiet -c "PrimateConflict/$(basename "$h")"); done
+          s=audit/PrimateConflict
+          python3 "$d/plot_diagnostics.py" "$s"
+          python3 "$d/replicate.py" "$s"
+          cmp "$s/tables/concordant_tests.tsv" "$d/results/tables/concordant_tests.tsv"
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq librsvg2-bin imagemagick fonts-dejavu-core
+          for fig in diagnostics; do
+            z="audit/PrimateConflict/figures/$fig"
+            rsvg-convert -w 3200 "$z.svg" -o "$z.png"
+            rsvg-convert -f pdf "$z.svg" -o "$z.pdf"
+            rsvg-convert -w 1440 "$z.svg" -o preview.png
+            convert preview.png -quality 84 -strip preview.jpg
+            echo "PREVIEW $fig"
+            base64 -w 4000 preview.jpg
+            echo END_PREVIEW
+          done
+          cp "$s"/figures/diagnostics.* "$d/results/figures/"
+          cd "$d/results"
+          find . -type f ! -name SHA256SUMS -printf '%P\n' | LC_ALL=C sort | xargs sha256sum > SHA256SUMS
+          sha256sum --quiet --check SHA256SUMS
+      - name: Store checked results on the case branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_NAME" = examples/primate-55
+          git add -f -- examples/primates/conflict/results
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Render group labels above their paired background rows"
+          git -c credential.helper='!gh auth git-credential' push origin HEAD:refs/heads/examples/primate-55
+          test "$(git rev-parse HEAD)" = "$(git -c credential.helper='!gh auth git-credential' ls-remote origin refs/heads/examples/primate-55 | cut -f1)"
+          echo "COMMIT=$(git rev-parse HEAD)"

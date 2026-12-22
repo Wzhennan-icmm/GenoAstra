@@ -28,13 +28,13 @@ for x,t in [(453,'Sample θ  ·  40k'),(790,'Integrate θ  ·  first 40k'),(1127
     f.txt(x,228,t,19,ink,'middle',True)
 f.txt(47,228,'Group',18,slate,b=True)
 f.txt(275,228,'Set',18,slate,'middle',True)
-f.txt(1380,228,'R̂ max',18,slate,'middle',True)
+f.txt(1380,228,'R-hat',18,slate,'middle',True)
 f.txt(1480,228,'ESS min',18,slate,'middle',True)
 n=0
 for group,name in names.items():
     for tag in ['A','B']:
         y=270+39*n
-        if n//2%2==0:f.box(36,y-19,1490,39,'#F1F6F8')
+        if n%4==0:f.box(36,y-19,1490,78,'#F1F6F8')
         if tag=='A':f.txt(47,y+24,name,19,ink,b=True)
         f.txt(275,y+6,tag,17,slate,'middle',True)
         for x,m in [(317,'estimate'),(654,'short'),(991,'integrated')]:
@@ -45,7 +45,7 @@ for group,name in names.items():
             f.txt(x,y+6,s,16,slate,'middle')
         n+=1
 f.txt(42,1001,'B    All 55 species on the same 216 loci',24,b=True)
-for x,t in [(52,'Treatment'),(341,'Switches per chain'),(640,'Largest frequency differences'),(1058,'Rooted RF'),(1256,'Max. TV'),(1452,'R̂ max')]:
+for x,t in [(52,'Treatment'),(341,'Switches per chain'),(640,'Largest frequency differences'),(1058,'Rooted RF'),(1256,'Max. TV'),(1452,'R-hat')]:
     f.txt(x,1053,t,18,slate,'start' if x<=640 else 'middle',True)
 if len(full)==3:
     f.txt(52,1150,'The 216-locus comparison here uses explicit population sizes. The local fits above also test analytic integration.',18,slate)
@@ -62,8 +62,8 @@ f.line(38,1190,1525,1190)
 f.txt(42,1234,'How to read this diagnostic',23,ink,b=True)
 for i,s in enumerate([
     'Local sets A and B each contain 88 non-overlapping loci per group. The two 40k columns use the same seeds, starting trees and alignments.',
-    'All bars run from 0 to 1. The tick marks 0.05. The R̂ and bulk ESS columns in A refer to variable clades in the full 200k runs.',
-    'Pass requires matching rooted modes, both gaps ≤0.05, split R̂ <1.01, bulk ESS ≥400 and a switch in each chain for every variable clade.',
+    'All bars run from 0 to 1. The tick marks 0.05. The R-hat and bulk ESS columns in A refer to variable clades in the full 200k runs.',
+    'Pass requires matching rooted modes, both gaps ≤0.05, split R-hat <1.01, bulk ESS ≥400 and a switch in each chain for every variable clade.',
     'Conc. indicates concentration without eligible variable clades. Fixed indicates one topology in all retained draws. Neither establishes mixing.',
     'Full panels retain 15,000 draws per chain. RF compares modal rooted trees. TV is the largest pairwise total variation distance over trees.',
     'Agreement between different sets of loci is reported separately. These screens cannot establish that a topology is biologically correct.']):
