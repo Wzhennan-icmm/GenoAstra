@@ -1,0 +1,46 @@
+name: Retest quartet discordance on 20234 independently selected windows
+on:
+  push:
+    branches: [examples/primate-55]
+    paths: ['.github/workflows/msc-holdout-trees.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  astral:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 160
+    strategy:
+      fail-fast: false
+      matrix:
+        tag: [gibbon3,papionini3]
+    env:
+      G: ${{ matrix.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51090462914
+          pattern: 'replicate'
+          path: data
+          merge-multiple: true
+      - run: |
+          d=examples/primates/conflict
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq iqtree default-jre-headless unzip curl
+          export PATH="/usr/lib/iqtree/bin:$PATH"
+          bash "$d/get_astral.sh"
+          iqtree2 --version || iqtree --version
+          python3 "$d/fit_ml.py" "data/$G" || { tail -15 data/$G/fit.log; exit 1; }
+          mkdir -p "analysis/replicate/$G"
+          cp data/$G/{tree.nwk,ml.iqtree,loci.tsv,taxa.tsv} "analysis/replicate/$G/"
+          python3 "$d/conflict_trees.py" "data/$G" "analysis/replicate/$G"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: check-${{ matrix.tag }}
+          path: analysis/
+          retention-days: 14

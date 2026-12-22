@@ -42,9 +42,11 @@ def process(tag):
             records.append(rec)
             for k,z in tab.items():by_chr.append([q,tag,label,k,*[z[i] for i in range(4)]])
 records=[];by_chr=[]
-for tag in ['gibbon3','papionini3','plusN','plusP']:process(tag)
+replica='--replicate' in sys.argv
+for tag in ['gibbon3','papionini3']+([] if replica else ['plusN','plusP']):process(tag)
 for lab in ['raw','sh50']:
     for prefix,size in [('Q',28),('E',30)]:
+        if replica and prefix=='E':continue
         group=[r for r in records if r['trees']==lab and r['id'][0]==prefix]
         assert len(group)==size
         holm(group,'p_flip','holm_flip')
