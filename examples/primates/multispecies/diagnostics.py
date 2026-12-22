@@ -22,6 +22,15 @@ def canonical(x):
 def bits(x,t):
     return x if min(t) not in x else t-x
 def rounded(x):return round(float(x),7)
+def split_rhat(halves,n):
+    # For binary presence indicators, the variance of a half-chain
+    # follows directly from its frequency. This is ordinary split R-hat.
+    x=np.asarray(halves)
+    assert np.all((x>=0)&(x<=1)) and n>1
+    W=np.mean(x*(1-x))*n/(n-1)
+    B_over_n=np.var(x,ddof=1)
+    if W==0:return float("inf") if B_over_n>0 else None
+    return float(np.sqrt((n-1)/n+B_over_n/W))
 def chain(folder,n,draws,g):
     wd=folder/('A01_'+str(n))
     ctl=(wd/'bpp.ctl').read_text().splitlines()
@@ -35,6 +44,8 @@ def chain(folder,n,draws,g):
         assert sum(z[0] for z in summary['trees'])==len(lines)
         assert len(lines)==draws+1 and lines[0]==canonical(start)
         lines=lines[1:]
+    elif (wd/'draws.nwk.gz').exists():
+        with gzip.open(wd/'draws.nwk.gz','rt') as f:lines=f.read().splitlines()
     elif (wd/'draws.nwk').exists():
         lines=(wd/'draws.nwk').read_text().splitlines()
     else:
@@ -43,7 +54,8 @@ def chain(folder,n,draws,g):
         with zipfile.ZipFile(earlier/'PrimateValidation.zip') as z:
             lines=z.read('PrimateValidation/data/'+prev+'/'+wd.name+'/draws.nwk').decode().splitlines()
     assert len(lines)==draws and all(x.endswith(';') for x in lines)
-    with gzip.open(wd/'draws.nwk.gz','wt') as f:f.write('\n'.join(lines)+'\n')
+    if not (wd/'draws.nwk.gz').exists():
+        (wd/'draws.nwk.gz').write_bytes(gzip.compress(('\n'.join(lines)+'\n').encode(),mtime=0))
     return lines,seed
 
 targets={
@@ -125,21 +137,22 @@ def series(tag,meta):
         if hi<.01 and side not in special:continue
         other=special.get(side,'-')
         uf=sup.get(bits(side,tips),'-')
-        shifts=[]
+        shifts=[];halves=[]
         for i,records in enumerate(allchains,1):
             flag=np.fromiter((u in present for u in records),dtype=bool,count=draws)
             left=flag[:draws//2].mean();right=flag[draws//2:].mean()
             changes=np.flatnonzero(flag[1:]!=flag[:-1])+1
             longest=int(np.diff(np.r_[0,changes,draws]).max())
-            shifts.append(abs(left-right))
+            shifts.append(abs(left-right));halves.extend([left,right])
             details.append([tag,key(side),other,i,rounded(pp[i-1]),rounded(left),rounded(right),rounded(abs(left-right)),len(changes),longest])
-        if hi>=.05:values.append((rounded(hi-lo),rounded(max(shifts)),key(side)))
-        row=[tag,meta['loci'],other,key(side),uf,*pp,*(['NA']*(4-count)),rounded(hi-lo),rounded(max(shifts))]
+        rhat=split_rhat(halves,draws//2)
+        if hi>=.05:values.append((rounded(hi-lo),rounded(max(shifts)),key(side),rhat))
+        row=[tag,meta['loci'],other,key(side),uf,*pp,*(['NA']*(4-count)),rounded(hi-lo),rounded(max(shifts)),rounded(rhat) if rhat is not None else 'NA']
         clade_rows.append(row)
         if side in special:focal.append(row)
     top=max(values)
     swing=max(r[1] for r in values)
-    summary=[tag,len(tips),meta['loci'],meta['sites'],count,draws,base_rf,full_rf,max(rf),rounded(max(tv)),top[0],swing,top[2]]
+    summary=[tag,len(tips),meta['loci'],meta['sites'],count,draws,base_rf,full_rf,max(rf),rounded(max(tv)),top[0],swing,top[2],max([rounded(v[3]) for v in values if v[3] is not None],default='NA')]
     summaries.append(summary)
     print('SUMMARY',*summary,flush=True)
 if __name__=='__main__':
@@ -152,10 +165,10 @@ if __name__=='__main__':
         if not (data/panel).exists():continue
         for r in read(data/panel):
             series(r['panel'],r)
-    write('summary','panel species loci sites chains draws_per_chain RF_ML_smallest RF_ML_384 max_RF_modes max_TV max_clade_range max_half_shift most_discordant_clade',summaries)
+    write('summary','panel species loci sites chains draws_per_chain RF_ML_smallest RF_ML_384 max_RF_modes max_TV max_clade_range max_half_shift most_discordant_clade max_split_Rhat',summaries)
     write('modes','panel chain seed draws unique_trees mode_count mode_frequency mode_ties switches RF_ML_mode rooted_mode',modes_out)
     write('pairs','panel chain1 chain2 rooted_RF unrooted_RF topology_TV',comparisons)
-    header='panel loci label rooted_clade ML_UFBoot PP1 PP2 PP3 PP4 range max_half_shift'
+    header='panel loci label rooted_clade ML_UFBoot PP1 PP2 PP3 PP4 range max_half_shift split_Rhat'
     write('focal',header,focal);write('clades',header,clade_rows)
     write('mixing','panel rooted_clade label chain PP first_half second_half abs_shift switches longest_run',details)
     print('PASS panels',len(summaries),'chains',len(modes_out))
