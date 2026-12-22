@@ -6,18 +6,20 @@ import numpy as np
 from monitor import write,num,quality
 from network import trios
 src,dest=map(Path,sys.argv[1:3]);dest.mkdir(exist_ok=True,parents=True)
-long_run='--long' in sys.argv
+extra='--extra' in sys.argv
+long_run='--long' in sys.argv or extra
 nc=4 if long_run else 2
 stats=[];focus=[]
 for tag,(_,taxa,_) in trios.items():
     for model in ('MSC','forward','reverse','prior'):
+        if extra and (tag,model) not in [('genera','reverse'),('south','forward'),('south','reverse'),('southAlt','reverse')]:continue
         if long_run and model=='MSC' and tag!='southAlt':continue
         tables=[]
         for i in range(1,nc+1):
             p=src/tag/(model+str(i))/'out.mcmc.txt.gz'
             with gzip.open(p,'rt') as f:
                 h=f.readline().split();x=np.loadtxt(f)
-            assert x.shape==((80000 if long_run else 20000),len(h)),(tag,model,h,x.shape)
+            assert x.shape==((200000 if extra else 80000 if long_run else 20000),len(h)),(tag,model,h,x.shape)
             assert len(set(x[:,0]))==len(x)
             assert np.all(np.isfinite(x))
             if i==1:headers=h

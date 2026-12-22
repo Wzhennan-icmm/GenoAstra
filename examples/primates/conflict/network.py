@@ -13,7 +13,8 @@ trios={
  'south':('papionini3','Pkin Purs Pcyn',0.004),
  'southAlt':('papionini3','Pcyn Purs Pkin',0.004),
 }
-def run(g,model,src,wd,exe,long_run=False):
+def run(g,model,src,wd,exe,long_run=False,extra=False):
+    if extra:long_run=True
     key,taxa,prior=trios[g]
     seq,loci=alignment(src/key)
     a,b,c=taxa.split()
@@ -40,7 +41,7 @@ def run(g,model,src,wd,exe,long_run=False):
             tree=f'(({a},({b},{incoming})T)S,({c})H[&tau-parent=yes])R;'
         else:raise ValueError(model)
         extra='' if model=='MSC' else ('phiprior = 1 4\n' if model=='prior' else 'phiprior = 1 1\n')
-        seed=int(hashlib.sha256((('long/' if long_run else '')+g+'/'+model+'/'+str(k)).encode()).hexdigest()[:7],16)+1
+        seed=int(hashlib.sha256((('extra/' if extra else 'long/' if long_run else '')+g+'/'+model+'/'+str(k)).encode()).hexdigest()[:7],16)+1
         text=f'''seed = {seed}
 seqfile = ../loci.phy
 Imapfile = ../imap.txt
@@ -58,9 +59,9 @@ tauprior = invgamma 3 {prior}
 {extra}locusrate = 1 0 0 5 iid
 finetune = 1
 print = 1 0 0 0
-burnin = {15000 if long_run else 5000}
+burnin = {30000 if extra else 15000 if long_run else 5000}
 sampfreq = 1
-nsample = {80000 if long_run else 20000}
+nsample = {200000 if extra else 80000 if long_run else 20000}
 threads = 1
 '''
         (d/'bpp.ctl').write_text(text)
@@ -73,4 +74,4 @@ threads = 1
     with ThreadPoolExecutor(4) as pool:list(pool.map(one,[1,2,3,4] if long_run else [1,2]))
 if __name__=='__main__':
     g,m,s,d,exe=sys.argv[1:6]
-    run(g,m,Path(s),Path(d),Path(exe).resolve(),'--long' in sys.argv)
+    run(g,m,Path(s),Path(d),Path(exe).resolve(),'--long' in sys.argv,'--extra' in sys.argv)
