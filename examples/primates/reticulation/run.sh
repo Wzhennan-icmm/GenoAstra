@@ -64,8 +64,12 @@ python3 "$d/crosscheck.py" data count cross
 cp -r "$r/julia" env
 julia --project=env -e 'using Pkg; Pkg.instantiate()'
 for i in {0..9}; do julia --project=env "$d/fit.jl" count fits "$i"; done
+mkdir qc
+python3 "$d/fit_check.py" fits qc
+julia --project=env "$d/refit.jl" count fits qc/training_checks.tsv
 python3 "$d/score.py" count fits scores
-    python3 "$d/fit_check.py" fits scores
+python3 "$d/fit_check.py" fits scores
+python3 -c 'from score import *; assert all(abs(float(r["difference"]))<1e-4 for r in ct.read(Path("scores/training_checks.tsv")))'
 python3 "$d/figures.py" sites count scores fits figures
 for z in figures/*.svg; do
   rsvg-convert -w 3200 "$z" -o "${z%.svg}.png"

@@ -15,4 +15,11 @@ for panel in south south2 white white2 north north2 buff whiteAlt southAlt; do
     python3 "$d/bpp.py" "$panel" "$subset" "$w/data" "$w/raw" "$exe" 80000
   done
 done
+python3 "$d/diagnose.py" "$w/raw" "$w/first_pass"
+python3 "$d/bpp.py" south A "$w/data" "$w/long" "$exe" 240000 A01
+python3 "$d/bpp.py" north A "$w/data" "$w/long" "$exe" 240000 A01
+python3 "$d/bpp.py" southAlt A "$w/data" "$w/long" "$exe" 240000 A01
+python3 "$d/bpp.py" white B "$w/data" "$w/long" "$exe" 240000 reverse
+cp -r "$w/long/." "$w/raw/"
 python3 "$d/diagnose.py" "$w/raw" "$w/diagnostics"
+python3 "$d/posterior_plot.py" "$w/diagnostics" "$w/figures"
