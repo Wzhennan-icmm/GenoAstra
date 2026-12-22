@@ -66,8 +66,8 @@ for x in rows(out/'data/summary.tsv'):
     for j in '12':
         assert sum(1 for _ in open(stage/'data'/x['panel']/('A01_'+j)/'draws.nwk'))==s['requested_draws']
         assert s['initial_records_removed_'+j]==1
-for group in ['papionini','gibbon','platyrrhini']:
-    target=32000 if group=='platyrrhini' else 50000
+for group in ['papionini','gibbon','platyrrhini','backbone']:
+    target={'platyrrhini':32000,'backbone':10000}.get(group,50000)
     p=out/'extra'/group
     s=json.loads((p/'summary.json').read_text())
     assert s['status']=='complete' and s['requested_draws']==target
@@ -93,7 +93,7 @@ with zipfile.ZipFile(zpath,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=6)
     z.writestr('PrimateValidation/SHA256SUMS','\n'.join(lines)+'\n')
 with zipfile.ZipFile(zpath) as z:
     assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))
-    assert sum(k.endswith('/draws.nwk') for k in z.namelist())==18
+    assert sum(k.endswith('/draws.nwk') for k in z.namelist())==20
     assert sum(k.endswith('/alignment.fa') for k in z.namelist())==7
     print('VERIFY ZIP',len(z.namelist()),zpath.stat().st_size,sha(zpath))
 assert zpath.stat().st_size<98000000

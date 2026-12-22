@@ -24,7 +24,7 @@ for g in all joint backbone gibbon papionini platyrrhini strepsirrhini; do
     python3 "$base/likelihood.py" "$g" "data/$g"
     if [[ $g != all ]]; then python3 "$base/msc.py" "$g" "data/$g" --bpp bpp; fi
 done
-for g in papionini gibbon platyrrhini; do
+for g in papionini gibbon platyrrhini backbone; do
     python3 "$base/extended.py" "$g" "data/$g" "extra/$g" bpp
 done
 python3 "$base/previous.py" prior
