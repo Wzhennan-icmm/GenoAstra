@@ -141,8 +141,19 @@ def trace(i):
             assert sorted(ga.tree_leaves(root)) == sorted(tips)
             chain.append(ga.canon_rooted(root) + ";")
     assert len(chain) in [args.samples, args.samples+1]
-    counts = Counter(chain)
     assert sum(n for n,p,t in ga.parse_bpp_a01(wd / "out.txt")["trees"]) == len(chain)
+    # BPP 4.8.7 method.c mcmc_printinitial writes the starting tree BEFORE burn-in.
+    # Validate against the untrimmed BPP report, then retain posterior draws only.
+    extra = len(chain) - args.samples
+    if extra:
+        expected = ga.canon_rooted(ga.parse_newick(starts[i-1])) + ";"
+        if chain[0] != expected:
+            raise ValueError(f"Unexpected first A01 record: {chain[0]} vs {expected}")
+        chain = chain[1:]
+    result[f"initial_records_removed_{i}"] = extra
+    counts = Counter(chain)
+    with open(wd/"draws.nwk","w") as out:
+        out.writelines(x+"\n" for x in chain)
     table(f"topologies_{i}", "n frequency rooted_newick",
           [(n,n/len(chain),s) for s,n in counts.most_common()])
     best, n = counts.most_common(1)[0]
@@ -213,10 +224,22 @@ if __name__ == "__main__":
     p.add_argument("--samples",type=int,default=20000)
     p.add_argument("--burnin",type=int)
     p.add_argument("--limit",type=int)
+    p.add_argument("--rescore",action="store_true",help="Recompute summaries from existing successful trace files")
     p.add_argument("--prepare",action="store_true")
     args=p.parse_args()
     sys.path.insert(0,str(args.ga.resolve()))
     import mumsyn as ga
+    if args.rescore:
+        result = json.loads((args.out/"summary.json").read_text())
+        names,target,theta,tau,burnin,seed=PARAMS[args.group]
+        tips=names.split()
+        order=tips if args.group=="backbone" else tips[1:]+tips[:1]
+        starts=GIBBON if args.group=="gibbon" else [ladder(order),ladder(order[-2::-1]+order[-1:])]
+        assert result["group"] == args.group and result["status"] == "completed"
+        args.samples=result["requested_draws"]
+        compare()
+        summary()
+        sys.exit(0)
     if args.out.exists() and any(args.out.iterdir()):
         p.error("Use an empty output directory")
     args.out.mkdir(exist_ok=True,parents=True)
