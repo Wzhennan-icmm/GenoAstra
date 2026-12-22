@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent longer A01 sensitivity runs in the disputed panels."""
+"""Independent A01 sensitivities for difficult clades and a relaxed-clock backbone."""
 from pathlib import Path
 import sys,csv,shutil,subprocess,json
 from types import SimpleNamespace
@@ -13,9 +13,12 @@ src,out=Path(folder),Path(dest)
 out.mkdir(parents=True,exist_ok=False)
 for name in ('loci.phy','imap.txt','loci.tsv'):
     shutil.copyfile(src/name,out/name)
-assert group in ('gibbon','papionini','platyrrhini')
+assert group in ('gibbon','papionini','platyrrhini','backbone')
 seeds=[362617,590641]
-if group=='papionini':
+if group=='backbone':
+    order=co.PARAMS[group][0].split()
+    starts=[co.ladder(order),co.ladder(order[-2::-1]+order[-1:])]
+elif group=='papionini':
     starts=['((((((Pcyn,Purs),Pkin),(Panu,Pham)),Late),((Caty,Ctor),(Mleu,Msph))),Mmul);',
             '((((((Pkin,Purs),Pcyn),(Panu,Pham)),Late),((Caty,Ctor),(Mleu,Msph))),Mmul);']
 elif group=='platyrrhini':
@@ -32,10 +35,11 @@ names,_,co.theta,co.tau,_,co.seed=co.PARAMS[group]
 co.tips=names.split()
 co.starts=starts
 co.ga=ga
-draws=32000 if group=="platyrrhini" else 50000
-co.args=SimpleNamespace(out=out,samples=draws,burnin=10000,prepare=True,group=group)
+draws={"backbone":10000,"platyrrhini":32000}.get(group,50000)
+burn=5000 if group=='backbone' else 10000
+co.args=SimpleNamespace(out=out,samples=draws,burnin=burn,prepare=True,group=group)
 rows=list(csv.DictReader(open(out/'loci.tsv'),delimiter='\t'))
-co.result=dict(group=group,loci=len(rows),bp=sum(int(r['length']) for r in rows),requested_draws=draws,burnin=10000,seeds=seeds)
+co.result=dict(group=group,loci=len(rows),bp=sum(int(r['length']) for r in rows),requested_draws=draws,burnin=burn,seeds=seeds)
 binary=str(Path(shutil.which(exe)).resolve())
 def execute(i):
     assert co.run(i)=='prepared'
@@ -43,6 +47,8 @@ def execute(i):
     ctl=wd/'bpp.ctl'
     text=ctl.read_text()
     assert text.startswith('seed = ')
+    if group=='backbone':
+        text+='model = GTR\nclock = 2 10 100 5 iid G\n'
     ctl.write_text('seed = '+str(seeds[i])+'\n'+text.split('\n',1)[1])
     with open(wd/'bpp.log','w') as log:
         subprocess.run([binary,'--cfile','bpp.ctl'],cwd=wd,stdout=log,stderr=subprocess.STDOUT,check=True,timeout=4300)
@@ -58,4 +64,4 @@ with open(out/'clades.tsv','w') as f:
             if float(r['PP'+i]) in (0.,1.):r['ESS'+i]='NA'
         w.writerow(r)
 co.summary(status='complete')
-print('PASS longer chains',group,co.result['max_PP_difference'],co.result['unrooted_RF'])
+print('PASS sensitivity',group,co.result['max_PP_difference'],co.result['unrooted_RF'])
