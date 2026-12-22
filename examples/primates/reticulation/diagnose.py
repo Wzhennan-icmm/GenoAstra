@@ -70,7 +70,7 @@ def diagnose(task):
                 adequate=bool(ok and r is not None and r<1.01 and e>=400 and min(p,1-p)*e>=20 and
                               min(z.sum(axis=1))>=5 and max(z.sum(axis=1))<=ndraw-5)
                 bf=(1-p)/p*p0/(1-p0) if adequate else None
-                o['intervals'].append([tag,mod,direction,prior_b,eps,num(p0),*map(int,z.sum(axis=1)),num(p),num(r),num(e),int(ok),int(adequate),num(bf)])
+                o['intervals'].append([tag,mod,direction,prior_b,eps,num(p0),*map(int,z.sum(axis=1)),num(p),num(r),num(e),int(ok),int(adequate),num(bf),num(1/math.sqrt(e*p*(1-p))) if adequate else "NA"])
         # Retain every 100th target draw for visual inspection only. All tests above use unthinned chains.
         with gzip.open(base/(mod+'.target.tsv.gz'),'wt') as f:
             print('draw\tC1\tC2\tC3\tC4',file=f)
@@ -85,7 +85,7 @@ def main(src,dst):
              'pairs':'panel chain1 chain2 rooted_mode_RF mode_RF TV',
              'parameters':'panel model parameter draws mean1 mean2 mean3 mean4 Rhat bulkESS tailESS passed '+' '.join(f'q{v}_{i}' for i in range(1,5) for v in ['025','50','975']),
              'fits':'panel model taxa direction draws target max_Rhat min_bulk min_tail passed mean1 mean2 mean3 mean4 lower median upper',
-             'intervals':'panel model direction beta_b eps prior_le hits1 hits2 hits3 hits4 posterior_le indicator_Rhat indicator_ESS scalars_pass adequate BF_gt_vs_le',
+             'intervals':'panel model direction beta_b eps prior_le hits1 hits2 hits3 hits4 posterior_le indicator_Rhat indicator_ESS scalars_pass adequate BF_gt_vs_le logBF_MCSE',
              'manifest':'panel model chain seed draws trace_sha256'}
     out={k:[] for k in headers}
     tags=[g+'_'+p for g in design for p in ['A','B'] if (src/(g+'_'+p)).exists()]
@@ -103,6 +103,6 @@ def main(src,dst):
     for v in out['fits']:
         print('SCALAR',*v[:5],*v[6:10],*v[-3:])
     for v in out['intervals']:
-        if v[-2]:print('EVIDENCE',v[0],v[1],v[4],v[-1])
-    print('SUMMARY',len(tags),len(out['manifest']),sum(r[9] for r in out['fits']),len(out['fits']),sum(r[-2] for r in out['intervals']))
+        if v[-3]:print('EVIDENCE',v[0],v[1],v[4],v[-2],v[-1])
+    print('SUMMARY',len(tags),len(out['manifest']),sum(r[9] for r in out['fits']),len(out['fits']),sum(r[-3] for r in out['intervals']))
 if __name__=='__main__':main(*map(Path,sys.argv[1:3]))
