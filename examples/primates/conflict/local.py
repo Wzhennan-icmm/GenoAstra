@@ -43,11 +43,17 @@ def run(g,part,data,root,exe):
         y=[''.join(z[i] for i in mask) for z in x]
         positions[int(r['chr'])].append((r['anchor'],y))
     assert len(positions)==22
-    chosen=[]
+    chosen=[];extras=[]
     for c in sorted(positions):
         queue=sorted(positions[c],key=lambda r:digest('local-v1/'+g+'/'+r[0]))
-        assert len(queue)>=8,(g,c,len(queue))
-        chosen+=queue[:4] if part=='A' else queue[4:8]
+        take=min(len(queue)//2,4)
+        assert take>0,(g,c,len(queue))
+        chosen+=queue[:take] if part=='A' else queue[take:2*take]
+        extras+=queue[2*take:]
+    need=88-len(chosen)
+    if need:
+        extras.sort(key=lambda r:digest('fill-v1/'+g+'/'+r[0]))
+        chosen+=extras[:need] if part=='A' else extras[need:2*need]
     assert len(chosen)==88
     tag=g+'_'+part
     d=root/tag;d.mkdir(parents=True)
