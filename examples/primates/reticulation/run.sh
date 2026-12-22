@@ -15,6 +15,10 @@ if [[ $mode == audit || $mode == sites || $mode == trees ]]; then
   for name in bab ape; do unzip -q "$r/$name.zip"; done
   if [[ $mode == audit ]]; then
     unzip -q "$r/networks.zip"
+    if python3 -c 'import numpy' 2>/dev/null; then
+      python3 "$d/crosscheck.py" data count cross
+      for p in cross/*.tsv; do cmp "$p" "$r/tables/$(basename "$p")"; done
+    fi
     python3 "$d/score.py" count fits scores
     for p in scores/*.tsv; do cmp "$p" "$r/tables/$(basename "$p")"; done
     python3 "$d/figures.py" "$r/tables" count scores fits figures
@@ -53,6 +57,7 @@ for g in bab ape; do
   for j in {0..5}; do python3 "$d/genes.py" data/"$g" shards "$j" 6; done
 done
 python3 "$d/quartets.py" data shards count 10 20
+python3 "$d/crosscheck.py" data count cross
 cp -r "$r/julia" env
 julia --project=env -e 'using Pkg; Pkg.instantiate()'
 for i in {0..9}; do julia --project=env "$d/fit.jl" count fits "$i"; done

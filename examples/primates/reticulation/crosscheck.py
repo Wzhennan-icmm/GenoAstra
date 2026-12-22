@@ -5,6 +5,7 @@ import sys,itertools,collections
 import numpy as np
 from sites import ct,ds,records
 from design import panel
+sys.path.insert(0,str(Path(__file__).resolve().parent))
 from quartets import test
 def run(data,count,dst):
     dst.mkdir(exist_ok=True,parents=True)
