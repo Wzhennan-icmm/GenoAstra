@@ -1,0 +1,11 @@
+{
+  "group": "platyrrhini2",
+  "tips": 12,
+  "loci": 288,
+  "sites": 241524,
+  "splits": 9,
+  "strong": 8,
+  "RF_previous": 0,
+  "RF_archive": 2,
+  "RF_legacy": 2
+}

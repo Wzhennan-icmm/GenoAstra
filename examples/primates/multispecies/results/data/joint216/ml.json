@@ -1,0 +1,11 @@
+{
+  "group": "joint216",
+  "tips": 55,
+  "loci": 216,
+  "sites": 193463,
+  "splits": 52,
+  "strong": 46,
+  "RF_previous": 2,
+  "RF_archive": 4,
+  "RF_legacy": 8
+}

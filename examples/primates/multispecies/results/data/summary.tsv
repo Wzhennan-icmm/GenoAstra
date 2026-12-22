@@ -1,0 +1,4 @@
+panel	tips	loci	chromosomes	sites	variable	informative	min_pair_bp	min_callable_loci	nearest_old_start_bp	min_chained_species
+joint72	55	72	22	64652	22073	11996	55630	67	44000	15
+joint144	55	144	22	129142	46018	25256	96124	121	44000	14
+joint216	55	216	22	193463	69204	38317	119631	163	44000	13

@@ -1,0 +1,11 @@
+{
+  "group": "gibbon2",
+  "tips": 12,
+  "loci": 440,
+  "sites": 389697,
+  "splits": 9,
+  "strong": 7,
+  "RF_previous": 6,
+  "RF_archive": 6,
+  "RF_legacy": 4
+}

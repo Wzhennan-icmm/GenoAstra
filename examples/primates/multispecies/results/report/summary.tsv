@@ -1,0 +1,14 @@
+panel	species	loci	sites	chains	draws_per_chain	RF_ML_smallest	RF_ML_384	max_RF_modes	max_TV	max_clade_range	max_half_shift	most_discordant_clade	max_split_Rhat
+joint72	55	72	64652	2	5000	0	8	6	0.973	0.5258	0.9484	Hagi,Hklo,Hleu,Hmol,Hmue,Hpil,Ssyn	4.5582241
+joint144	55	144	129142	2	5000	10	6	6	1.0	0.651	0.9624	Ngab,Nleu,Nsik	2.3437382
+joint216	55	216	193463	2	5000	10	2	4	1.0	0.6554	0.6712	Ngab,Nleu,Nsik	1.5433113
+joint151	55	151	135498	2	5000	8	4	12	0.885	0.5764	0.9568	Pcyn,Pkin,Purs	4.8102899
+gibbon1	12	220	195067	4	20000	0	NA	0	0.2456	0.2074	0.361	Ncon,Ngab,Nleu,Nsik,Ssyn	1.0713258
+gibbon2	12	440	389697	4	20000	0	NA	2	0.49785	0.49785	0.2645	Hleu,Ssyn	1.1062179
+gibbon3	12	660	584539	4	20000	0	NA	2	0.35965	0.35965	0.5496	Ncon,Ngab,Nleu,Nsik,Ssyn	1.2387417
+papionini1	11	160	140947	4	20000	0	NA	0	0.24335	0.1459	0.4234	Panu,Pcyn,Pham,Purs	1.0614043
+papionini2	11	320	282207	4	20000	4	NA	2	0.53395	0.53395	0.5273	Pcyn,Purs	1.1932552
+papionini3	11	480	423063	4	20000	4	NA	2	0.48975	0.43885	0.4774	Pcyn,Pkin,Purs	1.169462
+platyrrhini1	12	144	120905	4	20000	0	NA	2	0.486	0.48345	0.4433	Anan,Cjac,Lros,Soed	1.1642232
+platyrrhini2	12	288	241524	4	20000	0	NA	0	0.6104	0.6104	0.982	Afus,Ahyb,Apal,Ccal,Pcup	7.4531872
+platyrrhini3	12	432	362633	4	20000	0	NA	0	0.0	0.0	0.0	Cjac,Lros,Soed	NA

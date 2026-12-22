@@ -1,0 +1,16 @@
+test	panel	tree	pair1	pair2	alternative	outside	ML_topology	logL	deltaL	p_AU
+gibbon	gibbon2	1	Hagi,Hmue,Hklo,Hmol,Hpil	Nleu,Nsik,Ncon,Ngab	Hleu,Ssyn	Hsap	0	-721130.3687	69.884	0.0533
+gibbon	gibbon2	2	Hagi,Hmue,Hklo,Hmol,Hpil	Hleu,Ssyn	Nleu,Nsik,Ncon,Ngab	Hsap	0	-721157.7188	97.234	0.00621
+gibbon	gibbon2	3	Nleu,Nsik,Ncon,Ngab	Hleu,Ssyn	Hagi,Hmue,Hklo,Hmol,Hpil	Hsap	0	-721144.4872	84.003	0.0137
+gibbon	gibbon2	4	unconstrained	NA	NA	NA	1	-721060.4847	0	0.966
+southern_baboons	papionini2	1	Pcyn	Purs	Pkin	Mmul,Panu,Mleu,Caty,Msph,Late,Pham,Ctor	0	-480980.6941	66.869	0.226
+southern_baboons	papionini2	2	Pcyn	Pkin	Purs	Mmul,Panu,Mleu,Caty,Msph,Late,Pham,Ctor	0	-481095.2623	181.44	0.000451
+southern_baboons	papionini2	3	Purs	Pkin	Pcyn	Mmul,Panu,Mleu,Caty,Msph,Late,Pham,Ctor	0	-480950.0849	36.26	0.303
+southern_baboons	papionini2	4	unconstrained	NA	NA	NA	1	-480913.825	0	0.79
+northern_baboons	papionini2	1	Panu	Pham	Pcyn,Purs,Pkin	Mmul,Mleu,Caty,Msph,Late,Ctor	0	-480950.0848	36.26	0.226
+northern_baboons	papionini2	2	Panu	Pcyn,Purs,Pkin	Pham	Mmul,Mleu,Caty,Msph,Late,Ctor	0	-481436.809	522.98	3.19e-09
+northern_baboons	papionini2	3	Pham	Pcyn,Purs,Pkin	Panu	Mmul,Mleu,Caty,Msph,Late,Ctor	0	-481411.7153	497.89	2.89e-52
+northern_baboons	papionini2	4	unconstrained	NA	NA	NA	1	-480913.825	0	0.774
+night_monkey	platyrrhini2	1	Anan	Cimi,Sbol	Cjac,Lros,Soed	Hsap,Afus,Ahyb,Apal,Pcup,Ccal	1	-735079.4957	0	0.969
+night_monkey	platyrrhini2	2	Anan	Cjac,Lros,Soed	Cimi,Sbol	Hsap,Afus,Ahyb,Apal,Pcup,Ccal	0	-735127.8732	48.378	0.0508
+night_monkey	platyrrhini2	3	Cimi,Sbol	Cjac,Lros,Soed	Anan	Hsap,Afus,Ahyb,Apal,Pcup,Ccal	0	-735127.7819	48.286	0.0474

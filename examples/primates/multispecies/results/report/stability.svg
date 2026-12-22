@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1620" height="1230" viewBox="0 0 1620 1230" font-family="system-ui, -apple-system, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif">
+<title>Do additional loci bring the BPP chains into agreement?</title>
+<rect width="100%" height="100%" fill="#fcfcfb"/>
+<rect x="0" y="0" width="1620" height="1230" fill="#FFFFFF"/>
+<text x="36.0" y="42.0" font-size="24" text-anchor="start" fill="#006E67" font-weight="bold">GenoAstra</text>
+<text x="36.0" y="91.0" font-size="41" text-anchor="start" fill="#122D40" font-weight="bold">Do additional loci bring the BPP chains into agreement?</text>
+<text x="36.0" y="129.0" font-size="23" text-anchor="start" fill="#45606D" font-weight="normal">Each sample adds loci to the preceding set, except the 151-locus subset screened against the 12-genome map.</text>
+<path d="M36,155 L1584,155" stroke="#D3DFE4" stroke-width="1" fill="none"/>
+<text x="36.0" y="198.0" font-size="28" text-anchor="start" fill="#122D40" font-weight="bold">A    Largest difference in clade frequency between chains</text>
+<text x="36.0" y="231.0" font-size="21" text-anchor="start" fill="#45606D" font-weight="normal">A shorter bar indicates closer agreement. The two columns on the right compare entire trees.</text>
+<text x="36.0" y="271.0" font-size="20" text-anchor="start" fill="#45606D" font-weight="bold">Sample</text>
+<text x="370.0" y="271.0" font-size="20" text-anchor="end" fill="#45606D" font-weight="bold">Loci</text>
+<text x="1235.0" y="271.0" font-size="20" text-anchor="end" fill="#45606D" font-weight="bold">Difference</text>
+<text x="1396.0" y="271.0" font-size="20" text-anchor="end" fill="#45606D" font-weight="bold">Mode RF</text>
+<text x="1552.0" y="271.0" font-size="20" text-anchor="end" fill="#45606D" font-weight="bold">Tree TV</text>
+<rect x="36" y="372" width="1548" height="30" fill="#FFF1DF"/>
+<rect x="36" y="402" width="1548" height="30" fill="#F1F6F8"/>
+<rect x="36" y="432" width="1548" height="30" fill="#F1F6F8"/>
+<rect x="36" y="462" width="1548" height="30" fill="#F1F6F8"/>
+<rect x="36" y="582" width="1548" height="30" fill="#F1F6F8"/>
+<rect x="36" y="612" width="1548" height="30" fill="#F1F6F8"/>
+<rect x="36" y="642" width="1548" height="30" fill="#F1F6F8"/>
+<path d="M421.0,281 L421.0,672" stroke="#D3DFE4" stroke-width="1" fill="none"/>
+<text x="421.0" y="271.0" font-size="18" text-anchor="middle" fill="#45606D" font-weight="normal">0</text>
+<path d="M585.0,281 L585.0,672" stroke="#D3DFE4" stroke-width="1" fill="none"/>
+<text x="585.0" y="271.0" font-size="18" text-anchor="middle" fill="#45606D" font-weight="normal">0.25</text>
+<path d="M749.0,281 L749.0,672" stroke="#D3DFE4" stroke-width="1" fill="none"/>
+<text x="749.0" y="271.0" font-size="18" text-anchor="middle" fill="#45606D" font-weight="normal">0.50</text>
+<path d="M913.0,281 L913.0,672" stroke="#D3DFE4" stroke-width="1" fill="none"/>
+<text x="913.0" y="271.0" font-size="18" text-anchor="middle" fill="#45606D" font-weight="normal">0.75</text>
+<path d="M1077.0,281 L1077.0,672" stroke="#D3DFE4" stroke-width="1" fill="none"/>
+<text x="1077.0" y="271.0" font-size="18" text-anchor="middle" fill="#45606D" font-weight="normal">1</text>
+<text x="42.0" y="304.0" font-size="19" text-anchor="start" fill="#122D40" font-weight="bold">All 55 species</text>
+<text x="370.0" y="304.0" font-size="20" text-anchor="end" fill="#122D40" font-weight="normal">72</text>
+<rect x="421" y="292" width="344.9248" height="12" fill="#006E67"/>
+<text x="1235.0" y="304.0" font-size="20" text-anchor="end" fill="#122D40" font-weight="bold">0.526</text>
+<text x="1396.0" y="304.0" font-size="20" text-anchor="end" fill="#122D40" font-weight="normal">6</text>
+<text x="1552.0" y="304.0" font-size="20" text-anchor="end" fill="#122D40" font-weight="normal">0.973</text>
+<text x="370.0" y="334.0" font-size="20" text-anchor="end" fill="#122D40" font-weight="normal">144</text>
+<rect x="421" y="322" width="427.05600000000004" height="12" fill="#006E67"/>
+<text x="1235.0" y="334.0" font-size="20" text-anchor="end" fill="#122D40" font-weight="bold">0.651</text>
+<text x="1396.0" y="334.0" font-size="20" text-anchor="end" fill="#122D40" font-weight="normal">6</text>
+<text x="1552.0" y="334.0" font-size="20" text-anchor="end" fill="#122D40" font-weight="normal">1.000</text>
+<text x="370.0" y="364.0" font-size="20" text-anchor="end" fill="#122D40" font-weight="normal">216</text>
+<rect x="421" y="352" width="429.94239999999996" height="12" fill="#006E67"/>
+<text x="1235.0" y="364.0" font-size="20" text-anchor="end" fill="#122D40" font-weight="bold">0.655</text>
+<text x="1396.0" y="364.0" font-size="20" text-anchor="end" fill="#122D40" font-weight="normal">4</text>
+<text x="1552.0" y="364.0" font-size="20" text-anchor="end" fill="#122D40" font-weight="normal">1.000</text>
+<text x="42.0" y="394.0" font-size="19" text-anchor="start" fill="#122D40" font-weight="bold">12-way subset¹</text>
+<text x="370.0" y="394.0" font-size="20" text-anchor="end" fill="#122D40" font-weight="normal">151</text>
+<rect x="421" y="382" width="378.1184" height="12" fill="#BE541D"/>
+<text x="1235.0" y="394.0" font-size="20" text-anchor="end" fill="#122D40" font-weight="bold">0.576</text>
+<text x="1396.0" y="394.0" font-size="20" text-anchor="end" fill="#122D40" font-weight="normal">12</text>
+<text x="1552.0" y="394.0" font-size="20" text-anchor="end" fill="#122D40" font-weight="normal">0.885</text>
+<text x="42.0" y="424.0" font-size="19" text-anchor="start" fill="#122D40" font-weight="bold">Gibbons + human</text>
+<text x="370.0" y="424.0" font-size="20" text-anchor="end" fill="#122D40" font-weight="normal">220</text>
+<rect x="421" y="412" width="136.0544" height="12" fill="#266A91"/>
+<text x="1235.0" y="424.0" font-size="20" text-anchor="end" fill="#122D40" font-weight="bold">0.207</text>
+<text x="1396.0" y="424.0" font-size="20" text-anchor="end" fill="#122D40" font-weight="normal">0</text>
+<text x="1552.0" y="424.0" font-size="20" text-anchor="end" fill="#122D40" font-weight="normal">0.246</text>
+<text x="370.0" y="454.0" font-size="20" text-anchor="end" fill="#122D40" font-weight="normal">440</text>
+<rect x="421" y="442" width="326.5896" height="12" fill="#266A91"/>
+<text x="1235.0" y="454.0" font-size="20" text-anchor="end" fill="#122D40" font-weight="bold">0.498</text>
+<text x="1396.0" y="454.0" font-size="20" text-anchor="end" fill="#122D40" font-weight="normal">2</text>
+<text x="1552.0" y="454.0" font-size="20" text-anchor="end" fill="#122D40" font-weight="normal">0.498</text>
+<text x="370.0" y="484.0" font-size="20" text-anchor="end" fill="#122D40" font-weight="normal">660</text>
+<rect x="421" y="472" width="235.93040000000002" height="12" fill="#266A91"/>
+<text x="1235.0" y="484.0" font-size="20" text-anchor="end" fill="#122D40" font-weight="bold">0.360</text>
+<text x="1396.0" y="484.0" font-size="20" text-anchor="end" fill="#122D40" font-weight="normal">2</text>
+<text x="1552.0" y="484.0" font-size="20" text-anchor="end" fill="#122D40" font-weight="normal">0.360</text>
+<text x="42.0" y="514.0" font-size="19" text-anchor="start" fill="#122D40" font-weight="bold">Papionini</text>
+<text x="370.0" y="514.0" font-size="20" text-anchor="end" fill="#122D40" font-weight="normal">160</text>
+<rect x="421" y="502" width="95.7104" height="12" fill="#266A91"/>
+<text x="1235.0" y="514.0" font-size="20" text-anchor="end" fill="#122D40" font-weight="bold">0.146</text>
+<text x="1396.0" y="514.0" font-size="20" text-anchor="end" fill="#122D40" font-weight="normal">0</text>
+<text x="1552.0" y="514.0" font-size="20" text-anchor="end" fill="#122D40" font-weight="normal">0.243</text>
+<text x="370.0" y="544.0" font-size="20" text-anchor="end" fill="#122D40" font-weight="normal">320</text>
+<rect x="421" y="532" width="350.2712" height="12" fill="#266A91"/>
+<text x="1235.0" y="544.0" font-size="20" text-anchor="end" fill="#122D40" font-weight="bold">0.534</text>
+<text x="1396.0" y="544.0" font-size="20" text-anchor="end" fill="#122D40" font-weight="normal">2</text>
+<text x="1552.0" y="544.0" font-size="20" text-anchor="end" fill="#122D40" font-weight="normal">0.534</text>
+<text x="370.0" y="574.0" font-size="20" text-anchor="end" fill="#122D40" font-weight="normal">480</text>
+<rect x="421" y="562" width="287.8856" height="12" fill="#266A91"/>
+<text x="1235.0" y="574.0" font-size="20" text-anchor="end" fill="#122D40" font-weight="bold">0.439</text>
+<text x="1396.0" y="574.0" font-size="20" text-anchor="end" fill="#122D40" font-weight="normal">2</text>
+<text x="1552.0" y="574.0" font-size="20" text-anchor="end" fill="#122D40" font-weight="normal">0.490</text>
+<text x="42.0" y="604.0" font-size="19" text-anchor="start" fill="#122D40" font-weight="bold">New World monkeys + human</text>
+<text x="370.0" y="604.0" font-size="20" text-anchor="end" fill="#122D40" font-weight="normal">144</text>
+<rect x="421" y="592" width="317.1432" height="12" fill="#266A91"/>
+<text x="1235.0" y="604.0" font-size="20" text-anchor="end" fill="#122D40" font-weight="bold">0.483</text>
+<text x="1396.0" y="604.0" font-size="20" text-anchor="end" fill="#122D40" font-weight="normal">2</text>
+<text x="1552.0" y="604.0" font-size="20" text-anchor="end" fill="#122D40" font-weight="normal">0.486</text>
+<text x="370.0" y="634.0" font-size="20" text-anchor="end" fill="#122D40" font-weight="normal">288</text>
+<rect x="421" y="622" width="400.42240000000004" height="12" fill="#266A91"/>
+<text x="1235.0" y="634.0" font-size="20" text-anchor="end" fill="#122D40" font-weight="bold">0.610</text>
+<text x="1396.0" y="634.0" font-size="20" text-anchor="end" fill="#122D40" font-weight="normal">0</text>
+<text x="1552.0" y="634.0" font-size="20" text-anchor="end" fill="#122D40" font-weight="normal">0.610</text>
+<text x="370.0" y="664.0" font-size="20" text-anchor="end" fill="#122D40" font-weight="normal">432</text>
+<rect x="421" y="652" width="0.0" height="12" fill="#266A91"/>
+<text x="1235.0" y="664.0" font-size="20" text-anchor="end" fill="#122D40" font-weight="bold">0.000</text>
+<text x="1396.0" y="664.0" font-size="20" text-anchor="end" fill="#122D40" font-weight="normal">0</text>
+<text x="1552.0" y="664.0" font-size="20" text-anchor="end" fill="#122D40" font-weight="normal">0.000</text>
+<path d="M36,690 L1584,690" stroke="#D3DFE4" stroke-width="1" fill="none"/>
+<text x="36.0" y="734.0" font-size="28" text-anchor="start" fill="#122D40" font-weight="bold">B    Frequency of a focal clade in each chain</text>
+<circle cx="959.000" cy="725" r="7.6" fill="#165C96" stroke="#fff" stroke-width="0.9"/>
+<text x="976.0" y="732.0" font-size="20" text-anchor="start" fill="#122D40" font-weight="normal">Chain 1</text>
+<circle cx="1116.000" cy="725" r="7.6" fill="#D96125" stroke="#fff" stroke-width="0.9"/>
+<text x="1133.0" y="732.0" font-size="20" text-anchor="start" fill="#122D40" font-weight="normal">Chain 2</text>
+<circle cx="1273.000" cy="725" r="7.6" fill="#008174" stroke="#fff" stroke-width="0.9"/>
+<text x="1290.0" y="732.0" font-size="20" text-anchor="start" fill="#122D40" font-weight="normal">Chain 3</text>
+<circle cx="1430.000" cy="725" r="7.6" fill="#88579B" stroke="#fff" stroke-width="0.9"/>
+<text x="1447.0" y="732.0" font-size="20" text-anchor="start" fill="#122D40" font-weight="normal">Chain 4</text>
+<text x="36.0" y="781.0" font-size="24" text-anchor="start" fill="#122D40" font-weight="bold">Gibbons</text>
+<text x="36.0" y="814.0" font-size="21" text-anchor="start" fill="#006E67" font-weight="normal">Nomascus + Symphalangus</text>
+<text x="36.0" y="856.0" font-size="18" text-anchor="start" fill="#45606D" font-weight="normal">Loci</text>
+<path d="M108.0,866 L108.0,1033" stroke="#D3DFE4" stroke-width="1" fill="none"/>
+<text x="108.0" y="856.0" font-size="18" text-anchor="middle" fill="#45606D" font-weight="normal">0</text>
+<path d="M207.5,866 L207.5,1033" stroke="#D3DFE4" stroke-width="1" fill="none"/>
+<text x="207.5" y="856.0" font-size="18" text-anchor="middle" fill="#45606D" font-weight="normal">0.25</text>
+<path d="M307.0,866 L307.0,1033" stroke="#D3DFE4" stroke-width="1" fill="none"/>
+<text x="307.0" y="856.0" font-size="18" text-anchor="middle" fill="#45606D" font-weight="normal">0.50</text>
+<path d="M406.5,866 L406.5,1033" stroke="#D3DFE4" stroke-width="1" fill="none"/>
+<text x="406.5" y="856.0" font-size="18" text-anchor="middle" fill="#45606D" font-weight="normal">0.75</text>
+<path d="M506.0,866 L506.0,1033" stroke="#D3DFE4" stroke-width="1" fill="none"/>
+<text x="506.0" y="856.0" font-size="18" text-anchor="middle" fill="#45606D" font-weight="normal">1</text>
+<text x="36.0" y="898.0" font-size="20" text-anchor="start" fill="#122D40" font-weight="bold">220</text>
+<path d="M108,892 L506,892" stroke="#D3DFE4" stroke-width="1" fill="none"/>
+<path d="M378.1823,892 L460.7275,892" stroke="#93A8B1" stroke-width="3.5" fill="none"/>
+<circle cx="440.051" cy="876.25" r="5.6" fill="#165C96" stroke="#fff" stroke-width="0.9"/>
+<circle cx="442.101" cy="886.75" r="5.6" fill="#D96125" stroke="#fff" stroke-width="0.9"/>
+<circle cx="378.182" cy="897.25" r="5.6" fill="#008174" stroke="#fff" stroke-width="0.9"/>
+<circle cx="460.728" cy="907.75" r="5.6" fill="#88579B" stroke="#fff" stroke-width="0.9"/>
+<text x="36.0" y="954.0" font-size="20" text-anchor="start" fill="#122D40" font-weight="bold">440</text>
+<path d="M108,948 L506,948" stroke="#D3DFE4" stroke-width="1" fill="none"/>
+<path d="M232.45459999999997,948 L424.44980000000004,948" stroke="#93A8B1" stroke-width="3.5" fill="none"/>
+<circle cx="301.766" cy="932.25" r="5.6" fill="#165C96" stroke="#fff" stroke-width="0.9"/>
+<circle cx="344.233" cy="942.75" r="5.6" fill="#D96125" stroke="#fff" stroke-width="0.9"/>
+<circle cx="424.450" cy="953.25" r="5.6" fill="#008174" stroke="#fff" stroke-width="0.9"/>
+<circle cx="232.455" cy="963.75" r="5.6" fill="#88579B" stroke="#fff" stroke-width="0.9"/>
+<text x="36.0" y="1010.0" font-size="20" text-anchor="start" fill="#122D40" font-weight="bold">660</text>
+<path d="M108,1004 L506,1004" stroke="#D3DFE4" stroke-width="1" fill="none"/>
+<path d="M287.0403,1004 L430.181,1004" stroke="#93A8B1" stroke-width="3.5" fill="none"/>
+<circle cx="365.625" cy="988.25" r="5.6" fill="#165C96" stroke="#fff" stroke-width="0.9"/>
+<circle cx="394.043" cy="998.75" r="5.6" fill="#D96125" stroke="#fff" stroke-width="0.9"/>
+<circle cx="430.181" cy="1009.25" r="5.6" fill="#008174" stroke="#fff" stroke-width="0.9"/>
+<circle cx="287.040" cy="1019.75" r="5.6" fill="#88579B" stroke="#fff" stroke-width="0.9"/>
+<text x="562.0" y="781.0" font-size="24" text-anchor="start" fill="#122D40" font-weight="bold">Papionini</text>
+<text x="562.0" y="814.0" font-size="21" text-anchor="start" fill="#006E67" font-weight="normal">Papio kindae + P. ursinus</text>
+<text x="562.0" y="856.0" font-size="18" text-anchor="start" fill="#45606D" font-weight="normal">Loci</text>
+<path d="M634.0,866 L634.0,1033" stroke="#D3DFE4" stroke-width="1" fill="none"/>
+<text x="634.0" y="856.0" font-size="18" text-anchor="middle" fill="#45606D" font-weight="normal">0</text>
+<path d="M733.5,866 L733.5,1033" stroke="#D3DFE4" stroke-width="1" fill="none"/>
+<text x="733.5" y="856.0" font-size="18" text-anchor="middle" fill="#45606D" font-weight="normal">0.25</text>
+<path d="M833.0,866 L833.0,1033" stroke="#D3DFE4" stroke-width="1" fill="none"/>
+<text x="833.0" y="856.0" font-size="18" text-anchor="middle" fill="#45606D" font-weight="normal">0.50</text>
+<path d="M932.5,866 L932.5,1033" stroke="#D3DFE4" stroke-width="1" fill="none"/>
+<text x="932.5" y="856.0" font-size="18" text-anchor="middle" fill="#45606D" font-weight="normal">0.75</text>
+<path d="M1032.0,866 L1032.0,1033" stroke="#D3DFE4" stroke-width="1" fill="none"/>
+<text x="1032.0" y="856.0" font-size="18" text-anchor="middle" fill="#45606D" font-weight="normal">1</text>
+<text x="562.0" y="898.0" font-size="20" text-anchor="start" fill="#122D40" font-weight="bold">160</text>
+<path d="M634,892 L1032,892" stroke="#D3DFE4" stroke-width="1" fill="none"/>
+<path d="M661.462,892 L698.2372,892" stroke="#93A8B1" stroke-width="3.5" fill="none"/>
+<circle cx="669.820" cy="876.25" r="5.6" fill="#165C96" stroke="#fff" stroke-width="0.9"/>
+<circle cx="698.237" cy="886.75" r="5.6" fill="#D96125" stroke="#fff" stroke-width="0.9"/>
+<circle cx="661.462" cy="897.25" r="5.6" fill="#008174" stroke="#fff" stroke-width="0.9"/>
+<circle cx="668.686" cy="907.75" r="5.6" fill="#88579B" stroke="#fff" stroke-width="0.9"/>
+<text x="562.0" y="954.0" font-size="20" text-anchor="start" fill="#122D40" font-weight="bold">320</text>
+<path d="M634,948 L1032,948" stroke="#D3DFE4" stroke-width="1" fill="none"/>
+<path d="M748.5643,948 L959.6635,948" stroke="#93A8B1" stroke-width="3.5" fill="none"/>
+<circle cx="833.697" cy="932.25" r="5.6" fill="#165C96" stroke="#fff" stroke-width="0.9"/>
+<circle cx="959.663" cy="942.75" r="5.6" fill="#D96125" stroke="#fff" stroke-width="0.9"/>
+<circle cx="924.321" cy="953.25" r="5.6" fill="#008174" stroke="#fff" stroke-width="0.9"/>
+<circle cx="748.564" cy="963.75" r="5.6" fill="#88579B" stroke="#fff" stroke-width="0.9"/>
+<text x="562.0" y="1010.0" font-size="20" text-anchor="start" fill="#122D40" font-weight="bold">480</text>
+<path d="M634,1004 L1032,1004" stroke="#D3DFE4" stroke-width="1" fill="none"/>
+<path d="M931.7438,1004 L1010.8064999999999,1004" stroke="#93A8B1" stroke-width="3.5" fill="none"/>
+<circle cx="962.131" cy="988.25" r="5.6" fill="#165C96" stroke="#fff" stroke-width="0.9"/>
+<circle cx="931.744" cy="998.75" r="5.6" fill="#D96125" stroke="#fff" stroke-width="0.9"/>
+<circle cx="1010.806" cy="1009.25" r="5.6" fill="#008174" stroke="#fff" stroke-width="0.9"/>
+<circle cx="1008.399" cy="1019.75" r="5.6" fill="#88579B" stroke="#fff" stroke-width="0.9"/>
+<text x="1088.0" y="781.0" font-size="24" text-anchor="start" fill="#122D40" font-weight="bold">New World monkeys</text>
+<text x="1088.0" y="814.0" font-size="21" text-anchor="start" fill="#006E67" font-weight="normal">Aotus + Cebus + Saimiri</text>
+<text x="1088.0" y="856.0" font-size="18" text-anchor="start" fill="#45606D" font-weight="normal">Loci</text>
+<path d="M1160.0,866 L1160.0,1033" stroke="#D3DFE4" stroke-width="1" fill="none"/>
+<text x="1160.0" y="856.0" font-size="18" text-anchor="middle" fill="#45606D" font-weight="normal">0</text>
+<path d="M1259.5,866 L1259.5,1033" stroke="#D3DFE4" stroke-width="1" fill="none"/>
+<text x="1259.5" y="856.0" font-size="18" text-anchor="middle" fill="#45606D" font-weight="normal">0.25</text>
+<path d="M1359.0,866 L1359.0,1033" stroke="#D3DFE4" stroke-width="1" fill="none"/>
+<text x="1359.0" y="856.0" font-size="18" text-anchor="middle" fill="#45606D" font-weight="normal">0.50</text>
+<path d="M1458.5,866 L1458.5,1033" stroke="#D3DFE4" stroke-width="1" fill="none"/>
+<text x="1458.5" y="856.0" font-size="18" text-anchor="middle" fill="#45606D" font-weight="normal">0.75</text>
+<path d="M1558.0,866 L1558.0,1033" stroke="#D3DFE4" stroke-width="1" fill="none"/>
+<text x="1558.0" y="856.0" font-size="18" text-anchor="middle" fill="#45606D" font-weight="normal">1</text>
+<text x="1088.0" y="898.0" font-size="20" text-anchor="start" fill="#122D40" font-weight="bold">144</text>
+<path d="M1160,892 L1558,892" stroke="#D3DFE4" stroke-width="1" fill="none"/>
+<path d="M1273.5693,892 L1451.336,892" stroke="#93A8B1" stroke-width="3.5" fill="none"/>
+<circle cx="1451.336" cy="876.25" r="5.6" fill="#165C96" stroke="#fff" stroke-width="0.9"/>
+<circle cx="1375.019" cy="886.75" r="5.6" fill="#D96125" stroke="#fff" stroke-width="0.9"/>
+<circle cx="1273.569" cy="897.25" r="5.6" fill="#008174" stroke="#fff" stroke-width="0.9"/>
+<circle cx="1437.386" cy="907.75" r="5.6" fill="#88579B" stroke="#fff" stroke-width="0.9"/>
+<text x="1088.0" y="954.0" font-size="20" text-anchor="start" fill="#122D40" font-weight="bold">288</text>
+<path d="M1160,948 L1558,948" stroke="#D3DFE4" stroke-width="1" fill="none"/>
+<path d="M1418.2821,948 L1558.0,948" stroke="#93A8B1" stroke-width="3.5" fill="none"/>
+<circle cx="1418.282" cy="932.25" r="5.6" fill="#165C96" stroke="#fff" stroke-width="0.9"/>
+<circle cx="1558.000" cy="942.75" r="5.6" fill="#D96125" stroke="#fff" stroke-width="0.9"/>
+<circle cx="1558.000" cy="953.25" r="5.6" fill="#008174" stroke="#fff" stroke-width="0.9"/>
+<circle cx="1558.000" cy="963.75" r="5.6" fill="#88579B" stroke="#fff" stroke-width="0.9"/>
+<text x="1088.0" y="1010.0" font-size="20" text-anchor="start" fill="#122D40" font-weight="bold">432</text>
+<path d="M1160,1004 L1558,1004" stroke="#D3DFE4" stroke-width="1" fill="none"/>
+<path d="M1558.0,1004 L1558.0,1004" stroke="#93A8B1" stroke-width="3.5" fill="none"/>
+<circle cx="1558.000" cy="988.25" r="5.6" fill="#165C96" stroke="#fff" stroke-width="0.9"/>
+<circle cx="1558.000" cy="998.75" r="5.6" fill="#D96125" stroke="#fff" stroke-width="0.9"/>
+<circle cx="1558.000" cy="1009.25" r="5.6" fill="#008174" stroke="#fff" stroke-width="0.9"/>
+<circle cx="1558.000" cy="1019.75" r="5.6" fill="#88579B" stroke="#fff" stroke-width="0.9"/>
+<path d="M36,1054 L1584,1054" stroke="#D3DFE4" stroke-width="1" fill="none"/>
+<text x="36.0" y="1092.0" font-size="20" text-anchor="start" fill="#45606D" font-weight="normal">¹ All 55 species remain in this subset. Each locus has a consistent position and orientation in the 12 genomes used for the map.</text>
+<text x="36.0" y="1127.0" font-size="20" text-anchor="start" fill="#45606D" font-weight="normal">A uses rooted clades sampled in at least 5% of one chain. Mode RF is the largest unrooted Robinson–Foulds distance between modes.</text>
+<text x="36.0" y="1162.0" font-size="20" text-anchor="start" fill="#45606D" font-weight="normal">Tree TV is the largest total variation distance between sampled rooted topology distributions. Both maxima compare pairs of chains.</text>
+<text x="36.0" y="1197.0" font-size="20" text-anchor="start" fill="#45606D" font-weight="normal">Each 55-species panel has two chains of 5,000 draws. Each smaller panel has four chains of 20,000 draws. Chains were kept separate.</text>
+</svg>

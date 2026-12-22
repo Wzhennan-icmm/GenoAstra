@@ -1,0 +1,11 @@
+{
+  "group": "papionini3",
+  "tips": 11,
+  "loci": 480,
+  "sites": 423063,
+  "splits": 8,
+  "strong": 6,
+  "RF_previous": 2,
+  "RF_archive": 2,
+  "RF_legacy": 6
+}

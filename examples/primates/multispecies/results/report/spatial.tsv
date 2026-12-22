@@ -1,0 +1,13 @@
+panel	loci	in_12way	nonhuman_examined	concordant	all_12_consistent	loci_with_mismatch
+joint72	72	57	626	626	56	0
+joint144	144	113	1234	1233	104	1
+joint216	216	169	1840	1839	151	1
+gibbon1	220	121	1014	1014	17	0
+gibbon2	440	239	1983	1982	21	1
+gibbon3	660	341	2827	2826	26	1
+papionini1	160	86	723	721	11	1
+papionini2	320	183	1536	1532	21	2
+papionini3	480	266	2231	2227	27	2
+platyrrhini1	144	94	876	874	20	1
+platyrrhini2	288	182	1661	1659	25	1
+platyrrhini3	432	263	2379	2377	30	1
