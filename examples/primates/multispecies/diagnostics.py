@@ -38,7 +38,7 @@ def chain(folder,n,draws,g):
     elif (wd/'draws.nwk').exists():
         lines=(wd/'draws.nwk').read_text().splitlines()
     else:
-        assert n<=2 and (g=='joint72' or g.endswith('1'))
+        assert n<=2 and (g=='joint72' or (not g.startswith('joint') and g.endswith('1')))
         prev='joint' if g=='joint72' else g[:-1]
         with zipfile.ZipFile(earlier/'PrimateValidation.zip') as z:
             lines=z.read('PrimateValidation/data/'+prev+'/'+wd.name+'/draws.nwk').decode().splitlines()
@@ -74,9 +74,12 @@ def series(tag,meta):
     assert len(tips)==int(meta['tips'])
     loc={r['anchor'] for r in read(d/'loci.tsv')}
     assert len(loc)==int(meta['loci'])
-    if group in panel_loci:assert panel_loci[group]<loc
-    panel_loci[group]=loc
-    if tag=='joint72' or tag.endswith('1'):
+    if tag=='joint151':
+        assert loc<panel_loci[group] and len(panel_loci[group])==216
+    else:
+        if group in panel_loci:assert panel_loci[group]<loc
+        panel_loci[group]=loc
+    if tag=='joint72' or (group!='joint' and tag.endswith('1')):
         src=earlier/'data'/('joint' if tag=='joint72' else group)
         for name in ('tree.nwk','ml.json'):
             if not (d/name).exists():shutil.copyfile(src/name,d/name)
@@ -145,7 +148,7 @@ if __name__=='__main__':
     main384=ga.tree_splits(code_tree((earlier/'data/all/tree.nwk').read_text().strip()))[0]
     initial_ml={};panel_loci={}
     modes_out=[];comparisons=[];summaries=[];details=[];clade_rows=[];focal=[]
-    for panel in ('summary.tsv','group_summary.tsv'):
+    for panel in ('summary.tsv','strict_summary.tsv','group_summary.tsv'):
         if not (data/panel).exists():continue
         for r in read(data/panel):
             series(r['panel'],r)

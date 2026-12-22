@@ -23,7 +23,7 @@ for t in taxa:
     f,=raw.rglob(t+'.anchors.tsv')
     with open(f) as inp:
         maps[t]={r['key']:r for r in csv.DictReader(inp,delimiter='\t') if r['key'] in keys}
-details=[];stats=[]
+details=[];stats=[];exceptions=[]
 for g,locs in locations.items():
     counts=collections.Counter()
     for r in locs:
@@ -42,7 +42,12 @@ for g,locs in locations.items():
             # Midpoint of the aligned portion of the full query. Only a spatial consistency check.
             mid=(int(a['qs'])+int(a['qe']))/2
             if seq==a['q'] and sign==a['strand'] and x<=mid<=y:same.append(t)
-            else:other.append(t)
+            else:
+                other.append(t)
+                offset=min(0,mid-x)+max(0,mid-y) if a['q']==seq else 'NA'
+                ex=[g,k,t,b,seq,x,y,sign,a['q'],a['qs'],a['qe'],a['strand'],offset,a['identity_pct'],a['mapq']]
+                exceptions.append(ex)
+                print('VERIFY exception',*ex)
         assert 'Hsap' in same
         counts['checked']+=11-len(missing)
         counts['consistent']+=len(same)-1
@@ -53,3 +58,4 @@ for g,locs in locations.items():
     stats.append(row);print('MAP',*row)
 write(dest/'spatial.tsv','panel loci in_12way nonhuman_examined concordant all_12_consistent loci_with_mismatch',stats)
 write(dest/'spatial_loci.tsv','panel anchor block consistent_including_Hsap missing mismatched',details)
+write(dest/'exceptions.tsv','panel anchor code block expected_seq start end sign mapped_seq qs qe strand outside_bp identity_pct mapq',exceptions)

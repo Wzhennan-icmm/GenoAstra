@@ -1,0 +1,102 @@
+name: Refit the 55-species panel at loci consistent on all twelve chromosome tracks
+on:
+  push:
+    branches: [examples/primate-55]
+    paths: ['.github/workflows/multi-subset.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  select:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51073658155
+          pattern: 'jointpanels'
+          path: stage/data
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51074168147
+          pattern: 'grouppanels'
+          path: stage/data
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51018671180
+          pattern: '*'
+          path: raw
+          merge-multiple: true
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq python3-numpy
+          d=examples/primates/multispecies
+          python3 "$d/spatial.py" raw stage/data "$d/atlas/multi" spatial
+          python3 "$d/subset.py" raw stage/data spatial
+          mkdir fit
+          cp -r stage/data/{joint151,strict_summary.tsv} fit/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stricter
+          path: fit/
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: spatial
+          path: spatial/
+          retention-days: 14
+  compute:
+    needs: select
+    runs-on: ubuntu-24.04
+    timeout-minutes: 210
+    strategy:
+      fail-fast: false
+      matrix:
+        size: [151]
+        method: [A01_1,A01_2,ML]
+    env:
+      G: joint${{ matrix.size }}
+      M: ${{ matrix.method }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: stricter
+          path: data
+      - if: matrix.method != 'ML'
+        run: |
+          curl -fLsS --retry 3 https://github.com/bpp/bpp/releases/download/v4.8.7/bpp-4.8.7-linux-x86_64.tar.gz -o bpp.tar.gz
+          echo "577306b8dafa80114d09e61f460633dd567eff9c67d5f878bbc7ae9d74cf69f2  bpp.tar.gz" | sha256sum -c -
+          mkdir binbpp
+          tar -xf bpp.tar.gz -C binbpp
+          exe=$(realpath "$(find binbpp -type f -name bpp | head -1)")
+          "$exe" --version
+          cd "data/$G/$M"
+          "$exe" --cfile bpp.ctl > bpp.log 2>&1 || { tail -25 bpp.log; exit 1; }
+          wc -l out.mcmc.txt
+          tail -3 bpp.log | cut -c1-130
+          mkdir -p "../../../fit/$G/$M"
+          cp out.txt out.mcmc.txt bpp.ctl "../../../fit/$G/$M/"
+          echo "PASS $G $M"
+      - if: matrix.method == 'ML'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq iqtree python3-numpy
+          export PATH="/usr/lib/iqtree/bin:$PATH"
+          python3 examples/primates/validation/likelihood.py "$G" "data/$G"
+          mkdir -p "fit/$G"
+          cp data/$G/{ml.iqtree,ml.json,tree.nwk,tree.svg} "fit/$G/"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.G }}-${{ env.M }}
+          path: fit/
+          retention-days: 14
