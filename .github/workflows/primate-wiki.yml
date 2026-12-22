@@ -1,0 +1,69 @@
+name: Publish the validated primate case to the GenoAstra wiki
+on:
+  push:
+    branches: [examples/primate-55]
+    paths: ['.github/workflows/primate-wiki.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify frozen case and prepare only the new page and case index entry
+        run: |
+          set -eu
+          test "$GITHUB_REF_NAME" = examples/primate-55
+          (cd examples/primates/results && sha256sum -c SHA256SUMS > /dev/null)
+          wiki="$RUNNER_TEMP/wiki"
+          git clone --depth 1 https://github.com/Wzhennan-icmm/GenoAstra.wiki.git "$wiki"
+          python3 - "$wiki" <<'PY'
+          from pathlib import Path
+          import sys,re
+          repo=Path('examples/primates')
+          src=repo/'Primate-phylogenomics.md'
+          wiki=Path(sys.argv[1])
+          page=wiki/src.name
+          assert not page.exists()
+          text=src.read_text()
+          for p in re.findall(r'/examples/primates/results/([^\s)]+)',text):
+              assert (repo/'results'/p).is_file(),p
+          assert text.count('DATA_HASH')==0 and 'RAW/' not in text and 'GIBBON_NOTE' not in text
+          home=wiki/'Home.md'
+          old=home.read_bytes()
+          marker=b'### Software documentation'
+          assert old.count(marker)==1 and b'Rice-phylogenomics' in old and b'Primate-phylogenomics' not in old
+          line='''**[Primate phylogenomics · 55 种灵长类的系统发生与共线性](https://github.com/Wzhennan-icmm/GenoAstra/wiki/Primate-phylogenomics)**
+
+          Explore a 55-species nuclear tree alongside autosomal and chromosome 1 synteny. Compare assembly panels and examine disagreements between concatenation and coalescent models.
+
+          对照两套组装，查看 55 种灵长类的联合树、常染色体锚点和 1 号染色体共线性，并复核争议分支。
+
+          '''
+          if b'\r\n' in old:line=line.replace('\n','\r\n')
+          page.write_bytes(src.read_bytes())
+          home.write_bytes(old.replace(marker,line.encode()+marker))
+          assert home.read_bytes().replace(line.encode(),b'')==old
+          PY
+          cd "$wiki"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- Home.md Primate-phylogenomics.md
+          git diff --cached --check
+          git diff --cached --stat
+          git commit -m "Add the 55-primate nuclear phylogeny and synteny case"
+      - name: Publish and verify a fresh copy of the wiki
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP/wiki"
+          git -c credential.helper='!gh auth git-credential' push origin HEAD
+          git -c credential.helper='!gh auth git-credential' clone -q --depth 1 https://github.com/Wzhennan-icmm/GenoAstra.wiki.git "$RUNNER_TEMP/proof"
+          cmp Primate-phylogenomics.md "$RUNNER_TEMP/proof/Primate-phylogenomics.md"
+          cmp Home.md "$RUNNER_TEMP/proof/Home.md"
+          cmp Rice-phylogenomics.md "$RUNNER_TEMP/proof/Rice-phylogenomics.md"
+          grep -F 'Primate-phylogenomics' "$RUNNER_TEMP/proof/Home.md"
+          echo "WIKI_COMMIT=$(git rev-parse HEAD)"
