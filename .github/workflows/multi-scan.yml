@@ -1,0 +1,25 @@
+name: Compute reference-independent markers across 12 primate genomes
+on:
+  push:
+    branches: [examples/primate-55]
+    paths: ['.github/workflows/multi-scan.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          df -h .
+          python3 examples/primates/multispecies/scan.py
+          du -sh markers
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shared-markers
+          path: markers/
+          retention-days: 7
