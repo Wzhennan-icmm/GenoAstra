@@ -1,0 +1,81 @@
+name: GenoAstra chr1 resolution test
+on:
+  push:
+    branches: [examples/primate-55]
+    paths: ['.github/workflows/primate-chr1.yml']
+permissions:
+  contents: read
+jobs:
+  reference:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq minimap2
+          python3 scripts/genoastra.py --version
+          curl -fsSL 'https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/021/498/465/GCA_021498465.1_ASM2149846v1/GCA_021498465.1_ASM2149846v1_assembly_report.txt' | awk -F '\t' '$2=="assembled-molecule" {print $1,$3,$5,$9}'
+          minimap2 --version
+          python3 examples/primates/dense.py Hsap
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ref
+          path: |
+            queries.fa
+            collected/
+          retention-days: 7
+  compare:
+    needs: reference
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        include:
+          - {batch: b1, taxa: 'Ptro Caty Anan'}
+          - {batch: b2, taxa: 'Ppan Ctor Cimi'}
+          - {batch: b3, taxa: 'Ggor Mleu Sbol'}
+          - {batch: b4, taxa: 'Pabe Msph Cjac'}
+          - {batch: b5, taxa: 'Hagi Late Lros'}
+          - {batch: b6, taxa: 'Hmue Panu Soed'}
+          - {batch: b7, taxa: 'Hklo Pham Csyr'}
+          - {batch: b8, taxa: 'Hmol Pkin Alan'}
+          - {batch: b9, taxa: 'Hpil Pcyn Pcoq'}
+          - {batch: b10, taxa: 'Hleu Purs Cmaj'}
+          - {batch: b11, taxa: 'Ssyn Csab Cmed'}
+          - {batch: b12, taxa: 'Nleu Rrox Mmur'}
+          - {batch: b13, taxa: 'Nsik Rbie Lcat'}
+          - {batch: b14, taxa: 'Ncon Afus Psim'}
+          - {batch: b15, taxa: 'Ngab Ahyb Eruf'}
+          - {batch: b16, taxa: 'Mmul Apal Vrub'}
+          - {batch: b17, taxa: 'Mfas Ccal Dmad'}
+          - {batch: b18, taxa: 'Mnem Pcup Ogar'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: ref
+      - name: Check three public assemblies against the same human anchors
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq minimap2
+          minimap2 --version
+          mv collected ref-results
+          status=0
+          for code in ${{ matrix.taxa }}; do
+            python3 examples/primates/dense.py "$code" || status=1
+          done
+          exit $status
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chr1-${{ matrix.batch }}
+          path: collected/
+          if-no-files-found: error
+          retention-days: 7
