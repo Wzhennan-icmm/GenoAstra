@@ -44,6 +44,7 @@ for p in root.rglob('*'):
         copy(p,out/f)
 assert len(read(root/'tables/datasets.tsv'))==9
 assert len(read(root/'models/extra/report/network.tsv'))==4
+assert len(read(root/'models/followup/report/network.tsv'))==8
 assert len(read(root/'local/extended/report/summary.tsv'))==8
 assert len(read(root/'tables/replication.tsv'))==4
 assert len(read(root/'tables/concordant_tests.tsv'))==28
@@ -51,9 +52,9 @@ assert len(read(root/'local/comparison.tsv'))==68
 assert len(read(root/'global/comparison.tsv'))==6
 assert len(read(root/'models/long/report/network.tsv'))==13
 assert len(read(root/'models/initial/report/network.tsv'))==16
-assert len([p for p in main if p.name=='bpp.ctl'])==72*2+56+8+32+100
+assert len([p for p in main if p.name=='bpp.ctl'])==72*2+56+8+32+132
 assert len([p for p in main if p.name=='trees.nwk.gz'])==72*2+56+8+32
-assert len(model)==7 and sum(map(len,model.values()))==100
+assert len(model)==9 and sum(map(len,model.values()))==132
 for label in ('tree','sharing','diagnostics'):
     for ext in ('.png','.svg','.pdf'):assert (out/'figures'/(label+ext)).stat().st_size>8000
 archive('PrimateConflict',main)

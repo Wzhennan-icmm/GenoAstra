@@ -96,6 +96,14 @@ for mode in initial long extra; do
     done
     python3 "$d/network_report.py" "$nd/fit" "$nd/report" "${opt[@]}"
 done
+nd=stage/models/followup
+for g in Q18 Q18alt; do
+    for m in MSC forward reverse prior; do
+        python3 "$d/network.py" "$g" "$m" data "$nd/fit" "$exe" --long
+        gzip -n "$nd/fit/$g/$m"*/out.mcmc.txt
+    done
+done
+python3 "$d/network_report.py" "$nd/fit" "$nd/report" --followup
 for fig in stage/figures/*.svg; do
     rsvg-convert -w 3200 "$fig" -o "${fig%.svg}.png"
     rsvg-convert -f pdf "$fig" -o "${fig%.svg}.pdf"
