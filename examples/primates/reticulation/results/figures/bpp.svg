@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1750" height="1020" viewBox="0 0 1750 1020" font-family="system-ui, -apple-system, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif">
+<title>Does the evidence replicate across loci?</title>
+<rect width="100%" height="100%" fill="#fcfcfb"/>
+<rect x="0" y="0" width="1750" height="1020" fill="#FFFFFF"/>
+<rect x="0" y="0" width="12" height="132" fill="#007A74"/>
+<text x="40.0" y="34.0" font-size="17" text-anchor="start" fill="#007A74" font-weight="bold">GENOASTRA    /    CASE 03                                      BPP     •     04</text>
+<text x="40.0" y="79.0" font-size="36" text-anchor="start" fill="#102E43" font-weight="bold">Does the evidence replicate across loci?</text>
+<text x="40.0" y="116.0" font-size="20" text-anchor="start" fill="#466378" font-weight="normal">Each triplet has two non-overlapping draws of 100 windows. Within every pair of columns the first draw is on the left.</text>
+<path d="M40,139 L1712,139" stroke="#E6EDF1" stroke-width="1.6" fill="none"/>
+<text x="45.0" y="198.0" font-size="23" text-anchor="start" fill="#102E43" font-weight="bold">Guide    ((X, Y), Z)</text>
+<text x="45.0" y="238.0" font-size="18" text-anchor="start" fill="#466378" font-weight="bold">X</text>
+<text x="168.0" y="238.0" font-size="18" text-anchor="start" fill="#466378" font-weight="bold">Y</text>
+<text x="291.0" y="238.0" font-size="18" text-anchor="start" fill="#466378" font-weight="bold">Z</text>
+<text x="596.0" y="198.0" font-size="22" text-anchor="middle" fill="#102E43" font-weight="bold">A01   /   Modal pair</text>
+<text x="898.0" y="198.0" font-size="22" text-anchor="middle" fill="#102E43" font-weight="bold">MSC</text>
+<text x="1130.0" y="198.0" font-size="22" text-anchor="middle" fill="#102E43" font-weight="bold">Z → Y</text>
+<text x="1360.0" y="198.0" font-size="22" text-anchor="middle" fill="#102E43" font-weight="bold">Y → Z</text>
+<text x="1590.0" y="198.0" font-size="22" text-anchor="middle" fill="#102E43" font-weight="bold">Z → Y</text>
+<text x="596.0" y="238.0" font-size="18" text-anchor="middle" fill="#466378" font-weight="normal">Pair and frequency</text>
+<text x="898.0" y="238.0" font-size="18" text-anchor="middle" fill="#466378" font-weight="normal">Discordance</text>
+<text x="1130.0" y="238.0" font-size="18" text-anchor="middle" fill="#466378" font-weight="normal">Beta(1, 1)</text>
+<text x="1360.0" y="238.0" font-size="18" text-anchor="middle" fill="#466378" font-weight="normal">Beta(1, 1)</text>
+<text x="1590.0" y="238.0" font-size="18" text-anchor="middle" fill="#466378" font-weight="normal">Beta(1, 4)</text>
+<text x="45.0" y="298.0" font-size="21" text-anchor="start" fill="#102E43" font-weight="bold">Pkin</text>
+<text x="168.0" y="298.0" font-size="21" text-anchor="start" fill="#102E43" font-weight="bold">Purs</text>
+<text x="291.0" y="298.0" font-size="21" text-anchor="start" fill="#102E43" font-weight="bold">Pcyn</text>
+<rect x="429.0" y="265" width="164" height="51" fill="#EBF3FA"/>
+<text x="511.0" y="298.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">YZ  0.64</text>
+<rect x="791.0" y="265" width="104" height="51" fill="#EFF4F6"/>
+<text x="843.0" y="298.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="normal">0.58</text>
+<rect x="1023.0" y="265" width="104" height="51" fill="#429B97"/>
+<text x="1075.0" y="298.0" font-size="19" text-anchor="middle" fill="white" font-weight="bold">4.60</text>
+<rect x="1253.0" y="265" width="104" height="51" fill="#2C918C"/>
+<text x="1305.0" y="298.0" font-size="19" text-anchor="middle" fill="white" font-weight="bold">5.50</text>
+<rect x="1483.0" y="265" width="104" height="51" fill="#429B97"/>
+<text x="1535.0" y="298.0" font-size="19" text-anchor="middle" fill="white" font-weight="bold">4.59</text>
+<rect x="599.0" y="265" width="164" height="51" fill="#F0F1F2"/>
+<text x="681.0" y="298.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">XY  0.97*</text>
+<rect x="901.0" y="265" width="104" height="51" fill="#EFF4F6"/>
+<text x="953.0" y="298.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="normal">0.48</text>
+<rect x="1133.0" y="265" width="104" height="51" fill="#C56D52"/>
+<text x="1185.0" y="298.0" font-size="19" text-anchor="middle" fill="white" font-weight="bold">0.20</text>
+<rect x="1363.0" y="265" width="104" height="51" fill="#DAA696"/>
+<text x="1415.0" y="298.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">0.38</text>
+<rect x="1593.0" y="265" width="104" height="51" fill="#E1BBB0"/>
+<text x="1645.0" y="298.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">0.49</text>
+<text x="45.0" y="354.0" font-size="21" text-anchor="start" fill="#102E43" font-weight="bold">Pkin</text>
+<text x="168.0" y="354.0" font-size="21" text-anchor="start" fill="#102E43" font-weight="bold">Purs</text>
+<text x="291.0" y="354.0" font-size="21" text-anchor="start" fill="#102E43" font-weight="bold">YC2</text>
+<rect x="429.0" y="321" width="164" height="51" fill="#EBF3FA"/>
+<text x="511.0" y="354.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">XY  0.66</text>
+<rect x="791.0" y="321" width="104" height="51" fill="#EFF4F6"/>
+<text x="843.0" y="354.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="normal">0.56</text>
+<rect x="1023.0" y="321" width="104" height="51" fill="#EEDED9"/>
+<text x="1075.0" y="354.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">0.74</text>
+<rect x="1253.0" y="321" width="104" height="51" fill="#F7F7F7"/>
+<text x="1305.0" y="354.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">1.00</text>
+<rect x="1483.0" y="321" width="104" height="51" fill="#E0EBEB"/>
+<text x="1535.0" y="354.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">1.22</text>
+<rect x="599.0" y="321" width="164" height="51" fill="#F0F1F2"/>
+<text x="681.0" y="354.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">XY  0.99*</text>
+<rect x="901.0" y="321" width="104" height="51" fill="#EFF4F6"/>
+<text x="953.0" y="354.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="normal">0.44</text>
+<rect x="1133.0" y="321" width="104" height="51" fill="#DFB5A8"/>
+<text x="1185.0" y="354.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">0.46</text>
+<rect x="1363.0" y="321" width="104" height="51" fill="#EEDDD8"/>
+<text x="1415.0" y="354.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">0.74</text>
+<rect x="1593.0" y="321" width="104" height="51" fill="#EDF2F2"/>
+<text x="1645.0" y="354.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">1.09</text>
+<text x="45.0" y="410.0" font-size="21" text-anchor="start" fill="#102E43" font-weight="bold">Pcyn</text>
+<text x="168.0" y="410.0" font-size="21" text-anchor="start" fill="#102E43" font-weight="bold">Purs</text>
+<text x="291.0" y="410.0" font-size="21" text-anchor="start" fill="#102E43" font-weight="bold">Pkin</text>
+<rect x="429.0" y="377" width="164" height="51" fill="#EBF3FA"/>
+<text x="511.0" y="410.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">XY  0.64</text>
+<rect x="791.0" y="377" width="104" height="51" fill="#EFF4F6"/>
+<text x="843.0" y="410.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="normal">0.56</text>
+<rect x="1023.0" y="377" width="104" height="51" fill="#BEDAD9"/>
+<text x="1075.0" y="410.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">1.62</text>
+<rect x="1253.0" y="377" width="104" height="51" fill="#9FCBC9"/>
+<text x="1305.0" y="410.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">2.09</text>
+<rect x="1483.0" y="377" width="104" height="51" fill="#A6CECC"/>
+<text x="1535.0" y="410.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">1.97</text>
+<rect x="599.0" y="377" width="164" height="51" fill="#F0F1F2"/>
+<text x="681.0" y="410.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">YZ  0.97*</text>
+<rect x="901.0" y="377" width="104" height="51" fill="#EFF4F6"/>
+<text x="953.0" y="410.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="normal">0.63</text>
+<rect x="1133.0" y="377" width="104" height="51" fill="#007A74"/>
+<text x="1185.0" y="410.0" font-size="19" text-anchor="middle" fill="white" font-weight="bold">15.87</text>
+<rect x="1363.0" y="377" width="104" height="51" fill="#007A74"/>
+<text x="1415.0" y="410.0" font-size="19" text-anchor="middle" fill="white" font-weight="bold">15.94</text>
+<rect x="1593.0" y="377" width="104" height="51" fill="#0F817C"/>
+<text x="1645.0" y="410.0" font-size="19" text-anchor="middle" fill="white" font-weight="bold">7.06</text>
+<text x="45.0" y="466.0" font-size="21" text-anchor="start" fill="#102E43" font-weight="bold">Purs</text>
+<text x="168.0" y="466.0" font-size="21" text-anchor="start" fill="#102E43" font-weight="bold">Pcyn</text>
+<text x="291.0" y="466.0" font-size="21" text-anchor="start" fill="#102E43" font-weight="bold">Panu</text>
+<rect x="429.0" y="433" width="164" height="51" fill="#EBF3FA"/>
+<text x="511.0" y="466.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">XY  0.89</text>
+<rect x="791.0" y="433" width="104" height="51" fill="#EFF4F6"/>
+<text x="843.0" y="466.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="normal">0.54</text>
+<rect x="1023.0" y="433" width="104" height="51" fill="#D39481"/>
+<text x="1075.0" y="466.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">0.31</text>
+<rect x="1253.0" y="433" width="104" height="51" fill="#E9D0C8"/>
+<text x="1305.0" y="466.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">0.63</text>
+<rect x="1483.0" y="433" width="104" height="51" fill="#EAD2CB"/>
+<text x="1535.0" y="466.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">0.65</text>
+<rect x="599.0" y="433" width="164" height="51" fill="#EBF3FA"/>
+<text x="681.0" y="466.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">XZ  0.58</text>
+<rect x="901.0" y="433" width="104" height="51" fill="#EFF4F6"/>
+<text x="953.0" y="466.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="normal">0.63</text>
+<rect x="1133.0" y="433" width="104" height="51" fill="#EAD3CC"/>
+<text x="1185.0" y="466.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">0.65</text>
+<rect x="1363.0" y="433" width="104" height="51" fill="#F7F7F7"/>
+<text x="1415.0" y="466.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">1.00</text>
+<rect x="1593.0" y="433" width="104" height="51" fill="#F2E9E6"/>
+<text x="1645.0" y="466.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">0.84</text>
+<text x="45.0" y="522.0" font-size="21" text-anchor="start" fill="#102E43" font-weight="bold">Purs</text>
+<text x="168.0" y="522.0" font-size="21" text-anchor="start" fill="#102E43" font-weight="bold">YC2</text>
+<text x="291.0" y="522.0" font-size="21" text-anchor="start" fill="#102E43" font-weight="bold">Panu</text>
+<rect x="429.0" y="489" width="164" height="51" fill="#EBF3FA"/>
+<text x="511.0" y="522.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">XY  0.49</text>
+<rect x="791.0" y="489" width="104" height="51" fill="#EFF4F6"/>
+<text x="843.0" y="522.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="normal">0.59</text>
+<rect x="1023.0" y="489" width="104" height="51" fill="#E5C5BB"/>
+<text x="1075.0" y="522.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">0.55</text>
+<rect x="1253.0" y="489" width="104" height="51" fill="#F6F4F3"/>
+<text x="1305.0" y="522.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">0.96</text>
+<rect x="1483.0" y="489" width="104" height="51" fill="#F3EBE9"/>
+<text x="1535.0" y="522.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">0.87</text>
+<rect x="599.0" y="489" width="164" height="51" fill="#EBF3FA"/>
+<text x="681.0" y="522.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">XZ  0.51</text>
+<rect x="901.0" y="489" width="104" height="51" fill="#EFF4F6"/>
+<text x="953.0" y="522.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="normal">0.64</text>
+<rect x="1133.0" y="489" width="104" height="51" fill="#F3EDEB"/>
+<text x="1185.0" y="522.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">0.89</text>
+<rect x="1363.0" y="489" width="104" height="51" fill="#BEDAD9"/>
+<text x="1415.0" y="522.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">1.61</text>
+<rect x="1593.0" y="489" width="104" height="51" fill="#E8EFEF"/>
+<text x="1645.0" y="522.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">1.14</text>
+<path d="M40,554 L1710,554" stroke="#E6EDF1" stroke-width="1.6" fill="none"/>
+<text x="45.0" y="602.0" font-size="21" text-anchor="start" fill="#102E43" font-weight="bold">Ngab</text>
+<text x="168.0" y="602.0" font-size="21" text-anchor="start" fill="#102E43" font-weight="bold">Nsik</text>
+<text x="291.0" y="602.0" font-size="21" text-anchor="start" fill="#102E43" font-weight="bold">Ncon</text>
+<rect x="429.0" y="569" width="164" height="51" fill="#EBF3FA"/>
+<text x="511.0" y="602.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">YZ  0.81</text>
+<rect x="791.0" y="569" width="104" height="51" fill="#EFF4F6"/>
+<text x="843.0" y="602.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="normal">0.62</text>
+<rect x="1023.0" y="569" width="104" height="51" fill="#9BC9C6"/>
+<text x="1075.0" y="602.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">2.16</text>
+<rect x="1253.0" y="569" width="104" height="51" fill="#52A49F"/>
+<text x="1305.0" y="602.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">4.01</text>
+<rect x="1483.0" y="569" width="104" height="51" fill="#B6D6D5"/>
+<text x="1535.0" y="602.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">1.73</text>
+<rect x="599.0" y="569" width="164" height="51" fill="#EBF3FA"/>
+<text x="681.0" y="602.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">XY  0.80</text>
+<rect x="901.0" y="569" width="104" height="51" fill="#EFF4F6"/>
+<text x="953.0" y="602.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="normal">0.55</text>
+<rect x="1133.0" y="569" width="104" height="51" fill="#D08D78"/>
+<text x="1185.0" y="602.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">0.28</text>
+<rect x="1363.0" y="569" width="104" height="51" fill="#C3DDDB"/>
+<text x="1415.0" y="602.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">1.55</text>
+<rect x="1593.0" y="569" width="104" height="51" fill="#E7CAC2"/>
+<text x="1645.0" y="602.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">0.59</text>
+<text x="45.0" y="658.0" font-size="21" text-anchor="start" fill="#102E43" font-weight="bold">Ngab</text>
+<text x="168.0" y="658.0" font-size="21" text-anchor="start" fill="#102E43" font-weight="bold">NS2</text>
+<text x="291.0" y="658.0" font-size="21" text-anchor="start" fill="#102E43" font-weight="bold">Ncon</text>
+<rect x="429.0" y="625" width="164" height="51" fill="#EBF3FA"/>
+<text x="511.0" y="658.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">YZ  0.93</text>
+<rect x="791.0" y="625" width="104" height="51" fill="#EFF4F6"/>
+<text x="843.0" y="658.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="normal">0.63</text>
+<rect x="1023.0" y="625" width="104" height="51" fill="#288E89"/>
+<text x="1075.0" y="658.0" font-size="19" text-anchor="middle" fill="white" font-weight="bold">5.73</text>
+<rect x="1253.0" y="625" width="104" height="51" fill="#007A74"/>
+<text x="1305.0" y="658.0" font-size="19" text-anchor="middle" fill="white" font-weight="bold">11.40</text>
+<rect x="1483.0" y="625" width="104" height="51" fill="#56A5A1"/>
+<text x="1535.0" y="658.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">3.89</text>
+<rect x="599.0" y="625" width="164" height="51" fill="#EBF3FA"/>
+<text x="681.0" y="658.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">XY  0.60</text>
+<rect x="901.0" y="625" width="104" height="51" fill="#EFF4F6"/>
+<text x="953.0" y="658.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="normal">0.56</text>
+<rect x="1133.0" y="625" width="104" height="51" fill="#F7F7F7"/>
+<text x="1185.0" y="658.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">1.00</text>
+<rect x="1363.0" y="625" width="104" height="51" fill="#7CB9B6"/>
+<text x="1415.0" y="658.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">2.82</text>
+<rect x="1593.0" y="625" width="104" height="51" fill="#AFD3D1"/>
+<text x="1645.0" y="658.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">1.83</text>
+<text x="45.0" y="714.0" font-size="21" text-anchor="start" fill="#102E43" font-weight="bold">Ncon</text>
+<text x="168.0" y="714.0" font-size="21" text-anchor="start" fill="#102E43" font-weight="bold">Nsik</text>
+<text x="291.0" y="714.0" font-size="21" text-anchor="start" fill="#102E43" font-weight="bold">Ngab</text>
+<rect x="429.0" y="681" width="164" height="51" fill="#EBF3FA"/>
+<text x="511.0" y="714.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">XY  0.80</text>
+<rect x="791.0" y="681" width="104" height="51" fill="#EFF4F6"/>
+<text x="843.0" y="714.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="normal">0.52</text>
+<rect x="1023.0" y="681" width="104" height="51" fill="#DAA697"/>
+<text x="1075.0" y="714.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">0.38</text>
+<rect x="1253.0" y="681" width="104" height="51" fill="#C2DCDB"/>
+<text x="1305.0" y="714.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">1.56</text>
+<rect x="1483.0" y="681" width="104" height="51" fill="#EFE0DB"/>
+<text x="1535.0" y="714.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">0.76</text>
+<rect x="599.0" y="681" width="164" height="51" fill="#EBF3FA"/>
+<text x="681.0" y="714.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">YZ  0.80</text>
+<rect x="901.0" y="681" width="104" height="51" fill="#EFF4F6"/>
+<text x="953.0" y="714.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="normal">0.63</text>
+<rect x="1133.0" y="681" width="104" height="51" fill="#79B7B4"/>
+<text x="1185.0" y="714.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">2.89</text>
+<rect x="1363.0" y="681" width="104" height="51" fill="#007A74"/>
+<text x="1415.0" y="714.0" font-size="19" text-anchor="middle" fill="white" font-weight="bold">21.11</text>
+<rect x="1593.0" y="681" width="104" height="51" fill="#72B4B0"/>
+<text x="1645.0" y="714.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">3.07</text>
+<text x="45.0" y="770.0" font-size="21" text-anchor="start" fill="#102E43" font-weight="bold">Ngab</text>
+<text x="168.0" y="770.0" font-size="21" text-anchor="start" fill="#102E43" font-weight="bold">Nann</text>
+<text x="291.0" y="770.0" font-size="21" text-anchor="start" fill="#102E43" font-weight="bold">Nleu</text>
+<rect x="429.0" y="737" width="164" height="51" fill="#F0F1F2"/>
+<text x="511.0" y="770.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">XY  1.00*</text>
+<rect x="791.0" y="737" width="104" height="51" fill="#EFF4F6"/>
+<text x="843.0" y="770.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="normal">0.30</text>
+<rect x="1023.0" y="737" width="104" height="51" fill="#C46B50"/>
+<text x="1075.0" y="770.0" font-size="19" text-anchor="middle" fill="white" font-weight="bold">0.19</text>
+<rect x="1253.0" y="737" width="104" height="51" fill="#F1E8E5"/>
+<text x="1305.0" y="770.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">0.84</text>
+<rect x="1483.0" y="737" width="104" height="51" fill="#E4C2B8"/>
+<text x="1535.0" y="770.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">0.54</text>
+<rect x="599.0" y="737" width="164" height="51" fill="#F0F1F2"/>
+<text x="681.0" y="770.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">XY  1.00*</text>
+<rect x="901.0" y="737" width="104" height="51" fill="#EFF4F6"/>
+<text x="953.0" y="770.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="normal">0.24</text>
+<rect x="1133.0" y="737" width="104" height="51" fill="#B74725"/>
+<text x="1185.0" y="770.0" font-size="19" text-anchor="middle" fill="white" font-weight="bold">0.06</text>
+<rect x="1363.0" y="737" width="104" height="51" fill="#C3DCDB"/>
+<text x="1415.0" y="770.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">1.56</text>
+<rect x="1593.0" y="737" width="104" height="51" fill="#C3694D"/>
+<text x="1645.0" y="770.0" font-size="19" text-anchor="middle" fill="white" font-weight="bold">0.19</text>
+<path d="M40,812 L1710,812" stroke="#E6EDF1" stroke-width="1.6" fill="none"/>
+<text x="43.0" y="851.0" font-size="19" text-anchor="start" fill="#466378" font-weight="normal">A01 shows the most frequent sister pair and its mean frequency across four chains. MSC shows median predicted gene discordance.</text>
+<text x="43.0" y="889.0" font-size="19" text-anchor="start" fill="#466378" font-weight="normal">Pulse columns give the Bayes factor for φ &gt; 0.05 versus φ ≤ 0.05 within the specified MSci history. Teal favors larger φ and rust favors smaller φ.</text>
+<text x="43.0" y="927.0" font-size="19" text-anchor="start" fill="#466378" font-weight="normal">An em dash marks a failed chain screen. A dot marks insufficient tail sampling. An asterisk indicates concentrated or invariant topology draws.</text>
+<text x="43.0" y="966.0" font-size="19" text-anchor="start" fill="#466378" font-weight="normal">Arrows specify the models we tested. The odds updates are conditional on each model and cannot be compared as a direction test.</text>
+</svg>

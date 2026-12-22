@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1250" viewBox="0 0 1600 1250" font-family="system-ui, -apple-system, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif">
+<title>Which parts of the fitted network recur?</title>
+<rect width="100%" height="100%" fill="#fcfcfb"/>
+<rect x="0" y="0" width="1600" height="1250" fill="#FFFFFF"/>
+<rect x="0" y="0" width="12" height="132" fill="#007A74"/>
+<text x="40.0" y="34.0" font-size="17" text-anchor="start" fill="#007A74" font-weight="bold">GENOASTRA    /    CASE 03                                      NETWORKS     •     02</text>
+<text x="40.0" y="79.0" font-size="36" text-anchor="start" fill="#102E43" font-weight="bold">Which parts of the fitted network recur?</text>
+<text x="40.0" y="116.0" font-size="20" text-anchor="start" fill="#466378" font-weight="normal">SNaQ with at most one reticulation. Each spoke leads to one taxon or a set of taxa. The cycle has no assigned direction.</text>
+<path d="M40,139 L1562,139" stroke="#E6EDF1" stroke-width="1.6" fill="none"/>
+<text x="40.0" y="190.0" font-size="28" text-anchor="start" fill="#102E43" font-weight="bold">A    Papio</text>
+<rect x="40" y="211" width="740" height="51" fill="#F1F6F7"/>
+<text x="56.0" y="244.0" font-size="20" text-anchor="start" fill="#007A74" font-weight="bold">P. cynocephalus   1002</text>
+<text x="764.0" y="244.0" font-size="19" text-anchor="end" fill="#102E43" font-weight="bold">Same layout   5 / 20</text>
+<path d="M410.0,346.0 L504.95348258690814,399.8966744387541" stroke="#007A74" stroke-width="5" fill="none"/>
+<path d="M504.95348258690814,399.8966744387541 L468.68447958888055,487.1033255612459" stroke="#007A74" stroke-width="5" fill="none"/>
+<path d="M468.68447958888055,487.1033255612459 L351.3155204111195,487.1033255612459" stroke="#007A74" stroke-width="5" fill="none"/>
+<path d="M351.3155204111195,487.1033255612459 L315.04651741309186,399.89667443875413" stroke="#007A74" stroke-width="5" fill="none"/>
+<path d="M315.04651741309186,399.89667443875413 L410.0,346.0" stroke="#007A74" stroke-width="5" fill="none"/>
+<path d="M410.0,346.0 L410.0,301.0" stroke="#466378" stroke-width="2.2" fill="none"/>
+<circle cx="410.0" cy="346.0" r="6" fill="#007A74" stroke="white" stroke-width="1.8"/>
+<text x="410.0" y="289.0" font-size="18" text-anchor="middle" fill="#102E43" font-weight="normal" font-style="italic">T. gelada</text>
+<path d="M504.95348258690814,399.8966744387541 L559.734337925509,385.9909096918815" stroke="#466378" stroke-width="2.2" fill="none"/>
+<circle cx="504.95348258690814" cy="399.8966744387541" r="6" fill="#007A74" stroke="white" stroke-width="1.8"/>
+<text x="569.7" y="370.0" font-size="18" text-anchor="start" fill="#102E43" font-weight="normal" font-style="italic">P. cynocephalus</text>
+<text x="569.7" y="392.0" font-size="18" text-anchor="start" fill="#102E43" font-weight="normal" font-style="italic">P. kindae</text>
+<text x="569.7" y="414.0" font-size="18" text-anchor="start" fill="#102E43" font-weight="normal" font-style="italic">P. ursinus</text>
+<path d="M468.68447958888055,487.1033255612459 L502.540910120927,523.5090903081185" stroke="#466378" stroke-width="2.2" fill="none"/>
+<circle cx="468.68447958888055" cy="487.1033255612459" r="6" fill="#007A74" stroke="white" stroke-width="1.8"/>
+<text x="512.5" y="529.5" font-size="18" text-anchor="start" fill="#102E43" font-weight="normal" font-style="italic">P. papio</text>
+<path d="M351.3155204111195,487.1033255612459 L317.4590898790731,523.5090903081185" stroke="#466378" stroke-width="2.2" fill="none"/>
+<circle cx="351.3155204111195" cy="487.1033255612459" r="6" fill="#007A74" stroke="white" stroke-width="1.8"/>
+<text x="307.5" y="529.5" font-size="18" text-anchor="end" fill="#102E43" font-weight="normal" font-style="italic">P. anubis</text>
+<path d="M315.04651741309186,399.89667443875413 L260.26566207449105,385.9909096918815" stroke="#466378" stroke-width="2.2" fill="none"/>
+<circle cx="315.04651741309186" cy="399.89667443875413" r="6" fill="#007A74" stroke="white" stroke-width="1.8"/>
+<text x="250.3" y="392.0" font-size="18" text-anchor="end" fill="#102E43" font-weight="normal" font-style="italic">P. hamadryas</text>
+<text x="54.0" y="628.0" font-size="19" text-anchor="start" fill="#466378" font-weight="normal">All quartets</text>
+<text x="370.0" y="628.0" font-size="22" text-anchor="end" fill="#007A74" font-weight="bold">+0.734</text>
+<text x="419.0" y="628.0" font-size="19" text-anchor="start" fill="#466378" font-weight="normal">Focal trio</text>
+<text x="735.0" y="628.0" font-size="22" text-anchor="end" fill="#466378" font-weight="bold">≈0</text>
+<path d="M54,598 L766,598" stroke="#E6EDF1" stroke-width="1.6" fill="none"/>
+<rect x="40" y="676" width="740" height="51" fill="#F1F6F7"/>
+<text x="56.0" y="709.0" font-size="20" text-anchor="start" fill="#B74725" font-weight="bold">P. cynocephalus   PD_0213</text>
+<text x="764.0" y="709.0" font-size="19" text-anchor="end" fill="#102E43" font-weight="bold">Same layout   4 / 20</text>
+<path d="M410.0,811.0 L504.95348258690814,864.8966744387541" stroke="#B74725" stroke-width="5" fill="none"/>
+<path d="M504.95348258690814,864.8966744387541 L468.68447958888055,952.1033255612459" stroke="#B74725" stroke-width="5" fill="none"/>
+<path d="M468.68447958888055,952.1033255612459 L351.3155204111195,952.1033255612459" stroke="#B74725" stroke-width="5" fill="none"/>
+<path d="M351.3155204111195,952.1033255612459 L315.04651741309186,864.8966744387541" stroke="#B74725" stroke-width="5" fill="none"/>
+<path d="M315.04651741309186,864.8966744387541 L410.0,811.0" stroke="#B74725" stroke-width="5" fill="none"/>
+<path d="M410.0,811.0 L410.0,766.0" stroke="#466378" stroke-width="2.2" fill="none"/>
+<circle cx="410.0" cy="811.0" r="6" fill="#B74725" stroke="white" stroke-width="1.8"/>
+<text x="410.0" y="754.0" font-size="18" text-anchor="middle" fill="#102E43" font-weight="normal" font-style="italic">T. gelada</text>
+<path d="M504.95348258690814,864.8966744387541 L559.734337925509,850.9909096918815" stroke="#466378" stroke-width="2.2" fill="none"/>
+<circle cx="504.95348258690814" cy="864.8966744387541" r="6" fill="#B74725" stroke="white" stroke-width="1.8"/>
+<text x="569.7" y="835.0" font-size="18" text-anchor="start" fill="#102E43" font-weight="normal" font-style="italic">P. cynocephalus</text>
+<text x="569.7" y="857.0" font-size="18" text-anchor="start" fill="#102E43" font-weight="normal" font-style="italic">P. kindae</text>
+<text x="569.7" y="879.0" font-size="18" text-anchor="start" fill="#102E43" font-weight="normal" font-style="italic">P. ursinus</text>
+<path d="M468.68447958888055,952.1033255612459 L502.540910120927,988.5090903081185" stroke="#466378" stroke-width="2.2" fill="none"/>
+<circle cx="468.68447958888055" cy="952.1033255612459" r="6" fill="#B74725" stroke="white" stroke-width="1.8"/>
+<text x="512.5" y="994.5" font-size="18" text-anchor="start" fill="#102E43" font-weight="normal" font-style="italic">P. hamadryas</text>
+<path d="M351.3155204111195,952.1033255612459 L317.4590898790731,988.5090903081185" stroke="#466378" stroke-width="2.2" fill="none"/>
+<circle cx="351.3155204111195" cy="952.1033255612459" r="6" fill="#B74725" stroke="white" stroke-width="1.8"/>
+<text x="307.5" y="994.5" font-size="18" text-anchor="end" fill="#102E43" font-weight="normal" font-style="italic">P. anubis</text>
+<path d="M315.04651741309186,864.8966744387541 L260.26566207449105,850.9909096918815" stroke="#466378" stroke-width="2.2" fill="none"/>
+<circle cx="315.04651741309186" cy="864.8966744387541" r="6" fill="#B74725" stroke="white" stroke-width="1.8"/>
+<text x="250.3" y="857.0" font-size="18" text-anchor="end" fill="#102E43" font-weight="normal" font-style="italic">P. papio</text>
+<text x="54.0" y="1093.0" font-size="19" text-anchor="start" fill="#466378" font-weight="normal">All quartets</text>
+<text x="370.0" y="1093.0" font-size="22" text-anchor="end" fill="#007A74" font-weight="bold">+0.637</text>
+<text x="419.0" y="1093.0" font-size="19" text-anchor="start" fill="#466378" font-weight="normal">Focal trio</text>
+<text x="735.0" y="1093.0" font-size="22" text-anchor="end" fill="#466378" font-weight="bold">≈0</text>
+<path d="M54,1063 L766,1063" stroke="#E6EDF1" stroke-width="1.6" fill="none"/>
+<text x="820.0" y="190.0" font-size="28" text-anchor="start" fill="#102E43" font-weight="bold">B    Nomascus</text>
+<rect x="820" y="211" width="740" height="51" fill="#F1F6F7"/>
+<text x="836.0" y="244.0" font-size="20" text-anchor="start" fill="#007A74" font-weight="bold">N. siki   KIZ-2021_17</text>
+<text x="1544.0" y="244.0" font-size="19" text-anchor="end" fill="#102E43" font-weight="bold">Same layout   19 / 20</text>
+<path d="M1190.0,346.0 L1284.9534825869082,399.8966744387541" stroke="#007A74" stroke-width="5" fill="none"/>
+<path d="M1284.9534825869082,399.8966744387541 L1248.6844795888805,487.1033255612459" stroke="#007A74" stroke-width="5" fill="none"/>
+<path d="M1248.6844795888805,487.1033255612459 L1131.3155204111195,487.1033255612459" stroke="#007A74" stroke-width="5" fill="none"/>
+<path d="M1131.3155204111195,487.1033255612459 L1095.0465174130918,399.89667443875413" stroke="#007A74" stroke-width="5" fill="none"/>
+<path d="M1095.0465174130918,399.89667443875413 L1190.0,346.0" stroke="#007A74" stroke-width="5" fill="none"/>
+<path d="M1190.0,346.0 L1190.0,301.0" stroke="#466378" stroke-width="2.2" fill="none"/>
+<circle cx="1190.0" cy="346.0" r="6" fill="#007A74" stroke="white" stroke-width="1.8"/>
+<text x="1190.0" y="289.0" font-size="18" text-anchor="middle" fill="#102E43" font-weight="normal" font-style="italic">H. leuconedys</text>
+<path d="M1284.9534825869082,399.8966744387541 L1339.734337925509,385.9909096918815" stroke="#466378" stroke-width="2.2" fill="none"/>
+<circle cx="1284.9534825869082" cy="399.8966744387541" r="6" fill="#007A74" stroke="white" stroke-width="1.8"/>
+<text x="1349.7" y="381.0" font-size="18" text-anchor="start" fill="#102E43" font-weight="normal" font-style="italic">N. annamensis</text>
+<text x="1349.7" y="403.0" font-size="18" text-anchor="start" fill="#102E43" font-weight="normal" font-style="italic">N. gabriellae</text>
+<path d="M1248.6844795888805,487.1033255612459 L1282.540910120927,523.5090903081185" stroke="#466378" stroke-width="2.2" fill="none"/>
+<circle cx="1248.6844795888805" cy="487.1033255612459" r="6" fill="#007A74" stroke="white" stroke-width="1.8"/>
+<text x="1292.5" y="529.5" font-size="18" text-anchor="start" fill="#102E43" font-weight="normal" font-style="italic">N. siki</text>
+<path d="M1131.3155204111195,487.1033255612459 L1097.459089879073,523.5090903081185" stroke="#466378" stroke-width="2.2" fill="none"/>
+<circle cx="1131.3155204111195" cy="487.1033255612459" r="6" fill="#007A74" stroke="white" stroke-width="1.8"/>
+<text x="1087.5" y="529.5" font-size="18" text-anchor="end" fill="#102E43" font-weight="normal" font-style="italic">N. leucogenys</text>
+<path d="M1095.0465174130918,399.89667443875413 L1040.265662074491,385.9909096918815" stroke="#466378" stroke-width="2.2" fill="none"/>
+<circle cx="1095.0465174130918" cy="399.89667443875413" r="6" fill="#007A74" stroke="white" stroke-width="1.8"/>
+<text x="1030.3" y="392.0" font-size="18" text-anchor="end" fill="#102E43" font-weight="normal" font-style="italic">N. concolor</text>
+<text x="834.0" y="628.0" font-size="19" text-anchor="start" fill="#466378" font-weight="normal">All quartets</text>
+<text x="1150.0" y="628.0" font-size="22" text-anchor="end" fill="#007A74" font-weight="bold">+0.362</text>
+<text x="1199.0" y="628.0" font-size="19" text-anchor="start" fill="#466378" font-weight="normal">Focal trio</text>
+<text x="1515.0" y="628.0" font-size="22" text-anchor="end" fill="#007A74" font-weight="bold">+0.311</text>
+<path d="M834,598 L1546,598" stroke="#E6EDF1" stroke-width="1.6" fill="none"/>
+<rect x="820" y="676" width="740" height="51" fill="#F1F6F7"/>
+<text x="836.0" y="709.0" font-size="20" text-anchor="start" fill="#B74725" font-weight="bold">N. siki   PD_0099</text>
+<text x="1544.0" y="709.0" font-size="19" text-anchor="end" fill="#102E43" font-weight="bold">Same layout   16 / 20</text>
+<path d="M1190.0,811.0 L1284.9534825869082,864.8966744387541" stroke="#B74725" stroke-width="5" fill="none"/>
+<path d="M1284.9534825869082,864.8966744387541 L1248.6844795888805,952.1033255612459" stroke="#B74725" stroke-width="5" fill="none"/>
+<path d="M1248.6844795888805,952.1033255612459 L1131.3155204111195,952.1033255612459" stroke="#B74725" stroke-width="5" fill="none"/>
+<path d="M1131.3155204111195,952.1033255612459 L1095.0465174130918,864.8966744387541" stroke="#B74725" stroke-width="5" fill="none"/>
+<path d="M1095.0465174130918,864.8966744387541 L1190.0,811.0" stroke="#B74725" stroke-width="5" fill="none"/>
+<path d="M1190.0,811.0 L1190.0,766.0" stroke="#466378" stroke-width="2.2" fill="none"/>
+<circle cx="1190.0" cy="811.0" r="6" fill="#B74725" stroke="white" stroke-width="1.8"/>
+<text x="1190.0" y="754.0" font-size="18" text-anchor="middle" fill="#102E43" font-weight="normal" font-style="italic">H. leuconedys</text>
+<path d="M1284.9534825869082,864.8966744387541 L1339.734337925509,850.9909096918815" stroke="#466378" stroke-width="2.2" fill="none"/>
+<circle cx="1284.9534825869082" cy="864.8966744387541" r="6" fill="#B74725" stroke="white" stroke-width="1.8"/>
+<text x="1349.7" y="846.0" font-size="18" text-anchor="start" fill="#102E43" font-weight="normal" font-style="italic">N. annamensis</text>
+<text x="1349.7" y="868.0" font-size="18" text-anchor="start" fill="#102E43" font-weight="normal" font-style="italic">N. gabriellae</text>
+<path d="M1248.6844795888805,952.1033255612459 L1282.540910120927,988.5090903081185" stroke="#466378" stroke-width="2.2" fill="none"/>
+<circle cx="1248.6844795888805" cy="952.1033255612459" r="6" fill="#B74725" stroke="white" stroke-width="1.8"/>
+<text x="1292.5" y="994.5" font-size="18" text-anchor="start" fill="#102E43" font-weight="normal" font-style="italic">N. siki</text>
+<path d="M1131.3155204111195,952.1033255612459 L1097.459089879073,988.5090903081185" stroke="#466378" stroke-width="2.2" fill="none"/>
+<circle cx="1131.3155204111195" cy="952.1033255612459" r="6" fill="#B74725" stroke="white" stroke-width="1.8"/>
+<text x="1087.5" y="994.5" font-size="18" text-anchor="end" fill="#102E43" font-weight="normal" font-style="italic">N. leucogenys</text>
+<path d="M1095.0465174130918,864.8966744387541 L1040.265662074491,850.9909096918815" stroke="#466378" stroke-width="2.2" fill="none"/>
+<circle cx="1095.0465174130918" cy="864.8966744387541" r="6" fill="#B74725" stroke="white" stroke-width="1.8"/>
+<text x="1030.3" y="857.0" font-size="18" text-anchor="end" fill="#102E43" font-weight="normal" font-style="italic">N. concolor</text>
+<text x="834.0" y="1093.0" font-size="19" text-anchor="start" fill="#466378" font-weight="normal">All quartets</text>
+<text x="1150.0" y="1093.0" font-size="22" text-anchor="end" fill="#007A74" font-weight="bold">+0.804</text>
+<text x="1199.0" y="1093.0" font-size="19" text-anchor="start" fill="#466378" font-weight="normal">Focal trio</text>
+<text x="1515.0" y="1093.0" font-size="22" text-anchor="end" fill="#007A74" font-weight="bold">+0.886</text>
+<path d="M834,1063 L1546,1063" stroke="#E6EDF1" stroke-width="1.6" fill="none"/>
+<path d="M800,164 L800,1101" stroke="#E6EDF1" stroke-width="1.6" fill="none"/>
+<path d="M40,1125 L1560,1125" stroke="#E6EDF1" stroke-width="1.6" fill="none"/>
+<text x="42.0" y="1161.0" font-size="19" text-anchor="start" fill="#466378" font-weight="normal">Values show the change from a tree in held-out log score per 1,000 resolved gene quartets. Positive values favor the network.</text>
+<text x="42.0" y="1194.0" font-size="19" text-anchor="start" fill="#466378" font-weight="normal">The focal subset includes the three species from panel A or B of Fig. 1 plus each available fourth taxon in the genus panel.</text>
+<text x="42.0" y="1226.0" font-size="18" text-anchor="start" fill="#466378" font-weight="normal">Layout recurrence counts chromosome bootstrap fits with identical groups and cyclic order, allowing rotation and reflection.</text>
+</svg>

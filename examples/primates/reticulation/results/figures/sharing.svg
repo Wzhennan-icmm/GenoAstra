@@ -1,0 +1,303 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1085" viewBox="0 0 1600 1085" font-family="system-ui, -apple-system, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif">
+<title>Does the same sharing pattern persist across outgroups?</title>
+<rect width="100%" height="100%" fill="#fcfcfb"/>
+<rect x="0" y="0" width="1600" height="1085" fill="#FFFFFF"/>
+<rect x="0" y="0" width="12" height="132" fill="#007A74"/>
+<text x="40.0" y="34.0" font-size="17" text-anchor="start" fill="#007A74" font-weight="bold">GENOASTRA    /    CASE 03                                      SITE PATTERNS     •     01</text>
+<text x="40.0" y="79.0" font-size="36" text-anchor="start" fill="#102E43" font-weight="bold">Does the same sharing pattern persist across outgroups?</text>
+<text x="40.0" y="116.0" font-size="20" text-anchor="start" fill="#466378" font-weight="normal">Each row changes only the outgroup. Two assemblies of one ingroup species are compared at the same callable sites.</text>
+<path d="M40,139 L1562,139" stroke="#E6EDF1" stroke-width="1.6" fill="none"/>
+<text x="48.0" y="187.0" font-size="27" text-anchor="start" fill="#102E43" font-weight="bold">A    Southern baboons</text>
+<text x="48.0" y="224.0" font-size="21" text-anchor="start" fill="#466378" font-weight="normal" font-style="italic">P. ursinus   /   P. kindae   /   P. cynocephalus</text>
+<circle cx="58" cy="261" r="7" fill="#007A74" stroke="none" stroke-width="1.8"/>
+<text x="74.0" y="268.0" font-size="19" text-anchor="start" fill="#007A74" font-weight="bold">1002</text>
+<circle cx="268" cy="261" r="7" fill="#B74725" stroke="none" stroke-width="1.8"/>
+<text x="284.0" y="268.0" font-size="19" text-anchor="start" fill="#B74725" font-weight="bold">PD_0213</text>
+<text x="740.0" y="268.0" font-size="17" text-anchor="end" fill="#466378" font-weight="normal">Holm P &lt; 0.05</text>
+<text x="48.0" y="320.0" font-size="17" text-anchor="start" fill="#466378" font-weight="bold">Outgroup</text>
+<text x="694.0" y="319.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="bold">All   /   Tv</text>
+<rect x="42" y="341" width="734" height="39" fill="#F1F6F7"/>
+<rect x="42" y="421" width="734" height="39" fill="#F1F6F7"/>
+<rect x="42" y="501" width="734" height="39" fill="#F1F6F7"/>
+<rect x="42" y="581" width="734" height="39" fill="#F1F6F7"/>
+<rect x="42" y="661" width="734" height="39" fill="#F1F6F7"/>
+<rect x="42" y="741" width="734" height="39" fill="#F1F6F7"/>
+<path d="M250.0,331 L250.0,901" stroke="#E6EDF1" stroke-width="1.7" fill="none"/>
+<text x="250.0" y="320.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">−0.3</text>
+<path d="M342.0,331 L342.0,901" stroke="#E6EDF1" stroke-width="1.7" fill="none"/>
+<text x="342.0" y="320.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">−0.2</text>
+<path d="M434.0,331 L434.0,901" stroke="#E6EDF1" stroke-width="1.7" fill="none"/>
+<text x="434.0" y="320.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">−0.1</text>
+<path d="M526.0,331 L526.0,901" stroke="#466378" stroke-width="1.7" fill="none"/>
+<text x="526.0" y="320.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">0</text>
+<path d="M618.0,331 L618.0,901" stroke="#E6EDF1" stroke-width="1.7" fill="none"/>
+<text x="618.0" y="320.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">+0.1</text>
+<text x="48.0" y="366.0" font-size="17" text-anchor="start" fill="#102E43" font-weight="normal" font-style="italic">T. gelada</text>
+<path d="M389.44064574495997,354 L500.27091559904,354" stroke="#007A74" stroke-width="2.1" fill="none"/>
+<circle cx="444.855780672" cy="354" r="5" fill="#007A74" stroke="none" stroke-width="1.8"/>
+<circle cx="672" cy="354" r="4" fill="#FFFFFF" stroke="#007A74" stroke-width="1.8"/>
+<circle cx="716" cy="354" r="4" fill="#FFFFFF" stroke="#007A74" stroke-width="1.8"/>
+<path d="M419.29949658112,366 L549.18351797888,366" stroke="#B74725" stroke-width="2.1" fill="none"/>
+<circle cx="484.24150728" cy="366" r="5" fill="#B74725" stroke="none" stroke-width="1.8"/>
+<circle cx="672" cy="366" r="4" fill="#FFFFFF" stroke="#B74725" stroke-width="1.8"/>
+<circle cx="716" cy="366" r="4" fill="#FFFFFF" stroke="#B74725" stroke-width="1.8"/>
+<text x="48.0" y="406.0" font-size="17" text-anchor="start" fill="#102E43" font-weight="normal" font-style="italic">L. aterrimus</text>
+<path d="M406.01265969008,394 L514.4046908299199,394" stroke="#007A74" stroke-width="2.1" fill="none"/>
+<circle cx="460.20867525999995" cy="394" r="5" fill="#007A74" stroke="none" stroke-width="1.8"/>
+<circle cx="672" cy="394" r="4" fill="#FFFFFF" stroke="#007A74" stroke-width="1.8"/>
+<circle cx="716" cy="394" r="4" fill="#FFFFFF" stroke="#007A74" stroke-width="1.8"/>
+<path d="M436.59575623456,406 L561.4906957734399,406" stroke="#B74725" stroke-width="2.1" fill="none"/>
+<circle cx="499.04322600399996" cy="406" r="5" fill="#B74725" stroke="none" stroke-width="1.8"/>
+<circle cx="672" cy="406" r="4" fill="#FFFFFF" stroke="#B74725" stroke-width="1.8"/>
+<circle cx="716" cy="406" r="4" fill="#FFFFFF" stroke="#B74725" stroke-width="1.8"/>
+<text x="48.0" y="446.0" font-size="17" text-anchor="start" fill="#102E43" font-weight="normal" font-style="italic">M. leucophaeus</text>
+<path d="M391.26701095119995,434 L486.3381217208,434" stroke="#007A74" stroke-width="2.1" fill="none"/>
+<circle cx="438.802566336" cy="434" r="5" fill="#007A74" stroke="none" stroke-width="1.8"/>
+<circle cx="672" cy="434" r="4" fill="#FFFFFF" stroke="#007A74" stroke-width="1.8"/>
+<circle cx="716" cy="434" r="4" fill="#FFFFFF" stroke="#007A74" stroke-width="1.8"/>
+<path d="M421.56414367488003,446 L535.13705151712,446" stroke="#B74725" stroke-width="2.1" fill="none"/>
+<circle cx="478.35059759599994" cy="446" r="5" fill="#B74725" stroke="none" stroke-width="1.8"/>
+<circle cx="672" cy="446" r="4" fill="#FFFFFF" stroke="#B74725" stroke-width="1.8"/>
+<circle cx="716" cy="446" r="4" fill="#FFFFFF" stroke="#B74725" stroke-width="1.8"/>
+<text x="48.0" y="486.0" font-size="17" text-anchor="start" fill="#102E43" font-weight="normal" font-style="italic">M. sphinx</text>
+<path d="M381.19736557984,474 L475.39966682016,474" stroke="#007A74" stroke-width="2.1" fill="none"/>
+<circle cx="428.2985162" cy="474" r="5" fill="#007A74" stroke="none" stroke-width="1.8"/>
+<circle cx="672" cy="474" r="4" fill="#007A74" stroke="#007A74" stroke-width="1.8"/>
+<circle cx="716" cy="474" r="4" fill="#FFFFFF" stroke="#007A74" stroke-width="1.8"/>
+<path d="M411.66106834784,486 L523.49682632416,486" stroke="#B74725" stroke-width="2.1" fill="none"/>
+<circle cx="467.578947336" cy="486" r="5" fill="#B74725" stroke="none" stroke-width="1.8"/>
+<circle cx="672" cy="486" r="4" fill="#FFFFFF" stroke="#B74725" stroke-width="1.8"/>
+<circle cx="716" cy="486" r="4" fill="#FFFFFF" stroke="#B74725" stroke-width="1.8"/>
+<text x="48.0" y="526.0" font-size="17" text-anchor="start" fill="#102E43" font-weight="normal" font-style="italic">C. atys</text>
+<path d="M405.70247580208,514 L494.48944935791997,514" stroke="#007A74" stroke-width="2.1" fill="none"/>
+<circle cx="450.09596258" cy="514" r="5" fill="#007A74" stroke="none" stroke-width="1.8"/>
+<circle cx="672" cy="514" r="4" fill="#FFFFFF" stroke="#007A74" stroke-width="1.8"/>
+<circle cx="716" cy="514" r="4" fill="#FFFFFF" stroke="#007A74" stroke-width="1.8"/>
+<path d="M435.46223031759996,526 L542.1783543944,526" stroke="#B74725" stroke-width="2.1" fill="none"/>
+<circle cx="488.820292356" cy="526" r="5" fill="#B74725" stroke="none" stroke-width="1.8"/>
+<circle cx="672" cy="526" r="4" fill="#FFFFFF" stroke="#B74725" stroke-width="1.8"/>
+<circle cx="716" cy="526" r="4" fill="#FFFFFF" stroke="#B74725" stroke-width="1.8"/>
+<text x="48.0" y="566.0" font-size="17" text-anchor="start" fill="#102E43" font-weight="normal" font-style="italic">C. chrysogaster</text>
+<path d="M395.91295540528,554 L482.91057393072,554" stroke="#007A74" stroke-width="2.1" fill="none"/>
+<circle cx="439.41176466800005" cy="554" r="5" fill="#007A74" stroke="none" stroke-width="1.8"/>
+<circle cx="672" cy="554" r="4" fill="#FFFFFF" stroke="#007A74" stroke-width="1.8"/>
+<circle cx="716" cy="554" r="4" fill="#FFFFFF" stroke="#007A74" stroke-width="1.8"/>
+<path d="M424.88443457136,566 L532.39022753264,566" stroke="#B74725" stroke-width="2.1" fill="none"/>
+<circle cx="478.637331052" cy="566" r="5" fill="#B74725" stroke="none" stroke-width="1.8"/>
+<circle cx="672" cy="566" r="4" fill="#FFFFFF" stroke="#B74725" stroke-width="1.8"/>
+<circle cx="716" cy="566" r="4" fill="#FFFFFF" stroke="#B74725" stroke-width="1.8"/>
+<text x="48.0" y="606.0" font-size="17" text-anchor="start" fill="#102E43" font-weight="normal" font-style="italic">C. lunulatus</text>
+<path d="M399.21627766352,594 L490.12880315248,594" stroke="#007A74" stroke-width="2.1" fill="none"/>
+<circle cx="444.67254040800003" cy="594" r="5" fill="#007A74" stroke="none" stroke-width="1.8"/>
+<circle cx="672" cy="594" r="4" fill="#FFFFFF" stroke="#007A74" stroke-width="1.8"/>
+<circle cx="716" cy="594" r="4" fill="#FFFFFF" stroke="#007A74" stroke-width="1.8"/>
+<path d="M428.21130076304,606 L538.53977828496,606" stroke="#B74725" stroke-width="2.1" fill="none"/>
+<circle cx="483.37553952400003" cy="606" r="5" fill="#B74725" stroke="none" stroke-width="1.8"/>
+<circle cx="672" cy="606" r="4" fill="#FFFFFF" stroke="#B74725" stroke-width="1.8"/>
+<circle cx="716" cy="606" r="4" fill="#FFFFFF" stroke="#B74725" stroke-width="1.8"/>
+<text x="48.0" y="646.0" font-size="17" text-anchor="start" fill="#102E43" font-weight="normal" font-style="italic">C. torquatus</text>
+<path d="M401.55537304511995,634 L491.55279076287997,634" stroke="#007A74" stroke-width="2.1" fill="none"/>
+<circle cx="446.554081904" cy="634" r="5" fill="#007A74" stroke="none" stroke-width="1.8"/>
+<circle cx="672" cy="634" r="4" fill="#FFFFFF" stroke="#007A74" stroke-width="1.8"/>
+<circle cx="716" cy="634" r="4" fill="#FFFFFF" stroke="#007A74" stroke-width="1.8"/>
+<path d="M431.13816146479996,646 L540.4940224791999,646" stroke="#B74725" stroke-width="2.1" fill="none"/>
+<circle cx="485.816091972" cy="646" r="5" fill="#B74725" stroke="none" stroke-width="1.8"/>
+<circle cx="672" cy="646" r="4" fill="#FFFFFF" stroke="#B74725" stroke-width="1.8"/>
+<circle cx="716" cy="646" r="4" fill="#FFFFFF" stroke="#B74725" stroke-width="1.8"/>
+<text x="48.0" y="686.0" font-size="17" text-anchor="start" fill="#102E43" font-weight="normal" font-style="italic">M. mulatta</text>
+<path d="M398.37134887968,674 L487.60962552832,674" stroke="#007A74" stroke-width="2.1" fill="none"/>
+<circle cx="442.990487204" cy="674" r="5" fill="#007A74" stroke="none" stroke-width="1.8"/>
+<circle cx="672" cy="674" r="4" fill="#FFFFFF" stroke="#007A74" stroke-width="1.8"/>
+<circle cx="716" cy="674" r="4" fill="#FFFFFF" stroke="#007A74" stroke-width="1.8"/>
+<path d="M425.26834346896,686 L536.78534401104,686" stroke="#B74725" stroke-width="2.1" fill="none"/>
+<circle cx="481.02684374" cy="686" r="5" fill="#B74725" stroke="none" stroke-width="1.8"/>
+<circle cx="672" cy="686" r="4" fill="#FFFFFF" stroke="#B74725" stroke-width="1.8"/>
+<circle cx="716" cy="686" r="4" fill="#FFFFFF" stroke="#B74725" stroke-width="1.8"/>
+<text x="48.0" y="726.0" font-size="17" text-anchor="start" fill="#102E43" font-weight="normal" font-style="italic">M. sylvanus</text>
+<path d="M391.94174681168,714 L479.79158650832,714" stroke="#007A74" stroke-width="2.1" fill="none"/>
+<circle cx="435.86666665999996" cy="714" r="5" fill="#007A74" stroke="none" stroke-width="1.8"/>
+<circle cx="672" cy="714" r="4" fill="#007A74" stroke="#007A74" stroke-width="1.8"/>
+<circle cx="716" cy="714" r="4" fill="#FFFFFF" stroke="#007A74" stroke-width="1.8"/>
+<path d="M421.43030036368,726 L528.98745711632,726" stroke="#B74725" stroke-width="2.1" fill="none"/>
+<circle cx="475.20887874" cy="726" r="5" fill="#B74725" stroke="none" stroke-width="1.8"/>
+<circle cx="672" cy="726" r="4" fill="#FFFFFF" stroke="#B74725" stroke-width="1.8"/>
+<circle cx="716" cy="726" r="4" fill="#FFFFFF" stroke="#B74725" stroke-width="1.8"/>
+<text x="48.0" y="766.0" font-size="17" text-anchor="start" fill="#102E43" font-weight="normal" font-style="italic">H. sapiens</text>
+<path d="M405.58370106784,754 L484.63087266815995,754" stroke="#007A74" stroke-width="2.1" fill="none"/>
+<circle cx="445.10728686799996" cy="754" r="5" fill="#007A74" stroke="none" stroke-width="1.8"/>
+<circle cx="672" cy="754" r="4" fill="#007A74" stroke="#007A74" stroke-width="1.8"/>
+<circle cx="716" cy="754" r="4" fill="#FFFFFF" stroke="#007A74" stroke-width="1.8"/>
+<path d="M430.50868278895996,766 L524.29466445904,766" stroke="#B74725" stroke-width="2.1" fill="none"/>
+<circle cx="477.401673624" cy="766" r="5" fill="#B74725" stroke="none" stroke-width="1.8"/>
+<circle cx="672" cy="766" r="4" fill="#FFFFFF" stroke="#B74725" stroke-width="1.8"/>
+<circle cx="716" cy="766" r="4" fill="#FFFFFF" stroke="#B74725" stroke-width="1.8"/>
+<text x="56.0" y="944.0" font-size="19" text-anchor="start" fill="#007A74" font-weight="bold">Primary</text>
+<text x="190.0" y="944.0" font-size="19" text-anchor="start" fill="#102E43" font-weight="normal">D   −0.106 to −0.072</text>
+<text x="753.0" y="944.0" font-size="19" text-anchor="end" fill="#007A74" font-weight="bold">3 / 11 pass</text>
+<text x="56.0" y="973.0" font-size="19" text-anchor="start" fill="#B74725" font-weight="bold">Alternate</text>
+<text x="190.0" y="973.0" font-size="19" text-anchor="start" fill="#102E43" font-weight="normal">D   −0.064 to −0.029</text>
+<text x="753.0" y="973.0" font-size="19" text-anchor="end" fill="#B74725" font-weight="bold">0 / 11 pass</text>
+<text x="828.0" y="187.0" font-size="27" text-anchor="start" fill="#102E43" font-weight="bold">B    Crested gibbons</text>
+<text x="828.0" y="224.0" font-size="21" text-anchor="start" fill="#466378" font-weight="normal" font-style="italic">N. siki   /   N. gabriellae   /   N. concolor</text>
+<circle cx="838" cy="261" r="7" fill="#007A74" stroke="none" stroke-width="1.8"/>
+<text x="854.0" y="268.0" font-size="19" text-anchor="start" fill="#007A74" font-weight="bold">KIZ-2021_17</text>
+<circle cx="1048" cy="261" r="7" fill="#B74725" stroke="none" stroke-width="1.8"/>
+<text x="1064.0" y="268.0" font-size="19" text-anchor="start" fill="#B74725" font-weight="bold">PD_0099</text>
+<text x="1520.0" y="268.0" font-size="17" text-anchor="end" fill="#466378" font-weight="normal">Holm P &lt; 0.05</text>
+<text x="828.0" y="320.0" font-size="17" text-anchor="start" fill="#466378" font-weight="bold">Outgroup</text>
+<text x="1474.0" y="319.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="bold">All   /   Tv</text>
+<rect x="822" y="341" width="734" height="39" fill="#F1F6F7"/>
+<rect x="822" y="421" width="734" height="39" fill="#F1F6F7"/>
+<rect x="822" y="501" width="734" height="39" fill="#F1F6F7"/>
+<rect x="822" y="581" width="734" height="39" fill="#F1F6F7"/>
+<rect x="822" y="661" width="734" height="39" fill="#F1F6F7"/>
+<rect x="822" y="741" width="734" height="39" fill="#F1F6F7"/>
+<rect x="822" y="821" width="734" height="39" fill="#F1F6F7"/>
+<path d="M1030.0,331 L1030.0,901" stroke="#E6EDF1" stroke-width="1.7" fill="none"/>
+<text x="1030.0" y="320.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">−0.3</text>
+<path d="M1122.0,331 L1122.0,901" stroke="#E6EDF1" stroke-width="1.7" fill="none"/>
+<text x="1122.0" y="320.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">−0.2</text>
+<path d="M1214.0,331 L1214.0,901" stroke="#E6EDF1" stroke-width="1.7" fill="none"/>
+<text x="1214.0" y="320.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">−0.1</text>
+<path d="M1306.0,331 L1306.0,901" stroke="#466378" stroke-width="1.7" fill="none"/>
+<text x="1306.0" y="320.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">0</text>
+<path d="M1398.0,331 L1398.0,901" stroke="#E6EDF1" stroke-width="1.7" fill="none"/>
+<text x="1398.0" y="320.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">+0.1</text>
+<text x="828.0" y="366.0" font-size="17" text-anchor="start" fill="#102E43" font-weight="normal" font-style="italic">H. leuconedys</text>
+<path d="M1097.3783210232,354 L1183.9262824168,354" stroke="#007A74" stroke-width="2.1" fill="none"/>
+<circle cx="1140.65230172" cy="354" r="5" fill="#007A74" stroke="none" stroke-width="1.8"/>
+<circle cx="1452" cy="354" r="4" fill="#007A74" stroke="#007A74" stroke-width="1.8"/>
+<circle cx="1496" cy="354" r="4" fill="#007A74" stroke="#007A74" stroke-width="1.8"/>
+<path d="M1094.7354935296,366 L1166.2923191104,366" stroke="#B74725" stroke-width="2.1" fill="none"/>
+<circle cx="1130.51390632" cy="366" r="5" fill="#B74725" stroke="none" stroke-width="1.8"/>
+<circle cx="1452" cy="366" r="4" fill="#B74725" stroke="#B74725" stroke-width="1.8"/>
+<circle cx="1496" cy="366" r="4" fill="#B74725" stroke="#B74725" stroke-width="1.8"/>
+<text x="828.0" y="406.0" font-size="17" text-anchor="start" fill="#102E43" font-weight="normal" font-style="italic">S. syndactylus</text>
+<path d="M1101.0323003136,394 L1186.2618177663999,394" stroke="#007A74" stroke-width="2.1" fill="none"/>
+<circle cx="1143.64705904" cy="394" r="5" fill="#007A74" stroke="none" stroke-width="1.8"/>
+<circle cx="1452" cy="394" r="4" fill="#007A74" stroke="#007A74" stroke-width="1.8"/>
+<circle cx="1496" cy="394" r="4" fill="#007A74" stroke="#007A74" stroke-width="1.8"/>
+<path d="M1097.6980592952,406 L1164.0214737448,406" stroke="#B74725" stroke-width="2.1" fill="none"/>
+<circle cx="1130.85976652" cy="406" r="5" fill="#B74725" stroke="none" stroke-width="1.8"/>
+<circle cx="1452" cy="406" r="4" fill="#B74725" stroke="#B74725" stroke-width="1.8"/>
+<circle cx="1496" cy="406" r="4" fill="#B74725" stroke="#B74725" stroke-width="1.8"/>
+<text x="828.0" y="446.0" font-size="17" text-anchor="start" fill="#102E43" font-weight="normal" font-style="italic">H. moloch</text>
+<path d="M1085.7997505502399,434 L1173.6307709697599,434" stroke="#007A74" stroke-width="2.1" fill="none"/>
+<circle cx="1129.71526076" cy="434" r="5" fill="#007A74" stroke="none" stroke-width="1.8"/>
+<circle cx="1452" cy="434" r="4" fill="#007A74" stroke="#007A74" stroke-width="1.8"/>
+<circle cx="1496" cy="434" r="4" fill="#007A74" stroke="#007A74" stroke-width="1.8"/>
+<path d="M1085.50596966976,446 L1155.43560993024,446" stroke="#B74725" stroke-width="2.1" fill="none"/>
+<circle cx="1120.4707898" cy="446" r="5" fill="#B74725" stroke="none" stroke-width="1.8"/>
+<circle cx="1452" cy="446" r="4" fill="#B74725" stroke="#B74725" stroke-width="1.8"/>
+<circle cx="1496" cy="446" r="4" fill="#B74725" stroke="#B74725" stroke-width="1.8"/>
+<text x="828.0" y="486.0" font-size="17" text-anchor="start" fill="#102E43" font-weight="normal" font-style="italic">H. agilis</text>
+<path d="M1094.3746159524799,474 L1181.64885076752,474" stroke="#007A74" stroke-width="2.1" fill="none"/>
+<circle cx="1138.0117333599999" cy="474" r="5" fill="#007A74" stroke="none" stroke-width="1.8"/>
+<circle cx="1452" cy="474" r="4" fill="#007A74" stroke="#007A74" stroke-width="1.8"/>
+<circle cx="1496" cy="474" r="4" fill="#007A74" stroke="#007A74" stroke-width="1.8"/>
+<path d="M1088.09328727424,486 L1160.08028352576,486" stroke="#B74725" stroke-width="2.1" fill="none"/>
+<circle cx="1124.0867854" cy="486" r="5" fill="#B74725" stroke="none" stroke-width="1.8"/>
+<circle cx="1452" cy="486" r="4" fill="#B74725" stroke="#B74725" stroke-width="1.8"/>
+<circle cx="1496" cy="486" r="4" fill="#B74725" stroke="#B74725" stroke-width="1.8"/>
+<text x="828.0" y="526.0" font-size="17" text-anchor="start" fill="#102E43" font-weight="normal" font-style="italic">H. pileatus</text>
+<path d="M1093.3902610288,514 L1179.1661084112,514" stroke="#007A74" stroke-width="2.1" fill="none"/>
+<circle cx="1136.27818472" cy="514" r="5" fill="#007A74" stroke="none" stroke-width="1.8"/>
+<circle cx="1452" cy="514" r="4" fill="#007A74" stroke="#007A74" stroke-width="1.8"/>
+<circle cx="1496" cy="514" r="4" fill="#007A74" stroke="#007A74" stroke-width="1.8"/>
+<path d="M1091.95248092192,526 L1163.61245819808,526" stroke="#B74725" stroke-width="2.1" fill="none"/>
+<circle cx="1127.78246956" cy="526" r="5" fill="#B74725" stroke="none" stroke-width="1.8"/>
+<circle cx="1452" cy="526" r="4" fill="#B74725" stroke="#B74725" stroke-width="1.8"/>
+<circle cx="1496" cy="526" r="4" fill="#B74725" stroke="#B74725" stroke-width="1.8"/>
+<text x="828.0" y="566.0" font-size="17" text-anchor="start" fill="#102E43" font-weight="normal" font-style="italic">H. klossii</text>
+<path d="M1086.50059516432,554 L1176.37119923568,554" stroke="#007A74" stroke-width="2.1" fill="none"/>
+<circle cx="1131.4358972" cy="554" r="5" fill="#007A74" stroke="none" stroke-width="1.8"/>
+<circle cx="1452" cy="554" r="4" fill="#007A74" stroke="#007A74" stroke-width="1.8"/>
+<circle cx="1496" cy="554" r="4" fill="#007A74" stroke="#007A74" stroke-width="1.8"/>
+<path d="M1085.98365432928,566 L1159.4591301507198,566" stroke="#B74725" stroke-width="2.1" fill="none"/>
+<circle cx="1122.72139224" cy="566" r="5" fill="#B74725" stroke="none" stroke-width="1.8"/>
+<circle cx="1452" cy="566" r="4" fill="#B74725" stroke="#B74725" stroke-width="1.8"/>
+<circle cx="1496" cy="566" r="4" fill="#B74725" stroke="#B74725" stroke-width="1.8"/>
+<text x="828.0" y="606.0" font-size="17" text-anchor="start" fill="#102E43" font-weight="normal" font-style="italic">H. muelleri</text>
+<path d="M1087.34820903808,594 L1172.67527456192,594" stroke="#007A74" stroke-width="2.1" fill="none"/>
+<circle cx="1130.0117418" cy="594" r="5" fill="#007A74" stroke="none" stroke-width="1.8"/>
+<circle cx="1452" cy="594" r="4" fill="#007A74" stroke="#007A74" stroke-width="1.8"/>
+<circle cx="1496" cy="594" r="4" fill="#007A74" stroke="#007A74" stroke-width="1.8"/>
+<path d="M1086.49151160688,606 L1158.23129743312,606" stroke="#B74725" stroke-width="2.1" fill="none"/>
+<circle cx="1122.36140452" cy="606" r="5" fill="#B74725" stroke="none" stroke-width="1.8"/>
+<circle cx="1452" cy="606" r="4" fill="#B74725" stroke="#B74725" stroke-width="1.8"/>
+<circle cx="1496" cy="606" r="4" fill="#B74725" stroke="#B74725" stroke-width="1.8"/>
+<text x="828.0" y="646.0" font-size="17" text-anchor="start" fill="#102E43" font-weight="normal" font-style="italic">P. pygmaeus</text>
+<path d="M1111.38347185264,634 L1194.23673342736,634" stroke="#007A74" stroke-width="2.1" fill="none"/>
+<circle cx="1152.81010264" cy="634" r="5" fill="#007A74" stroke="none" stroke-width="1.8"/>
+<circle cx="1452" cy="634" r="4" fill="#007A74" stroke="#007A74" stroke-width="1.8"/>
+<circle cx="1496" cy="634" r="4" fill="#007A74" stroke="#007A74" stroke-width="1.8"/>
+<path d="M1111.15130815248,646 L1176.85909064752,646" stroke="#B74725" stroke-width="2.1" fill="none"/>
+<circle cx="1144.0051994" cy="646" r="5" fill="#B74725" stroke="none" stroke-width="1.8"/>
+<circle cx="1452" cy="646" r="4" fill="#B74725" stroke="#B74725" stroke-width="1.8"/>
+<circle cx="1496" cy="646" r="4" fill="#B74725" stroke="#B74725" stroke-width="1.8"/>
+<text x="828.0" y="686.0" font-size="17" text-anchor="start" fill="#102E43" font-weight="normal" font-style="italic">P. abelii</text>
+<path d="M1109.8075383743999,674 L1193.0244357856,674" stroke="#007A74" stroke-width="2.1" fill="none"/>
+<circle cx="1151.41598708" cy="674" r="5" fill="#007A74" stroke="none" stroke-width="1.8"/>
+<circle cx="1452" cy="674" r="4" fill="#007A74" stroke="#007A74" stroke-width="1.8"/>
+<circle cx="1496" cy="674" r="4" fill="#007A74" stroke="#007A74" stroke-width="1.8"/>
+<path d="M1107.52535266928,686 L1173.52688005072,686" stroke="#B74725" stroke-width="2.1" fill="none"/>
+<circle cx="1140.52611636" cy="686" r="5" fill="#B74725" stroke="none" stroke-width="1.8"/>
+<circle cx="1452" cy="686" r="4" fill="#B74725" stroke="#B74725" stroke-width="1.8"/>
+<circle cx="1496" cy="686" r="4" fill="#B74725" stroke="#B74725" stroke-width="1.8"/>
+<text x="828.0" y="726.0" font-size="17" text-anchor="start" fill="#102E43" font-weight="normal" font-style="italic">G. beringei</text>
+<path d="M1116.20927386688,714 L1193.45932333312,714" stroke="#007A74" stroke-width="2.1" fill="none"/>
+<circle cx="1154.8342986" cy="714" r="5" fill="#007A74" stroke="none" stroke-width="1.8"/>
+<circle cx="1452" cy="714" r="4" fill="#007A74" stroke="#007A74" stroke-width="1.8"/>
+<circle cx="1496" cy="714" r="4" fill="#007A74" stroke="#007A74" stroke-width="1.8"/>
+<path d="M1109.9889013968,726 L1179.3856881232,726" stroke="#B74725" stroke-width="2.1" fill="none"/>
+<circle cx="1144.68729476" cy="726" r="5" fill="#B74725" stroke="none" stroke-width="1.8"/>
+<circle cx="1452" cy="726" r="4" fill="#B74725" stroke="#B74725" stroke-width="1.8"/>
+<circle cx="1496" cy="726" r="4" fill="#B74725" stroke="#B74725" stroke-width="1.8"/>
+<text x="828.0" y="766.0" font-size="17" text-anchor="start" fill="#102E43" font-weight="normal" font-style="italic">G. gorilla</text>
+<path d="M1114.22867651184,754 L1191.31717620816,754" stroke="#007A74" stroke-width="2.1" fill="none"/>
+<circle cx="1152.77292636" cy="754" r="5" fill="#007A74" stroke="none" stroke-width="1.8"/>
+<circle cx="1452" cy="754" r="4" fill="#007A74" stroke="#007A74" stroke-width="1.8"/>
+<circle cx="1496" cy="754" r="4" fill="#007A74" stroke="#007A74" stroke-width="1.8"/>
+<path d="M1107.04088031232,766 L1177.97246576768,766" stroke="#B74725" stroke-width="2.1" fill="none"/>
+<circle cx="1142.50667304" cy="766" r="5" fill="#B74725" stroke="none" stroke-width="1.8"/>
+<circle cx="1452" cy="766" r="4" fill="#B74725" stroke="#B74725" stroke-width="1.8"/>
+<circle cx="1496" cy="766" r="4" fill="#B74725" stroke="#B74725" stroke-width="1.8"/>
+<text x="828.0" y="806.0" font-size="17" text-anchor="start" fill="#102E43" font-weight="normal" font-style="italic">P. troglodytes</text>
+<path d="M1107.63824928064,794 L1184.3057143993599,794" stroke="#007A74" stroke-width="2.1" fill="none"/>
+<circle cx="1145.97198184" cy="794" r="5" fill="#007A74" stroke="none" stroke-width="1.8"/>
+<circle cx="1452" cy="794" r="4" fill="#007A74" stroke="#007A74" stroke-width="1.8"/>
+<circle cx="1496" cy="794" r="4" fill="#007A74" stroke="#007A74" stroke-width="1.8"/>
+<path d="M1105.7172011336,806 L1169.0508667064,806" stroke="#B74725" stroke-width="2.1" fill="none"/>
+<circle cx="1137.38403392" cy="806" r="5" fill="#B74725" stroke="none" stroke-width="1.8"/>
+<circle cx="1452" cy="806" r="4" fill="#B74725" stroke="#B74725" stroke-width="1.8"/>
+<circle cx="1496" cy="806" r="4" fill="#B74725" stroke="#B74725" stroke-width="1.8"/>
+<text x="828.0" y="846.0" font-size="17" text-anchor="start" fill="#102E43" font-weight="normal" font-style="italic">P. paniscus</text>
+<path d="M1109.30245444048,834 L1190.95669187952,834" stroke="#007A74" stroke-width="2.1" fill="none"/>
+<circle cx="1150.12957316" cy="834" r="5" fill="#007A74" stroke="none" stroke-width="1.8"/>
+<circle cx="1452" cy="834" r="4" fill="#007A74" stroke="#007A74" stroke-width="1.8"/>
+<circle cx="1496" cy="834" r="4" fill="#007A74" stroke="#007A74" stroke-width="1.8"/>
+<path d="M1106.41567243104,846 L1170.84203500896,846" stroke="#B74725" stroke-width="2.1" fill="none"/>
+<circle cx="1138.62885372" cy="846" r="5" fill="#B74725" stroke="none" stroke-width="1.8"/>
+<circle cx="1452" cy="846" r="4" fill="#B74725" stroke="#B74725" stroke-width="1.8"/>
+<circle cx="1496" cy="846" r="4" fill="#B74725" stroke="#B74725" stroke-width="1.8"/>
+<text x="828.0" y="886.0" font-size="17" text-anchor="start" fill="#102E43" font-weight="normal" font-style="italic">H. sapiens</text>
+<path d="M1112.7395509031999,874 L1189.5235449368,874" stroke="#007A74" stroke-width="2.1" fill="none"/>
+<circle cx="1151.13154792" cy="874" r="5" fill="#007A74" stroke="none" stroke-width="1.8"/>
+<circle cx="1452" cy="874" r="4" fill="#007A74" stroke="#007A74" stroke-width="1.8"/>
+<circle cx="1496" cy="874" r="4" fill="#007A74" stroke="#007A74" stroke-width="1.8"/>
+<path d="M1105.593263812,886 L1173.322005788,886" stroke="#B74725" stroke-width="2.1" fill="none"/>
+<circle cx="1139.4576348" cy="886" r="5" fill="#B74725" stroke="none" stroke-width="1.8"/>
+<circle cx="1452" cy="886" r="4" fill="#B74725" stroke="#B74725" stroke-width="1.8"/>
+<circle cx="1496" cy="886" r="4" fill="#B74725" stroke="#B74725" stroke-width="1.8"/>
+<text x="836.0" y="944.0" font-size="19" text-anchor="start" fill="#007A74" font-weight="bold">Primary</text>
+<text x="970.0" y="944.0" font-size="19" text-anchor="start" fill="#102E43" font-weight="normal">D   −0.192 to −0.164</text>
+<text x="1533.0" y="944.0" font-size="19" text-anchor="end" fill="#007A74" font-weight="bold">14 / 14 pass</text>
+<text x="836.0" y="973.0" font-size="19" text-anchor="start" fill="#B74725" font-weight="bold">Alternate</text>
+<text x="970.0" y="973.0" font-size="19" text-anchor="start" fill="#102E43" font-weight="normal">D   −0.202 to −0.175</text>
+<text x="1533.0" y="973.0" font-size="19" text-anchor="end" fill="#B74725" font-weight="bold">14 / 14 pass</text>
+<path d="M799,165 L799,981" stroke="#E6EDF1" stroke-width="1.6" fill="none"/>
+<path d="M40,994 L1560,994" stroke="#E6EDF1" stroke-width="1.6" fill="none"/>
+<text x="44.0" y="1030.0" font-size="19" text-anchor="start" fill="#466378" font-weight="normal">Points show D with ±1.96 chromosome jackknife SE. Negative D favors P1–P3 sharing over P2–P3 for the ordering above.</text>
+<text x="44.0" y="1061.0" font-size="19" text-anchor="start" fill="#466378" font-weight="normal">Filled circles at right pass the chromosome sign test after Holm correction across 50 tests per mask. Tv denotes transversions.</text>
+</svg>
