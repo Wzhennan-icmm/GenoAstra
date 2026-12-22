@@ -58,6 +58,7 @@ The work path must be new. The scripts check assembly MD5 against NCBI and the s
 | `data/summary.tsv`, `data/*/{loci,taxa}.tsv` | Counts, per-species recovery, human window coordinates and alignment boundaries. A centre spans 900 reference bases before trimming. The nearest earlier start is measured between 3 kb window starts. |
 | `data/*/tree.nwk`, `data/*/ml.json` | Unrooted concatenation estimates. Internal labels are UFBoot percentages. The root in a rendered tree is arbitrary. |
 | `data/*/A01_*/`, `data/*/clades.tsv` | Control files, most frequent rooted trees and chain-specific clade diagnostics. The archive includes retained tree draws. A constant indicator has no estimable ESS. |
+| `extra/{papionini,gibbon}/` | Two further A01 chains per group from alternative starts, each with burn-in 10,000 and 50,000 retained trees. Compare them with the original 20,000-draw fits. The comparison files distinguish these panels with the suffix `_long`. |
 | `comparison/{topology,discordance,taxa}.tsv` | Shared unrooted splits, unweighted RF, normalized RF and exact taxon overlap. RF counts splits unique to either tree. |
 | `comparison/{support,splits55,methods}.tsv` | ML support, posterior frequencies of **unrooted** splits and cross-method distances. The two chain modes are separate. |
 | `AU/{prior,fresh}/tests.tsv` | IQ-TREE AU tests for alternative local relationships. Pair columns identify the two units joined in each constrained search. The unconstrained optimum is included if distinct. |

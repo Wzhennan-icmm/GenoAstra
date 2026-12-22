@@ -17,7 +17,7 @@ def copy(p,r):
     shutil.copyfile(p,target)
 def checksums(root):
     return ''.join(sha(f)+'  '+str(f.relative_to(root))+'\n' for f in sorted(root.rglob('*')) if f.is_file() and f.name!='SHA256SUMS')
-for source in ('data','wga','figures','comparison','AU','neighbours'):
+for source in ('data','wga','figures','comparison','AU','neighbours','extra'):
     for p in sorted((stage/source).rglob('*')):
         if not p.is_file():continue
         rel=p.relative_to(stage)
@@ -66,6 +66,14 @@ for x in rows(out/'data/summary.tsv'):
     for j in '12':
         assert sum(1 for _ in open(stage/'data'/x['panel']/('A01_'+j)/'draws.nwk'))==s['requested_draws']
         assert s['initial_records_removed_'+j]==1
+for group in ['papionini','gibbon']:
+    p=out/'extra'/group
+    s=json.loads((p/'summary.json').read_text())
+    assert s['status']=='complete' and s['requested_draws']==50000
+    assert (stage/'extra'/group/'loci.phy').read_bytes()==(stage/'data'/group/'loci.phy').read_bytes()
+    for j in '12':
+        assert sum(1 for _ in open(stage/'extra'/group/('A01_'+j)/'draws.nwk'))==50000
+        assert s['initial_records_removed_'+j]==1
 for label in ('data/summary.tsv','figures/summary.tsv','AU/fresh/tests.tsv','AU/prior/tests.tsv'):
     print((out/label).read_text(),flush=True)
 zpath=out/'PrimateValidation.zip'
@@ -84,7 +92,7 @@ with zipfile.ZipFile(zpath,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=6)
     z.writestr('PrimateValidation/SHA256SUMS','\n'.join(lines)+'\n')
 with zipfile.ZipFile(zpath) as z:
     assert z.testzip() is None and len(z.namelist())==len(set(z.namelist()))
-    assert sum(k.endswith('/draws.nwk') for k in z.namelist())==12
+    assert sum(k.endswith('/draws.nwk') for k in z.namelist())==16
     assert sum(k.endswith('/alignment.fa') for k in z.namelist())==7
     print('VERIFY ZIP',len(z.namelist()),zpath.stat().st_size,sha(zpath))
 assert zpath.stat().st_size<98000000

@@ -34,9 +34,10 @@ def compare(a,b,common):
     for k in sorted(s^t,key=lambda x:key(x,common)):
         diffs.append([a,b,len(common),a if k in s else b,key(k,common)])
     return row
-def match(group):
+def match(group,longer=False):
     ml=data/group
-    msc=ml
+    msc=data.parent/'extra'/group if longer else ml
+    label=group+'_long' if longer else group
     tree=code_tree((ml/'tree.nwk').read_text().strip())
     split,tips,uf=fit.split_info(tree)
     m=json.loads((msc/'summary.json').read_text())
@@ -54,9 +55,9 @@ def match(group):
     for side in sorted(split|set(probs[0])|set(probs[1]),key=lambda s:key(s,tips)):
         p,q=[x.get(side,0) for x in probs]
         if side in split or max(p,q)>=.01:
-            supports.append([group,key(side,tips),uf.get(side,'-'),round(p,6),round(q,6),round(abs(p-q),6)])
+            supports.append([label,key(side,tips),uf.get(side,'-'),round(p,6),round(q,6),round(abs(p-q),6)])
     old=drop(trees['first256'],tips)
-    return [group,len(tips),m['loci'],m['bp'],m['requested_draws'],len(split^old),*pair,m['unrooted_RF'],round(m['MAP1_freq'],5),round(m['MAP2_freq'],5),round(m['max_PP_difference'],5)]
+    return [label,len(tips),m['loci'],m['bp'],m['requested_draws'],len(split^old),*pair,m['unrooted_RF'],round(m['MAP1_freq'],5),round(m['MAP2_freq'],5),round(m['max_PP_difference'],5)]
 data,dest=map(Path,sys.argv[1:3]);dest.mkdir(parents=True,exist_ok=True)
 r=base/'results'
 s4=subprocess.check_output(['curl','--fail','-sSL','--retry','4',URL])
@@ -86,7 +87,7 @@ assert results[0][5:7]==[34,10]
 write('topology','tree reference taxa splits_a splits_b shared RF normalized_RF',results)
 write('discordance','tree reference taxa only_in smaller_side',diffs)
 write('methods','panel tips loci sites samples_per_chain RF_ML_first256 RF_ML_A01_1 RF_ML_A01_2 RF_between_A01 MAP1_freq MAP2_freq max_clade_PP_delta',[
-    match(g) for g in (() if preview else ('joint','backbone','gibbon','papionini','platyrrhini','strepsirrhini'))])
+    match(g) for g in (() if preview else ('joint','backbone','gibbon','papionini','platyrrhini','strepsirrhini'))]+([] if preview else [match(g,True) for g in ('gibbon','papionini')]))
 write('support','panel smaller_side ML_UFBoot_pct unrooted_PP1 unrooted_PP2 abs_delta',supports)
 new,t,u=fit.split_info(trees['fresh384'])
 prev=read(r/'split_support.tsv')
