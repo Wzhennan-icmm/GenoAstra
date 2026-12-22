@@ -1,0 +1,60 @@
+name: Publish verified primate results to the GenoAstra wiki
+on:
+  push:
+    branches: [examples/primate-55]
+    paths: ['.github/workflows/multi-wiki.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  wiki:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check the current page and figure paths
+        run: |
+          set -euo pipefail
+          w="$RUNNER_TEMP/wiki"
+          git clone --depth 1 -q https://github.com/Wzhennan-icmm/GenoAstra.wiki.git "$w"
+          echo "ORIGINAL=$(git -C "$w" rev-parse HEAD)"
+          test "$(git -C "$w" rev-parse HEAD)" = "d2d55bb52e1f123bb3cbbd41d587391034203404"
+          ls "$w"
+          git show HEAD:examples/primates/Primate-phylogenomics.md > "$RUNNER_TEMP/page.md"
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          page=Path('examples/primates/Primate-phylogenomics.md').read_text()
+          assert page.count('![')==3
+          assert '11 chromosomal comparisons' not in page
+          assert '65.54 percentage points' in page
+          assert '0.576 | 0.957 | 0.885' in page
+          assert '937 ribbons' in page
+          for target in re.findall(r'\((https://[^)]+)\)',page):
+              if '/examples/primates/multispecies/' in target:
+                  p=Path('examples/primates/multispecies')/target.split('/examples/primates/multispecies/')[1]
+                  assert p.exists(),p
+          PY
+          cd "$w"
+          cp "$RUNNER_TEMP/page.md" Primate-phylogenomics.md
+          grep -E 'shared blocks|937|Explore|分支' Home.md | head -n6
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- Home.md Primate-phylogenomics.md
+          git diff --cached --check
+          git diff --cached --stat
+          git commit -m "Compare 44 BPP chains with IQ-TREE across nested primate locus samples"
+      - name: Publish and verify the wiki in a fresh checkout
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/wiki"
+          git -c credential.helper='!gh auth git-credential' push origin HEAD
+          git -c credential.helper='!gh auth git-credential' clone -q --depth 1 https://github.com/Wzhennan-icmm/GenoAstra.wiki.git "$RUNNER_TEMP/proof"
+          echo "WIKI_COMMIT=$(git rev-parse HEAD)"
+          test "$(git rev-parse HEAD)" = "$(git -C "$RUNNER_TEMP/proof" rev-parse HEAD)"
+          for page in *.md; do cmp "$page" "$RUNNER_TEMP/proof/$page"; done
+          cmp "$RUNNER_TEMP/page.md" "$RUNNER_TEMP/proof/Primate-phylogenomics.md"
+          echo "PASS Wiki readback"
