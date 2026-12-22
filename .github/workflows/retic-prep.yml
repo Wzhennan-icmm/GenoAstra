@@ -1,0 +1,66 @@
+name: Mask columns and exclude earlier human anchor intervals
+on:
+  push:
+    branches: [examples/primate-55]
+    paths: ['.github/workflows/retic-prep.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  job:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51166282439
+          pattern: 'ref-ape'
+          path: maps
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51166648075
+          pattern: 'ref-bab'
+          path: maps
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51166900442
+          pattern: 'map-*'
+          path: maps
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51167472083
+          pattern: 'map-*'
+          path: maps
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51167577149
+          pattern: 'map-*'
+          path: maps
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51167786507
+          pattern: 'map-*'
+          path: maps
+          merge-multiple: true
+      - run: |
+          d=examples/primates/reticulation
+          python3 -m venv v && source v/bin/activate && python3 -m pip install -q numpy==1.26.4
+          python3 "$d/prep.py" maps data
+      - uses: actions/upload-artifact@v4
+        with:
+          name: data
+          path: data/
+          retention-days: 14
