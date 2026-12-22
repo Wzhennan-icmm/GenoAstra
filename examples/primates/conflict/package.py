@@ -59,8 +59,10 @@ assert len([p for p in main if p.name=='trees.nwk.gz'])==72*2+56+nfull+32
 assert len(model)==9 and sum(map(len,model.values()))==132
 for label in ('tree','sharing','diagnostics'):
     for ext in ('.png','.svg','.pdf'):assert (out/'figures'/(label+ext)).stat().st_size>8000
-archive('PrimateConflict',[p for p in main if p.relative_to(root).parts[0]!='global'])
-archive('FullPanel',[p for p in main if p.relative_to(root).parts[0]=='global'])
+def full_panel(p):
+    return p.relative_to(root).parts[0]=='global' or p.name in ('scaffold55.nwk','shared_splits.tsv')
+archive('PrimateConflict',[p for p in main if not full_panel(p)])
+archive('FullPanel',[p for p in main if full_panel(p)])
 archive('HoldoutTrees',hold)
 # Full diagnostics above were computed before any thinning. Store 1:50 for plotting
 # and a manifest of the original streams. Full replay uses the supplied controls.
