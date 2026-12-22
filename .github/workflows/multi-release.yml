@@ -1,0 +1,128 @@
+name: Verify ML and BPP series and archive the unpooled topology samples
+on:
+  push:
+    branches: [examples/primate-55]
+    paths: ['.github/workflows/multi-release.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51073658155
+          pattern: 'jointpanels'
+          path: stage/data
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51074168147
+          pattern: 'grouppanels'
+          path: stage/data
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51073658155
+          pattern: 'joint*-*'
+          path: stage/data
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51076482863
+          pattern: 'stricter'
+          path: stage/data
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51076482863
+          pattern: 'joint151-*'
+          path: stage/data
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51074168147
+          pattern: 'ml-*'
+          path: stage/data
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51074168147
+          pattern: 'bpp-*'
+          path: stage/data
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51076482863
+          pattern: 'spatial'
+          path: stage/report
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51074964626
+          pattern: 'au-*'
+          path: stage/au
+          merge-multiple: true
+      - run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq python3-numpy librsvg2-bin imagemagick
+          d=examples/primates/multispecies
+          bash -n "$d/run.sh"
+          python3 -m compileall -q "$d"
+          (cd "$d/atlas" && sha256sum -c SHA256SUMS >/dev/null)
+          for k in 1 2; do
+            cp "$d/../validation/results/data/joint/A01_$k/bpp.ctl" "stage/data/joint72/A01_$k/bpp.ctl"
+          done
+          for subset in summary group_summary strict_summary; do cat stage/data/$subset.tsv; done
+          python3 "$d/diagnostics.py" stage/data stage/report
+          cat stage/report/focal.tsv
+          cut -f1-10 stage/report/modes.tsv
+          python3 "$d/reference.py" stage/data stage/report
+          python3 "$d/plot_chains.py" stage/report
+          f=stage/report/stability
+          rsvg-convert -w 3400 "$f.svg" -o "$f.png"
+          rsvg-convert -f pdf "$f.svg" -o "$f.pdf"
+          rsvg-convert -w 1420 "$f.svg" -o preview.png
+          convert preview.png -quality 87 -strip thumb.jpg
+          echo "PREVIEW stability"
+          base64 -w 4000 thumb.jpg
+          echo END_PREVIEW
+          python3 "$d/archive.py" stage "$d/results"
+          (cd "$d/results" && sha256sum -c SHA256SUMS >/dev/null)
+          python3 -m zipfile -e "$d/results/PrimateMultispecies.zip" audit
+          a=audit/PrimateMultispecies
+          (cd "$a" && sha256sum -c SHA256SUMS >/dev/null)
+          python3 "$d/diagnostics.py" "$a/data" audit/check
+          python3 "$d/plot_chains.py" audit/check
+          for f in summary.tsv clades.tsv mixing.tsv modes.tsv pairs.tsv focal.tsv stability.svg; do
+              cmp "audit/check/$f" "$d/results/report/$f"
+          done
+          echo "VERIFY exact regeneration of the report from the new archive"
+      - name: Store checked results on the case branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_NAME" = examples/primate-55
+          git add -f -- examples/primates/multispecies/results
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Publish nested locus counts, 44 BPP trajectories, IQ-TREE fits and spatial controls"
+          git -c credential.helper='!gh auth git-credential' push origin HEAD:refs/heads/examples/primate-55
+          test "$(git rev-parse HEAD)" = "$(git -c credential.helper='!gh auth git-credential' ls-remote origin refs/heads/examples/primate-55 | cut -f1)"
+          echo "COMMIT=$(git rev-parse HEAD)"
