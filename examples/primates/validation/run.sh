@@ -24,13 +24,14 @@ for g in all joint backbone gibbon papionini platyrrhini strepsirrhini; do
     python3 "$base/likelihood.py" "$g" "data/$g"
     if [[ $g != all ]]; then python3 "$base/msc.py" "$g" "data/$g" --bpp bpp; fi
 done
-for g in papionini gibbon; do
+for g in papionini gibbon platyrrhini; do
     python3 "$base/extended.py" "$g" "data/$g" "extra/$g" bpp
 done
 python3 "$base/previous.py" prior
 python3 "$base/topotest.py" prior AU/prior
 python3 "$base/topotest.py" data AU/fresh
 python3 "$base/benchmark.py" data comparison
+python3 "$base/divergence.py" data comparison
 for t in Ptro Pabe Nleu Mmul Panu Rrox Sbol Cjac Pcup Lcat Mmur; do
     python3 "$base/genome.py" "$t"
 done

@@ -87,7 +87,7 @@ assert results[0][5:7]==[34,10]
 write('topology','tree reference taxa splits_a splits_b shared RF normalized_RF',results)
 write('discordance','tree reference taxa only_in smaller_side',diffs)
 write('methods','panel tips loci sites samples_per_chain RF_ML_first256 RF_ML_A01_1 RF_ML_A01_2 RF_between_A01 MAP1_freq MAP2_freq max_clade_PP_delta',[
-    match(g) for g in (() if preview else ('joint','backbone','gibbon','papionini','platyrrhini','strepsirrhini'))]+([] if preview else [match(g,True) for g in ('gibbon','papionini')]))
+    match(g) for g in (() if preview else ('joint','backbone','gibbon','papionini','platyrrhini','strepsirrhini'))]+([] if preview else [match(g,True) for g in ('gibbon','papionini','platyrrhini')]))
 write('support','panel smaller_side ML_UFBoot_pct unrooted_PP1 unrooted_PP2 abs_delta',supports)
 new,t,u=fit.split_info(trees['fresh384'])
 prev=read(r/'split_support.tsv')
