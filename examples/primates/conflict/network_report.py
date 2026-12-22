@@ -6,15 +6,18 @@ import numpy as np
 from monitor import write,num,quality
 from network import trios
 src,dest=map(Path,sys.argv[1:3]);dest.mkdir(exist_ok=True,parents=True)
+long_run='--long' in sys.argv
+nc=4 if long_run else 2
 stats=[];focus=[]
 for tag,(_,taxa,_) in trios.items():
     for model in ('MSC','forward','reverse','prior'):
+        if long_run and model=='MSC' and tag!='southAlt':continue
         tables=[]
-        for i in (1,2):
+        for i in range(1,nc+1):
             p=src/tag/(model+str(i))/'out.mcmc.txt.gz'
             with gzip.open(p,'rt') as f:
                 h=f.readline().split();x=np.loadtxt(f)
-            assert x.shape==(20000,len(h)),(tag,model,h,x.shape)
+            assert x.shape==((80000 if long_run else 20000),len(h)),(tag,model,h,x.shape)
             assert len(set(x[:,0]))==len(x)
             assert np.all(np.isfinite(x))
             if i==1:headers=h
@@ -45,7 +48,7 @@ for tag,(_,taxa,_) in trios.items():
         rec=[tag,model,taxa.replace(' ',','),direction,*res[2:],int(all(qp))]
         print('NET',*rec,flush=True)
         focus.append(rec)
-header='parameter mean_1 mean_2 rank_Rhat bulk_ESS tail_ESS pass_parameter q025_1 q50_1 q975_1 q025_2 q50_2 q975_2'
+header='parameter '+' '.join('mean_'+str(i+1) for i in range(nc))+' rank_Rhat bulk_ESS tail_ESS pass_parameter '+' '.join(f'q{p}_{i+1}' for i in range(nc) for p in ('025','50','975'))
 write(dest/'parameters.tsv','trio model '+header,stats)
 write(dest/'network.tsv','trio model species direction '+header+' pass_all',focus)
 print('PASS conditional fits',len(focus))

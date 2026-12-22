@@ -13,7 +13,7 @@ trios={
  'south':('papionini3','Pkin Purs Pcyn',0.004),
  'southAlt':('papionini3','Pcyn Purs Pkin',0.004),
 }
-def run(g,model,src,wd,exe):
+def run(g,model,src,wd,exe,long_run=False):
     key,taxa,prior=trios[g]
     seq,loci=alignment(src/key)
     a,b,c=taxa.split()
@@ -31,7 +31,7 @@ def run(g,model,src,wd,exe):
             print(file=f)
     def one(k):
         d=folder/(model+str(k));d.mkdir()
-        phi='0.1' if k==1 else '0.55'
+        phi=(['0.05','0.25','0.55','0.80'][k-1] if long_run else ['0.1','0.55'][k-1])
         incoming=f'H[&phi={phi},tau-parent=no]'
         if model=='MSC':tree=f'(({a},{b})S,{c})R;'
         elif model in ('forward','prior'):
@@ -40,7 +40,7 @@ def run(g,model,src,wd,exe):
             tree=f'(({a},({b},{incoming})T)S,({c})H[&tau-parent=yes])R;'
         else:raise ValueError(model)
         extra='' if model=='MSC' else ('phiprior = 1 4\n' if model=='prior' else 'phiprior = 1 1\n')
-        seed=int(hashlib.sha256((g+'/'+model+'/'+str(k)).encode()).hexdigest()[:7],16)+1
+        seed=int(hashlib.sha256((('long/' if long_run else '')+g+'/'+model+'/'+str(k)).encode()).hexdigest()[:7],16)+1
         text=f'''seed = {seed}
 seqfile = ../loci.phy
 Imapfile = ../imap.txt
@@ -58,9 +58,9 @@ tauprior = invgamma 3 {prior}
 {extra}locusrate = 1 0 0 5 iid
 finetune = 1
 print = 1 0 0 0
-burnin = 5000
+burnin = {15000 if long_run else 5000}
 sampfreq = 1
-nsample = 20000
+nsample = {80000 if long_run else 20000}
 threads = 1
 '''
         (d/'bpp.ctl').write_text(text)
@@ -70,7 +70,7 @@ threads = 1
             print('HEADER',g,model,k,next(f).strip(),flush=True)
             print('EXAMPLE',g,model,k,next(f).strip(),flush=True)
         print('PASS',g,model,k,tree,flush=True)
-    with ThreadPoolExecutor(2) as pool:list(pool.map(one,[1,2]))
+    with ThreadPoolExecutor(4) as pool:list(pool.map(one,[1,2,3,4] if long_run else [1,2]))
 if __name__=='__main__':
-    g,m,s,d,exe=sys.argv[1:]
-    run(g,m,Path(s),Path(d),Path(exe).resolve())
+    g,m,s,d,exe=sys.argv[1:6]
+    run(g,m,Path(s),Path(d),Path(exe).resolve(),'--long' in sys.argv)
