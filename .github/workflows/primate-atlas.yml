@@ -23,6 +23,7 @@ jobs:
           merge-multiple: true
       - name: Check all 12 assemblies and plot physical coordinates
         run: |
+          # Lay out short chromosome labels in up to three rows.
           d=examples/primates/validation
           python3 "$d/genome.py" merge
           python3 "$d/plot_genomes.py" --data wga --out figures

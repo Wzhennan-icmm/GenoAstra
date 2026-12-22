@@ -35,7 +35,7 @@ NAVY, SLATE, TEAL = "#122E46", "#425D70", "#047666"
 PALE, LINE, BRANCH = "#DFE7EB", "#D2DFE5", "#72909F"
 WIDTH, LEFT, RIGHT, GAP = 2420, 485, 46, 8
 AREA = WIDTH - LEFT - RIGHT
-YREF, YPAIR, PITCH = 193, 286, 182
+YREF, YPAIR, PITCH = 193, 298, 206
 
 
 def records(path):
@@ -219,18 +219,18 @@ def render_tree(svg, tree, y):
 
 def label_chromosomes(svg, track, data, baseline):
     # Keep labels out of the ribbons. Stagger very short neighboring chromosomes.
-    occupied = [-1e6]*2
+    occupied = [-1e6]*3
     for c in track.chroms:
         name = data[track.name][c][0] + ("′" if c in track.flip else "")
         x = track.x0[c] + 0.5*track.lens[c]*track.scale
-        size = 17 if len(name) < 5 else 15
-        half = 0.34*size*len(name)
+        size = (15 if len(track.chroms)>=30 else 17) if len(name) < 5 else 14
+        half = 0.32*size*(len(name)-0.42*int(name.endswith("′")))
         row = next((i for i, end in enumerate(occupied) if x-half > end+3), None)
         if row is None:
             raise ValueError(f"Crowded labels at {track.name} {name}")
         occupied[row] = x+half
         if row:
-            pathline(svg, f"M{x:.1f},{baseline-15} v17", BRANCH, 1)
+            pathline(svg, f"M{x:.1f},{baseline-15} v{17*row}", BRANCH, 1)
         text(svg, x, baseline+18*row, name, size, SLATE, anchor="middle")
 
 

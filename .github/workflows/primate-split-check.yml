@@ -1,0 +1,40 @@
+name: Resample held-out windows across local tree alternatives
+on:
+  push:
+    branches: [examples/primate-55]
+    paths: ['.github/workflows/primate-split-check.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  edges:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51021495385
+          pattern: 'alignments'
+          path: data
+          merge-multiple: true
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq iqtree python3-numpy
+          export PATH="/usr/lib/iqtree/bin:$PATH"
+          d=examples/primates/validation
+          bash -n "$d/run.sh"
+          python3 -m compileall -q "$d"
+          python3 "$d/neighbours.py" data/all neighbours || { tail -n 25 neighbours/job.log | cut -c1-195; head -n 3 neighbours/scores.sitelh | cut -c1-100; exit 1; }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: neighbours
+          path: |
+            neighbours/*.tsv
+            neighbours/*.nwk
+            neighbours/*.iqtree
+          retention-days: 14
