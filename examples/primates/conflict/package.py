@@ -3,7 +3,9 @@
 from pathlib import Path
 import sys,zipfile,hashlib,shutil,gzip
 from conflict_trees import read,write
-root,out=map(Path,sys.argv[1:])
+root,out=map(Path,sys.argv[1:3])
+sampled='--sampled' in sys.argv
+nfull=4 if sampled else 8
 out.mkdir(exist_ok=True,parents=True)
 def copy(p,t):
     t.parent.mkdir(parents=True,exist_ok=True)
@@ -49,15 +51,16 @@ assert len(read(root/'local/extended/report/summary.tsv'))==8
 assert len(read(root/'tables/replication.tsv'))==4
 assert len(read(root/'tables/concordant_tests.tsv'))==28
 assert len(read(root/'local/comparison.tsv'))==68
-assert len(read(root/'global/comparison.tsv'))==6
+assert len(read(root/'global/comparison.tsv'))==(3 if sampled else 6)
 assert len(read(root/'models/long/report/network.tsv'))==13
 assert len(read(root/'models/initial/report/network.tsv'))==16
-assert len([p for p in main if p.name=='bpp.ctl'])==72*2+56+8+32+132
-assert len([p for p in main if p.name=='trees.nwk.gz'])==72*2+56+8+32
+assert len([p for p in main if p.name=='bpp.ctl'])==72*2+56+nfull+32+132
+assert len([p for p in main if p.name=='trees.nwk.gz'])==72*2+56+nfull+32
 assert len(model)==9 and sum(map(len,model.values()))==132
 for label in ('tree','sharing','diagnostics'):
     for ext in ('.png','.svg','.pdf'):assert (out/'figures'/(label+ext)).stat().st_size>8000
-archive('PrimateConflict',main)
+archive('PrimateConflict',[p for p in main if p.relative_to(root).parts[0]!='global'])
+archive('FullPanel',[p for p in main if p.relative_to(root).parts[0]=='global'])
 archive('HoldoutTrees',hold)
 # Full diagnostics above were computed before any thinning. Store 1:50 for plotting
 # and a manifest of the original streams. Full replay uses the supplied controls.

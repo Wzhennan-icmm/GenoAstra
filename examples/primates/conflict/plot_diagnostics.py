@@ -47,7 +47,9 @@ for group,name in names.items():
 f.txt(42,1001,'B    All 55 species on the same 216 loci',24,b=True)
 for x,t in [(52,'Treatment'),(341,'Switches per chain'),(640,'Largest frequency differences'),(1058,'Rooted RF'),(1256,'Max. TV'),(1452,'R̂ max')]:
     f.txt(x,1053,t,18,slate,'start' if x<=640 else 'middle',True)
-for i,label in enumerate(('estimate','integrated')):
+if len(full)==3:
+    f.txt(52,1150,'The 216-locus comparison here uses explicit population sizes. The local fits above also test analytic integration.',18,slate)
+for i,label in enumerate(('estimate','integrated') if len(full)==6 else ('estimate',)):
     r,=[r for r in full if r['run']==label and r['panel']=='full216']
     y=1096+i*49
     if not i:f.box(36,y-24,1490,49,'#F1F6F8')

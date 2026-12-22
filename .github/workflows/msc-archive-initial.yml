@@ -1,0 +1,153 @@
+name: Validate matched BPP starts, repeatable splits and release archives
+on:
+  push:
+    branches: [examples/primate-55]
+    paths: ['.github/workflows/msc-archive-initial.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  report:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51102934975
+          pattern: 'net-*'
+          path: stage/models/followup/fit
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51106633524
+          pattern: 'model-estimates'
+          path: stage/models/followup/report
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51101933135
+          pattern: 'evidence'
+          path: stage
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51101844093
+          pattern: 'holdout-report'
+          path: stage
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51099421494
+          pattern: 'diagnostics'
+          path: stage/local
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51108273589
+          pattern: 'focal-report'
+          path: stage/local/extended
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51089936610
+          pattern: 'full-*'
+          path: input
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51091704483
+          pattern: 'net-*'
+          path: stage/models/initial/fit
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51092601819
+          pattern: 'model-estimates'
+          path: stage/models/initial/report
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51092891873
+          pattern: 'net-*'
+          path: stage/models/long/fit
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51098854335
+          pattern: 'model-estimates'
+          path: stage/models/long/report
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51099644936
+          pattern: 'net-*'
+          path: stage/models/extra/fit
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51105936203
+          pattern: 'model-estimates'
+          path: stage/models/extra/report
+          merge-multiple: true
+      - run: |
+          d=examples/primates/conflict
+          set -euo pipefail
+          python3 -m compileall -q "$d"
+          bash -n "$d/rebuild.sh"
+          python3 -m venv .venv
+          source .venv/bin/activate
+          python3 -m pip install -q numpy==1.26.4 scipy==1.14.1 arviz==0.21.0 xarray==2024.11.0 pandas==2.2.3 matplotlib==3.9.3
+          export OPENBLAS_NUM_THREADS=1
+          mkdir -p stage/global/estimate
+          python3 "$d/monitor.py" input stage/global/estimate/report
+          rsync -a --exclude='out.*' --exclude='run.log*' input/ stage/global/estimate/fit/
+          awk 'BEGIN{OFS="\t"} NR==1{print "run",$0;next} {print "estimate",$0}' stage/global/estimate/report/summary.tsv > stage/global/comparison.tsv
+          python3 "$d/plot_diagnostics.py" stage
+          for set in initial long extra followup; do
+             head -1 stage/models/$set/report/network.tsv
+             cut -f1-4 stage/models/$set/report/network.tsv
+          done
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq librsvg2-bin imagemagick fonts-dejavu-core
+          for fig in diagnostics; do
+            z="stage/figures/$fig"
+            rsvg-convert -w 3200 "$z.svg" -o "$z.png"
+            rsvg-convert -f pdf "$z.svg" -o "$z.pdf"
+            rsvg-convert -w 1440 "$z.svg" -o preview.png
+            convert preview.png -quality 84 -strip preview.jpg
+            echo "PREVIEW $fig"
+            base64 -w 4000 preview.jpg
+            echo END_PREVIEW
+          done
+          python3 "$d/package.py" stage "$d/results" --sampled
+          (cd "$d/results" && sha256sum -c --quiet SHA256SUMS && du -sh .)
+          test "$(du -sm "$d/results"|cut -f1)" -lt 750
+      - name: Store checked results on the case branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_NAME" = examples/primate-55
+          git add -f -- examples/primates/conflict/results
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Archive checked primate tree sets, BPP trajectories and site counts"
+          git -c credential.helper='!gh auth git-credential' push origin HEAD:refs/heads/examples/primate-55
+          test "$(git rev-parse HEAD)" = "$(git -c credential.helper='!gh auth git-credential' ls-remote origin refs/heads/examples/primate-55 | cut -f1)"
+          echo "COMMIT=$(git rev-parse HEAD)"
