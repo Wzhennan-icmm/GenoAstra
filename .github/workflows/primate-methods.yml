@@ -1,0 +1,58 @@
+name: Compare ML and MSC on identical alignments
+on:
+  push:
+    branches: [examples/primate-55]
+    paths: ['.github/workflows/primate-methods.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  match:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 34
+    strategy:
+      matrix:
+        panel: [current, archive]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51007030277
+          pattern: '*'
+          path: processed
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51007866604
+          pattern: '*'
+          path: replacement
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51008075643
+          pattern: '*'
+          path: replacement
+          merge-multiple: true
+      - name: Reuse BPP matrices and fit IQ-TREE independently
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq iqtree python3-numpy
+          export PATH="/usr/lib/iqtree/bin:$PATH"
+          d=examples/primates
+          panel=${{ matrix.panel }}
+          if [ "$panel" = archive ]; then python3 "$d/gather.py" archive; else python3 "$d/gather.py" panel; fi
+          for g in gibbon papionini platyrrhini strepsirrhini backbone; do
+            python3 "$d/coalescent.py" --data collected --group "$g" --out msc/"$g" --prepare
+          done
+          python3 "$d/same_loci.py" msc same_loci
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: match-${{ matrix.panel }}
+          path: same_loci/
+          retention-days: 14
