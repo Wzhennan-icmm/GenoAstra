@@ -46,6 +46,20 @@ def guides():
     yield 'Papio','Purs','Pkin','Pcyn','Late'
 
 
+def expanded():
+    # Hypotheses for taxa added after the initial screen. Report all rotations.
+    for group,tips,order,o in [
+        ('Papio','Panu Ppap Pham Pkin Pcyn Purs',
+         ['Panu Ppap','Pcyn Purs','Panu Ppap Pham','Pkin Pcyn Purs'],'Late'),
+        ('Nomascus','Nleu Nsik Ncon Ngab Nann',
+         ['Nleu Nsik','Ngab Nann','Nleu Nsik Ncon'],'Hmol')]:
+        for trio in itertools.combinations(tips.split(),3):
+            for clade in order:
+                pair=[t for t in trio if t in clade.split()]
+                if len(pair)==2:break
+            assert len(pair)==2
+            yield group,*pair,next(t for t in trio if t not in pair),o
+
 def tsv(path):
     with path.open() as f:
         return list(csv.DictReader(f,delimiter='\t'))
@@ -198,12 +212,16 @@ def main():
     p.add_argument('data',type=Path)
     p.add_argument('out',type=Path)
     p.add_argument('--check',type=Path,help='Separate 384-window panel with loci.tsv, taxa.tsv and alignment.fa')
+    p.add_argument('--expanded',action='store_true',help='Use additional genomes with all 6 Papio and 5 Nomascus')
     args=p.parse_args()
     assert patterns(b'AAGG-',b'GCAA-',b'GAGG-',b'AAAG-')[0]==4
     assert patterns(b'AAGG-',b'GAGA-',b'GGAG-',b'AAAA-')[1]==(1,1,1)
     assert exact([1,2,3])==0.25
     args.out.mkdir(parents=True,exist_ok=True)
     data={tag:alignment(args.data/tag) for tag in ['gibbon3','papionini3']}
+    if args.expanded:
+        assert not args.check
+        assert {'Ppap','Tgel'}<=data['papionini3'][0].keys() and 'Nann' in data['gibbon3'][0]
     if args.check:
         seq,rows=alignment(args.check)
         for tag in list(data):
@@ -212,8 +230,8 @@ def main():
             print('VERIFY',tag,'other windows',len(sub),'overlap excluded',len(rows)-len(sub))
     primary=[];alternative=[];sensitivity=[];blocks=[];locus=[]
     seen=set()
-    for j,(group,a,b,c,o) in enumerate(guides(),1):
-        ident=f'Q{j:02d}'
+    for j,(group,a,b,c,o) in enumerate(expanded() if args.expanded else guides(),1):
+        ident=('E' if args.expanded else 'Q')+f'{j:02d}'
         base='papionini3' if group=='Papio' else 'gibbon3'
         assert len(set((a,b,c,o)))==4 and frozenset((a,b,c)) not in seen
         seen.add(frozenset((a,b,c)))
@@ -223,6 +241,7 @@ def main():
             tests.append(('replace_representatives',base,tuple(rep.get(t,t) for t in (a,b,c,o))))
         else:
             out={'Hylobates':'Hleu','Nomascus':'Ssyn','Papio':'Mmul'}[group]
+            if args.expanded and group=='Papio':out='Tgel'
             tests.append(('replace_outgroup',base,(a,b,c,out)))
         if args.check:
             tests.append(('other_windows',base+'_extra',(a,b,c,o)))
@@ -255,7 +274,7 @@ def main():
             # Intersection-union test: require asymmetry even for the least
             # discordant of the three possible sister-pair hypotheses.
             row['p_any_guide']=max(ps)
-    assert len(primary)==28
+    assert len(primary)==(30 if args.expanded else 28)
     holm(primary,'p_flip','holm_flip')
     holm(primary,'p_normal','holm_normal')
     holm(primary,'p_any_guide','holm_any_guide')

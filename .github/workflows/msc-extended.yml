@@ -1,0 +1,70 @@
+name: Construct a fixed-column 60-species panel plus extended genus matrices
+on:
+  push:
+    branches: [examples/primate-55]
+    paths: ['.github/workflows/msc-extended.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  extend:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51090784971
+          pattern: 'add-*'
+          path: raw
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51018671180
+          pattern: '*'
+          path: raw
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51090462914
+          pattern: '*'
+          path: holdout
+          merge-multiple: true
+      - run: |
+          d=examples/primates/conflict
+          a=examples/primates/multispecies/results/PrimateMultispecies.zip
+          b=examples/primates/validation/results/PrimateValidation.zip
+          echo "ee8bf178954ec21297bbdbb3499fe194000be03c7290a847c3815914932c0b20  $a" | sha256sum -c -
+          unzip -q "$a" 'PrimateMultispecies/data/*'
+          mv PrimateMultispecies/data data
+          unzip -q "$b" 'PrimateValidation/data/all/*'
+          mv PrimateValidation validation
+          cp -r validation/data/all data/
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq python3-numpy
+          python3 "$d/extend.py" raw data holdout extended
+          du -sh extended/*
+          mkdir -p confirm
+          mv extended/plusPCheck confirm/papionini3
+          mv extended/plusNCheck confirm/gibbon3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: extended
+          path: extended/
+          retention-days: 14
+      - run: |
+          python3 examples/primates/conflict/introgression.py confirm expanded_flow --expanded
+          gzip -n expanded_flow/per_locus.tsv
+          for g in gibbon3 papionini3; do
+            cp "confirm/$g/loci.tsv" "expanded_flow/$g.loci.tsv"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: extended-flow
+          path: expanded_flow/
+          retention-days: 14
