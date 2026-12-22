@@ -1,0 +1,5 @@
+chain	draws	switches_estimate	switches_integrated	common_topologies
+C1	15000	48	60	8
+C2	15000	29	23	8
+C3	15000	49	45	8
+C4	15000	37	55	6

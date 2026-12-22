@@ -582,7 +582,6 @@
 <text x="1058.0" y="1053.0" font-size="18" text-anchor="middle" fill="#466378" font-weight="bold">Rooted RF</text>
 <text x="1256.0" y="1053.0" font-size="18" text-anchor="middle" fill="#466378" font-weight="bold">Max. TV</text>
 <text x="1452.0" y="1053.0" font-size="18" text-anchor="middle" fill="#466378" font-weight="bold">R-hat</text>
-<text x="52.0" y="1150.0" font-size="18" text-anchor="start" fill="#466378" font-weight="normal">The 216-locus comparison here uses explicit population sizes. The local fits above also test analytic integration.</text>
 <rect x="36" y="1072" width="1490" height="49" fill="#F1F6F8"/>
 <text x="52.0" y="1102.0" font-size="19" text-anchor="start" fill="#102E43" font-weight="bold">Sample θ</text>
 <text x="341.0" y="1102.0" font-size="19" text-anchor="start" fill="#102E43" font-weight="normal">29 to 49</text>
@@ -598,6 +597,20 @@
 <text x="1058.0" y="1102.0" font-size="18" text-anchor="middle" fill="#102E43" font-weight="normal">2</text>
 <text x="1256.0" y="1102.0" font-size="18" text-anchor="middle" fill="#102E43" font-weight="normal">0.774</text>
 <text x="1452.0" y="1102.0" font-size="18" text-anchor="middle" fill="#102E43" font-weight="normal">1.625</text>
+<text x="52.0" y="1151.0" font-size="19" text-anchor="start" fill="#102E43" font-weight="bold">Integrate θ</text>
+<text x="341.0" y="1151.0" font-size="19" text-anchor="start" fill="#102E43" font-weight="normal">23 to 60</text>
+<rect x="640" y="1135" width="151" height="8" fill="#E1E9EE"/>
+<rect x="640" y="1135" width="106.1328717" height="8" fill="#3569AC"/>
+<path d="M647.55,1134 L647.55,1144" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="847.0" y="1144.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.703</text>
+<rect x="640" y="1147" width="151" height="8" fill="#E1E9EE"/>
+<rect x="640" y="1147" width="107.8945283" height="8" fill="#B74725"/>
+<path d="M647.55,1146 L647.55,1156" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="847.0" y="1156.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.715</text>
+<text x="897.0" y="1151.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Fail</text>
+<text x="1058.0" y="1151.0" font-size="18" text-anchor="middle" fill="#102E43" font-weight="normal">4</text>
+<text x="1256.0" y="1151.0" font-size="18" text-anchor="middle" fill="#102E43" font-weight="normal">0.889</text>
+<text x="1452.0" y="1151.0" font-size="18" text-anchor="middle" fill="#102E43" font-weight="normal">1.872</text>
 <path d="M38,1190 L1525,1190" stroke="#E6EDF1" stroke-width="1.6" fill="none"/>
 <text x="42.0" y="1234.0" font-size="23" text-anchor="start" fill="#102E43" font-weight="bold">How to read this diagnostic</text>
 <text x="42.0" y="1276.0" font-size="18" text-anchor="start" fill="#466378" font-weight="normal">Local sets A and B each contain 88 non-overlapping loci per group. The two 40k columns use the same seeds, starting trees and alignments.</text>

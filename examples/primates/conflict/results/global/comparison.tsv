@@ -2,3 +2,6 @@ run	panel	tips	loci	chains	draws	starts	min_switches	max_switches	max_mode_RF	ma
 estimate	full216	55	216	4	15000	2	29	49	2	2	0.7736667	0.6272667	0.7237333	15	1.6254534	6.9413449	8	discordant	Pkin,Purs
 estimate	full216_original_move	55	216	2	15000	2	29	48	0	0	0.7736667	0.6204667	0.7237333	15	2.1652659	2.5660418	7	discordant	Pcyn,Pkin,Purs
 estimate	full216_low_SNL	55	216	2	15000	2	37	49	2	2	0.5371333	0.4331333	0.5845333	9	1.4055187	4.3968095	1	discordant	Ncon,Ngab
+integrated	full216	55	216	4	15000	2	23	60	4	4	0.8887333	0.7028667	0.7145333	18	1.8715151	5.6936767	11	discordant	Pcyn,Pkin,Purs
+integrated	full216_original_move	55	216	2	15000	2	23	60	4	4	0.3866	0.3004	0.654	8	1.5278819	3.7388227	2	discordant	Ngab,Nleu,Nsik
+integrated	full216_low_SNL	55	216	2	15000	2	45	55	4	4	0.8887333	0.6725333	0.7145333	16	1.8715151	2.8468384	8	discordant	Ngab,Nleu,Nsik
