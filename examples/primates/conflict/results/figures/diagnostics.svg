@@ -19,9 +19,9 @@
 <text x="1127.0" y="228.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">Integrate θ  ·  200k</text>
 <text x="47.0" y="228.0" font-size="18" text-anchor="start" fill="#466378" font-weight="bold">Group</text>
 <text x="275.0" y="228.0" font-size="18" text-anchor="middle" fill="#466378" font-weight="bold">Set</text>
-<text x="1380.0" y="228.0" font-size="18" text-anchor="middle" fill="#466378" font-weight="bold">R̂ max</text>
+<text x="1380.0" y="228.0" font-size="18" text-anchor="middle" fill="#466378" font-weight="bold">R-hat</text>
 <text x="1480.0" y="228.0" font-size="18" text-anchor="middle" fill="#466378" font-weight="bold">ESS min</text>
-<rect x="36" y="251" width="1490" height="39" fill="#F1F6F8"/>
+<rect x="36" y="251" width="1490" height="78" fill="#F1F6F8"/>
 <text x="47.0" y="294.0" font-size="19" text-anchor="start" fill="#102E43" font-weight="bold">Gibbon genera</text>
 <text x="275.0" y="276.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="bold">A</text>
 <rect x="317" y="260" width="151" height="8" fill="#E1E9EE"/>
@@ -53,7 +53,6 @@
 <text x="1248.0" y="276.0" font-size="17" text-anchor="middle" fill="#007A74" font-weight="bold">Pass</text>
 <text x="1380.0" y="276.0" font-size="16" text-anchor="middle" fill="#466378" font-weight="normal">1.001</text>
 <text x="1480.0" y="276.0" font-size="16" text-anchor="middle" fill="#466378" font-weight="normal">2,175</text>
-<rect x="36" y="290" width="1490" height="39" fill="#F1F6F8"/>
 <text x="275.0" y="315.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="bold">B</text>
 <rect x="317" y="299" width="151" height="8" fill="#E1E9EE"/>
 <rect x="317" y="299" width="31.3174" height="8" fill="#3569AC"/>
@@ -145,7 +144,7 @@
 <text x="1248.0" y="393.0" font-size="17" text-anchor="middle" fill="#007A74" font-weight="bold">Pass</text>
 <text x="1380.0" y="393.0" font-size="16" text-anchor="middle" fill="#466378" font-weight="normal">1.001</text>
 <text x="1480.0" y="393.0" font-size="16" text-anchor="middle" fill="#466378" font-weight="normal">5,368</text>
-<rect x="36" y="407" width="1490" height="39" fill="#F1F6F8"/>
+<rect x="36" y="407" width="1490" height="78" fill="#F1F6F8"/>
 <text x="47.0" y="450.0" font-size="19" text-anchor="start" fill="#102E43" font-weight="bold">Nomascus (4)</text>
 <text x="275.0" y="432.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="bold">A</text>
 <rect x="317" y="416" width="151" height="8" fill="#E1E9EE"/>
@@ -177,7 +176,6 @@
 <text x="1248.0" y="432.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Fail</text>
 <text x="1380.0" y="432.0" font-size="16" text-anchor="middle" fill="#466378" font-weight="normal">1.002</text>
 <text x="1480.0" y="432.0" font-size="16" text-anchor="middle" fill="#466378" font-weight="normal">3,417</text>
-<rect x="36" y="446" width="1490" height="39" fill="#F1F6F8"/>
 <text x="275.0" y="471.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="bold">B</text>
 <rect x="317" y="455" width="151" height="8" fill="#E1E9EE"/>
 <rect x="317" y="455" width="4.3790000000000004" height="8" fill="#3569AC"/>
@@ -269,7 +267,7 @@
 <text x="1248.0" y="549.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Fail</text>
 <text x="1380.0" y="549.0" font-size="16" text-anchor="middle" fill="#466378" font-weight="normal">1.008</text>
 <text x="1480.0" y="549.0" font-size="16" text-anchor="middle" fill="#466378" font-weight="normal">627</text>
-<rect x="36" y="563" width="1490" height="39" fill="#F1F6F8"/>
+<rect x="36" y="563" width="1490" height="78" fill="#F1F6F8"/>
 <text x="47.0" y="606.0" font-size="19" text-anchor="start" fill="#102E43" font-weight="bold">Papio (5)</text>
 <text x="275.0" y="588.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="bold">A</text>
 <rect x="317" y="572" width="151" height="8" fill="#E1E9EE"/>
@@ -301,7 +299,6 @@
 <text x="1248.0" y="588.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Fail</text>
 <text x="1380.0" y="588.0" font-size="16" text-anchor="middle" fill="#466378" font-weight="normal">1.002</text>
 <text x="1480.0" y="588.0" font-size="16" text-anchor="middle" fill="#466378" font-weight="normal">1,472</text>
-<rect x="36" y="602" width="1490" height="39" fill="#F1F6F8"/>
 <text x="275.0" y="627.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="bold">B</text>
 <rect x="317" y="611" width="151" height="8" fill="#E1E9EE"/>
 <rect x="317" y="611" width="20.1585" height="8" fill="#3569AC"/>
@@ -393,7 +390,7 @@
 <text x="1248.0" y="705.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Fail</text>
 <text x="1380.0" y="705.0" font-size="16" text-anchor="middle" fill="#466378" font-weight="normal">1.004</text>
 <text x="1480.0" y="705.0" font-size="16" text-anchor="middle" fill="#466378" font-weight="normal">999</text>
-<rect x="36" y="719" width="1490" height="39" fill="#F1F6F8"/>
+<rect x="36" y="719" width="1490" height="78" fill="#F1F6F8"/>
 <text x="47.0" y="762.0" font-size="19" text-anchor="start" fill="#102E43" font-weight="bold">Macaca (3)</text>
 <text x="275.0" y="744.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="bold">A</text>
 <rect x="317" y="728" width="151" height="8" fill="#E1E9EE"/>
@@ -425,7 +422,6 @@
 <text x="1248.0" y="744.0" font-size="17" text-anchor="middle" fill="#7053A0" font-weight="bold">Fixed</text>
 <text x="1380.0" y="744.0" font-size="16" text-anchor="middle" fill="#466378" font-weight="normal">–</text>
 <text x="1480.0" y="744.0" font-size="16" text-anchor="middle" fill="#466378" font-weight="normal">–</text>
-<rect x="36" y="758" width="1490" height="39" fill="#F1F6F8"/>
 <text x="275.0" y="783.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="bold">B</text>
 <rect x="317" y="767" width="151" height="8" fill="#E1E9EE"/>
 <rect x="317" y="767" width="0.0" height="8" fill="#3569AC"/>
@@ -517,7 +513,7 @@
 <text x="1248.0" y="861.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Fail</text>
 <text x="1380.0" y="861.0" font-size="16" text-anchor="middle" fill="#466378" font-weight="normal">1.009</text>
 <text x="1480.0" y="861.0" font-size="16" text-anchor="middle" fill="#466378" font-weight="normal">839</text>
-<rect x="36" y="875" width="1490" height="39" fill="#F1F6F8"/>
+<rect x="36" y="875" width="1490" height="78" fill="#F1F6F8"/>
 <text x="47.0" y="918.0" font-size="19" text-anchor="start" fill="#102E43" font-weight="bold">Aotus placement</text>
 <text x="275.0" y="900.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="bold">A</text>
 <rect x="317" y="884" width="151" height="8" fill="#E1E9EE"/>
@@ -549,7 +545,6 @@
 <text x="1248.0" y="900.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Fail</text>
 <text x="1380.0" y="900.0" font-size="16" text-anchor="middle" fill="#466378" font-weight="normal">inf</text>
 <text x="1480.0" y="900.0" font-size="16" text-anchor="middle" fill="#466378" font-weight="normal">0</text>
-<rect x="36" y="914" width="1490" height="39" fill="#F1F6F8"/>
 <text x="275.0" y="939.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="bold">B</text>
 <rect x="317" y="923" width="151" height="8" fill="#E1E9EE"/>
 <rect x="317" y="923" width="151.0" height="8" fill="#3569AC"/>
@@ -586,7 +581,7 @@
 <text x="640.0" y="1053.0" font-size="18" text-anchor="start" fill="#466378" font-weight="bold">Largest frequency differences</text>
 <text x="1058.0" y="1053.0" font-size="18" text-anchor="middle" fill="#466378" font-weight="bold">Rooted RF</text>
 <text x="1256.0" y="1053.0" font-size="18" text-anchor="middle" fill="#466378" font-weight="bold">Max. TV</text>
-<text x="1452.0" y="1053.0" font-size="18" text-anchor="middle" fill="#466378" font-weight="bold">R̂ max</text>
+<text x="1452.0" y="1053.0" font-size="18" text-anchor="middle" fill="#466378" font-weight="bold">R-hat</text>
 <text x="52.0" y="1150.0" font-size="18" text-anchor="start" fill="#466378" font-weight="normal">The 216-locus comparison here uses explicit population sizes. The local fits above also test analytic integration.</text>
 <rect x="36" y="1072" width="1490" height="49" fill="#F1F6F8"/>
 <text x="52.0" y="1102.0" font-size="19" text-anchor="start" fill="#102E43" font-weight="bold">Sample θ</text>
@@ -606,8 +601,8 @@
 <path d="M38,1190 L1525,1190" stroke="#E6EDF1" stroke-width="1.6" fill="none"/>
 <text x="42.0" y="1234.0" font-size="23" text-anchor="start" fill="#102E43" font-weight="bold">How to read this diagnostic</text>
 <text x="42.0" y="1276.0" font-size="18" text-anchor="start" fill="#466378" font-weight="normal">Local sets A and B each contain 88 non-overlapping loci per group. The two 40k columns use the same seeds, starting trees and alignments.</text>
-<text x="42.0" y="1316.0" font-size="18" text-anchor="start" fill="#466378" font-weight="normal">All bars run from 0 to 1. The tick marks 0.05. The R̂ and bulk ESS columns in A refer to variable clades in the full 200k runs.</text>
-<text x="42.0" y="1356.0" font-size="18" text-anchor="start" fill="#466378" font-weight="normal">Pass requires matching rooted modes, both gaps ≤0.05, split R̂ &lt;1.01, bulk ESS ≥400 and a switch in each chain for every variable clade.</text>
+<text x="42.0" y="1316.0" font-size="18" text-anchor="start" fill="#466378" font-weight="normal">All bars run from 0 to 1. The tick marks 0.05. The R-hat and bulk ESS columns in A refer to variable clades in the full 200k runs.</text>
+<text x="42.0" y="1356.0" font-size="18" text-anchor="start" fill="#466378" font-weight="normal">Pass requires matching rooted modes, both gaps ≤0.05, split R-hat &lt;1.01, bulk ESS ≥400 and a switch in each chain for every variable clade.</text>
 <text x="42.0" y="1396.0" font-size="18" text-anchor="start" fill="#466378" font-weight="normal">Conc. indicates concentration without eligible variable clades. Fixed indicates one topology in all retained draws. Neither establishes mixing.</text>
 <text x="42.0" y="1436.0" font-size="18" text-anchor="start" fill="#466378" font-weight="normal">Full panels retain 15,000 draws per chain. RF compares modal rooted trees. TV is the largest pairwise total variation distance over trees.</text>
 <text x="42.0" y="1476.0" font-size="18" text-anchor="start" fill="#466378" font-weight="normal">Agreement between different sets of loci is reported separately. These screens cannot establish that a topology is biologically correct.</text>
