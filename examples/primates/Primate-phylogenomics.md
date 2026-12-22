@@ -1,100 +1,130 @@
-## Primate phylogenomics · 55 种灵长类的系统发生与共线性
+## Primate phylogenomics · 55 种灵长类的系统发生与全基因组共线性
 
-[下载结果包 · ZIP](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/7f86815b8a8fd2f926c6d3dfc013c2367a8835d9/examples/primates/results/Primate55.zip)　[55 种核基因组树 · Newick](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/7f86815b8a8fd2f926c6d3dfc013c2367a8835d9/examples/primates/results/current/all/tree.nwk)　[物种与登录号](https://github.com/Wzhennan-icmm/GenoAstra/blob/7f86815b8a8fd2f926c6d3dfc013c2367a8835d9/examples/primates/results/inputs/assemblies.tsv)　[复现脚本与说明](https://github.com/Wzhennan-icmm/GenoAstra/tree/7f86815b8a8fd2f926c6d3dfc013c2367a8835d9/examples/primates)　[SHA256](https://github.com/Wzhennan-icmm/GenoAstra/blob/7f86815b8a8fd2f926c6d3dfc013c2367a8835d9/examples/primates/results/SHA256SUMS)
+**How much of a 55-species tree survives a change of loci?** A new sample of 384 synteny-supported windows recovered **50 of 52** internal splits in our earlier 256-window tree. **47** had at least 95% ultrafast bootstrap support in both analyses. The two changes involve *Nomascus* and *Aotus*. The full 55-species BPP chains disagree, so the contracted tree below summarizes ML replication alone.
 
-**55 个物种全部进入联合树。** 以 GRCh38 的 22 条常染色体为参考，从每个物种自己的核基因组中恢复可比较区域。主分析使用 256 个窗口、229,197 个比对列（54,562 个简约信息位点，任意两种至少有 56,510 个共同有效碱基），得到 52 个无根内部分支。其中 47 个和原项目汇总树相同，5 个不同。48 个分支的超快速自举支持率至少为 95%。原树只用于核对物种名和比较拓扑。图中的根仅用于展示。
+[Data and runs · ZIP](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/1a18f52fcc0da6690039a78fb9aed8f310ddfa3b/examples/primates/validation/results/PrimateValidation.zip) · [Full ML tree](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/1a18f52fcc0da6690039a78fb9aed8f310ddfa3b/examples/primates/validation/results/data/all/tree.nwk) · [Replicated splits only](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/1a18f52fcc0da6690039a78fb9aed8f310ddfa3b/examples/primates/validation/results/figures/replicated.nwk) · [Assembly accessions](https://github.com/Wzhennan-icmm/GenoAstra/blob/1a18f52fcc0da6690039a78fb9aed8f310ddfa3b/examples/primates/validation/results/inputs/assemblies.tsv) · [Code and dependencies](https://github.com/Wzhennan-icmm/GenoAstra/tree/1a18f52fcc0da6690039a78fb9aed8f310ddfa3b/examples/primates/validation)
 
-**English summary.** We inferred a 55-tip nuclear tree without a topological constraint. GenoAstra chained the mapped windows, processed the BPP output, compared splits and rendered trees. Minimap2 supplied alignments, IQ-TREE supplied concatenation likelihoods and BPP fitted group-specific multispecies coalescent models. The primary tree shares 47 of 52 internal splits with the previous composite tree. Sampling and method sensitivity are reported separately. Collinearity is human-referenced and window based. Missing blocks and reversed scaffolds require further investigation.
+**中文摘要**　重选 384 个与旧分析不重叠的窗口后，55 种灵长类的 52 个无根内部分支有 50 个复现，47 个在两轮最大似然分析中都达到 95% 支持率。冠长臂猿属内关系和夜猴的位置发生变化。55 种联合 BPP 的两条链未充分收敛。下方 12 物种图展示了以人类为参照的 11 组全染色体比较。
 
-[![55-tip tree and recoveries for human autosomes 1–22](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/7f86815b8a8fd2f926c6d3dfc013c2367a8835d9/examples/primates/results/current/atlas/atlas.png)](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/7f86815b8a8fd2f926c6d3dfc013c2367a8835d9/examples/primates/results/current/atlas/atlas.svg)
+### Chromosome synteny in 12 representative genomes
 
-*图 1　左侧为联合树，枝长未按进化距离绘制。数字为 1,000 次超快速自举支持率，低于 95% 的分支用橙色标出。右侧按人类染色体统计进入共线性块的锚点数除以通过人类自比对的窗口数。Hsap 是阳性对照。* [每条染色体的统计](https://github.com/Wzhennan-icmm/GenoAstra/blob/7f86815b8a8fd2f926c6d3dfc013c2367a8835d9/examples/primates/results/current/atlas/autosomes.tsv) · [物种汇总](https://github.com/Wzhennan-icmm/GenoAstra/blob/7f86815b8a8fd2f926c6d3dfc013c2367a8835d9/examples/primates/results/current/atlas/summary.tsv)
+[![Twelve-species phylogeny and 11 chromosomal comparisons. Each row links human chromosomes to a single primate assembly.](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/1a18f52fcc0da6690039a78fb9aed8f310ddfa3b/examples/primates/validation/results/figures/primates.png)](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/1a18f52fcc0da6690039a78fb9aed8f310ddfa3b/examples/primates/validation/results/figures/primates.pdf)
 
-### 和原树不同的五个分支
+**Figure 1.** The upper bar in each pair is GRCh38.p14. Follow a color to the chromosome it reaches in the lower bar. Each comparison uses the same physical scale. GenoAstra reordered target chromosomes and reversed some for display (′). Gray marks regions without a displayed block. The tree on the left orders the rows and omits branch lengths.
 
-下表概括冲突区域。每行对应一个新出现的无根二分支，代码与[物种表](https://github.com/Wzhennan-icmm/GenoAstra/blob/7f86815b8a8fd2f926c6d3dfc013c2367a8835d9/examples/primates/results/inputs/assemblies.tsv)一致。百分数来自各自 256 个窗口的联合树。
+[PDF](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/1a18f52fcc0da6690039a78fb9aed8f310ddfa3b/examples/primates/validation/results/figures/primates.pdf) · [SVG](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/1a18f52fcc0da6690039a78fb9aed8f310ddfa3b/examples/primates/validation/results/figures/primates.svg) · [PNG](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/1a18f52fcc0da6690039a78fb9aed8f310ddfa3b/examples/primates/validation/results/figures/primates.png) · [Displayed blocks](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/1a18f52fcc0da6690039a78fb9aed8f310ddfa3b/examples/primates/validation/results/figures/displayed_blocks.tsv.gz) · [Chromosome order](https://github.com/Wzhennan-icmm/GenoAstra/blob/1a18f52fcc0da6690039a78fb9aed8f310ddfa3b/examples/primates/validation/results/figures/layout.tsv) · [Block counts](https://github.com/Wzhennan-icmm/GenoAstra/blob/1a18f52fcc0da6690039a78fb9aed8f310ddfa3b/examples/primates/validation/results/figures/summary.tsv)
 
-| 区域 | 原树中的组合 | 主树中的组合 | 主面板 | 原登录号重算 |
-| --- | --- | --- | ---: | ---: |
-| 冠长臂猿属 | Nleu、Nsik 与 Ncon | Nleu、Nsik 与 Ngab | 54% | 68% |
-| 狒狒属第一处分歧 | Panu 最先分出 | Panu 与 Pham 成对 | 100% | 100% |
-| 狒狒属第二处分歧 | Pcyn 与 Purs | Pkin 与 Purs | 62% | 91% |
-| 阔鼻类 | 蜘蛛猴科与僧面猴科成群 | 僧面猴科在其余取样阔鼻类之外 | 100% | 100% |
-| 马达加斯加狐猴 | 鼠狐猴科与狐猴科 | 鼠狐猴科与大狐猴科 | 98% | 100% |
+For example, the orange ribbons from human chromosome 2 reach chimpanzee chromosomes **12 and 13** in GCF_028858775.2. Their [block spans](https://github.com/Wzhennan-icmm/GenoAstra/blob/1a18f52fcc0da6690039a78fb9aed8f310ddfa3b/examples/primates/validation/results/figures/links.tsv) cover 107.3 and 127.0 Mb of the human axis, respectively, after merging overlaps within each pair. These are assembly-specific labels. Compare the long ribbons in chimpanzee with the multiple chromosome partners in the white-cheeked gibbon. A crossing alone cannot identify a rearrangement or assign it to a lineage.
 
-### 哪些关系经得起复核
+We sampled distinct branches of the tree with chromosome-scale assemblies, including great apes, a gibbon, Old World monkeys, New World monkeys and two lemur families. The tarsier and galago assemblies in this panel are scaffold-level. They remain in the tree. The 12-species subset has the same unrooted topology in both full ML trees (RF = 0).
 
-- **深层骨架**　以湿鼻类与简鼻类之间的分支作展示根，眼镜猴与猴形类互为姐妹群。阔鼻类与狭鼻类分别成群，狭鼻类内部再分为旧世界猴与人猿总科。人属与黑猩猩属互为姐妹群，随后依次接入大猩猩属、猩猩属。9 种骨架的两条 BPP 链在两个面板上都得到相同的最高后验拓扑。
-- **狒狒**　主树支持 *Papio anubis* 与 *P. hamadryas* 为姐妹群（UFBoot 100%）。在相同的 100 个 BPP 位点上，最大似然也支持这一对。南部支系中，最大似然支持 *P. kindae* 与 *P. ursinus*（91%），BPP 的两条主面板链则支持 *P. cynocephalus* 与 *P. ursinus*（PP 0.990、0.967）。这个节点保留分歧。
-- **阔鼻类**　主树和分组 BPP 均将僧面猴科放在其余取样阔鼻类之外，改变了旧树中僧面猴科与蜘蛛猴科成对的位置。普通狨 *Callithrix jacchus* 与金狮狨 *Leontopithecus rosalia* 在主树上成对（100%）。旧树为这一节点标注的 0.76 属于另一种支持度。
-- **湿鼻类**　主树中，大狐猴科（Indriidae）与鼠狐猴科（Cheirogaleidae）成群（98%），原树将鼠狐猴科与狐猴科（Lemuridae）放在一起。两个面板的 BPP 最高后验树都支持前一种关系。每组仅 42 个共同位点，远缘类群的可比区域偏向保守序列。
-- **长臂猿**　联合树中 *Nomascus leucogenys* 与 *N. siki* 的姐妹关系稳定，下一分支仅有 54% 支持。属间关系也随位点与模型变化。主面板 500 个共同窗口的两条 3,500 次试算链得到不同的最高后验树。增加至每条 20,000 次后，两条链均支持 *Nomascus* 在四属中先分出，与原树一致，但 *N. concolor* 加入 *N. leucogenys* 和 *N. siki* 这一分支的 PP 分别为 1.000 与 0.872，第二条链前后半段约为 0.744 与 0.999。相同 500 个窗口的最大似然树却支持 *Hylobates* 与 *Nomascus* 成群（93%）。原登录号面板两条 BPP 链的最高后验树频率分别为 0.972、0.667。属间关系仍需复核。近期的大规模研究得到 *Hylobates* 先分出、*Nomascus* 次之、*Hoolock* 与 *Symphalangus* 成对的结果，可作为[独立对照](https://doi.org/10.1016/j.cell.2025.10.016)。
+| Lineage | Native GenoAstra karyotype plots, SVG |
+| --- | --- |
+| Great apes and gibbons | [Chimpanzee](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/1a18f52fcc0da6690039a78fb9aed8f310ddfa3b/examples/primates/validation/results/figures/native/Ptro.svg) · [Sumatran orangutan](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/1a18f52fcc0da6690039a78fb9aed8f310ddfa3b/examples/primates/validation/results/figures/native/Pabe.svg) · [White-cheeked gibbon](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/1a18f52fcc0da6690039a78fb9aed8f310ddfa3b/examples/primates/validation/results/figures/native/Nleu.svg) |
+| Old World monkeys | [Rhesus macaque](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/1a18f52fcc0da6690039a78fb9aed8f310ddfa3b/examples/primates/validation/results/figures/native/Mmul.svg) · [Olive baboon](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/1a18f52fcc0da6690039a78fb9aed8f310ddfa3b/examples/primates/validation/results/figures/native/Panu.svg) · [Golden snub-nosed monkey](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/1a18f52fcc0da6690039a78fb9aed8f310ddfa3b/examples/primates/validation/results/figures/native/Rrox.svg) |
+| New World monkeys | [Squirrel monkey](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/1a18f52fcc0da6690039a78fb9aed8f310ddfa3b/examples/primates/validation/results/figures/native/Sbol.svg) · [Common marmoset](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/1a18f52fcc0da6690039a78fb9aed8f310ddfa3b/examples/primates/validation/results/figures/native/Cjac.svg) · [Coppery titi](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/1a18f52fcc0da6690039a78fb9aed8f310ddfa3b/examples/primates/validation/results/figures/native/Pcup.svg) |
+| Lemurs | [Ring-tailed lemur](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/1a18f52fcc0da6690039a78fb9aed8f310ddfa3b/examples/primates/validation/results/figures/native/Lcat.svg) · [Gray mouse lemur](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/1a18f52fcc0da6690039a78fb9aed8f310ddfa3b/examples/primates/validation/results/figures/native/Mmur.svg) |
 
-[查看全部分支](https://github.com/Wzhennan-icmm/GenoAstra/blob/7f86815b8a8fd2f926c6d3dfc013c2367a8835d9/examples/primates/results/split_support.tsv) · [主面板分组树](https://github.com/Wzhennan-icmm/GenoAstra/blob/7f86815b8a8fd2f926c6d3dfc013c2367a8835d9/examples/primates/results/current/summary.tsv) · [原登录号分组树](https://github.com/Wzhennan-icmm/GenoAstra/blob/7f86815b8a8fd2f926c6d3dfc013c2367a8835d9/examples/primates/results/archive/summary.tsv) · [相同位点的方法对照](https://github.com/Wzhennan-icmm/GenoAstra/blob/7f86815b8a8fd2f926c6d3dfc013c2367a8835d9/examples/primates/results/methods.tsv)
+### Which splits replicate?
 
-### 同一批物种，换组装或换方法会怎样
+[![New IQ-TREE tree, branch support, agreement with the earlier tree and taxon recovery by autosome](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/1a18f52fcc0da6690039a78fb9aed8f310ddfa3b/examples/primates/validation/results/figures/stability.png)](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/1a18f52fcc0da6690039a78fb9aed8f310ddfa3b/examples/primates/validation/results/figures/stability.pdf)
 
-物种取自原项目的 55 个末端。在 255 条候选清单中按种匹配，每种选择一份组装。未用同属物种补缺。原版本对照恢复了历史清单全部 55 个登录号，其中 32 个与主面板相同，23 个不同，两个面板共 78 个唯一登录号。GCA 和 GCF 的变化可能仍对应同一个体。
+**Figure 2.** Numbers give UFBoot percentages for the 384-window estimate. Green marks splits recovered with at least 95% support in both ML trees. Amber marks shared splits below that threshold in at least one tree. Orange marks splits absent from the earlier estimate. The heat map gives the fraction of selected loci recovered per human autosome. The rightmost columns give counts across the 384-window panel and its 72-window subset.
 
-| 比较 | 共同无根二分支 | RF 距离 | 说明 |
-| --- | ---: | ---: | --- |
-| 主面板与原项目汇总树 | 47 / 52 | 10 | 22 条常染色体，256 个窗口 |
-| 原版本重算与原项目汇总树 | 46 / 52 | 12 | 使用原项目登录号，重新筛选窗口 |
-| 两次 256 窗口重算 | 51 / 52 | 2 | 各面板单独选取窗口 |
-| 两次 96 窗口配对重算 | 51 / 52 | 2 | 同坐标、同物种缺失与同碱基掩码 |
+[PDF](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/1a18f52fcc0da6690039a78fb9aed8f310ddfa3b/examples/primates/validation/results/figures/stability.pdf) · [SVG](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/1a18f52fcc0da6690039a78fb9aed8f310ddfa3b/examples/primates/validation/results/figures/stability.svg) · [Per-species recovery](https://github.com/Wzhennan-icmm/GenoAstra/blob/1a18f52fcc0da6690039a78fb9aed8f310ddfa3b/examples/primates/validation/results/figures/recovery.tsv) · [All splits](https://github.com/Wzhennan-icmm/GenoAstra/blob/1a18f52fcc0da6690039a78fb9aed8f310ddfa3b/examples/primates/validation/results/comparison/splits55.tsv) · [Per-locus coordinates](https://github.com/Wzhennan-icmm/GenoAstra/blob/1a18f52fcc0da6690039a78fb9aed8f310ddfa3b/examples/primates/validation/results/data/all/loci.tsv)
 
-两次独立选窗的树只在夜猴属 *Aotus* 的位置上发生变化，主面板将其与 *Cebus* 和 *Saimiri* 归在一起（71%），原版本对照则将其与狨科归在一起（91%）。配对重算中，唯一变化的仍是夜猴属，两个组合分别获得 51% 和 92% 支持。在每个面板内比较 256 窗口树和 96 窗口树，RF 均为 8。取样带来的拓扑差异同样值得关注。
+The new tree joins *N. concolor* to the *N. leucogenys*–*N. siki* pair (50%). The earlier tree joined *N. gabriellae* instead (54%). *Aotus* moved from the *Cebus*–*Saimiri* branch (71%) to the marmoset and tamarin branch (62%). The two trees have RF = 4. The [contracted tree](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/1a18f52fcc0da6690039a78fb9aed8f310ddfa3b/examples/primates/validation/results/figures/replicated.nwk) retains only those splits supported at ≥95% in both full ML panels. Its multifurcations indicate uncertainty. This filter does not use the literature tree or the BPP chains.
 
-RF 统计两棵树中只出现一次的二分支总数。两棵完全二叉的 55 端无根树最大 RF 为 104。配对测试只控制其 96 个窗口内的取样和缺失，不能将两行 RF 之差直接归因于某一因素。[RF 明细](https://github.com/Wzhennan-icmm/GenoAstra/blob/7f86815b8a8fd2f926c6d3dfc013c2367a8835d9/examples/primates/results/RF.tsv) · [配对位点](https://github.com/Wzhennan-icmm/GenoAstra/blob/7f86815b8a8fd2f926c6d3dfc013c2367a8835d9/examples/primates/results/matched/current/all/loci.tsv) · [逐种差异](https://github.com/Wzhennan-icmm/GenoAstra/blob/7f86815b8a8fd2f926c6d3dfc013c2367a8835d9/examples/primates/results/matched/differences.tsv)
+| 55 species | Windows | Alignment columns | Parsimony-informative sites | Minimum shared bases per species pair |
+| --- | ---: | ---: | ---: | ---: |
+| First sample | 256 | 229,197 | 54,562 | 56,510 |
+| New sample | 384 | 343,199 | 74,624 | 136,912 |
+| Subset for matched ML and BPP | 72 | 64,652 | 11,996 | 55,630 |
 
-BPP 4.8.7 分别运行 9 种骨架、长臂猿、狒狒族、阔鼻类和湿鼻类，依次取 31、500、100、78 和 42 个全组可比窗口。每组用两个起始树和种子，各保留 20,000 棵后验树。按[程序源码](https://github.com/bpp/bpp/blob/v4.8.7/src/method.c#L4454-L4455)逐条核对并移除采样前写入的初始树。BPP 组内分析使用无缺失列，等长窗口按键排序，染色体分布可能不均。另将每组相同序列拼接后拟合最大似然树，逐个核对输入 SHA256。PP 与 UFBoot 的定义不同。分支在整条链恒定出现或始终缺失时，指示量没有可估方差，表中的 ESS = 0 表示该诊断不可用。长臂猿 A00 在历史拓扑上估计参数，未做年代校准。
+[Earlier 256-window tree](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/1a18f52fcc0da6690039a78fb9aed8f310ddfa3b/examples/primates/results/current/all/tree.nwk) · [New panel summaries](https://github.com/Wzhennan-icmm/GenoAstra/blob/1a18f52fcc0da6690039a78fb9aed8f310ddfa3b/examples/primates/validation/results/data/summary.tsv) · [Overlap with previous loci](https://github.com/Wzhennan-icmm/GenoAstra/blob/1a18f52fcc0da6690039a78fb9aed8f310ddfa3b/examples/primates/validation/results/data/previous.tsv)
 
-[两条链的拓扑与差异](https://github.com/Wzhennan-icmm/GenoAstra/blob/7f86815b8a8fd2f926c6d3dfc013c2367a8835d9/examples/primates/results/coalescent.tsv) · [长臂猿后验分支](https://github.com/Wzhennan-icmm/GenoAstra/blob/7f86815b8a8fd2f926c6d3dfc013c2367a8835d9/examples/primates/results/current/msc/gibbon/clades.tsv) · [狒狒族后验分支](https://github.com/Wzhennan-icmm/GenoAstra/blob/7f86815b8a8fd2f926c6d3dfc013c2367a8835d9/examples/primates/results/current/msc/papionini/clades.tsv)
+### Comparison with a published species tree
 
-### 从全常染色体扫描到 1 号染色体局部共线性
+[Kuderna et al. (2023)](https://doi.org/10.1126/science.abn7829) sampled 233 primate species and used about 3,500 ultraconserved elements with flanks. We matched exact binomials to [Data S4](https://raw.githubusercontent.com/ecgenomics/agingprimates/1c33fa8f2fa39bbcd62aa14963df23c108271d7f/inputs/science.abn7829_data_s4.nex.tree), pruned each tree to the same leaves, suppressed degree-two vertices and compared nontrivial unrooted splits. Robinson–Foulds distance (RF) counts splits present in only one of the two trees.
 
-| 扫描 | 自比对通过的人类窗口 | 54 个查询中有块的数量 | 合格锚点 | 成链锚点 | 共线性块 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| 主面板，22 条常染色体 | 17,689 | 44 | 592,846 | 404,632 | 17,176 |
-| 原版本，22 条常染色体 | 17,688 | 44 | 587,880 | 395,684 | 18,664 |
-| 主面板，人类 chr1 连续铺窗 | 69,506 | 54 | 1,864,720 | 1,789,143 | 72,559 |
+| Estimate | Shared splits, 42 species | RF | Shared splits, 31 species | RF |
+| --- | ---: | ---: | ---: | ---: |
+| Historical composite | 34/39 | 10 | 25/28 | 6 |
+| First 256 windows | 39/39 | 0 | 28/28 | 0 |
+| 256 windows, historical accessions | 39/39 | 0 | 28/28 | 0 |
+| New 384 windows | 38/39 | 2 | 28/28 | 0 |
+| Nested 72 windows | 36/39 | 6 | 28/28 | 0 |
 
-所有合计排除人类自比对。每个锚点按一个人类窗口与一个查询物种的配对计数。常染色体稀疏扫描每隔 140 kb，在 36 kb 内从 12 个不重叠 3 kb 窗口中优先选择未被软屏蔽的序列，中心 900 bp 加权。19,149 个候选窗口在 GRCh38 上做自比对。原版本的人类组装在同一组主面板合格坐标上复核后少一个窗口，对照面板随之重新筛选、成链。
+Only 42 of 55 names matched. The excluded 13 include *Aotus nancymaae*, *Hoolock leuconedys* and *Symphalangus syndactylus*. This comparison cannot resolve their placement. Eleven matching accessions belong to [PRJEB67744](https://www.ncbi.nlm.nih.gov/bioproject/1031930), an assembly project linked to that study. The 31-taxon comparison removes those accessions. Other samples and reference biases may still be shared.
 
-**例一 · 黑猩猩。** 在全常染色体稀疏扫描中，17,120 个合格锚点中有 16,991 个进入 171 个共线性块。相对于 17,689 个人类候选窗口，成链回收率约 96.1%。这个比例不能换算为全基因组碱基覆盖率。
+The new and earlier ML analyses agree more closely with Data S4 than the historical composite does. The 384-window sample increased the minimum pairwise overlap 2.42-fold but lost one matching split within *Nomascus*. More sequence did not improve agreement at every node. These comparisons measure reproducibility and concordance. They provide no evidence for greater accuracy than the published study.
 
-**例二 · 敏捷长臂猿。** *Hylobates agilis* 在稀疏扫描中有 14,839 个合格锚点，但没有达到长块阈值的链。在 chr1 加密扫描中，42,475 个锚点组成 5,919 个局部块，分布于 5,875 条目标序列。*Otolemur garnettii* 则只有 10 个窗口成链，仅能支持少量局部对应。两次扫描同时改变范围、密度和成链参数。小片段组装、远缘分化和人类参考偏倚都可能降低回收率。
+[Taxon matches and exclusions](https://github.com/Wzhennan-icmm/GenoAstra/blob/1a18f52fcc0da6690039a78fb9aed8f310ddfa3b/examples/primates/validation/results/comparison/taxa.tsv) · [Distances](https://github.com/Wzhennan-icmm/GenoAstra/blob/1a18f52fcc0da6690039a78fb9aed8f310ddfa3b/examples/primates/validation/results/comparison/topology.tsv) · [Conflicting splits](https://github.com/Wzhennan-icmm/GenoAstra/blob/1a18f52fcc0da6690039a78fb9aed8f310ddfa3b/examples/primates/validation/results/comparison/discordance.tsv)
 
-[![Six human chromosome 1 comparisons](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/7f86815b8a8fd2f926c6d3dfc013c2367a8835d9/examples/primates/results/chr1/ribbons.png)](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/7f86815b8a8fd2f926c6d3dfc013c2367a8835d9/examples/primates/results/chr1/ribbons.svg)
+### IQ-TREE and BPP on the same sequences
 
-*图 2　人类 1 号染色体与六个代表物种。每幅上方为人类，下方为查询组装中的目标序列，两侧分别按自身长度缩放。绿色和橙色表示相对方向。每个物种最多显示四条各自承载至少 2% 成链锚点的序列，只显示含至少 4 个窗口的块。表格保留所有含至少 3 个窗口且达到跨度阈值的块。*
+We checked the two alignment formats base by base. For 55 species, BPP used the nested 72-window panel with missing species allowed per locus. Five smaller panels used complete cases. Each has its own selection of loci. Each pair of BPP A01 chains started from different trees. We kept the chains separate and removed the initial pre-burn-in tree from each output.
 
-黑猩猩的 65,721 个成链窗口中有 65,701 个落在 NC_072398.2 上。白颊长臂猿 *Nomascus leucogenys* 的 55,228 个成链窗口分布于 5 条目标序列，最多的两条为 NC_143691.1（27,641 个）和 NC_143684.1（14,880 个）。比对搜索覆盖整个查询组装，不依赖染色体编号相同的假设。反向块可能来自组装序列方向。判断倒位、融合或易位还需要断点比对和独立证据。
+RF values below compare the unrooted ML estimate with the most frequent tree from each BPP chain. The final column gives the largest difference between rooted clade frequencies for clades seen in at least 5% of either chain.
 
-[55 种 chr1 概览](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/7f86815b8a8fd2f926c6d3dfc013c2367a8835d9/examples/primates/results/current/atlas/chr1.png) · [密集扫描汇总](https://github.com/Wzhennan-icmm/GenoAstra/blob/7f86815b8a8fd2f926c6d3dfc013c2367a8835d9/examples/primates/results/chr1/summary.tsv) · [目标序列](https://github.com/Wzhennan-icmm/GenoAstra/blob/7f86815b8a8fd2f926c6d3dfc013c2367a8835d9/examples/primates/results/chr1/targets.tsv) · [每 Mb 统计](https://github.com/Wzhennan-icmm/GenoAstra/blob/7f86815b8a8fd2f926c6d3dfc013c2367a8835d9/examples/primates/results/chr1/tiles_1Mb.tsv) · [chr1 块坐标](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/7f86815b8a8fd2f926c6d3dfc013c2367a8835d9/examples/primates/results/chr1/blocks.tsv.gz) · [常染色体块坐标](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/7f86815b8a8fd2f926c6d3dfc013c2367a8835d9/examples/primates/results/current/blocks.tsv.gz) · [全部稀疏锚点](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/7f86815b8a8fd2f926c6d3dfc013c2367a8835d9/examples/primates/results/current/anchors.tsv.gz)
+| Panel | Species | Loci | RF to BPP 1 | RF to BPP 2 | RF between modes | Max. frequency difference |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Full taxon set | 55 | 72 | 8 | 14 | 6 | 0.526 |
+| Backbone | 9 | 60 | 0 | 0 | 0 | 0.000 |
+| Gibbons and human | 12 | 220 | 2 | 2 | 0 | 0.055 |
+| Papionini | 11 | 160 | 2 | 2 | 0 | 0.139 |
+| New World monkeys and human | 12 | 144 | 0 | 0 | 0 | 0.222 |
+| Strepsirrhines | 11 | 72 | 0 | 0 | 0 | 0.012 |
 
-### 复现关键步骤
+**The full BPP run did not establish convergence.** Each 55-species chain retained 5,000 trees after 2,000 burn-in iterations. Its modal tree occurred in 13.08% or 25.22% of draws. The modes differed by three unrooted splits (RF = 6). The clade containing *Hylobates*, *Hoolock* and *Symphalangus* occurred in 100% and 47.42% of the two chains. The total variation distance between sampled topology distributions was 0.973. We report both chains without pooling. The 72-window ML estimate itself recovered only 46 of 52 splits from the first sample.
 
-从 [GenoAstra 4.0.1-gpu27](https://github.com/Wzhennan-icmm/GenoAstra/tree/8928a561f1394b2f66756915b1d2c852d0bc9942) 派生的案例分支运行。需要 Linux、Bash、Python 3.10 以上版本、NumPy、curl、minimap2 2.26、IQ-TREE 2.0.7 与 BPP 4.8.7。完整复算会顺序获取 133 份约 GB 级的压缩 FASTA，包含重复扫描。只需核查结果时可直接下载 ZIP。
+The nine-species backbone is more reproducible. Its six splits agree across ML, strict-clock BPP and a GTR relaxed-clock fit on the same 60 loci. Raw divergence reached 11.33% on this panel and 11.76% on the 55-species subset. The latter received only the strict-clock fit. The backbone result cannot establish convergence for the larger analysis.
+
+For each smaller panel the initial chains retained 20,000 draws apiece. We also changed starting trees and seeds and increased sampling for gibbons and baboons (50,000 draws per chain) and New World monkeys (32,000). The [four-chain comparison](https://github.com/Wzhennan-icmm/GenoAstra/blob/1a18f52fcc0da6690039a78fb9aed8f310ddfa3b/examples/primates/validation/results/comparison/across_runs.tsv) reveals differences that a pair of matching modes can miss. See [pairwise divergence](https://github.com/Wzhennan-icmm/GenoAstra/blob/1a18f52fcc0da6690039a78fb9aed8f310ddfa3b/examples/primates/validation/results/comparison/divergence.tsv) and the [control files](https://github.com/Wzhennan-icmm/GenoAstra/tree/1a18f52fcc0da6690039a78fb9aed8f310ddfa3b/examples/primates/validation/results/data).
+
+[Method comparisons](https://github.com/Wzhennan-icmm/GenoAstra/blob/1a18f52fcc0da6690039a78fb9aed8f310ddfa3b/examples/primates/validation/results/comparison/methods.tsv) · [Unrooted split frequencies](https://github.com/Wzhennan-icmm/GenoAstra/blob/1a18f52fcc0da6690039a78fb9aed8f310ddfa3b/examples/primates/validation/results/comparison/support.tsv) · [55-species ML](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/1a18f52fcc0da6690039a78fb9aed8f310ddfa3b/examples/primates/validation/results/data/joint/tree.nwk) · [BPP mode 1](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/1a18f52fcc0da6690039a78fb9aed8f310ddfa3b/examples/primates/validation/results/data/joint/A01_1/map.nwk) · [BPP mode 2](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/1a18f52fcc0da6690039a78fb9aed8f310ddfa3b/examples/primates/validation/results/data/joint/A01_2/map.nwk) · [Rooted clade diagnostics](https://github.com/Wzhennan-icmm/GenoAstra/blob/1a18f52fcc0da6690039a78fb9aed8f310ddfa3b/examples/primates/validation/results/data/joint/clades.tsv)
+
+### Four difficult relationships
+
+**Gibbons.** Both full ML trees place *Nomascus* first among the four sampled genera, as in the whole-genome analysis of [Shao et al. (2023)](https://doi.org/10.1126/science.abn6919). The 384-window UFBoot is 88%. [Wang et al. (2026)](https://doi.org/10.1016/j.cell.2025.10.016) place *Hylobates* first and pair *Hoolock* with *Symphalangus*. The two longer BPP chains on 220 gibbon loci also place *Hylobates* first but group *Symphalangus* with *Nomascus* (frequencies 0.725 and 0.672). The relationship among the four genera remains sensitive to the panel and model. Within *Nomascus*, the same chains favor the *N. concolor* placement (0.995 and 0.951), while its local window-resampling fraction is only 0.417 on the 384-window panel.
+
+**Baboons.** *Papio anubis* and *P. hamadryas* form a pair in both full ML analyses (100% each), in 99.97% of local window resamples and after each chromosome deletion. The southern relationships are different. The 384-window tree pairs *P. kindae* with *P. ursinus* (100%). The 160-locus group analysis instead pairs *P. cynocephalus* with *P. ursinus* (ML 80%, longer BPP chains 0.831 and 0.835). Both constrained pairings remain plausible in the new AU test (p = 0.231 and 0.355). [Genome-wide evidence for reticulation in baboons](https://doi.org/10.1126/science.abn8153) cautions against a simple bifurcating interpretation.
+
+**Night monkeys.** All three placements of *Aotus* survive the AU test on the earlier group alignment (p ≥ 0.306) and on the new one (p ≥ 0.163). On the same 144 loci both initial BPP modes join *Aotus* with *Cebus* and *Saimiri*, whereas both longer runs join it with the marmosets and tamarins. The frequency of the latter clade changed from 0.228 and 0.450 to 0.853 and 0.926. Starting trees, seeds and run lengths all changed. The best local arrangement on 384 windows wins only 48.52% of window resamples. [Earlier analyses](https://doi.org/10.1371/journal.pone.0201254) also found that the placement changed across data sets.
+
+**Lemurs.** Indriidae and Cheirogaleidae group together in the full ML trees (98% and 100%), the 72-locus strepsirrhine ML tree (97%) and both group BPP modes. The two alternatives have AU p = 0.0279 and 0.0092 on the new panel. This result is compatible with [Everson et al. (2025)](https://doi.org/10.1038/s41467-025-62310-y) after pruning Lepilemuridae. We have no representatives of that family and cannot test its placement.
+
+These tests answer different questions. IQ-TREE AU tests used site resampling on the group alignments, 10,000 replicates and three constrained placements. We added the unconstrained optimum when distinct. A constraint may fix several relationships at once. Values are nominal and exploratory. A large p-value leaves a candidate in contention.
+
+Separately, we evaluated ten edges selected from the earlier tree. We fixed the rest of that tree, scored the two nearest-neighbour interchanges and the original arrangement on the 384 new windows, then resampled whole windows 10,000 times. We also dropped each of the 22 chromosomes in turn. Frequencies are conditional on these three alternatives and fixed likelihood estimates. They do not measure posterior probability.
+
+[AU tests, earlier loci](https://github.com/Wzhennan-icmm/GenoAstra/blob/1a18f52fcc0da6690039a78fb9aed8f310ddfa3b/examples/primates/validation/results/AU/prior/tests.tsv) · [AU tests, new loci](https://github.com/Wzhennan-icmm/GenoAstra/blob/1a18f52fcc0da6690039a78fb9aed8f310ddfa3b/examples/primates/validation/results/AU/fresh/tests.tsv) · [Window resampling](https://github.com/Wzhennan-icmm/GenoAstra/blob/1a18f52fcc0da6690039a78fb9aed8f310ddfa3b/examples/primates/validation/results/neighbours/neighbours.tsv) · [Window log likelihoods](https://github.com/Wzhennan-icmm/GenoAstra/blob/1a18f52fcc0da6690039a78fb9aed8f310ddfa3b/examples/primates/validation/results/neighbours/logL.tsv)
+
+### Reproduce the analysis
+
+GenoAstra 4.0.1-gpu27 chains anchors, parses trees and BPP output, compares splits and draws the chromosome tracks. The case scripts use minimap2 2.26 for mapping, IQ-TREE 2.0.7 for likelihood inference and BPP 4.8.7 for the multispecies coalescent. The first commands verify the saved results and redraw Figure 1 without downloading genome assemblies.
 
 ```bash
-git clone --branch examples/primate-55 --single-branch https://github.com/Wzhennan-icmm/GenoAstra.git
+git clone --single-branch -b examples/primate-55 https://github.com/Wzhennan-icmm/GenoAstra.git
 cd GenoAstra
-git checkout 7f86815b8a8fd2f926c6d3dfc013c2367a8835d9
-(cd examples/primates/results && sha256sum -c SHA256SUMS)
-bash examples/primates/reproduce.sh ../primate55-output
+git checkout 1a18f52fcc0da6690039a78fb9aed8f310ddfa3b
+v=examples/primates/validation
+(cd "$v/results" && sha256sum -c SHA256SUMS)
+python3 "$v/plot_genomes.py" --data "$v/results/wga" --out redraw
 ```
 
-1. 对照 [NCBI 组装报告](https://github.com/Wzhennan-icmm/GenoAstra/blob/7f86815b8a8fd2f926c6d3dfc013c2367a8835d9/examples/primates/results/inputs/ncbi.tsv)核查物种与登录号。实际计算从公开 NCBI 路径读取 FASTA，逐份核对 MD5。候选库有六份压缩文件字节数和公开副本不同，不能据此断言序列有差异。图中 T2T 是来源清单标签，正式组装级别见报告。主面板有 23 个 Chromosome、2 个 Complete Genome、25 个 Scaffold 和 5 个 Contig。
-2. 使用 `minimap2 -x asm20 -k15 -w16 -I8G -t3 -N20 -p0.55 -c --cs=long` 对每个完整组装搜索。覆盖窗口至少 60%、一致性至少 70% 的已报告命中超过一个时排除。保留 MAPQ 40–254、两端各截断不超过 300 bp、一致性至少 75%、中心 900 bp 至少有 810 个 ACGT 的窗口。这些过滤不能保证绝对单拷贝、严格直系同源或中性。
-3. GenoAstra 的 `Aln` 和 `build_blocks` 在同一对序列、同一方向上动态规划成链。稀疏扫描允许最大间隔 600 kb，要求两端各跨至少 200 kb。chr1 将 NC_000001.11 按 3 kb 无重叠铺窗，排除模糊碱基后有 76,747 个候选，成链间隔和最低跨度分别为 18 kb 与 7.5 kb。两种分析至少需 3 个锚点。坐标从 1 起计、闭区间，块跨度包括未观测的间隙。
-4. 建树使用通过定位过滤的窗口，包括未成链的锚点。按人类坐标投影中心 900 bp，忽略相对人类的插入。联合树优先选择高覆盖窗口，要求至少 75% 物种出现、相邻起点至少相距 2.8 Mb、每列至少 70% 物种有碱基，每个窗口至少保留 250 列。用 IQ-TREE 的 GTR+G4 模型做无约束最大似然推断，另做 200 次按窗口重抽样的 JC69 邻接树对照。GenoAstra 负责读树、比较二分支、计算 RF 和绘图。
+The [run guide](https://github.com/Wzhennan-icmm/GenoAstra/tree/1a18f52fcc0da6690039a78fb9aed8f310ddfa3b/examples/primates/validation) includes a single-panel refit. To repeat all steps on Linux with the dependencies installed, use a new working directory. This reads 77 compressed assemblies including repeated scans.
 
-### 原项目中需要修正的解释
+```bash
+bash examples/primates/validation/run.sh ../primate-validation-work
+```
 
-- 原树是分组结果拼合的汇总树。原文本树有 55 个末端、53 个标注数值的内部节点，其中按显示值计有 48 个至少为 0.99。根没有数值。比较时使用可解析的独立 Newick 文件，避免 PDF 中多余括号。原项目留存材料缺少完整的逐位点比对和链文件，本例是重新计算，不承诺恢复旧链的数值。
-- 对完整哺乳动物组装采用 450 Mb 分段索引会使基于 MAPQ 的筛选失去可靠性。本例采用 8 Gb 单索引并检查日志，详见 [minimap2 手册](https://lh3.github.io/minimap2/minimap2.html)。更正普通狨 GCA_011100555.1 的下载目录为 `mCalJac1.pat.X`，识别 *Hylobates pileatus* 的 `LG01`（CM038516.1）。两种仰鼻猴的科为 Cercopithecidae，Colobinae 为亚科。11 种湿鼻类涉及 5 个科。
-- 把 *P. hamadryas* 与 *P. kindae* 当作姐妹群时，第三种为 *P. anubis*，外群为 *Lophocebus aterrimus*，889 个窗口得到 D = −0.370、按染色体删一法 Z = −5.825。按重算树将 *P. hamadryas* 与 *P. anubis* 成对，在相同位点上得到 D = 0.061、Z = 0.810。按原登录号重算，890 个窗口上同一组检验的 Z 从 −5.934 变为 0.514。三种排列共享同一批数据，属于假设敏感性检查。改变姐妹群假设会改变 D 的解释，不能从这一对照直接认定基因流存在或缺失。
-- 9 组四物种对照与 4 个固定网络单列为探索性分析。N1 两条链的 φ 均值为 0.364、0.357，95% HPD 分别为 0.050–0.822、0.055–0.742，批次 ESS 约 126、133。未检出不对称不足以证明只有不完全谱系分选。P3 的名称与方向描述存在冲突，故保留原始控制树与 φ 列名，以[软件参数定义](https://bpp.github.io/bpp-manual/bpp-4-manual/)为准。边界区间没有样本也不应记为无限贝叶斯因子。
+**Locus selection.** We kept the 55 original taxa, one assembly per species from a 255-entry inventory, and retrieved the matching public FASTAs with MD5 verification. Of the 256 loci originally selected, the alternative assembly analysis reused 241 and the matched 96-window control reused 93. To test sensitivity to locus choice, we screened 57,143 other 3 kb windows on GRCh38 autosomes. We excluded starts within 40 kb of any of 1,541 earlier starts. A retained candidate had to occur in a human self-alignment block and in GenoAstra blocks in at least 12 of 24 other chromosome-scale assemblies. This left 42,534 candidates, of which 13,704 were callable in ≥42 species. We sampled across chromosomes with a 2.8 Mb minimum spacing, favoring coverage of poorly represented taxa. We did not rank windows by support for a topology.
 
-[四物种排列与 D](https://github.com/Wzhennan-icmm/GenoAstra/blob/7f86815b8a8fd2f926c6d3dfc013c2367a8835d9/examples/primates/results/current/quartets/quartets.tsv) · [固定网络、区间与诊断](https://github.com/Wzhennan-icmm/GenoAstra/blob/7f86815b8a8fd2f926c6d3dfc013c2367a8835d9/examples/primates/results/current/networks/summary.tsv) · [P3 控制树](https://github.com/Wzhennan-icmm/GenoAstra/blob/7f86815b8a8fd2f926c6d3dfc013c2367a8835d9/examples/primates/results/current/networks/P3/20267/bpp.ctl) · [软件及脚本](https://github.com/Wzhennan-icmm/GenoAstra/tree/7f86815b8a8fd2f926c6d3dfc013c2367a8835d9/examples/primates)
+**Alignment.** The central 900 bases were projected onto human coordinates. Insertions relative to human were omitted. The full panels retained columns with ≥70% occupancy. The group panels retained complete columns. A species could contribute a unique filtered mapping even if its own scaffold was too short to establish synteny. This strategy favors conserved, mappable sequence. It cannot establish single-copy orthology for every taxon.
+
+**Inference.** We ran unconstrained GTR+G4 searches with 1,000 ultrafast bootstraps. BPP A01 used one sequence per observed species and locus, a JC69 substitution model and variable locus rates. The 55-species chains began at the historical and 256-window trees. The [BPP manual](https://bpp.github.io/bpp-manual/bpp-4-manual/) cautions against the simple clock and substitution assumptions at large divergences. We also fitted GTR with independent branch rates on the nine-species backbone. No migration model was fitted. Differences can reflect both substitution and genealogical models.
+
+**Chromosome mapping.** This separate scan used every named nuclear chromosome or linkage group, including available sex chromosomes. We tiled GRCh38 chromosomes 1–22, X and Y at 100 kb, mapped each tile to each of the other 11 genomes, and kept at most one high-confidence primary chain per tile and genome. GenoAstra linked 292,144 of 300,118 anchors into 4,317 blocks, with a 500 kb maximum gap, at least two anchors and a minimum span of 100 kb per side. The atlas displays 2,672 blocks spanning ≥500 kb on both sides. Block spans may contain gaps. The scan uses approximate minimap2 seed chains without base-level alignment. Unplaced sequences and mitochondria are excluded.
+
+[Checksums](https://github.com/Wzhennan-icmm/GenoAstra/blob/1a18f52fcc0da6690039a78fb9aed8f310ddfa3b/examples/primates/validation/results/SHA256SUMS) · [Mapping statistics](https://github.com/Wzhennan-icmm/GenoAstra/blob/1a18f52fcc0da6690039a78fb9aed8f310ddfa3b/examples/primates/validation/results/data/mapping.tsv) · [Genome anchors](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/1a18f52fcc0da6690039a78fb9aed8f310ddfa3b/examples/primates/validation/results/wga/anchors.tsv.gz) · [All blocks](https://github.com/Wzhennan-icmm/GenoAstra/blob/1a18f52fcc0da6690039a78fb9aed8f310ddfa3b/examples/primates/validation/results/wga/blocks.tsv) · [Chromosome pairs](https://github.com/Wzhennan-icmm/GenoAstra/blob/1a18f52fcc0da6690039a78fb9aed8f310ddfa3b/examples/primates/validation/results/figures/links.tsv) · [Earlier case and network tests](https://github.com/Wzhennan-icmm/GenoAstra/blob/430df9b0060caafdbe331eb2fbd75cf5d9ef0fe0/examples/primates/Primate-phylogenomics.md) · [Writing guide](https://github.com/Wzhennan-icmm/GenoAstra/wiki/Writing-a-case-study)
