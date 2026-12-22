@@ -1,0 +1,51 @@
+name: Cross-check raw and collapsed topology counts on held-out loci
+on:
+  push:
+    branches: [examples/primate-55]
+    paths: ['.github/workflows/msc-held-out-report.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  report:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51094888980
+          pattern: 'check-*'
+          path: stage
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51091345662
+          pattern: 'trees-*'
+          path: stage
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51090995883
+          pattern: 'statistics'
+          path: stage/flow
+          merge-multiple: true
+      - run: |
+          d=examples/primates/conflict
+          mkdir -p stage/tables
+          python3 "$d/quartets.py" stage/replicate stage/flow/replicate_gene --replicate
+          python3 "$d/replicate.py" stage
+          mkdir -p keep/flow
+          cp -r stage/tables stage/replicate keep/
+          cp -r stage/flow/replicate_gene keep/flow/
+          du -sh keep/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: holdout-report
+          path: keep/
+          retention-days: 14
