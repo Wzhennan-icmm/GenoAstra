@@ -1,0 +1,25 @@
+name: Verify IQ-TREE branch numbering against the native CF table
+on:
+  push:
+    branches: [examples/primate-55]
+    paths: ['.github/workflows/msc-cf-check.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51090573973
+          pattern: 'trees-papionini3'
+          path: saved
+          merge-multiple: true
+      - run: |
+          cd saved/trees/papionini3
+          cat astral_cf.cf.branch
+          head -42 astral_cf.cf.stat
+          cat astral.nwk
+          head -c 700 astral.annotated.nwk
