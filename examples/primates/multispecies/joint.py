@@ -153,7 +153,7 @@ if __name__=='__main__':
             d=out/name/('A01_'+str(i))
             d.mkdir()
             ctl=(control/'joint'/d.name/'bpp.ctl').read_text()
-            ctl=ctl.replace('nloci = 72','nloci = '+str(size)).replace('threads = 1','threads = 3')
+            ctl=ctl.replace('nloci = 72','nloci = '+str(size)).replace('threads = 1','threads = 3' if size>72 else 'threads = 1')
             (d/'bpp.ctl').write_text(ctl)
     write(out/'summary.tsv','panel tips loci chromosomes sites variable informative min_pair_bp min_callable_loci nearest_old_start_bp min_chained_species'.split(),results)
     import zipfile
