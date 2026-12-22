@@ -27,6 +27,15 @@ with open(target/'mapping.tsv','w') as table:
         for ext in ('.anchors.tsv','.blocks.tsv','.fa','.qc'):
             p=folder/(code+ext)
             shutil.copyfile(p,out/p.name)
+if name=='archive':
+    import runpy
+    runpy.run_path(str(base/'restrict.py'))
+    with open(target/'mapping.tsv','w') as table:
+        print(*qc,file=table,sep='\t')
+        for item in panel:
+            code=item["code"]
+            info=(out/(code+'.qc')).read_text().split()
+            print(code,item['accession'],*info[1:],file=table,sep='\t')
 for kind in ('anchors','blocks'):
     with gzip.open(target/(kind+'.tsv.gz'),'wt') as o:
         for i,row in enumerate(panel):

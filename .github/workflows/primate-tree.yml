@@ -1,0 +1,45 @@
+name: Primate current panel ML and synteny
+on:
+  push:
+    branches: [examples/primate-55]
+    paths: ['.github/workflows/primate-tree.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  analysis:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 34
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51007030277
+          pattern: '*'
+          path: processed
+          merge-multiple: true
+      - name: Fit a nuclear tree without a guide or an imposed outgroup
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq iqtree python3-numpy
+          export PATH="/usr/lib/iqtree/bin:$PATH"
+          (iqtree2 --version || iqtree --version)
+          d=examples/primates
+          python3 $d/gather.py panel
+          python3 $d/quartets.py collected result/quartets
+          python3 $d/fit.py --ga scripts --data collected --meta $d/panel.tsv --reference $d/reference.nwk --out result
+          for g in all gibbon papionini platyrrhini strepsirrhini; do
+            cat result/$g/tree.nwk
+            tail -5 result/$g/execution.log
+          done
+          python3 $d/atlas.py --data collected --panel $d/panel.tsv --result result --out result/atlas
+          head -8 result/atlas/summary.tsv
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: report-panel
+          path: result/
+          retention-days: 14
