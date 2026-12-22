@@ -32,7 +32,7 @@ jobs:
           for group in gibbon papionini platyrrhini; do
             python3 examples/primates/coalescent.py --prepare --data processed --group "$group" --out bppout/"$group"
           done
-          python3 examples/primates/networks.py --data bppout --out networks --bpp "$exe" --timeout 1100
+          python3 examples/primates/networks.py --data bppout --out networks --bpp "$exe" --timeout 1400 --n1-samples 12000
       - uses: actions/upload-artifact@v4
         if: always()
         with:

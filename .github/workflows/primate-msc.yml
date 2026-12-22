@@ -1,4 +1,4 @@
-name: Primate multispecies coalescent regression
+name: Check sensitivity to the gibbon starting tree at full length
 on:
   push:
     branches: [examples/primate-55]
@@ -9,11 +9,11 @@ permissions:
 jobs:
   bpp:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 55
     strategy:
       fail-fast: false
       matrix:
-        group: [gibbon, papionini, platyrrhini, strepsirrhini, backbone]
+        group: [gibbon]
     env:
       GROUP: ${{ matrix.group }}
     steps:
@@ -35,13 +35,11 @@ jobs:
           tar -xf bpp-release.tar.gz -C binbpp
           exe=$(find binbpp -type f -name bpp | head -1)
           "$exe" --version
-          opt=()
-          if [ "$GROUP" = gibbon ]; then opt=(--burnin 1000 --samples 3500); fi
-          python3 examples/primates/coalescent.py --data processed --group "$GROUP" --bpp "$exe" --out bppout/"$GROUP" --timeout 1450 "${opt[@]}"
+          python3 examples/primates/coalescent.py --data processed --group "$GROUP" --bpp "$exe" --out bppout/"$GROUP" --timeout 3000
           head -25 bppout/"$GROUP"/clades.tsv
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: msc-${{ matrix.group }}
+          name: full-${{ matrix.group }}
           path: bppout/
           retention-days: 14
