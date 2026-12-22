@@ -1,0 +1,31 @@
+name: Select autosomal synteny anchors in the olive baboon including both arms of chromosome 20
+on:
+  push:
+    branches: [examples/primate-55]
+    paths: ['.github/workflows/retic-olive.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  local-reference:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {panel: bab, code: Panu}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=20 update -qq
+          sudo apt-get install -y -qq minimap2
+          minimap2 --version
+          d=examples/primates/reticulation
+          python3 "$d/map.py" ${{ matrix.panel }} ${{ matrix.code }} maps
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ref-${{ matrix.panel }}
+          path: maps/
+          retention-days: 14

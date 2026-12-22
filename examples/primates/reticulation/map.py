@@ -17,11 +17,15 @@ def candidates(fasta,out):
             m=re.search(r'\bchromosome[: ]+(\d+)\b',header,re.I)
             if m and not re.search(r'unloc|unplaced|scaffold|alternate',header,re.I):
                 name='chr'+str(int(m[1]))
+                arm=re.search(r'chromosome 20 20([AB])\b',header)
+                if arm:name+=arm[1]
                 if name in labels:raise ValueError(header)
                 labels[name]=header[1:].split()[0]
                 print('CHR',header[:150])
     print('AUTOSOMES',labels,flush=True)
-    assert len(labels)>=18 and set(labels)=={'chr'+str(i) for i in range(1,1+len(labels))}
+    chrom={int(re.search(r'\d+',k)[0]) for k in labels}
+    assert len(chrom)>=18 and chrom==set(range(1,1+len(chrom)))
+    if 'chr20A' in labels:assert 'chr20B' in labels and 'chr20' not in labels
     ids={v:k for k,v in labels.items()}
     with open(out/'chromosomes.tsv','w') as lengths, gzip.open(fasta,'rb') as f,open('candidates.fa','wb') as fa:
         print('chr\taccession\tlength\tqueries',file=lengths)
