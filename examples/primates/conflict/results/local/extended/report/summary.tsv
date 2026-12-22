@@ -1,0 +1,9 @@
+panel	tips	loci	chains	draws	starts	min_switches	max_switches	max_mode_RF	max_rooted_mode_RF	max_TV	max_gap	max_half	variables	max_Rhat	min_bulk_ESS	variables_with_static_chain	status	largest_gap_clade
+Hylobates_A	6	88	4	800000	4	18445	19258	0	0	0.0155788	0.0155787	0.02255	3	1.0001942	16356.267794	0	passes_screen	Hagi,Hmol,Hmue
+Hylobates_B	6	88	4	800000	4	17146	17917	0	0	0.0094175	0.008405	0.0292775	3	1.0002257	20383.5570186	0	passes_screen	Hagi,Hmue
+Nomascus5_A	6	88	4	800000	4	10693	11965	0	0	0.01983	0.01983	0.029075	3	1.0004711	8533.6309999	0	passes_screen	Ncon,Nleu,Nsik
+Nomascus5_B	6	88	4	800000	4	5360	5926	0	0	0.0200687	0.0200687	0.08198	2	1.0019489	2212.8796572	0	discordant	Nann,Ngab,Nleu,Nsik
+Papio6_A	7	88	4	800000	4	31429	31890	0	0	0.0548688	0.0358587	0.054055	11	1.0009837	3967.1812758	0	discordant	Panu,Pham,Pkin,Ppap,Purs
+Papio6_B	7	88	4	800000	4	32672	33596	0	0	0.0402762	0.0216125	0.0364175	10	1.0006291	5611.0203012	0	passes_screen	Panu,Pcyn,Pham,Ppap
+genera_A	5	88	4	800000	4	10622	11421	0	0	0.011115	0.0111113	0.026055	2	1.0002539	10154.6196563	0	passes_screen	Nleu,Ssyn
+genera_B	5	88	4	800000	4	32259	33461	0	0	0.0376413	0.0363	0.06883	8	1.001242	3050.7725205	0	discordant	Hleu,Nleu,Ssyn

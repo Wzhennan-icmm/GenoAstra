@@ -1,0 +1,4 @@
+panel	tips	loci	chains	draws	starts	min_switches	max_switches	max_mode_RF	max_rooted_mode_RF	max_TV	max_gap	max_half	variables	max_Rhat	min_bulk_ESS	variables_with_static_chain	status	largest_gap_clade
+full216	55	216	4	15000	2	29	49	2	2	0.7736667	0.6272667	0.7237333	15	1.6254534	6.9413449	8	discordant	Pkin,Purs
+full216_original_move	55	216	2	15000	2	29	48	0	0	0.7736667	0.6204667	0.7237333	15	2.1652659	2.5660418	7	discordant	Pcyn,Pkin,Purs
+full216_low_SNL	55	216	2	15000	2	37	49	2	2	0.5371333	0.4331333	0.5845333	9	1.4055187	4.3968095	1	discordant	Ncon,Ngab

@@ -1,0 +1,8 @@
+taxa	overlap	min_rooted_RF	max_rooted_RF	min_RF	max_RF	matched_rooted_of_16	matched_unrooted_of_16
+ape	0	0	0	0	0	16	16
+crested	0	2	2	0	0	0	16
+macaques	0	2	2	0	0	0	16
+night	0	0	0	0	0	16	16
+north	0	0	0	0	0	16	16
+smallapes	0	0	0	0	0	16	16
+south	0	2	2	0	0	0	16

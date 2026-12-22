@@ -1,0 +1,15 @@
+panel	tips	loci	chains	draws	starts	min_switches	max_switches	max_mode_RF	max_rooted_mode_RF	max_TV	max_gap	max_half	variables	max_Rhat	min_bulk_ESS	variables_with_static_chain	status	largest_gap_clade
+ape_A	3	88	4	200000	3	15263	15781	0	0	0.009805	0.009805	0.02257	3	1.0001972	7428.5738953	0	passes_screen	Hleu,Nleu
+ape_B	3	88	4	200000	3	16677	17509	0	0	0.031375	0.031375	0.04251	3	1.0007715	10223.9344656	0	passes_screen	Hleu,Nleu
+crested_A	3	88	4	200000	3	11137	12171	0	0	0.04286	0.04286	0.05095	3	1.0010321	6227.0528918	0	discordant	Ncon,Ngab
+crested_B	3	88	4	200000	3	7896	9154	0	0	0.01725	0.01725	0.01044	2	1.000236	11202.5112067	0	passes_screen	Ngab,Nsik
+macaques_A	3	88	4	200000	3	17921	19137	0	0	0.012375	0.012375	0.00769	3	1.0000987	21915.470943	0	passes_screen	Mmul,Mnem
+macaques_B	3	88	4	200000	3	31555	32669	0	0	0.00546	0.00546	0.01697	3	1.0000733	41834.1716266	0	passes_screen	Mmul,Mthi
+night_A	3	88	4	200000	3	0	0	0	0	0.0	0.0	0.0	0	NA	NA	0	invariant	-
+night_B	3	88	4	200000	3	0	0	0	0	0.0	0.0	0.0	0	NA	NA	0	invariant	-
+north_A	3	88	4	200000	3	7340	8052	0	0	0.024825	0.024825	0.03728	2	1.0006372	5472.3979209	0	passes_screen	Panu,Ppap
+north_B	3	88	4	200000	3	207	333	0	0	0.00246	0.00246	0.00907	0	NA	NA	0	concentrated	Panu,Ppap
+smallapes_A	3	88	4	200000	3	5888	6617	0	0	0.00823	0.00823	0.01229	2	1.0001826	9372.6016693	0	passes_screen	Hagi,Hklo
+smallapes_B	3	88	4	200000	3	9587	12027	0	0	0.064475	0.064475	0.04584	3	1.0021298	5700.559901	0	discordant	Hklo,Hmol
+south_A	3	88	4	200000	3	17280	18517	0	0	0.0198	0.0198	0.02899	3	1.0003464	11110.3016878	0	passes_screen	Pcyn,Pkin
+south_B	3	88	4	200000	3	17976	19185	0	0	0.02509	0.02509	0.02009	3	1.000244	12124.3642575	0	passes_screen	Pcyn,Pkin

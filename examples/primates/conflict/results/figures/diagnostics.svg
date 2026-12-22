@@ -1,0 +1,702 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1570" height="1880" viewBox="0 0 1570 1880" font-family="system-ui, -apple-system, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif">
+<title>Do four chains agree on the same loci?</title>
+<rect width="100%" height="100%" fill="#fcfcfb"/>
+<rect x="0" y="0" width="1570" height="1880" fill="#FFFFFF"/>
+<rect x="0" y="0" width="12" height="132" fill="#007A74"/>
+<text x="40.0" y="34.0" font-size="17" text-anchor="start" fill="#007A74" font-weight="bold">GENOASTRA    /    BPP DIAGNOSTICS                                        03     •     MULTISPECIES COALESCENT</text>
+<text x="40.0" y="79.0" font-size="36" text-anchor="start" fill="#102E43" font-weight="bold">Do four chains agree on the same loci?</text>
+<text x="40.0" y="116.0" font-size="20" text-anchor="start" fill="#466378" font-weight="normal">Each pair of bars shows the largest between-chain gap and the largest within-chain half shift in rooted clade frequency.</text>
+<path d="M40,139 L1532,139" stroke="#E6EDF1" stroke-width="1.6" fill="none"/>
+<text x="42.0" y="180.0" font-size="24" text-anchor="start" fill="#102E43" font-weight="bold">A    Local panels</text>
+<rect x="490" y="165" width="35" height="12" fill="#3569AC"/>
+<text x="536.0" y="178.0" font-size="18" text-anchor="start" fill="#466378" font-weight="bold">Chain gap</text>
+<rect x="708" y="165" width="35" height="12" fill="#B74725"/>
+<text x="754.0" y="178.0" font-size="18" text-anchor="start" fill="#466378" font-weight="bold">Half shift</text>
+<text x="1520.0" y="178.0" font-size="18" text-anchor="end" fill="#466378" font-weight="normal">Numbers in parentheses count ingroup species.</text>
+<text x="453.0" y="228.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">Sample θ  ·  40k</text>
+<text x="790.0" y="228.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">Integrate θ  ·  first 40k</text>
+<text x="1127.0" y="228.0" font-size="19" text-anchor="middle" fill="#102E43" font-weight="bold">Integrate θ  ·  200k</text>
+<text x="47.0" y="228.0" font-size="18" text-anchor="start" fill="#466378" font-weight="bold">Group</text>
+<text x="275.0" y="228.0" font-size="18" text-anchor="middle" fill="#466378" font-weight="bold">Set</text>
+<text x="1380.0" y="228.0" font-size="18" text-anchor="middle" fill="#466378" font-weight="bold">R̂ max</text>
+<text x="1480.0" y="228.0" font-size="18" text-anchor="middle" fill="#466378" font-weight="bold">ESS min</text>
+<rect x="36" y="251" width="1490" height="39" fill="#F1F6F8"/>
+<text x="47.0" y="294.0" font-size="19" text-anchor="start" fill="#102E43" font-weight="bold">Gibbon genera</text>
+<text x="275.0" y="276.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="bold">A</text>
+<rect x="317" y="260" width="151" height="8" fill="#E1E9EE"/>
+<rect x="317" y="260" width="12.801025000000001" height="8" fill="#3569AC"/>
+<path d="M324.55,259 L324.55,269" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="524.0" y="269.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.085</text>
+<rect x="317" y="272" width="151" height="8" fill="#E1E9EE"/>
+<rect x="317" y="272" width="31.70245" height="8" fill="#B74725"/>
+<path d="M324.55,271 L324.55,281" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="524.0" y="281.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.210</text>
+<text x="574.0" y="276.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Fail</text>
+<rect x="654" y="260" width="151" height="8" fill="#E1E9EE"/>
+<rect x="654" y="260" width="5.44355" height="8" fill="#3569AC"/>
+<path d="M661.55,259 L661.55,269" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="861.0" y="269.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.036</text>
+<rect x="654" y="272" width="151" height="8" fill="#E1E9EE"/>
+<rect x="654" y="272" width="9.98865" height="8" fill="#B74725"/>
+<path d="M661.55,271 L661.55,281" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="861.0" y="281.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.066</text>
+<text x="911.0" y="276.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Fail</text>
+<rect x="991" y="260" width="151" height="8" fill="#E1E9EE"/>
+<rect x="991" y="260" width="3.372585" height="8" fill="#3569AC"/>
+<path d="M998.55,259 L998.55,269" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="1198.0" y="269.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.022</text>
+<rect x="991" y="272" width="151" height="8" fill="#E1E9EE"/>
+<rect x="991" y="272" width="5.85729" height="8" fill="#B74725"/>
+<path d="M998.55,271 L998.55,281" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="1198.0" y="281.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.039</text>
+<text x="1248.0" y="276.0" font-size="17" text-anchor="middle" fill="#007A74" font-weight="bold">Pass</text>
+<text x="1380.0" y="276.0" font-size="16" text-anchor="middle" fill="#466378" font-weight="normal">1.001</text>
+<text x="1480.0" y="276.0" font-size="16" text-anchor="middle" fill="#466378" font-weight="normal">2,175</text>
+<rect x="36" y="290" width="1490" height="39" fill="#F1F6F8"/>
+<text x="275.0" y="315.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="bold">B</text>
+<rect x="317" y="299" width="151" height="8" fill="#E1E9EE"/>
+<rect x="317" y="299" width="31.3174" height="8" fill="#3569AC"/>
+<path d="M324.55,298 L324.55,308" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="524.0" y="308.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.207</text>
+<rect x="317" y="311" width="151" height="8" fill="#E1E9EE"/>
+<rect x="317" y="311" width="21.290999999999997" height="8" fill="#B74725"/>
+<path d="M324.55,310 L324.55,320" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="524.0" y="320.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.141</text>
+<text x="574.0" y="315.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Fail</text>
+<rect x="654" y="299" width="151" height="8" fill="#E1E9EE"/>
+<rect x="654" y="299" width="37.84815" height="8" fill="#3569AC"/>
+<path d="M661.55,298 L661.55,308" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="861.0" y="308.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.251</text>
+<rect x="654" y="311" width="151" height="8" fill="#E1E9EE"/>
+<rect x="654" y="311" width="20.01505" height="8" fill="#B74725"/>
+<path d="M661.55,310 L661.55,320" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="861.0" y="320.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.133</text>
+<text x="911.0" y="315.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Fail</text>
+<rect x="991" y="299" width="151" height="8" fill="#E1E9EE"/>
+<rect x="991" y="299" width="16.3684" height="8" fill="#3569AC"/>
+<path d="M998.55,298 L998.55,308" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="1198.0" y="308.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.108</text>
+<rect x="991" y="311" width="151" height="8" fill="#E1E9EE"/>
+<rect x="991" y="311" width="6.24385" height="8" fill="#B74725"/>
+<path d="M998.55,310 L998.55,320" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="1198.0" y="320.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.041</text>
+<text x="1248.0" y="315.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Fail</text>
+<text x="1380.0" y="315.0" font-size="16" text-anchor="middle" fill="#466378" font-weight="normal">1.006</text>
+<text x="1480.0" y="315.0" font-size="16" text-anchor="middle" fill="#466378" font-weight="normal">788</text>
+<text x="47.0" y="372.0" font-size="19" text-anchor="start" fill="#102E43" font-weight="bold">Hylobates</text>
+<text x="275.0" y="354.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="bold">A</text>
+<rect x="317" y="338" width="151" height="8" fill="#E1E9EE"/>
+<rect x="317" y="338" width="17.383875" height="8" fill="#3569AC"/>
+<path d="M324.55,337 L324.55,347" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="524.0" y="347.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.115</text>
+<rect x="317" y="350" width="151" height="8" fill="#E1E9EE"/>
+<rect x="317" y="350" width="18.580550000000002" height="8" fill="#B74725"/>
+<path d="M324.55,349 L324.55,359" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="524.0" y="359.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.123</text>
+<text x="574.0" y="354.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Fail</text>
+<rect x="654" y="338" width="151" height="8" fill="#E1E9EE"/>
+<rect x="654" y="338" width="13.329525" height="8" fill="#3569AC"/>
+<path d="M661.55,337 L661.55,347" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="861.0" y="347.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.088</text>
+<rect x="654" y="350" width="151" height="8" fill="#E1E9EE"/>
+<rect x="654" y="350" width="15.303849999999999" height="8" fill="#B74725"/>
+<path d="M661.55,349 L661.55,359" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="861.0" y="359.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.101</text>
+<text x="911.0" y="354.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Fail</text>
+<rect x="991" y="338" width="151" height="8" fill="#E1E9EE"/>
+<rect x="991" y="338" width="4.73989" height="8" fill="#3569AC"/>
+<path d="M998.55,337 L998.55,347" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="1198.0" y="347.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.031</text>
+<rect x="991" y="350" width="151" height="8" fill="#E1E9EE"/>
+<rect x="991" y="350" width="8.99809" height="8" fill="#B74725"/>
+<path d="M998.55,349 L998.55,359" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="1198.0" y="359.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.060</text>
+<text x="1248.0" y="354.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Fail</text>
+<text x="1380.0" y="354.0" font-size="16" text-anchor="middle" fill="#466378" font-weight="normal">1.001</text>
+<text x="1480.0" y="354.0" font-size="16" text-anchor="middle" fill="#466378" font-weight="normal">3,890</text>
+<text x="275.0" y="393.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="bold">B</text>
+<rect x="317" y="377" width="151" height="8" fill="#E1E9EE"/>
+<rect x="317" y="377" width="7.5802000000000005" height="8" fill="#3569AC"/>
+<path d="M324.55,376 L324.55,386" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="524.0" y="386.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.050</text>
+<rect x="317" y="389" width="151" height="8" fill="#E1E9EE"/>
+<rect x="317" y="389" width="13.824050000000002" height="8" fill="#B74725"/>
+<path d="M324.55,388 L324.55,398" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="524.0" y="398.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.092</text>
+<text x="574.0" y="393.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Fail</text>
+<rect x="654" y="377" width="151" height="8" fill="#E1E9EE"/>
+<rect x="654" y="377" width="11.374075000000001" height="8" fill="#3569AC"/>
+<path d="M661.55,376 L661.55,386" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="861.0" y="386.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.075</text>
+<rect x="654" y="389" width="151" height="8" fill="#E1E9EE"/>
+<rect x="654" y="389" width="22.0611" height="8" fill="#B74725"/>
+<path d="M661.55,388 L661.55,398" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="861.0" y="398.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.146</text>
+<text x="911.0" y="393.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Fail</text>
+<rect x="991" y="377" width="151" height="8" fill="#E1E9EE"/>
+<rect x="991" y="377" width="3.96828" height="8" fill="#3569AC"/>
+<path d="M998.55,376 L998.55,386" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="1198.0" y="386.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.026</text>
+<rect x="991" y="389" width="151" height="8" fill="#E1E9EE"/>
+<rect x="991" y="389" width="6.71799" height="8" fill="#B74725"/>
+<path d="M998.55,388 L998.55,398" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="1198.0" y="398.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.044</text>
+<text x="1248.0" y="393.0" font-size="17" text-anchor="middle" fill="#007A74" font-weight="bold">Pass</text>
+<text x="1380.0" y="393.0" font-size="16" text-anchor="middle" fill="#466378" font-weight="normal">1.001</text>
+<text x="1480.0" y="393.0" font-size="16" text-anchor="middle" fill="#466378" font-weight="normal">5,368</text>
+<rect x="36" y="407" width="1490" height="39" fill="#F1F6F8"/>
+<text x="47.0" y="450.0" font-size="19" text-anchor="start" fill="#102E43" font-weight="bold">Nomascus (4)</text>
+<text x="275.0" y="432.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="bold">A</text>
+<rect x="317" y="416" width="151" height="8" fill="#E1E9EE"/>
+<rect x="317" y="416" width="20.649250000000002" height="8" fill="#3569AC"/>
+<path d="M324.55,415 L324.55,425" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="524.0" y="425.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.137</text>
+<rect x="317" y="428" width="151" height="8" fill="#E1E9EE"/>
+<rect x="317" y="428" width="13.52205" height="8" fill="#B74725"/>
+<path d="M324.55,427 L324.55,437" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="524.0" y="437.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.090</text>
+<text x="574.0" y="432.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Fail</text>
+<rect x="654" y="416" width="151" height="8" fill="#E1E9EE"/>
+<rect x="654" y="416" width="12.008275" height="8" fill="#3569AC"/>
+<path d="M661.55,415 L661.55,425" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="861.0" y="425.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.080</text>
+<rect x="654" y="428" width="151" height="8" fill="#E1E9EE"/>
+<rect x="654" y="428" width="12.9558" height="8" fill="#B74725"/>
+<path d="M661.55,427 L661.55,437" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="861.0" y="437.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.086</text>
+<text x="911.0" y="432.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Fail</text>
+<rect x="991" y="416" width="151" height="8" fill="#E1E9EE"/>
+<rect x="991" y="416" width="7.281974999999999" height="8" fill="#3569AC"/>
+<path d="M998.55,415 L998.55,425" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="1198.0" y="425.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.048</text>
+<rect x="991" y="428" width="151" height="8" fill="#E1E9EE"/>
+<rect x="991" y="428" width="12.22647" height="8" fill="#B74725"/>
+<path d="M998.55,427 L998.55,437" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="1198.0" y="437.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.081</text>
+<text x="1248.0" y="432.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Fail</text>
+<text x="1380.0" y="432.0" font-size="16" text-anchor="middle" fill="#466378" font-weight="normal">1.002</text>
+<text x="1480.0" y="432.0" font-size="16" text-anchor="middle" fill="#466378" font-weight="normal">3,417</text>
+<rect x="36" y="446" width="1490" height="39" fill="#F1F6F8"/>
+<text x="275.0" y="471.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="bold">B</text>
+<rect x="317" y="455" width="151" height="8" fill="#E1E9EE"/>
+<rect x="317" y="455" width="4.3790000000000004" height="8" fill="#3569AC"/>
+<path d="M324.55,454 L324.55,464" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="524.0" y="464.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.029</text>
+<rect x="317" y="467" width="151" height="8" fill="#E1E9EE"/>
+<rect x="317" y="467" width="3.25405" height="8" fill="#B74725"/>
+<path d="M324.55,466 L324.55,476" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="524.0" y="476.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.022</text>
+<text x="574.0" y="471.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="bold">Conc.</text>
+<rect x="654" y="455" width="151" height="8" fill="#E1E9EE"/>
+<rect x="654" y="455" width="2.4424249999999996" height="8" fill="#3569AC"/>
+<path d="M661.55,454 L661.55,464" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="861.0" y="464.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.016</text>
+<rect x="654" y="467" width="151" height="8" fill="#E1E9EE"/>
+<rect x="654" y="467" width="6.89315" height="8" fill="#B74725"/>
+<path d="M661.55,466 L661.55,476" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="861.0" y="476.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.046</text>
+<text x="911.0" y="471.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="bold">Conc.</text>
+<rect x="991" y="455" width="151" height="8" fill="#E1E9EE"/>
+<rect x="991" y="455" width="1.930535" height="8" fill="#3569AC"/>
+<path d="M998.55,454 L998.55,464" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="1198.0" y="464.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.013</text>
+<rect x="991" y="467" width="151" height="8" fill="#E1E9EE"/>
+<rect x="991" y="467" width="3.11966" height="8" fill="#B74725"/>
+<path d="M998.55,466 L998.55,476" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="1198.0" y="476.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.021</text>
+<text x="1248.0" y="471.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="bold">Conc.</text>
+<text x="1380.0" y="471.0" font-size="16" text-anchor="middle" fill="#466378" font-weight="normal">–</text>
+<text x="1480.0" y="471.0" font-size="16" text-anchor="middle" fill="#466378" font-weight="normal">–</text>
+<text x="47.0" y="528.0" font-size="19" text-anchor="start" fill="#102E43" font-weight="bold">Nomascus (5)</text>
+<text x="275.0" y="510.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="bold">A</text>
+<rect x="317" y="494" width="151" height="8" fill="#E1E9EE"/>
+<rect x="317" y="494" width="11.026775" height="8" fill="#3569AC"/>
+<path d="M324.55,493 L324.55,503" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="524.0" y="503.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.073</text>
+<rect x="317" y="506" width="151" height="8" fill="#E1E9EE"/>
+<rect x="317" y="506" width="5.8437" height="8" fill="#B74725"/>
+<path d="M324.55,505 L324.55,515" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="524.0" y="515.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.039</text>
+<text x="574.0" y="510.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Fail</text>
+<rect x="654" y="494" width="151" height="8" fill="#E1E9EE"/>
+<rect x="654" y="494" width="10.354825" height="8" fill="#3569AC"/>
+<path d="M661.55,493 L661.55,503" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="861.0" y="503.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.069</text>
+<rect x="654" y="506" width="151" height="8" fill="#E1E9EE"/>
+<rect x="654" y="506" width="14.33745" height="8" fill="#B74725"/>
+<path d="M661.55,505 L661.55,515" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="861.0" y="515.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.095</text>
+<text x="911.0" y="510.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Fail</text>
+<rect x="991" y="494" width="151" height="8" fill="#E1E9EE"/>
+<rect x="991" y="494" width="8.21742" height="8" fill="#3569AC"/>
+<path d="M998.55,493 L998.55,503" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="1198.0" y="503.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.054</text>
+<rect x="991" y="506" width="151" height="8" fill="#E1E9EE"/>
+<rect x="991" y="506" width="7.450340000000001" height="8" fill="#B74725"/>
+<path d="M998.55,505 L998.55,515" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="1198.0" y="515.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.049</text>
+<text x="1248.0" y="510.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Fail</text>
+<text x="1380.0" y="510.0" font-size="16" text-anchor="middle" fill="#466378" font-weight="normal">1.003</text>
+<text x="1480.0" y="510.0" font-size="16" text-anchor="middle" fill="#466378" font-weight="normal">2,331</text>
+<text x="275.0" y="549.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="bold">B</text>
+<rect x="317" y="533" width="151" height="8" fill="#E1E9EE"/>
+<rect x="317" y="533" width="28.769275" height="8" fill="#3569AC"/>
+<path d="M324.55,532 L324.55,542" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="524.0" y="542.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.191</text>
+<rect x="317" y="545" width="151" height="8" fill="#E1E9EE"/>
+<rect x="317" y="545" width="42.05350000000001" height="8" fill="#B74725"/>
+<path d="M324.55,544 L324.55,554" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="524.0" y="554.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.279</text>
+<text x="574.0" y="549.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Fail</text>
+<rect x="654" y="533" width="151" height="8" fill="#E1E9EE"/>
+<rect x="654" y="533" width="42.102575" height="8" fill="#3569AC"/>
+<path d="M661.55,532 L661.55,542" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="861.0" y="542.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.279</text>
+<rect x="654" y="545" width="151" height="8" fill="#E1E9EE"/>
+<rect x="654" y="545" width="27.2706" height="8" fill="#B74725"/>
+<path d="M661.55,544 L661.55,554" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="861.0" y="554.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.181</text>
+<text x="911.0" y="549.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Fail</text>
+<rect x="991" y="533" width="151" height="8" fill="#E1E9EE"/>
+<rect x="991" y="533" width="20.749665" height="8" fill="#3569AC"/>
+<path d="M998.55,532 L998.55,542" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="1198.0" y="542.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.137</text>
+<rect x="991" y="545" width="151" height="8" fill="#E1E9EE"/>
+<rect x="991" y="545" width="9.18684" height="8" fill="#B74725"/>
+<path d="M998.55,544 L998.55,554" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="1198.0" y="554.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.061</text>
+<text x="1248.0" y="549.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Fail</text>
+<text x="1380.0" y="549.0" font-size="16" text-anchor="middle" fill="#466378" font-weight="normal">1.008</text>
+<text x="1480.0" y="549.0" font-size="16" text-anchor="middle" fill="#466378" font-weight="normal">627</text>
+<rect x="36" y="563" width="1490" height="39" fill="#F1F6F8"/>
+<text x="47.0" y="606.0" font-size="19" text-anchor="start" fill="#102E43" font-weight="bold">Papio (5)</text>
+<text x="275.0" y="588.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="bold">A</text>
+<rect x="317" y="572" width="151" height="8" fill="#E1E9EE"/>
+<rect x="317" y="572" width="15.854999999999999" height="8" fill="#3569AC"/>
+<path d="M324.55,571 L324.55,581" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="524.0" y="581.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.105</text>
+<rect x="317" y="584" width="151" height="8" fill="#E1E9EE"/>
+<rect x="317" y="584" width="19.275150000000004" height="8" fill="#B74725"/>
+<path d="M324.55,583 L324.55,593" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="524.0" y="593.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.128</text>
+<text x="574.0" y="588.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Fail</text>
+<rect x="654" y="572" width="151" height="8" fill="#E1E9EE"/>
+<rect x="654" y="572" width="17.4254" height="8" fill="#3569AC"/>
+<path d="M661.55,571 L661.55,581" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="861.0" y="581.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.115</text>
+<rect x="654" y="584" width="151" height="8" fill="#E1E9EE"/>
+<rect x="654" y="584" width="32.525400000000005" height="8" fill="#B74725"/>
+<path d="M661.55,583 L661.55,593" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="861.0" y="593.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.215</text>
+<text x="911.0" y="588.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Fail</text>
+<rect x="991" y="572" width="151" height="8" fill="#E1E9EE"/>
+<rect x="991" y="572" width="7.00187" height="8" fill="#3569AC"/>
+<path d="M998.55,571 L998.55,581" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="1198.0" y="581.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.046</text>
+<rect x="991" y="584" width="151" height="8" fill="#E1E9EE"/>
+<rect x="991" y="584" width="14.455229999999998" height="8" fill="#B74725"/>
+<path d="M998.55,583 L998.55,593" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="1198.0" y="593.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.096</text>
+<text x="1248.0" y="588.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Fail</text>
+<text x="1380.0" y="588.0" font-size="16" text-anchor="middle" fill="#466378" font-weight="normal">1.002</text>
+<text x="1480.0" y="588.0" font-size="16" text-anchor="middle" fill="#466378" font-weight="normal">1,472</text>
+<rect x="36" y="602" width="1490" height="39" fill="#F1F6F8"/>
+<text x="275.0" y="627.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="bold">B</text>
+<rect x="317" y="611" width="151" height="8" fill="#E1E9EE"/>
+<rect x="317" y="611" width="20.1585" height="8" fill="#3569AC"/>
+<path d="M324.55,610 L324.55,620" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="524.0" y="620.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.134</text>
+<rect x="317" y="623" width="151" height="8" fill="#E1E9EE"/>
+<rect x="317" y="623" width="25.85875" height="8" fill="#B74725"/>
+<path d="M324.55,622 L324.55,632" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="524.0" y="632.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.171</text>
+<text x="574.0" y="627.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Fail</text>
+<rect x="654" y="611" width="151" height="8" fill="#E1E9EE"/>
+<rect x="654" y="611" width="17.474474999999998" height="8" fill="#3569AC"/>
+<path d="M661.55,610 L661.55,620" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="861.0" y="620.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.116</text>
+<rect x="654" y="623" width="151" height="8" fill="#E1E9EE"/>
+<rect x="654" y="623" width="20.0226" height="8" fill="#B74725"/>
+<path d="M661.55,622 L661.55,632" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="861.0" y="632.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.133</text>
+<text x="911.0" y="627.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Fail</text>
+<rect x="991" y="611" width="151" height="8" fill="#E1E9EE"/>
+<rect x="991" y="611" width="10.181930000000001" height="8" fill="#3569AC"/>
+<path d="M998.55,610 L998.55,620" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="1198.0" y="620.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.067</text>
+<rect x="991" y="623" width="151" height="8" fill="#E1E9EE"/>
+<rect x="991" y="623" width="7.84747" height="8" fill="#B74725"/>
+<path d="M998.55,622 L998.55,632" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="1198.0" y="632.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.052</text>
+<text x="1248.0" y="627.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Fail</text>
+<text x="1380.0" y="627.0" font-size="16" text-anchor="middle" fill="#466378" font-weight="normal">1.003</text>
+<text x="1480.0" y="627.0" font-size="16" text-anchor="middle" fill="#466378" font-weight="normal">1,018</text>
+<text x="47.0" y="684.0" font-size="19" text-anchor="start" fill="#102E43" font-weight="bold">Papio (6)</text>
+<text x="275.0" y="666.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="bold">A</text>
+<rect x="317" y="650" width="151" height="8" fill="#E1E9EE"/>
+<rect x="317" y="650" width="25.575625" height="8" fill="#3569AC"/>
+<path d="M324.55,649 L324.55,659" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="524.0" y="659.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.169</text>
+<rect x="317" y="662" width="151" height="8" fill="#E1E9EE"/>
+<rect x="317" y="662" width="22.17435" height="8" fill="#B74725"/>
+<path d="M324.55,661 L324.55,671" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="524.0" y="671.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.147</text>
+<text x="574.0" y="666.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Fail</text>
+<rect x="654" y="650" width="151" height="8" fill="#E1E9EE"/>
+<rect x="654" y="650" width="19.3431" height="8" fill="#3569AC"/>
+<path d="M661.55,649 L661.55,659" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="861.0" y="659.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.128</text>
+<rect x="654" y="662" width="151" height="8" fill="#E1E9EE"/>
+<rect x="654" y="662" width="35.44725" height="8" fill="#B74725"/>
+<path d="M661.55,661 L661.55,671" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="861.0" y="671.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.235</text>
+<text x="911.0" y="666.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Fail</text>
+<rect x="991" y="650" width="151" height="8" fill="#E1E9EE"/>
+<rect x="991" y="650" width="10.836514999999999" height="8" fill="#3569AC"/>
+<path d="M998.55,649 L998.55,659" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="1198.0" y="659.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.072</text>
+<rect x="991" y="662" width="151" height="8" fill="#E1E9EE"/>
+<rect x="991" y="662" width="15.193620000000001" height="8" fill="#B74725"/>
+<path d="M998.55,661 L998.55,671" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="1198.0" y="671.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.101</text>
+<text x="1248.0" y="666.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Fail</text>
+<text x="1380.0" y="666.0" font-size="16" text-anchor="middle" fill="#466378" font-weight="normal">1.005</text>
+<text x="1480.0" y="666.0" font-size="16" text-anchor="middle" fill="#466378" font-weight="normal">1,098</text>
+<text x="275.0" y="705.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="bold">B</text>
+<rect x="317" y="689" width="151" height="8" fill="#E1E9EE"/>
+<rect x="317" y="689" width="22.736825" height="8" fill="#3569AC"/>
+<path d="M324.55,688 L324.55,698" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="524.0" y="698.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.151</text>
+<rect x="317" y="701" width="151" height="8" fill="#E1E9EE"/>
+<rect x="317" y="701" width="33.31815" height="8" fill="#B74725"/>
+<path d="M324.55,700 L324.55,710" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="524.0" y="710.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.221</text>
+<text x="574.0" y="705.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Fail</text>
+<rect x="654" y="689" width="151" height="8" fill="#E1E9EE"/>
+<rect x="654" y="689" width="13.903325" height="8" fill="#3569AC"/>
+<path d="M661.55,688 L661.55,698" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="861.0" y="698.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.092</text>
+<rect x="654" y="701" width="151" height="8" fill="#E1E9EE"/>
+<rect x="654" y="701" width="19.22985" height="8" fill="#B74725"/>
+<path d="M661.55,700 L661.55,710" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="861.0" y="710.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.127</text>
+<text x="911.0" y="705.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Fail</text>
+<rect x="991" y="689" width="151" height="8" fill="#E1E9EE"/>
+<rect x="991" y="689" width="15.53035" height="8" fill="#3569AC"/>
+<path d="M998.55,688 L998.55,698" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="1198.0" y="698.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.103</text>
+<rect x="991" y="701" width="151" height="8" fill="#E1E9EE"/>
+<rect x="991" y="701" width="10.16079" height="8" fill="#B74725"/>
+<path d="M998.55,700 L998.55,710" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="1198.0" y="710.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.067</text>
+<text x="1248.0" y="705.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Fail</text>
+<text x="1380.0" y="705.0" font-size="16" text-anchor="middle" fill="#466378" font-weight="normal">1.004</text>
+<text x="1480.0" y="705.0" font-size="16" text-anchor="middle" fill="#466378" font-weight="normal">999</text>
+<rect x="36" y="719" width="1490" height="39" fill="#F1F6F8"/>
+<text x="47.0" y="762.0" font-size="19" text-anchor="start" fill="#102E43" font-weight="bold">Macaca (3)</text>
+<text x="275.0" y="744.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="bold">A</text>
+<rect x="317" y="728" width="151" height="8" fill="#E1E9EE"/>
+<rect x="317" y="728" width="0.0" height="8" fill="#3569AC"/>
+<path d="M324.55,727 L324.55,737" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="524.0" y="737.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.000</text>
+<rect x="317" y="740" width="151" height="8" fill="#E1E9EE"/>
+<rect x="317" y="740" width="0.0" height="8" fill="#B74725"/>
+<path d="M324.55,739 L324.55,749" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="524.0" y="749.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.000</text>
+<text x="574.0" y="744.0" font-size="17" text-anchor="middle" fill="#7053A0" font-weight="bold">Fixed</text>
+<rect x="654" y="728" width="151" height="8" fill="#E1E9EE"/>
+<rect x="654" y="728" width="0.0" height="8" fill="#3569AC"/>
+<path d="M661.55,727 L661.55,737" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="861.0" y="737.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.000</text>
+<rect x="654" y="740" width="151" height="8" fill="#E1E9EE"/>
+<rect x="654" y="740" width="0.0" height="8" fill="#B74725"/>
+<path d="M661.55,739 L661.55,749" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="861.0" y="749.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.000</text>
+<text x="911.0" y="744.0" font-size="17" text-anchor="middle" fill="#7053A0" font-weight="bold">Fixed</text>
+<rect x="991" y="728" width="151" height="8" fill="#E1E9EE"/>
+<rect x="991" y="728" width="0.0" height="8" fill="#3569AC"/>
+<path d="M998.55,727 L998.55,737" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="1198.0" y="737.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.000</text>
+<rect x="991" y="740" width="151" height="8" fill="#E1E9EE"/>
+<rect x="991" y="740" width="0.0" height="8" fill="#B74725"/>
+<path d="M998.55,739 L998.55,749" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="1198.0" y="749.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.000</text>
+<text x="1248.0" y="744.0" font-size="17" text-anchor="middle" fill="#7053A0" font-weight="bold">Fixed</text>
+<text x="1380.0" y="744.0" font-size="16" text-anchor="middle" fill="#466378" font-weight="normal">–</text>
+<text x="1480.0" y="744.0" font-size="16" text-anchor="middle" fill="#466378" font-weight="normal">–</text>
+<rect x="36" y="758" width="1490" height="39" fill="#F1F6F8"/>
+<text x="275.0" y="783.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="bold">B</text>
+<rect x="317" y="767" width="151" height="8" fill="#E1E9EE"/>
+<rect x="317" y="767" width="0.0" height="8" fill="#3569AC"/>
+<path d="M324.55,766 L324.55,776" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="524.0" y="776.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.000</text>
+<rect x="317" y="779" width="151" height="8" fill="#E1E9EE"/>
+<rect x="317" y="779" width="0.0" height="8" fill="#B74725"/>
+<path d="M324.55,778 L324.55,788" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="524.0" y="788.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.000</text>
+<text x="574.0" y="783.0" font-size="17" text-anchor="middle" fill="#7053A0" font-weight="bold">Fixed</text>
+<rect x="654" y="767" width="151" height="8" fill="#E1E9EE"/>
+<rect x="654" y="767" width="0.0" height="8" fill="#3569AC"/>
+<path d="M661.55,766 L661.55,776" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="861.0" y="776.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.000</text>
+<rect x="654" y="779" width="151" height="8" fill="#E1E9EE"/>
+<rect x="654" y="779" width="0.0" height="8" fill="#B74725"/>
+<path d="M661.55,778 L661.55,788" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="861.0" y="788.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.000</text>
+<text x="911.0" y="783.0" font-size="17" text-anchor="middle" fill="#7053A0" font-weight="bold">Fixed</text>
+<rect x="991" y="767" width="151" height="8" fill="#E1E9EE"/>
+<rect x="991" y="767" width="0.0" height="8" fill="#3569AC"/>
+<path d="M998.55,766 L998.55,776" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="1198.0" y="776.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.000</text>
+<rect x="991" y="779" width="151" height="8" fill="#E1E9EE"/>
+<rect x="991" y="779" width="0.0" height="8" fill="#B74725"/>
+<path d="M998.55,778 L998.55,788" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="1198.0" y="788.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.000</text>
+<text x="1248.0" y="783.0" font-size="17" text-anchor="middle" fill="#7053A0" font-weight="bold">Fixed</text>
+<text x="1380.0" y="783.0" font-size="16" text-anchor="middle" fill="#466378" font-weight="normal">–</text>
+<text x="1480.0" y="783.0" font-size="16" text-anchor="middle" fill="#466378" font-weight="normal">–</text>
+<text x="47.0" y="840.0" font-size="19" text-anchor="start" fill="#102E43" font-weight="bold">Macaca (5)</text>
+<text x="275.0" y="822.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="bold">A</text>
+<rect x="317" y="806" width="151" height="8" fill="#E1E9EE"/>
+<rect x="317" y="806" width="37.79152500000001" height="8" fill="#3569AC"/>
+<path d="M324.55,805 L324.55,815" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="524.0" y="815.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.250</text>
+<rect x="317" y="818" width="151" height="8" fill="#E1E9EE"/>
+<rect x="317" y="818" width="52.782050000000005" height="8" fill="#B74725"/>
+<path d="M324.55,817 L324.55,827" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="524.0" y="827.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.350</text>
+<text x="574.0" y="822.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Fail</text>
+<rect x="654" y="806" width="151" height="8" fill="#E1E9EE"/>
+<rect x="654" y="806" width="10.958825000000001" height="8" fill="#3569AC"/>
+<path d="M661.55,805 L661.55,815" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="861.0" y="815.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.073</text>
+<rect x="654" y="818" width="151" height="8" fill="#E1E9EE"/>
+<rect x="654" y="818" width="32.03465" height="8" fill="#B74725"/>
+<path d="M661.55,817 L661.55,827" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="861.0" y="827.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.212</text>
+<text x="911.0" y="822.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Fail</text>
+<rect x="991" y="806" width="151" height="8" fill="#E1E9EE"/>
+<rect x="991" y="806" width="9.15211" height="8" fill="#3569AC"/>
+<path d="M998.55,805 L998.55,815" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="1198.0" y="815.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.061</text>
+<rect x="991" y="818" width="151" height="8" fill="#E1E9EE"/>
+<rect x="991" y="818" width="8.56925" height="8" fill="#B74725"/>
+<path d="M998.55,817 L998.55,827" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="1198.0" y="827.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.057</text>
+<text x="1248.0" y="822.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Fail</text>
+<text x="1380.0" y="822.0" font-size="16" text-anchor="middle" fill="#466378" font-weight="normal">1.002</text>
+<text x="1480.0" y="822.0" font-size="16" text-anchor="middle" fill="#466378" font-weight="normal">784</text>
+<text x="275.0" y="861.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="bold">B</text>
+<rect x="317" y="845" width="151" height="8" fill="#E1E9EE"/>
+<rect x="317" y="845" width="15.74175" height="8" fill="#3569AC"/>
+<path d="M324.55,844 L324.55,854" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="524.0" y="854.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.104</text>
+<rect x="317" y="857" width="151" height="8" fill="#E1E9EE"/>
+<rect x="317" y="857" width="24.6432" height="8" fill="#B74725"/>
+<path d="M324.55,856 L324.55,866" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="524.0" y="866.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.163</text>
+<text x="574.0" y="861.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Fail</text>
+<rect x="654" y="845" width="151" height="8" fill="#E1E9EE"/>
+<rect x="654" y="845" width="23.82025" height="8" fill="#3569AC"/>
+<path d="M661.55,844 L661.55,854" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="861.0" y="854.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.158</text>
+<rect x="654" y="857" width="151" height="8" fill="#E1E9EE"/>
+<rect x="654" y="857" width="33.8995" height="8" fill="#B74725"/>
+<path d="M661.55,856 L661.55,866" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="861.0" y="866.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.225</text>
+<text x="911.0" y="861.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Fail</text>
+<rect x="991" y="845" width="151" height="8" fill="#E1E9EE"/>
+<rect x="991" y="845" width="11.130965" height="8" fill="#3569AC"/>
+<path d="M998.55,844 L998.55,854" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="1198.0" y="854.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.074</text>
+<rect x="991" y="857" width="151" height="8" fill="#E1E9EE"/>
+<rect x="991" y="857" width="13.55678" height="8" fill="#B74725"/>
+<path d="M998.55,856 L998.55,866" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="1198.0" y="866.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.090</text>
+<text x="1248.0" y="861.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Fail</text>
+<text x="1380.0" y="861.0" font-size="16" text-anchor="middle" fill="#466378" font-weight="normal">1.009</text>
+<text x="1480.0" y="861.0" font-size="16" text-anchor="middle" fill="#466378" font-weight="normal">839</text>
+<rect x="36" y="875" width="1490" height="39" fill="#F1F6F8"/>
+<text x="47.0" y="918.0" font-size="19" text-anchor="start" fill="#102E43" font-weight="bold">Aotus placement</text>
+<text x="275.0" y="900.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="bold">A</text>
+<rect x="317" y="884" width="151" height="8" fill="#E1E9EE"/>
+<rect x="317" y="884" width="151.0" height="8" fill="#3569AC"/>
+<path d="M324.55,883 L324.55,893" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="524.0" y="893.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">1.000</text>
+<rect x="317" y="896" width="151" height="8" fill="#E1E9EE"/>
+<rect x="317" y="896" width="22.468799999999998" height="8" fill="#B74725"/>
+<path d="M324.55,895 L324.55,905" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="524.0" y="905.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.149</text>
+<text x="574.0" y="900.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Fail</text>
+<rect x="654" y="884" width="151" height="8" fill="#E1E9EE"/>
+<rect x="654" y="884" width="151.0" height="8" fill="#3569AC"/>
+<path d="M661.55,883 L661.55,893" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="861.0" y="893.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">1.000</text>
+<rect x="654" y="896" width="151" height="8" fill="#E1E9EE"/>
+<rect x="654" y="896" width="26.81005" height="8" fill="#B74725"/>
+<path d="M661.55,895 L661.55,905" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="861.0" y="905.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.178</text>
+<text x="911.0" y="900.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Fail</text>
+<rect x="991" y="884" width="151" height="8" fill="#E1E9EE"/>
+<rect x="991" y="884" width="151.0" height="8" fill="#3569AC"/>
+<path d="M998.55,883 L998.55,893" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="1198.0" y="893.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">1.000</text>
+<rect x="991" y="896" width="151" height="8" fill="#E1E9EE"/>
+<rect x="991" y="896" width="6.5881300000000005" height="8" fill="#B74725"/>
+<path d="M998.55,895 L998.55,905" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="1198.0" y="905.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.044</text>
+<text x="1248.0" y="900.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Fail</text>
+<text x="1380.0" y="900.0" font-size="16" text-anchor="middle" fill="#466378" font-weight="normal">inf</text>
+<text x="1480.0" y="900.0" font-size="16" text-anchor="middle" fill="#466378" font-weight="normal">0</text>
+<rect x="36" y="914" width="1490" height="39" fill="#F1F6F8"/>
+<text x="275.0" y="939.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="bold">B</text>
+<rect x="317" y="923" width="151" height="8" fill="#E1E9EE"/>
+<rect x="317" y="923" width="151.0" height="8" fill="#3569AC"/>
+<path d="M324.55,922 L324.55,932" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="524.0" y="932.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">1.000</text>
+<rect x="317" y="935" width="151" height="8" fill="#E1E9EE"/>
+<rect x="317" y="935" width="23.35215" height="8" fill="#B74725"/>
+<path d="M324.55,934 L324.55,944" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="524.0" y="944.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.155</text>
+<text x="574.0" y="939.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Fail</text>
+<rect x="654" y="923" width="151" height="8" fill="#E1E9EE"/>
+<rect x="654" y="923" width="151.0" height="8" fill="#3569AC"/>
+<path d="M661.55,922 L661.55,932" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="861.0" y="932.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">1.000</text>
+<rect x="654" y="935" width="151" height="8" fill="#E1E9EE"/>
+<rect x="654" y="935" width="20.234" height="8" fill="#B74725"/>
+<path d="M661.55,934 L661.55,944" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="861.0" y="944.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.134</text>
+<text x="911.0" y="939.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Fail</text>
+<rect x="991" y="923" width="151" height="8" fill="#E1E9EE"/>
+<rect x="991" y="923" width="151.0" height="8" fill="#3569AC"/>
+<path d="M998.55,922 L998.55,932" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="1198.0" y="932.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">1.000</text>
+<rect x="991" y="935" width="151" height="8" fill="#E1E9EE"/>
+<rect x="991" y="935" width="2.72404" height="8" fill="#B74725"/>
+<path d="M998.55,934 L998.55,944" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="1198.0" y="944.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.018</text>
+<text x="1248.0" y="939.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Fail</text>
+<text x="1380.0" y="939.0" font-size="16" text-anchor="middle" fill="#466378" font-weight="normal">inf</text>
+<text x="1480.0" y="939.0" font-size="16" text-anchor="middle" fill="#466378" font-weight="normal">0</text>
+<text x="42.0" y="1001.0" font-size="24" text-anchor="start" fill="#102E43" font-weight="bold">B    All 55 species on the same 216 loci</text>
+<text x="52.0" y="1053.0" font-size="18" text-anchor="start" fill="#466378" font-weight="bold">Treatment</text>
+<text x="341.0" y="1053.0" font-size="18" text-anchor="start" fill="#466378" font-weight="bold">Switches per chain</text>
+<text x="640.0" y="1053.0" font-size="18" text-anchor="start" fill="#466378" font-weight="bold">Largest frequency differences</text>
+<text x="1058.0" y="1053.0" font-size="18" text-anchor="middle" fill="#466378" font-weight="bold">Rooted RF</text>
+<text x="1256.0" y="1053.0" font-size="18" text-anchor="middle" fill="#466378" font-weight="bold">Max. TV</text>
+<text x="1452.0" y="1053.0" font-size="18" text-anchor="middle" fill="#466378" font-weight="bold">R̂ max</text>
+<text x="52.0" y="1150.0" font-size="18" text-anchor="start" fill="#466378" font-weight="normal">The 216-locus comparison here uses explicit population sizes. The local fits above also test analytic integration.</text>
+<rect x="36" y="1072" width="1490" height="49" fill="#F1F6F8"/>
+<text x="52.0" y="1102.0" font-size="19" text-anchor="start" fill="#102E43" font-weight="bold">Sample θ</text>
+<text x="341.0" y="1102.0" font-size="19" text-anchor="start" fill="#102E43" font-weight="normal">29 to 49</text>
+<rect x="640" y="1086" width="151" height="8" fill="#E1E9EE"/>
+<rect x="640" y="1086" width="94.7172717" height="8" fill="#3569AC"/>
+<path d="M647.55,1085 L647.55,1095" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="847.0" y="1095.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.627</text>
+<rect x="640" y="1098" width="151" height="8" fill="#E1E9EE"/>
+<rect x="640" y="1098" width="109.2837283" height="8" fill="#B74725"/>
+<path d="M647.55,1097 L647.55,1107" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="847.0" y="1107.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.724</text>
+<text x="897.0" y="1102.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Fail</text>
+<text x="1058.0" y="1102.0" font-size="18" text-anchor="middle" fill="#102E43" font-weight="normal">2</text>
+<text x="1256.0" y="1102.0" font-size="18" text-anchor="middle" fill="#102E43" font-weight="normal">0.774</text>
+<text x="1452.0" y="1102.0" font-size="18" text-anchor="middle" fill="#102E43" font-weight="normal">1.625</text>
+<path d="M38,1190 L1525,1190" stroke="#E6EDF1" stroke-width="1.6" fill="none"/>
+<text x="42.0" y="1234.0" font-size="23" text-anchor="start" fill="#102E43" font-weight="bold">How to read this diagnostic</text>
+<text x="42.0" y="1276.0" font-size="18" text-anchor="start" fill="#466378" font-weight="normal">Local sets A and B each contain 88 non-overlapping loci per group. The two 40k columns use the same seeds, starting trees and alignments.</text>
+<text x="42.0" y="1316.0" font-size="18" text-anchor="start" fill="#466378" font-weight="normal">All bars run from 0 to 1. The tick marks 0.05. The R̂ and bulk ESS columns in A refer to variable clades in the full 200k runs.</text>
+<text x="42.0" y="1356.0" font-size="18" text-anchor="start" fill="#466378" font-weight="normal">Pass requires matching rooted modes, both gaps ≤0.05, split R̂ &lt;1.01, bulk ESS ≥400 and a switch in each chain for every variable clade.</text>
+<text x="42.0" y="1396.0" font-size="18" text-anchor="start" fill="#466378" font-weight="normal">Conc. indicates concentration without eligible variable clades. Fixed indicates one topology in all retained draws. Neither establishes mixing.</text>
+<text x="42.0" y="1436.0" font-size="18" text-anchor="start" fill="#466378" font-weight="normal">Full panels retain 15,000 draws per chain. RF compares modal rooted trees. TV is the largest pairwise total variation distance over trees.</text>
+<text x="42.0" y="1476.0" font-size="18" text-anchor="start" fill="#466378" font-weight="normal">Agreement between different sets of loci is reported separately. These screens cannot establish that a topology is biologically correct.</text>
+<path d="M38,1518 L1524,1518" stroke="#E6EDF1" stroke-width="1.6" fill="none"/>
+<text x="42.0" y="1565.0" font-size="24" text-anchor="start" fill="#102E43" font-weight="bold">C    Independent 800k runs on the same 88-locus sets</text>
+<text x="42.0" y="1605.0" font-size="18" text-anchor="start" fill="#466378" font-weight="normal">Four new seeds per panel, 20,000 burn-in iterations and integrated θ. The bar scale and diagnostic rules are unchanged.</text>
+<text x="42.0" y="1654.0" font-size="19" text-anchor="start" fill="#102E43" font-weight="bold">Gibbon genera</text>
+<text x="42.0" y="1708.0" font-size="18" text-anchor="start" fill="#466378" font-weight="bold">A</text>
+<rect x="74" y="1692" width="151" height="8" fill="#E1E9EE"/>
+<rect x="74" y="1692" width="1.6778062999999999" height="8" fill="#3569AC"/>
+<path d="M81.55,1691 L81.55,1701" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="281.0" y="1701.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.011</text>
+<rect x="74" y="1704" width="151" height="8" fill="#E1E9EE"/>
+<rect x="74" y="1704" width="3.9343049999999997" height="8" fill="#B74725"/>
+<path d="M81.55,1703 L81.55,1713" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="281.0" y="1713.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.026</text>
+<text x="331.0" y="1708.0" font-size="17" text-anchor="middle" fill="#007A74" font-weight="bold">Pass</text>
+<text x="42.0" y="1766.0" font-size="18" text-anchor="start" fill="#466378" font-weight="bold">B</text>
+<rect x="74" y="1750" width="151" height="8" fill="#E1E9EE"/>
+<rect x="74" y="1750" width="5.4813" height="8" fill="#3569AC"/>
+<path d="M81.55,1749 L81.55,1759" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="281.0" y="1759.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.036</text>
+<rect x="74" y="1762" width="151" height="8" fill="#E1E9EE"/>
+<rect x="74" y="1762" width="10.39333" height="8" fill="#B74725"/>
+<path d="M81.55,1761 L81.55,1771" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="281.0" y="1771.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.069</text>
+<text x="331.0" y="1766.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Fail</text>
+<text x="412.0" y="1654.0" font-size="19" text-anchor="start" fill="#102E43" font-weight="bold">Hylobates</text>
+<text x="412.0" y="1708.0" font-size="18" text-anchor="start" fill="#466378" font-weight="bold">A</text>
+<rect x="444" y="1692" width="151" height="8" fill="#E1E9EE"/>
+<rect x="444" y="1692" width="2.3523837" height="8" fill="#3569AC"/>
+<path d="M451.55,1691 L451.55,1701" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="651.0" y="1701.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.016</text>
+<rect x="444" y="1704" width="151" height="8" fill="#E1E9EE"/>
+<rect x="444" y="1704" width="3.40505" height="8" fill="#B74725"/>
+<path d="M451.55,1703 L451.55,1713" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="651.0" y="1713.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.023</text>
+<text x="701.0" y="1708.0" font-size="17" text-anchor="middle" fill="#007A74" font-weight="bold">Pass</text>
+<text x="412.0" y="1766.0" font-size="18" text-anchor="start" fill="#466378" font-weight="bold">B</text>
+<rect x="444" y="1750" width="151" height="8" fill="#E1E9EE"/>
+<rect x="444" y="1750" width="1.2691549999999998" height="8" fill="#3569AC"/>
+<path d="M451.55,1749 L451.55,1759" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="651.0" y="1759.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.008</text>
+<rect x="444" y="1762" width="151" height="8" fill="#E1E9EE"/>
+<rect x="444" y="1762" width="4.4209025" height="8" fill="#B74725"/>
+<path d="M451.55,1761 L451.55,1771" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="651.0" y="1771.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.029</text>
+<text x="701.0" y="1766.0" font-size="17" text-anchor="middle" fill="#007A74" font-weight="bold">Pass</text>
+<text x="782.0" y="1654.0" font-size="19" text-anchor="start" fill="#102E43" font-weight="bold">Nomascus (5)</text>
+<text x="782.0" y="1708.0" font-size="18" text-anchor="start" fill="#466378" font-weight="bold">A</text>
+<rect x="814" y="1692" width="151" height="8" fill="#E1E9EE"/>
+<rect x="814" y="1692" width="2.99433" height="8" fill="#3569AC"/>
+<path d="M821.55,1691 L821.55,1701" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="1021.0" y="1701.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.020</text>
+<rect x="814" y="1704" width="151" height="8" fill="#E1E9EE"/>
+<rect x="814" y="1704" width="4.390325" height="8" fill="#B74725"/>
+<path d="M821.55,1703 L821.55,1713" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="1021.0" y="1713.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.029</text>
+<text x="1071.0" y="1708.0" font-size="17" text-anchor="middle" fill="#007A74" font-weight="bold">Pass</text>
+<text x="782.0" y="1766.0" font-size="18" text-anchor="start" fill="#466378" font-weight="bold">B</text>
+<rect x="814" y="1750" width="151" height="8" fill="#E1E9EE"/>
+<rect x="814" y="1750" width="3.0303736999999997" height="8" fill="#3569AC"/>
+<path d="M821.55,1749 L821.55,1759" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="1021.0" y="1759.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.020</text>
+<rect x="814" y="1762" width="151" height="8" fill="#E1E9EE"/>
+<rect x="814" y="1762" width="12.37898" height="8" fill="#B74725"/>
+<path d="M821.55,1761 L821.55,1771" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="1021.0" y="1771.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.082</text>
+<text x="1071.0" y="1766.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Fail</text>
+<text x="1152.0" y="1654.0" font-size="19" text-anchor="start" fill="#102E43" font-weight="bold">Papio (6)</text>
+<text x="1152.0" y="1708.0" font-size="18" text-anchor="start" fill="#466378" font-weight="bold">A</text>
+<rect x="1184" y="1692" width="151" height="8" fill="#E1E9EE"/>
+<rect x="1184" y="1692" width="5.4146637" height="8" fill="#3569AC"/>
+<path d="M1191.55,1691 L1191.55,1701" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="1391.0" y="1701.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.036</text>
+<rect x="1184" y="1704" width="151" height="8" fill="#E1E9EE"/>
+<rect x="1184" y="1704" width="8.162305" height="8" fill="#B74725"/>
+<path d="M1191.55,1703 L1191.55,1713" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="1391.0" y="1713.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.054</text>
+<text x="1441.0" y="1708.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Fail</text>
+<text x="1152.0" y="1766.0" font-size="18" text-anchor="start" fill="#466378" font-weight="bold">B</text>
+<rect x="1184" y="1750" width="151" height="8" fill="#E1E9EE"/>
+<rect x="1184" y="1750" width="3.2634875" height="8" fill="#3569AC"/>
+<path d="M1191.55,1749 L1191.55,1759" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="1391.0" y="1759.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.022</text>
+<rect x="1184" y="1762" width="151" height="8" fill="#E1E9EE"/>
+<rect x="1184" y="1762" width="5.4990425" height="8" fill="#B74725"/>
+<path d="M1191.55,1761 L1191.55,1771" stroke="#466378" stroke-width="1" fill="none"/>
+<text x="1391.0" y="1771.0" font-size="13" text-anchor="end" fill="#102E43" font-weight="normal">0.036</text>
+<text x="1441.0" y="1766.0" font-size="17" text-anchor="middle" fill="#007A74" font-weight="bold">Pass</text>
+<text x="42.0" y="1836.0" font-size="18" text-anchor="start" fill="#466378" font-weight="normal">Different seeds and a longer burn-in make the 800k fits a separate replication. The 40k and 200k integrated fits share their first 40k draws.</text>
+</svg>

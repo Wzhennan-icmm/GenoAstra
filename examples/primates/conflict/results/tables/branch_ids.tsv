@@ -1,0 +1,58 @@
+ID	side	species_on_smaller_side
+1	Alan,Cmaj,Cmed,Dmad,Eruf,Lcat,Mmur,Ogar,Pcoq,Psim,Vrub	Avahi laniger | Cheirogaleus major | Cheirogaleus medius | Daubentonia madagascariensis | Eulemur rufifrons | Lemur catta | Microcebus murinus | Otolemur garnettii | Propithecus coquereli | Prolemur simus | Varecia rubra
+2	Alan,Cmaj,Cmed,Csyr,Dmad,Eruf,Lcat,Mmur,Ogar,Pcoq,Psim,Vrub	Avahi laniger | Cheirogaleus major | Cheirogaleus medius | Carlito syrichta | Daubentonia madagascariensis | Eulemur rufifrons | Lemur catta | Microcebus murinus | Otolemur garnettii | Propithecus coquereli | Prolemur simus | Varecia rubra
+3	Afus,Ahyb,Alan,Anan,Apal,Ccal,Cimi,Cjac,Cmaj,Cmed,Csyr,Dmad,Eruf,Lcat,Lros,Mmur,Ogar,Pcoq,Pcup,Psim,Sbol,Soed,Vrub	Ateles fusciceps | Ateles hybridus | Avahi laniger | Aotus nancymaae | Alouatta palliata | Cacajao calvus | Cebus imitator | Callithrix jacchus | Cheirogaleus major | Cheirogaleus medius | Carlito syrichta | Daubentonia madagascariensis | Eulemur rufifrons | Lemur catta | Leontopithecus rosalia | Microcebus murinus | Otolemur garnettii | Propithecus coquereli | Plecturocebus cupreus | Prolemur simus | Saimiri boliviensis | Saguinus oedipus | Varecia rubra
+4	Ggor,Hagi,Hklo,Hleu,Hmol,Hmue,Hpil,Hsap,Nann,Ncon,Ngab,Nleu,Nsik,Pabe,Ppan,Ptro,Ssyn	Gorilla gorilla | Hylobates agilis | Hylobates klossii | Hoolock leuconedys | Hylobates moloch | Hylobates muelleri | Hylobates pileatus | Homo sapiens | Nomascus annamensis | Nomascus concolor | Nomascus gabriellae | Nomascus leucogenys | Nomascus siki | Pongo abelii | Pan paniscus | Pan troglodytes | Symphalangus syndactylus
+5	Ggor,Hsap,Pabe,Ppan,Ptro	Gorilla gorilla | Homo sapiens | Pongo abelii | Pan paniscus | Pan troglodytes
+6	Ggor,Hsap,Ppan,Ptro	Gorilla gorilla | Homo sapiens | Pan paniscus | Pan troglodytes
+7	Hsap,Ppan,Ptro	Homo sapiens | Pan paniscus | Pan troglodytes
+8	Ppan,Ptro	Pan paniscus | Pan troglodytes
+9	Hagi,Hklo,Hleu,Hmol,Hmue,Hpil,Nann,Ncon,Ngab,Nleu,Nsik,Ssyn	Hylobates agilis | Hylobates klossii | Hoolock leuconedys | Hylobates moloch | Hylobates muelleri | Hylobates pileatus | Nomascus annamensis | Nomascus concolor | Nomascus gabriellae | Nomascus leucogenys | Nomascus siki | Symphalangus syndactylus
+10	Hagi,Hklo,Hleu,Hmol,Hmue,Hpil,Ssyn	Hylobates agilis | Hylobates klossii | Hoolock leuconedys | Hylobates moloch | Hylobates muelleri | Hylobates pileatus | Symphalangus syndactylus
+11	Hagi,Hklo,Hmol,Hmue,Hpil	Hylobates agilis | Hylobates klossii | Hylobates moloch | Hylobates muelleri | Hylobates pileatus
+12	Hagi,Hklo,Hmol,Hmue	Hylobates agilis | Hylobates klossii | Hylobates moloch | Hylobates muelleri
+13	Hagi,Hmue	Hylobates agilis | Hylobates muelleri
+14	Hklo,Hmol	Hylobates klossii | Hylobates moloch
+15	Hleu,Ssyn	Hoolock leuconedys | Symphalangus syndactylus
+16	Nann,Ncon,Ngab,Nleu,Nsik	Nomascus annamensis | Nomascus concolor | Nomascus gabriellae | Nomascus leucogenys | Nomascus siki
+17	Ncon,Nleu,Nsik	Nomascus concolor | Nomascus leucogenys | Nomascus siki
+18	Nleu,Nsik	Nomascus leucogenys | Nomascus siki
+19	Nann,Ngab	Nomascus annamensis | Nomascus gabriellae
+20	Caty,Csab,Ctor,Late,Mcyc,Mfas,Mleu,Mmul,Mnem,Msph,Mthi,Panu,Pcyn,Pham,Pkin,Ppap,Purs,Rbie,Rrox,Tgel	Cercocebus atys | Chlorocebus sabaeus | Cercocebus torquatus | Lophocebus aterrimus | Macaca cyclopis | Macaca fascicularis | Mandrillus leucophaeus | Macaca mulatta | Macaca nemestrina | Mandrillus sphinx | Macaca thibetana thibetana | Papio anubis | Papio cynocephalus | Papio hamadryas | Papio kindae | Papio papio | Papio ursinus | Rhinopithecus bieti | Rhinopithecus roxellana | Theropithecus gelada
+21	Caty,Csab,Ctor,Late,Mcyc,Mfas,Mleu,Mmul,Mnem,Msph,Mthi,Panu,Pcyn,Pham,Pkin,Ppap,Purs,Tgel	Cercocebus atys | Chlorocebus sabaeus | Cercocebus torquatus | Lophocebus aterrimus | Macaca cyclopis | Macaca fascicularis | Mandrillus leucophaeus | Macaca mulatta | Macaca nemestrina | Mandrillus sphinx | Macaca thibetana thibetana | Papio anubis | Papio cynocephalus | Papio hamadryas | Papio kindae | Papio papio | Papio ursinus | Theropithecus gelada
+22	Caty,Ctor,Late,Mcyc,Mfas,Mleu,Mmul,Mnem,Msph,Mthi,Panu,Pcyn,Pham,Pkin,Ppap,Purs,Tgel	Cercocebus atys | Cercocebus torquatus | Lophocebus aterrimus | Macaca cyclopis | Macaca fascicularis | Mandrillus leucophaeus | Macaca mulatta | Macaca nemestrina | Mandrillus sphinx | Macaca thibetana thibetana | Papio anubis | Papio cynocephalus | Papio hamadryas | Papio kindae | Papio papio | Papio ursinus | Theropithecus gelada
+23	Mcyc,Mfas,Mmul,Mnem,Mthi	Macaca cyclopis | Macaca fascicularis | Macaca mulatta | Macaca nemestrina | Macaca thibetana thibetana
+24	Mcyc,Mfas,Mmul,Mnem	Macaca cyclopis | Macaca fascicularis | Macaca mulatta | Macaca nemestrina
+25	Mcyc,Mfas,Mmul	Macaca cyclopis | Macaca fascicularis | Macaca mulatta
+26	Mcyc,Mmul	Macaca cyclopis | Macaca mulatta
+27	Caty,Ctor,Late,Mleu,Msph,Panu,Pcyn,Pham,Pkin,Ppap,Purs,Tgel	Cercocebus atys | Cercocebus torquatus | Lophocebus aterrimus | Mandrillus leucophaeus | Mandrillus sphinx | Papio anubis | Papio cynocephalus | Papio hamadryas | Papio kindae | Papio papio | Papio ursinus | Theropithecus gelada
+28	Caty,Ctor,Mleu,Msph	Cercocebus atys | Cercocebus torquatus | Mandrillus leucophaeus | Mandrillus sphinx
+29	Caty,Ctor	Cercocebus atys | Cercocebus torquatus
+30	Mleu,Msph	Mandrillus leucophaeus | Mandrillus sphinx
+31	Late,Panu,Pcyn,Pham,Pkin,Ppap,Purs,Tgel	Lophocebus aterrimus | Papio anubis | Papio cynocephalus | Papio hamadryas | Papio kindae | Papio papio | Papio ursinus | Theropithecus gelada
+32	Late,Panu,Pcyn,Pham,Pkin,Ppap,Purs	Lophocebus aterrimus | Papio anubis | Papio cynocephalus | Papio hamadryas | Papio kindae | Papio papio | Papio ursinus
+33	Panu,Pcyn,Pham,Pkin,Ppap,Purs	Papio anubis | Papio cynocephalus | Papio hamadryas | Papio kindae | Papio papio | Papio ursinus
+34	Panu,Pham,Ppap	Papio anubis | Papio hamadryas | Papio papio
+35	Panu,Ppap	Papio anubis | Papio papio
+36	Pcyn,Pkin,Purs	Papio cynocephalus | Papio kindae | Papio ursinus
+37	Pkin,Purs	Papio kindae | Papio ursinus
+38	Rbie,Rrox	Rhinopithecus bieti | Rhinopithecus roxellana
+39	Afus,Ahyb,Anan,Apal,Ccal,Cimi,Cjac,Lros,Pcup,Sbol,Soed	Ateles fusciceps | Ateles hybridus | Aotus nancymaae | Alouatta palliata | Cacajao calvus | Cebus imitator | Callithrix jacchus | Leontopithecus rosalia | Plecturocebus cupreus | Saimiri boliviensis | Saguinus oedipus
+40	Afus,Ahyb,Anan,Apal,Cimi,Cjac,Lros,Sbol,Soed	Ateles fusciceps | Ateles hybridus | Aotus nancymaae | Alouatta palliata | Cebus imitator | Callithrix jacchus | Leontopithecus rosalia | Saimiri boliviensis | Saguinus oedipus
+41	Afus,Ahyb,Apal	Ateles fusciceps | Ateles hybridus | Alouatta palliata
+42	Afus,Ahyb	Ateles fusciceps | Ateles hybridus
+43	Anan,Cimi,Cjac,Lros,Sbol,Soed	Aotus nancymaae | Cebus imitator | Callithrix jacchus | Leontopithecus rosalia | Saimiri boliviensis | Saguinus oedipus
+44	Anan,Cjac,Lros,Soed	Aotus nancymaae | Callithrix jacchus | Leontopithecus rosalia | Saguinus oedipus
+45	Cjac,Lros,Soed	Callithrix jacchus | Leontopithecus rosalia | Saguinus oedipus
+46	Cjac,Lros	Callithrix jacchus | Leontopithecus rosalia
+47	Cimi,Sbol	Cebus imitator | Saimiri boliviensis
+48	Ccal,Pcup	Cacajao calvus | Plecturocebus cupreus
+49	Alan,Cmaj,Cmed,Dmad,Eruf,Lcat,Mmur,Pcoq,Psim,Vrub	Avahi laniger | Cheirogaleus major | Cheirogaleus medius | Daubentonia madagascariensis | Eulemur rufifrons | Lemur catta | Microcebus murinus | Propithecus coquereli | Prolemur simus | Varecia rubra
+50	Alan,Cmaj,Cmed,Eruf,Lcat,Mmur,Pcoq,Psim,Vrub	Avahi laniger | Cheirogaleus major | Cheirogaleus medius | Eulemur rufifrons | Lemur catta | Microcebus murinus | Propithecus coquereli | Prolemur simus | Varecia rubra
+51	Alan,Cmaj,Cmed,Mmur,Pcoq	Avahi laniger | Cheirogaleus major | Cheirogaleus medius | Microcebus murinus | Propithecus coquereli
+52	Alan,Pcoq	Avahi laniger | Propithecus coquereli
+53	Cmaj,Cmed,Mmur	Cheirogaleus major | Cheirogaleus medius | Microcebus murinus
+54	Cmaj,Cmed	Cheirogaleus major | Cheirogaleus medius
+55	Eruf,Lcat,Psim,Vrub	Eulemur rufifrons | Lemur catta | Prolemur simus | Varecia rubra
+56	Eruf,Lcat,Psim	Eulemur rufifrons | Lemur catta | Prolemur simus
+57	Lcat,Psim	Lemur catta | Prolemur simus

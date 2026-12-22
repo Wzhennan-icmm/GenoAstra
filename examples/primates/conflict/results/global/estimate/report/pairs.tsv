@@ -1,0 +1,9 @@
+panel	chain1	chain2	rooted_mode_RF	mode_RF	TV
+full216	C1	C2	0	0	0.7736667
+full216	C1	C3	2	2	0.7693333
+full216	C1	C4	0	0	0.7450667
+full216	C2	C3	2	2	0.65
+full216	C2	C4	0	0	0.2900667
+full216	C3	C4	2	2	0.5371333
+full216_original_move	C1	C2	0	0	0.7736667
+full216_low_SNL	C3	C4	2	2	0.5371333

@@ -1,0 +1,3 @@
+panel	tips	loci	chromosomes	sites	variable	informative	min_pair_bp	min_callable_loci	nearest_old_start_bp	min_chained_species
+gibbon3	12	10404	22	9223312	581381	139358	9223312	10404	71000	12
+papionini3	11	9830	22	8674523	305883	123510	8674523	9830	71000	12

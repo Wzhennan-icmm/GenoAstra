@@ -1,0 +1,372 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1448" viewBox="0 0 1500 1448" font-family="system-ui, -apple-system, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif">
+<title>Which allele-sharing asymmetries depend on the guide tree?</title>
+<rect width="100%" height="100%" fill="#fcfcfb"/>
+<rect x="0" y="0" width="1500" height="1448" fill="#FFFFFF"/>
+<rect x="0" y="0" width="12" height="132" fill="#007A74"/>
+<text x="40.0" y="34.0" font-size="17" text-anchor="start" fill="#007A74" font-weight="bold">GENOASTRA    /    ALLELE SHARING                                        02     •     22 AUTOSOMES</text>
+<text x="40.0" y="79.0" font-size="36" text-anchor="start" fill="#102E43" font-weight="bold">Which allele-sharing asymmetries depend on the guide tree?</text>
+<text x="40.0" y="116.0" font-size="20" text-anchor="start" fill="#466378" font-weight="normal">Disjoint test windows across 12 gibbons and relatives (10,404 loci) or 11 papionins and relatives (9,830 loci).</text>
+<path d="M40,139 L1462,139" stroke="#E6EDF1" stroke-width="1.6" fill="none"/>
+<text x="65.0" y="178.0" font-size="18" text-anchor="middle" fill="#466378" font-weight="bold">Test</text>
+<text x="164.0" y="178.0" font-size="18" text-anchor="middle" fill="#466378" font-weight="bold">P1</text>
+<text x="249.0" y="178.0" font-size="18" text-anchor="middle" fill="#466378" font-weight="bold">P2</text>
+<text x="334.0" y="178.0" font-size="18" text-anchor="middle" fill="#466378" font-weight="bold">P3</text>
+<text x="417.0" y="178.0" font-size="18" text-anchor="middle" fill="#466378" font-weight="bold">Out</text>
+<text x="1094.0" y="178.0" font-size="18" text-anchor="middle" fill="#466378" font-weight="bold">D</text>
+<text x="1200.0" y="178.0" font-size="18" text-anchor="middle" fill="#466378" font-weight="bold">Holm</text>
+<text x="1310.0" y="178.0" font-size="18" text-anchor="middle" fill="#466378" font-weight="bold">All guides</text>
+<text x="1425.0" y="178.0" font-size="18" text-anchor="middle" fill="#466378" font-weight="bold">TV only</text>
+<text x="751.0" y="178.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="bold">P1–P3 excess                  P2–P3 excess</text>
+<text x="482.0" y="207.0" font-size="15" text-anchor="middle" fill="#466378" font-weight="normal">-0.25</text>
+<text x="616.5" y="207.0" font-size="15" text-anchor="middle" fill="#466378" font-weight="normal">-0.125</text>
+<text x="751.0" y="207.0" font-size="15" text-anchor="middle" fill="#466378" font-weight="normal">0</text>
+<text x="885.5" y="207.0" font-size="15" text-anchor="middle" fill="#466378" font-weight="normal">0.125</text>
+<text x="1020.0" y="207.0" font-size="15" text-anchor="middle" fill="#466378" font-weight="normal">0.25</text>
+<rect x="36" y="217" width="1427" height="32" fill="#E9F1F4"/>
+<text x="50.0" y="240.0" font-size="18" text-anchor="start" fill="#102E43" font-weight="bold">Gibbon genera</text>
+<path d="M482.0,249 L482.0,381" stroke="#E6EDF1" stroke-width="1" fill="none"/>
+<path d="M616.5,249 L616.5,381" stroke="#E6EDF1" stroke-width="1" fill="none"/>
+<path d="M751.0,249 L751.0,381" stroke="#466378" stroke-width="1.45" fill="none"/>
+<path d="M885.5,249 L885.5,381" stroke="#E6EDF1" stroke-width="1" fill="none"/>
+<path d="M1020.0,249 L1020.0,381" stroke="#E6EDF1" stroke-width="1" fill="none"/>
+<text x="65.0" y="272.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Q01</text>
+<text x="164.0" y="272.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Hleu</text>
+<text x="249.0" y="272.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Ssyn</text>
+<text x="334.0" y="272.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Nleu</text>
+<text x="417.0" y="272.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Hsap</text>
+<path d="M767.1787582116528,266 L804.2405965923472,266" stroke="#B74725" stroke-width="2.6" fill="none"/>
+<circle cx="785.709677402" cy="266" r="6.3" fill="#B74725" stroke="white" stroke-width="1.8"/>
+<text x="1094.0" y="272.0" font-size="18" text-anchor="middle" fill="#B74725" font-weight="bold">+0.032</text>
+<text x="1200.0" y="272.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">0.046</text>
+<text x="1310.0" y="272.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">0.052</text>
+<text x="1425.0" y="272.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">0.129</text>
+<text x="65.0" y="305.0" font-size="17" text-anchor="middle" fill="#007A74" font-weight="bold">Q02</text>
+<text x="164.0" y="305.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Hleu</text>
+<text x="249.0" y="305.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Ssyn</text>
+<text x="334.0" y="305.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Hmol</text>
+<text x="417.0" y="305.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Hsap</text>
+<path d="M808.208397645104,299 L872.8649570156961,299" stroke="#007A74" stroke-width="2.6" fill="none"/>
+<circle cx="840.5366773304" cy="299" r="6.3" fill="#007A74" stroke="white" stroke-width="1.8"/>
+<text x="1094.0" y="305.0" font-size="18" text-anchor="middle" fill="#007A74" font-weight="bold">+0.083</text>
+<text x="1200.0" y="305.0" font-size="17" text-anchor="middle" fill="#007A74" font-weight="bold">&lt;0.001</text>
+<text x="1310.0" y="305.0" font-size="17" text-anchor="middle" fill="#007A74" font-weight="bold">&lt;0.001</text>
+<text x="1425.0" y="305.0" font-size="17" text-anchor="middle" fill="#007A74" font-weight="bold">0.020</text>
+<text x="65.0" y="338.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="bold">Q03</text>
+<text x="164.0" y="338.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Hleu</text>
+<text x="249.0" y="338.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Nleu</text>
+<text x="334.0" y="338.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Hmol</text>
+<text x="417.0" y="338.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Hsap</text>
+<path d="M669.298773185408,332 L730.592005748992,332" stroke="#466378" stroke-width="2.6" fill="none"/>
+<circle cx="699.9453894672" cy="332" r="6.3" fill="#466378" stroke="white" stroke-width="1.8"/>
+<text x="1094.0" y="338.0" font-size="18" text-anchor="middle" fill="#466378" font-weight="normal">-0.047</text>
+<text x="1200.0" y="338.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">0.156</text>
+<text x="1310.0" y="338.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">1.000</text>
+<text x="1425.0" y="338.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">1.000</text>
+<text x="65.0" y="371.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Q04</text>
+<text x="164.0" y="371.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Ssyn</text>
+<text x="249.0" y="371.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Nleu</text>
+<text x="334.0" y="371.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Hmol</text>
+<text x="417.0" y="371.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Hsap</text>
+<path d="M587.875609053984,365 L645.834826402016,365" stroke="#B74725" stroke-width="2.6" fill="none"/>
+<circle cx="616.855217728" cy="365" r="6.3" fill="#B74725" stroke="white" stroke-width="1.8"/>
+<text x="1094.0" y="371.0" font-size="18" text-anchor="middle" fill="#B74725" font-weight="bold">-0.125</text>
+<text x="1200.0" y="371.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">&lt;0.001</text>
+<text x="1310.0" y="371.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">0.260</text>
+<text x="1425.0" y="371.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">&lt;0.001</text>
+<rect x="36" y="381" width="1427" height="32" fill="#E9F1F4"/>
+<text x="50.0" y="404.0" font-size="18" text-anchor="start" fill="#102E43" font-weight="bold" font-style="italic">Hylobates</text>
+<path d="M482.0,413 L482.0,743" stroke="#E6EDF1" stroke-width="1" fill="none"/>
+<path d="M616.5,413 L616.5,743" stroke="#E6EDF1" stroke-width="1" fill="none"/>
+<path d="M751.0,413 L751.0,743" stroke="#466378" stroke-width="1.45" fill="none"/>
+<path d="M885.5,413 L885.5,743" stroke="#E6EDF1" stroke-width="1" fill="none"/>
+<path d="M1020.0,413 L1020.0,743" stroke="#E6EDF1" stroke-width="1" fill="none"/>
+<text x="65.0" y="436.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Q05</text>
+<text x="164.0" y="436.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Hagi</text>
+<text x="249.0" y="436.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Hmue</text>
+<text x="334.0" y="436.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Hklo</text>
+<text x="417.0" y="436.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Nleu</text>
+<path d="M772.61080079936,430 L834.82401992224,430" stroke="#B74725" stroke-width="2.6" fill="none"/>
+<circle cx="803.7174103608" cy="430" r="6.3" fill="#B74725" stroke="white" stroke-width="1.8"/>
+<text x="1094.0" y="436.0" font-size="18" text-anchor="middle" fill="#B74725" font-weight="bold">+0.049</text>
+<text x="1200.0" y="436.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">0.047</text>
+<text x="1310.0" y="436.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">0.054</text>
+<text x="1425.0" y="436.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">0.158</text>
+<text x="65.0" y="469.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="bold">Q06</text>
+<text x="164.0" y="469.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Hagi</text>
+<text x="249.0" y="469.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Hmue</text>
+<text x="334.0" y="469.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Hmol</text>
+<text x="417.0" y="469.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Nleu</text>
+<path d="M755.603472948384,463 L827.179686142016,463" stroke="#466378" stroke-width="2.6" fill="none"/>
+<circle cx="791.3915795452" cy="463" r="6.3" fill="#466378" stroke="white" stroke-width="1.8"/>
+<text x="1094.0" y="469.0" font-size="18" text-anchor="middle" fill="#466378" font-weight="normal">+0.038</text>
+<text x="1200.0" y="469.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">0.551</text>
+<text x="1310.0" y="469.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">0.638</text>
+<text x="1425.0" y="469.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">0.218</text>
+<text x="65.0" y="502.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="bold">Q07</text>
+<text x="164.0" y="502.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Hagi</text>
+<text x="249.0" y="502.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Hmue</text>
+<text x="334.0" y="502.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Hpil</text>
+<text x="417.0" y="502.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Nleu</text>
+<path d="M718.57397794452,496 L769.47331418836,496" stroke="#466378" stroke-width="2.6" fill="none"/>
+<circle cx="744.02364606644" cy="496" r="6.3" fill="#466378" stroke="white" stroke-width="1.8"/>
+<text x="1094.0" y="502.0" font-size="18" text-anchor="middle" fill="#466378" font-weight="normal">-0.006</text>
+<text x="1200.0" y="502.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">1.000</text>
+<text x="1310.0" y="502.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">1.000</text>
+<text x="1425.0" y="502.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">1.000</text>
+<text x="65.0" y="535.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="bold">Q08</text>
+<text x="164.0" y="535.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Hklo</text>
+<text x="249.0" y="535.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Hmol</text>
+<text x="334.0" y="535.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Hagi</text>
+<text x="417.0" y="535.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Nleu</text>
+<path d="M711.085940788832,529 L816.364004166368,529" stroke="#466378" stroke-width="2.6" fill="none"/>
+<circle cx="763.7249724776" cy="529" r="6.3" fill="#466378" stroke="white" stroke-width="1.8"/>
+<text x="1094.0" y="535.0" font-size="18" text-anchor="middle" fill="#466378" font-weight="normal">+0.012</text>
+<text x="1200.0" y="535.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">1.000</text>
+<text x="1310.0" y="535.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">1.000</text>
+<text x="1425.0" y="535.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">1.000</text>
+<text x="65.0" y="568.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="bold">Q09</text>
+<text x="164.0" y="568.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Hklo</text>
+<text x="249.0" y="568.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Hmol</text>
+<text x="334.0" y="568.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Hmue</text>
+<text x="417.0" y="568.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Nleu</text>
+<path d="M701.4049864455679,562 L796.798568995232,562" stroke="#466378" stroke-width="2.6" fill="none"/>
+<circle cx="749.1017777204" cy="562" r="6.3" fill="#466378" stroke="white" stroke-width="1.8"/>
+<text x="1094.0" y="568.0" font-size="18" text-anchor="middle" fill="#466378" font-weight="normal">-0.002</text>
+<text x="1200.0" y="568.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">1.000</text>
+<text x="1310.0" y="568.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">1.000</text>
+<text x="1425.0" y="568.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">1.000</text>
+<text x="65.0" y="601.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="bold">Q10</text>
+<text x="164.0" y="601.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Hklo</text>
+<text x="249.0" y="601.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Hmol</text>
+<text x="334.0" y="601.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Hpil</text>
+<text x="417.0" y="601.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Nleu</text>
+<path d="M699.097404162368,595 L843.833100635232,595" stroke="#466378" stroke-width="2.6" fill="none"/>
+<circle cx="771.4652523988" cy="595" r="6.3" fill="#466378" stroke="white" stroke-width="1.8"/>
+<text x="1094.0" y="601.0" font-size="18" text-anchor="middle" fill="#466378" font-weight="normal">+0.019</text>
+<text x="1200.0" y="601.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">1.000</text>
+<text x="1310.0" y="601.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">1.000</text>
+<text x="1425.0" y="601.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">1.000</text>
+<text x="65.0" y="634.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="bold">Q11</text>
+<text x="164.0" y="634.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Hagi</text>
+<text x="249.0" y="634.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Hklo</text>
+<text x="334.0" y="634.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Hpil</text>
+<text x="417.0" y="634.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Nleu</text>
+<path d="M698.31625968056,628 L780.00800208024,628" stroke="#466378" stroke-width="2.6" fill="none"/>
+<circle cx="739.1621308804" cy="628" r="6.3" fill="#466378" stroke="white" stroke-width="1.8"/>
+<text x="1094.0" y="634.0" font-size="18" text-anchor="middle" fill="#466378" font-weight="normal">-0.011</text>
+<text x="1200.0" y="634.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">1.000</text>
+<text x="1310.0" y="634.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">1.000</text>
+<text x="1425.0" y="634.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">1.000</text>
+<text x="65.0" y="667.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="bold">Q12</text>
+<text x="164.0" y="667.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Hagi</text>
+<text x="249.0" y="667.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Hmol</text>
+<text x="334.0" y="667.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Hpil</text>
+<text x="417.0" y="667.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Nleu</text>
+<path d="M694.2137705826,661 L818.78988171956,661" stroke="#466378" stroke-width="2.6" fill="none"/>
+<circle cx="756.50182615108" cy="661" r="6.3" fill="#466378" stroke="white" stroke-width="1.8"/>
+<text x="1094.0" y="667.0" font-size="18" text-anchor="middle" fill="#466378" font-weight="normal">+0.005</text>
+<text x="1200.0" y="667.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">1.000</text>
+<text x="1310.0" y="667.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">1.000</text>
+<text x="1425.0" y="667.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">1.000</text>
+<text x="65.0" y="700.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="bold">Q13</text>
+<text x="164.0" y="700.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Hmue</text>
+<text x="249.0" y="700.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Hklo</text>
+<text x="334.0" y="700.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Hpil</text>
+<text x="417.0" y="700.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Nleu</text>
+<path d="M702.9990076348,694 L789.33342723224,694" stroke="#466378" stroke-width="2.6" fill="none"/>
+<circle cx="746.16621743352" cy="694" r="6.3" fill="#466378" stroke="white" stroke-width="1.8"/>
+<text x="1094.0" y="700.0" font-size="18" text-anchor="middle" fill="#466378" font-weight="normal">-0.004</text>
+<text x="1200.0" y="700.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">1.000</text>
+<text x="1310.0" y="700.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">1.000</text>
+<text x="1425.0" y="700.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">1.000</text>
+<text x="65.0" y="733.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="bold">Q14</text>
+<text x="164.0" y="733.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Hmue</text>
+<text x="249.0" y="733.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Hmol</text>
+<text x="334.0" y="733.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Hpil</text>
+<text x="417.0" y="733.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Nleu</text>
+<path d="M703.491287723376,727 L817.343899930864,727" stroke="#466378" stroke-width="2.6" fill="none"/>
+<circle cx="760.41759382712" cy="727" r="6.3" fill="#466378" stroke="white" stroke-width="1.8"/>
+<text x="1094.0" y="733.0" font-size="18" text-anchor="middle" fill="#466378" font-weight="normal">+0.009</text>
+<text x="1200.0" y="733.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">1.000</text>
+<text x="1310.0" y="733.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">1.000</text>
+<text x="1425.0" y="733.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">1.000</text>
+<rect x="36" y="743" width="1427" height="32" fill="#E9F1F4"/>
+<text x="50.0" y="766.0" font-size="18" text-anchor="start" fill="#102E43" font-weight="bold" font-style="italic">Nomascus</text>
+<path d="M482.0,775 L482.0,907" stroke="#E6EDF1" stroke-width="1" fill="none"/>
+<path d="M616.5,775 L616.5,907" stroke="#E6EDF1" stroke-width="1" fill="none"/>
+<path d="M751.0,775 L751.0,907" stroke="#466378" stroke-width="1.45" fill="none"/>
+<path d="M885.5,775 L885.5,907" stroke="#E6EDF1" stroke-width="1" fill="none"/>
+<path d="M1020.0,775 L1020.0,907" stroke="#E6EDF1" stroke-width="1" fill="none"/>
+<text x="65.0" y="798.0" font-size="17" text-anchor="middle" fill="#007A74" font-weight="bold">Q15</text>
+<text x="164.0" y="798.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Nleu</text>
+<text x="249.0" y="798.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Nsik</text>
+<text x="334.0" y="798.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Ngab</text>
+<text x="417.0" y="798.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Hmol</text>
+<path d="M808.418052672784,792 L888.657863001616,792" stroke="#007A74" stroke-width="2.6" fill="none"/>
+<circle cx="848.5379578372" cy="792" r="6.3" fill="#007A74" stroke="white" stroke-width="1.8"/>
+<text x="1094.0" y="798.0" font-size="18" text-anchor="middle" fill="#007A74" font-weight="bold">+0.091</text>
+<text x="1200.0" y="798.0" font-size="17" text-anchor="middle" fill="#007A74" font-weight="bold">0.026</text>
+<text x="1310.0" y="798.0" font-size="17" text-anchor="middle" fill="#007A74" font-weight="bold">0.030</text>
+<text x="1425.0" y="798.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">0.368</text>
+<text x="65.0" y="831.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="bold">Q16</text>
+<text x="164.0" y="831.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Nleu</text>
+<text x="249.0" y="831.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Nsik</text>
+<text x="334.0" y="831.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Ncon</text>
+<text x="417.0" y="831.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Hmol</text>
+<path d="M714.602060921472,825 L844.063667740128,825" stroke="#466378" stroke-width="2.6" fill="none"/>
+<circle cx="779.3328643308" cy="825" r="6.3" fill="#466378" stroke="white" stroke-width="1.8"/>
+<text x="1094.0" y="831.0" font-size="18" text-anchor="middle" fill="#466378" font-weight="normal">+0.026</text>
+<text x="1200.0" y="831.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">1.000</text>
+<text x="1310.0" y="831.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">1.000</text>
+<text x="1425.0" y="831.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">1.000</text>
+<text x="65.0" y="864.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Q17</text>
+<text x="164.0" y="864.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Nleu</text>
+<text x="249.0" y="864.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Ngab</text>
+<text x="334.0" y="864.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Ncon</text>
+<text x="417.0" y="864.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Hmol</text>
+<path d="M562.164232596704,858 L640.063004531296,858" stroke="#B74725" stroke-width="2.6" fill="none"/>
+<circle cx="601.113618564" cy="858" r="6.3" fill="#B74725" stroke="white" stroke-width="1.8"/>
+<text x="1094.0" y="864.0" font-size="18" text-anchor="middle" fill="#B74725" font-weight="bold">-0.139</text>
+<text x="1200.0" y="864.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">&lt;0.001</text>
+<text x="1310.0" y="864.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">1.000</text>
+<text x="1425.0" y="864.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">0.067</text>
+<text x="65.0" y="897.0" font-size="17" text-anchor="middle" fill="#007A74" font-weight="bold">Q18</text>
+<text x="164.0" y="897.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Nsik</text>
+<text x="249.0" y="897.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Ngab</text>
+<text x="334.0" y="897.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Ncon</text>
+<text x="417.0" y="897.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Hmol</text>
+<path d="M544.340934688944,891 L610.4878159510561,891" stroke="#007A74" stroke-width="2.6" fill="none"/>
+<circle cx="577.41437532" cy="891" r="6.3" fill="#007A74" stroke="white" stroke-width="1.8"/>
+<text x="1094.0" y="897.0" font-size="18" text-anchor="middle" fill="#007A74" font-weight="bold">-0.161</text>
+<text x="1200.0" y="897.0" font-size="17" text-anchor="middle" fill="#007A74" font-weight="bold">&lt;0.001</text>
+<text x="1310.0" y="897.0" font-size="17" text-anchor="middle" fill="#007A74" font-weight="bold">0.030</text>
+<text x="1425.0" y="897.0" font-size="17" text-anchor="middle" fill="#007A74" font-weight="bold">&lt;0.001</text>
+<rect x="36" y="907" width="1427" height="32" fill="#E9F1F4"/>
+<text x="50.0" y="930.0" font-size="18" text-anchor="start" fill="#102E43" font-weight="bold" font-style="italic">Papio</text>
+<path d="M482.0,939 L482.0,1269" stroke="#E6EDF1" stroke-width="1" fill="none"/>
+<path d="M616.5,939 L616.5,1269" stroke="#E6EDF1" stroke-width="1" fill="none"/>
+<path d="M751.0,939 L751.0,1269" stroke="#466378" stroke-width="1.45" fill="none"/>
+<path d="M885.5,939 L885.5,1269" stroke="#E6EDF1" stroke-width="1" fill="none"/>
+<path d="M1020.0,939 L1020.0,1269" stroke="#E6EDF1" stroke-width="1" fill="none"/>
+<text x="65.0" y="962.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="bold">Q19</text>
+<text x="164.0" y="962.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Pham</text>
+<text x="249.0" y="962.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Panu</text>
+<text x="334.0" y="962.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Pcyn</text>
+<text x="417.0" y="962.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Late</text>
+<path d="M563.1031639824159,956 L972.970726216784,956" stroke="#466378" stroke-width="2.6" fill="none"/>
+<circle cx="768.0369450996" cy="956" r="6.3" fill="#466378" stroke="white" stroke-width="1.8"/>
+<text x="1094.0" y="962.0" font-size="18" text-anchor="middle" fill="#466378" font-weight="normal">+0.016</text>
+<text x="1200.0" y="962.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">1.000</text>
+<text x="1310.0" y="962.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">1.000</text>
+<text x="1425.0" y="962.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">1.000</text>
+<text x="65.0" y="995.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="bold">Q20</text>
+<text x="164.0" y="995.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Pham</text>
+<text x="249.0" y="995.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Panu</text>
+<text x="334.0" y="995.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Pkin</text>
+<text x="417.0" y="995.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Late</text>
+<path d="M693.427072823904,989 L833.316245930496,989" stroke="#466378" stroke-width="2.6" fill="none"/>
+<circle cx="763.3716593772" cy="989" r="6.3" fill="#466378" stroke="white" stroke-width="1.8"/>
+<text x="1094.0" y="995.0" font-size="18" text-anchor="middle" fill="#466378" font-weight="normal">+0.011</text>
+<text x="1200.0" y="995.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">1.000</text>
+<text x="1310.0" y="995.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">1.000</text>
+<text x="1425.0" y="995.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">1.000</text>
+<text x="65.0" y="1028.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="bold">Q21</text>
+<text x="164.0" y="1028.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Pham</text>
+<text x="249.0" y="1028.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Panu</text>
+<text x="334.0" y="1028.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Purs</text>
+<text x="417.0" y="1028.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Late</text>
+<path d="M699.8803165078721,1022 L832.071877143328,1022" stroke="#466378" stroke-width="2.6" fill="none"/>
+<circle cx="765.9760968256" cy="1022" r="6.3" fill="#466378" stroke="white" stroke-width="1.8"/>
+<text x="1094.0" y="1028.0" font-size="18" text-anchor="middle" fill="#466378" font-weight="normal">+0.014</text>
+<text x="1200.0" y="1028.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">1.000</text>
+<text x="1310.0" y="1028.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">1.000</text>
+<text x="1425.0" y="1028.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">1.000</text>
+<text x="65.0" y="1061.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="bold">Q22</text>
+<text x="164.0" y="1061.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Purs</text>
+<text x="249.0" y="1061.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Pkin</text>
+<text x="334.0" y="1061.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Panu</text>
+<text x="417.0" y="1061.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Late</text>
+<path d="M728.420847779888,1055 L822.196828484112,1055" stroke="#466378" stroke-width="2.6" fill="none"/>
+<circle cx="775.308838132" cy="1055" r="6.3" fill="#466378" stroke="white" stroke-width="1.8"/>
+<text x="1094.0" y="1061.0" font-size="18" text-anchor="middle" fill="#466378" font-weight="normal">+0.023</text>
+<text x="1200.0" y="1061.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">1.000</text>
+<text x="1310.0" y="1061.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">1.000</text>
+<text x="1425.0" y="1061.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">1.000</text>
+<text x="65.0" y="1094.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="bold">Q23</text>
+<text x="164.0" y="1094.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Purs</text>
+<text x="249.0" y="1094.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Pkin</text>
+<text x="334.0" y="1094.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Pham</text>
+<text x="417.0" y="1094.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Late</text>
+<path d="M734.965231478672,1088 L820.068576466928,1088" stroke="#466378" stroke-width="2.6" fill="none"/>
+<circle cx="777.5169039728" cy="1088" r="6.3" fill="#466378" stroke="white" stroke-width="1.8"/>
+<text x="1094.0" y="1094.0" font-size="18" text-anchor="middle" fill="#466378" font-weight="normal">+0.025</text>
+<text x="1200.0" y="1094.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">1.000</text>
+<text x="1310.0" y="1094.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">1.000</text>
+<text x="1425.0" y="1094.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">0.494</text>
+<text x="65.0" y="1127.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="bold">Q24</text>
+<text x="164.0" y="1127.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Purs</text>
+<text x="249.0" y="1127.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Pcyn</text>
+<text x="334.0" y="1127.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Panu</text>
+<text x="417.0" y="1127.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Late</text>
+<path d="M633.3406316928961,1121 L917.657785449504,1121" stroke="#466378" stroke-width="2.6" fill="none"/>
+<circle cx="775.4992085712" cy="1121" r="6.3" fill="#466378" stroke="white" stroke-width="1.8"/>
+<text x="1094.0" y="1127.0" font-size="18" text-anchor="middle" fill="#466378" font-weight="normal">+0.023</text>
+<text x="1200.0" y="1127.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">1.000</text>
+<text x="1310.0" y="1127.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">1.000</text>
+<text x="1425.0" y="1127.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">1.000</text>
+<text x="65.0" y="1160.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="bold">Q25</text>
+<text x="164.0" y="1160.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Purs</text>
+<text x="249.0" y="1160.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Pcyn</text>
+<text x="334.0" y="1160.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Pham</text>
+<text x="417.0" y="1160.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Late</text>
+<path d="M707.618564588144,1154 L841.695279435856,1154" stroke="#466378" stroke-width="2.6" fill="none"/>
+<circle cx="774.656922012" cy="1154" r="6.3" fill="#466378" stroke="white" stroke-width="1.8"/>
+<text x="1094.0" y="1160.0" font-size="18" text-anchor="middle" fill="#466378" font-weight="normal">+0.022</text>
+<text x="1200.0" y="1160.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">1.000</text>
+<text x="1310.0" y="1160.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">1.000</text>
+<text x="1425.0" y="1160.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">1.000</text>
+<text x="65.0" y="1193.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="bold">Q26</text>
+<text x="164.0" y="1193.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Pcyn</text>
+<text x="249.0" y="1193.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Pkin</text>
+<text x="334.0" y="1193.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Panu</text>
+<text x="417.0" y="1193.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Late</text>
+<path d="M621.36300818984,1187 L878.40230852696,1187" stroke="#466378" stroke-width="2.6" fill="none"/>
+<circle cx="749.8826583584" cy="1187" r="6.3" fill="#466378" stroke="white" stroke-width="1.8"/>
+<text x="1094.0" y="1193.0" font-size="18" text-anchor="middle" fill="#466378" font-weight="normal">-0.001</text>
+<text x="1200.0" y="1193.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">1.000</text>
+<text x="1310.0" y="1193.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">1.000</text>
+<text x="1425.0" y="1193.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">1.000</text>
+<text x="65.0" y="1226.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="bold">Q27</text>
+<text x="164.0" y="1226.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Pcyn</text>
+<text x="249.0" y="1226.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Pkin</text>
+<text x="334.0" y="1226.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Pham</text>
+<text x="417.0" y="1226.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Late</text>
+<path d="M661.889125347696,1220 L841.599118081968,1220" stroke="#466378" stroke-width="2.6" fill="none"/>
+<circle cx="751.744121714832" cy="1220" r="6.3" fill="#466378" stroke="white" stroke-width="1.8"/>
+<text x="1094.0" y="1226.0" font-size="18" text-anchor="middle" fill="#466378" font-weight="normal">+0.001</text>
+<text x="1200.0" y="1226.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">1.000</text>
+<text x="1310.0" y="1226.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">1.000</text>
+<text x="1425.0" y="1226.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">1.000</text>
+<text x="65.0" y="1259.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">Q28</text>
+<text x="164.0" y="1259.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Purs</text>
+<text x="249.0" y="1259.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Pkin</text>
+<text x="334.0" y="1259.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Pcyn</text>
+<text x="417.0" y="1259.0" font-size="17" text-anchor="middle" fill="#102E43" font-weight="normal">Late</text>
+<path d="M610.8600591668,1253 L679.5754170836,1253" stroke="#B74725" stroke-width="2.6" fill="none"/>
+<circle cx="645.2177381252" cy="1253" r="6.3" fill="#B74725" stroke="white" stroke-width="1.8"/>
+<text x="1094.0" y="1259.0" font-size="18" text-anchor="middle" fill="#B74725" font-weight="bold">-0.098</text>
+<text x="1200.0" y="1259.0" font-size="17" text-anchor="middle" fill="#B74725" font-weight="bold">0.001</text>
+<text x="1310.0" y="1259.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">1.000</text>
+<text x="1425.0" y="1259.0" font-size="17" text-anchor="middle" fill="#466378" font-weight="normal">0.101</text>
+<path d="M40,1280 L1460,1280" stroke="#E6EDF1" stroke-width="1.6" fill="none"/>
+<circle cx="50" cy="1310" r="6" fill="#007A74" stroke="none" stroke-width="1.8"/>
+<text x="66.0" y="1317.0" font-size="18" text-anchor="start" fill="#007A74" font-weight="bold">All guides pass</text>
+<circle cx="366" cy="1310" r="6" fill="#B74725" stroke="none" stroke-width="1.8"/>
+<text x="382.0" y="1317.0" font-size="18" text-anchor="start" fill="#B74725" font-weight="bold">Specified guide only</text>
+<circle cx="757" cy="1310" r="6" fill="#466378" stroke="none" stroke-width="1.8"/>
+<text x="773.0" y="1317.0" font-size="18" text-anchor="start" fill="#466378" font-weight="bold">No rejection on specified guide</text>
+<text x="40.0" y="1356.0" font-size="18" text-anchor="start" fill="#466378" font-weight="normal">Points show Patterson’s D with ±1.96 delete-one-chromosome jackknife SE. The signs refer to the displayed P1, P2 and P3 order.</text>
+<text x="40.0" y="1387.0" font-size="18" text-anchor="start" fill="#466378" font-weight="normal">Columns give Holm-adjusted chromosome sign-flip P values. All guides uses the largest P across three possible sister pairs per test.</text>
+<text x="40.0" y="1418.0" font-size="18" text-anchor="start" fill="#466378" font-weight="normal">TV only uses transversions under the specified guide. Asymmetry alone cannot determine the mechanism or direction of gene flow.</text>
+</svg>

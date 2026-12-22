@@ -1,0 +1,10 @@
+taxa	overlap	min_rooted_RF	max_rooted_RF	min_RF	max_RF	matched_rooted_of_16	matched_unrooted_of_16
+Aotus	0	0	4	0	2	4	8
+Hylobates	0	2	2	2	2	0	0
+Macaca5	0	2	2	2	2	0	0
+Macaca	0	0	0	0	0	16	16
+Nomascus5	0	2	2	2	2	0	0
+Nomascus	0	0	0	0	0	16	16
+Papio6	0	2	4	2	4	0	0
+Papio	0	4	4	4	4	0	0
+genera	0	2	2	2	2	0	0
