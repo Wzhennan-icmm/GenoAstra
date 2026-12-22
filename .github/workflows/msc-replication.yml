@@ -1,0 +1,32 @@
+name: Build disjoint genome-spaced data for site-pattern replication
+on:
+  push:
+    branches: [examples/primate-55]
+    paths: ['.github/workflows/msc-replication.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  sample:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51018671180
+          pattern: '*'
+          path: raw
+          merge-multiple: true
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq python3-numpy
+          python3 examples/primates/conflict/holdout.py raw holdout
+          du -sh holdout
+      - uses: actions/upload-artifact@v4
+        with:
+          name: replicate
+          path: holdout/
+          retention-days: 14
