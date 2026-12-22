@@ -22,6 +22,7 @@ s=audit/PrimateConflict
 python3 "$d/evidence.py" "$s"
 python3 "$d/sharing.py" "$s"
 python3 "$d/plot_diagnostics.py" "$s"
+python3 "$d/scaffold.py" "$s"
 python3 "$d/replicate.py" "$s"
 for name in tree sharing diagnostics; do
     rsvg-convert -f pdf "$s/figures/$name.svg" -o "audit/$name.pdf"
@@ -30,7 +31,7 @@ done
 python3 "$d/reference60.py" "$s/trees" "$s/tables"
 python3 "$d/matched.py" "$s/local"
 python3 "$d/monitor.py" "$s/local/extended/fit" audit/extended
-python3 "$d/monitor.py" "$s/global/estimate/fit" audit/sampled
+python3 "$d/full_report.py" "$s/global"
 # Optional. Regenerates missing A00 trajectories using the archived input files.
 python3 "$d/replay_a00.py" "$s"
 python3 "$d/network_report.py" "$s/models/initial/fit" audit/initial
@@ -57,10 +58,10 @@ cp "$x/C1/bpp.ctl" audit/rerun/C1/
 
 ## What each archive contains
 
-- **PrimateConflict.zip** contains the five extra assembly records, four expanded alignments, nine tree analyses, site-pattern counts and sensitivities, local topology-only traces and the controls and alignments for local BPP and A00 tests. **FullPanel.zip** contains the 55-species fits. The two earlier releases supply the original full-panel and subgroup data. The main 384 loci and the new local 88-locus replicates serve different purposes.
+- **PrimateConflict.zip** contains the five extra assembly records, four expanded alignments, nine tree analyses, site-pattern counts and sensitivities, local topology-only traces and the controls and alignments for local BPP and A00 tests. **FullPanel.zip** contains the matched 55-species runs, their controls and the scaffold. The two earlier releases supply the original full-panel and subgroup data. The main 384 loci and the new local 88-locus replicates serve different purposes.
 - **HoldoutTrees.zip** contains the two large test alignments, locus IDs and trees. The site-pattern counts for each window are in the main archive. The two clades can use the same reference coordinates. Their total of 20,234 is a count of panel-by-window analyses.
 - **A00_plot_samples.zip** preserves every 50th retained parameter draw for plotting. All diagnostic estimates use every draw. To keep the unthinned scalar traces out of git history we preserved them as a [time-limited Actions artifact](https://github.com/Wzhennan-icmm/GenoAstra/actions/runs/51108864195) with a requested 90-day retention period. GitHub may require sign-in. Unpack this artifact directly into `audit/PrimateConflict/` and check `unthinned.sha256` from there. Controls and [trace hashes](results/tables/traces.tsv) are permanent in the case directory. The reports include every sampled scalar, the chain-specific 2.5%, 50% and 97.5% quantiles and a joint diagnostic flag.
-- **[tables](results/tables)** contains readable summaries, taxon-pruned comparisons, per-branch concordance factors. ASTRAL and concatenation Newicks in this directory tree use species codes. ASTRAL internal labels are local posterior probabilities. The archived IQ-TREE output also preserves the ML branch lengths.
+- **[tables](results/tables)** contains readable summaries, taxon-pruned comparisons, per-branch concordance factors and the conservative [55-tip scaffold](results/tables/scaffold55.nwk). ASTRAL and concatenation Newicks in this directory tree use species codes. ASTRAL internal labels are local posterior probabilities. The archived IQ-TREE output also preserves the ML branch lengths.
 - **[local](results/local)** and **[global](results/global)** contain separate diagnostic tables. The first 40,000 draws from the 200,000-draw integrated runs are a length control. They are not additional chains. For three species only the rooted RF comparison is informative. In two-chain subsets of the full fits, the C1 and C2 columns in clades.tsv are the first and second runs of that subset. See chains.tsv for the original run identifiers.
 
 ## Design and interpretation
@@ -79,7 +80,7 @@ The guide quartet is ((P1,P2),P3),O. Positive D denotes excess P2–P3 sharing. 
 
 [monitor.py](monitor.py) validates the starting state and drops it before counting rooted topologies. The saved traces exclude ages and population sizes. The main screens describe topology only. The maximum chain gap and maximum half shift include clades attaining frequency at least 0.05 in any chain. A clade is monitored for mixing if its minimum frequency is also at most 0.95. For these binary indicators we use ordinary split R-hat and ArviZ bulk ESS. A screen passes when rooted modes agree, both maxima are at most 0.05, all monitored indicators change in each chain, all split R-hat values are below 1.01 and all bulk ESS values are at least 400. Thresholds are operational criteria. A fixed trajectory or a concentrated posterior with no monitored variable clade is labeled separately. Rare modes can be missed. The clade tables include additional clades reaching 0.01.
 
-All 55-species fits use the same 216 loci, starts and prior settings as the earlier 216-locus case. C1 and C2 use SNL probability 0.4. C3 and C4 use 0.1. We changed the random seeds between the two proposal pairs, so this is a sensitivity comparison. Each chain has an exactly matched seed and start across explicit sampling and analytic integration of θ under the same inverse-gamma prior.
+All 55-species fits use the same 216 loci, starts and prior settings as the earlier 216-locus case. C1 and C2 use SNL probability 0.4. C3 and C4 use 0.1. We changed the random seeds between the two proposal pairs, so this is a sensitivity comparison. Each chain has an exactly matched seed and start across explicit sampling and analytic integration of θ under the same inverse-gamma prior. The descriptive scaffold keeps an unrooted edge only if it occurs in all nine matched tree estimates (three methods on three panels) and in at least 95% of each of the eight full chains. This is an intersection with unresolved nodes, without posterior support labels. It is not a pooled BPP consensus.
 
 ### ILS and introgression models
 
