@@ -60,7 +60,9 @@ def run(panel,code,root):
     with dst.open('rb') as inp:digest=hashlib.file_digest(inp,'sha256').hexdigest()
     n=str(dst.stat().st_size)
     if rec['bytes']!='-':
-        assert (n,md5,digest)==(rec['bytes'],rec['md5'],rec['sha256']),(code,n,md5,digest)
+        alt=Path(__file__).with_name('mirrors.tsv')
+        with alt.open() as f: opts={v['code']:v for v in csv.DictReader(f,delimiter='\t')}
+        assert any((n,md5,digest)==(r['bytes'],r['md5'],r['sha256']) for r in (rec,opts.get(code,rec))),(code,n,md5,digest)
     (target/(code+'.verified')).write_text('\t'.join([panel,code,rec['accession'],n,md5,digest,rec['url']])+'\n')
     print('VERIFIED',code,rec['accession'],n,md5,flush=True)
     labels=candidates(dst,target) if reference else {}

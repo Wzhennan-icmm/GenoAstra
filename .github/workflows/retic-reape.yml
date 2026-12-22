@@ -1,0 +1,48 @@
+name: Project candidate orthologs in the two local reference frames
+on:
+  push:
+    branches: [examples/primate-55]
+    paths: ['.github/workflows/retic-reape.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  map:
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        include:
+          - {panel: ape, code: Ppyg}
+          - {panel: ape, code: Ggor}
+          - {panel: ape, code: Ptro}
+          - {panel: ape, code: Pabe}
+          - {panel: ape, code: Ppan}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    env:
+      PANEL: ${{ matrix.panel }}
+      CODE: ${{ matrix.code }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51166282439
+          pattern: 'ref-${{ matrix.panel }}'
+          path: reference
+          merge-multiple: true
+      - run: |
+          sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=20 update -qq
+          sudo apt-get install -y -qq minimap2
+          minimap2 --version
+          d=examples/primates/reticulation
+          cp reference/"$PANEL"/queries.fa queries.fa
+          python3 "$d/map.py" "$PANEL" "$CODE" maps
+      - uses: actions/upload-artifact@v4
+        with:
+          name: map-${{ matrix.panel }}-${{ matrix.code }}
+          path: maps/
+          retention-days: 14
