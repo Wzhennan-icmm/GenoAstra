@@ -28,7 +28,7 @@ jobs:
           pattern: '*'
           path: mainpanel
           merge-multiple: true
-      - name: Check all coordinate and orientation records
+      - name: Check full block membership including long chains
         run: |
           d=examples/primates
           bash -n "$d/reproduce.sh"

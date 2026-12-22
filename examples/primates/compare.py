@@ -7,6 +7,7 @@ sys.path.insert(0,str(Path('scripts').resolve()))
 import mumsyn as ga
 import fit
 fit.ga=ga
+csv.field_size_limit(8*1024*1024)
 root=Path(sys.argv[1])
 base=Path(__file__).parent
 def read(p):

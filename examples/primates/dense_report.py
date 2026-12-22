@@ -4,6 +4,8 @@ from collections import Counter
 from pathlib import Path
 import csv,gzip,sys,html
 from xml.etree import ElementTree as ET
+# A long chain may list tens of thousands of window identifiers.
+csv.field_size_limit(8*1024*1024)
 root=Path(sys.argv[1]);out=Path(sys.argv[2]);out.mkdir(parents=True,exist_ok=True)
 panel=list(csv.DictReader(open(Path(__file__).with_name('panel.tsv')),delimiter='\t'))
 N=248956422
