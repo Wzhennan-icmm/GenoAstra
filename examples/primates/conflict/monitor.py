@@ -11,7 +11,7 @@ import mumsyn as ga
 def write(p,header,rows):
     with p.open('w') as out:
         writer=csv.writer(out,delimiter='\t',lineterminator='\n')
-        writer.writerow(header.split())
+        writer.writerow(header.split() if isinstance(header,str) else header)
         writer.writerows(rows)
 def num(x):
     return 'NA' if x is None or math.isnan(x) else round(float(x),7)
