@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="921" height="1992" viewBox="0 0 921 1992" font-family="system-ui, -apple-system, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif">
+<title>All | 55 taxa, 256 loci</title>
+<rect width="100%" height="100%" fill="#fcfcfb"/>
+<text x="30.0" y="28.0" font-size="16" text-anchor="start" fill="#0b0b0b" font-weight="600">All | 55 taxa, 256 loci</text>
+<text x="30.0" y="48.0" font-size="11" text-anchor="start" fill="#898781" font-weight="normal">IQ-TREE GTR+G4 UFBoot 1000 | unrooted, arbitrary display node | unrooted RF 12</text>
+<g stroke="#52514e" stroke-width="1.6" fill="none" stroke-linecap="round">
+<path d="M30.0 76.0V360.4"/>
+<path d="M30.0 76.0H670.0"/>
+<path d="M30.0 127.0H620.8"/>
+<path d="M620.8 110.0V144.0"/>
+<path d="M620.8 110.0H670.0"/>
+<path d="M620.8 144.0H670.0"/>
+<path d="M30.0 360.4H79.2"/>
+<path d="M79.2 178.0V542.7"/>
+<path d="M79.2 178.0H670.0"/>
+<path d="M79.2 542.7H128.5"/>
+<path d="M128.5 212.0V873.4"/>
+<path d="M128.5 212.0H670.0"/>
+<path d="M128.5 873.4H177.7"/>
+<path d="M177.7 471.2V1275.6"/>
+<path d="M177.7 471.2H423.8"/>
+<path d="M423.8 386.2V556.2"/>
+<path d="M423.8 386.2H473.1"/>
+<path d="M473.1 339.5V433.0"/>
+<path d="M473.1 339.5H522.3"/>
+<path d="M522.3 297.0V382.0"/>
+<path d="M522.3 297.0H571.5"/>
+<path d="M571.5 263.0V331.0"/>
+<path d="M571.5 263.0H620.8"/>
+<path d="M620.8 246.0V280.0"/>
+<path d="M620.8 246.0H670.0"/>
+<path d="M620.8 280.0H670.0"/>
+<path d="M571.5 331.0H620.8"/>
+<path d="M620.8 314.0V348.0"/>
+<path d="M620.8 314.0H670.0"/>
+<path d="M620.8 348.0H670.0"/>
+<path d="M522.3 382.0H670.0"/>
+<path d="M473.1 433.0H620.8"/>
+<path d="M620.8 416.0V450.0"/>
+<path d="M620.8 416.0H670.0"/>
+<path d="M620.8 450.0H670.0"/>
+<path d="M423.8 556.2H522.3"/>
+<path d="M522.3 526.5V586.0"/>
+<path d="M522.3 526.5H571.5"/>
+<path d="M571.5 501.0V552.0"/>
+<path d="M571.5 501.0H620.8"/>
+<path d="M620.8 484.0V518.0"/>
+<path d="M620.8 484.0H670.0"/>
+<path d="M620.8 518.0H670.0"/>
+<path d="M571.5 552.0H670.0"/>
+<path d="M522.3 586.0H670.0"/>
+<path d="M177.7 1275.6H226.9"/>
+<path d="M226.9 1009.8V1541.5"/>
+<path d="M226.9 1009.8H276.2"/>
+<path d="M276.2 906.6V1113.0"/>
+<path d="M276.2 906.6H325.4"/>
+<path d="M325.4 751.2V1062.0"/>
+<path d="M325.4 751.2H374.6"/>
+<path d="M374.6 662.5V839.9"/>
+<path d="M374.6 662.5H571.5"/>
+<path d="M571.5 637.0V688.0"/>
+<path d="M571.5 637.0H620.8"/>
+<path d="M620.8 620.0V654.0"/>
+<path d="M620.8 620.0H670.0"/>
+<path d="M620.8 654.0H670.0"/>
+<path d="M571.5 688.0H670.0"/>
+<path d="M374.6 839.9H423.8"/>
+<path d="M423.8 773.0V906.9"/>
+<path d="M423.8 773.0H571.5"/>
+<path d="M571.5 739.0V807.0"/>
+<path d="M571.5 739.0H620.8"/>
+<path d="M620.8 722.0V756.0"/>
+<path d="M620.8 722.0H670.0"/>
+<path d="M620.8 756.0H670.0"/>
+<path d="M571.5 807.0H620.8"/>
+<path d="M620.8 790.0V824.0"/>
+<path d="M620.8 790.0H670.0"/>
+<path d="M620.8 824.0H670.0"/>
+<path d="M423.8 906.9H473.1"/>
+<path d="M473.1 858.0V955.8"/>
+<path d="M473.1 858.0H670.0"/>
+<path d="M473.1 955.8H522.3"/>
+<path d="M522.3 909.0V1002.5"/>
+<path d="M522.3 909.0H620.8"/>
+<path d="M620.8 892.0V926.0"/>
+<path d="M620.8 892.0H670.0"/>
+<path d="M620.8 926.0H670.0"/>
+<path d="M522.3 1002.5H571.5"/>
+<path d="M571.5 977.0V1028.0"/>
+<path d="M571.5 977.0H620.8"/>
+<path d="M620.8 960.0V994.0"/>
+<path d="M620.8 960.0H670.0"/>
+<path d="M620.8 994.0H670.0"/>
+<path d="M571.5 1028.0H670.0"/>
+<path d="M325.4 1062.0H670.0"/>
+<path d="M276.2 1113.0H620.8"/>
+<path d="M620.8 1096.0V1130.0"/>
+<path d="M620.8 1096.0H670.0"/>
+<path d="M620.8 1130.0H670.0"/>
+<path d="M226.9 1541.5H276.2"/>
+<path d="M276.2 1385.5V1697.4"/>
+<path d="M276.2 1385.5H374.6"/>
+<path d="M374.6 1284.1V1487.0"/>
+<path d="M374.6 1284.1H423.8"/>
+<path d="M423.8 1206.5V1361.6"/>
+<path d="M423.8 1206.5H571.5"/>
+<path d="M571.5 1181.0V1232.0"/>
+<path d="M571.5 1181.0H620.8"/>
+<path d="M620.8 1164.0V1198.0"/>
+<path d="M620.8 1164.0H670.0"/>
+<path d="M620.8 1198.0H670.0"/>
+<path d="M571.5 1232.0H670.0"/>
+<path d="M423.8 1361.6H473.1"/>
+<path d="M473.1 1304.2V1419.0"/>
+<path d="M473.1 1304.2H522.3"/>
+<path d="M522.3 1266.0V1342.5"/>
+<path d="M522.3 1266.0H670.0"/>
+<path d="M522.3 1342.5H571.5"/>
+<path d="M571.5 1317.0V1368.0"/>
+<path d="M571.5 1317.0H620.8"/>
+<path d="M620.8 1300.0V1334.0"/>
+<path d="M620.8 1300.0H670.0"/>
+<path d="M620.8 1334.0H670.0"/>
+<path d="M571.5 1368.0H670.0"/>
+<path d="M473.1 1419.0H620.8"/>
+<path d="M620.8 1402.0V1436.0"/>
+<path d="M620.8 1402.0H670.0"/>
+<path d="M620.8 1436.0H670.0"/>
+<path d="M374.6 1487.0H620.8"/>
+<path d="M620.8 1470.0V1504.0"/>
+<path d="M620.8 1470.0H670.0"/>
+<path d="M620.8 1504.0H670.0"/>
+<path d="M276.2 1697.4H325.4"/>
+<path d="M325.4 1538.0V1856.8"/>
+<path d="M325.4 1538.0H670.0"/>
+<path d="M325.4 1856.8H374.6"/>
+<path d="M374.6 1801.5V1912.0"/>
+<path d="M374.6 1801.5H423.8"/>
+<path d="M423.8 1725.0V1878.0"/>
+<path d="M423.8 1725.0H473.1"/>
+<path d="M473.1 1635.8V1814.2"/>
+<path d="M473.1 1635.8H522.3"/>
+<path d="M522.3 1589.0V1682.5"/>
+<path d="M522.3 1589.0H620.8"/>
+<path d="M620.8 1572.0V1606.0"/>
+<path d="M620.8 1572.0H670.0"/>
+<path d="M620.8 1606.0H670.0"/>
+<path d="M522.3 1682.5H571.5"/>
+<path d="M571.5 1657.0V1708.0"/>
+<path d="M571.5 1657.0H620.8"/>
+<path d="M620.8 1640.0V1674.0"/>
+<path d="M620.8 1640.0H670.0"/>
+<path d="M620.8 1674.0H670.0"/>
+<path d="M571.5 1708.0H670.0"/>
+<path d="M473.1 1814.2H522.3"/>
+<path d="M522.3 1784.5V1844.0"/>
+<path d="M522.3 1784.5H571.5"/>
+<path d="M571.5 1759.0V1810.0"/>
+<path d="M571.5 1759.0H620.8"/>
+<path d="M620.8 1742.0V1776.0"/>
+<path d="M620.8 1742.0H670.0"/>
+<path d="M620.8 1776.0H670.0"/>
+<path d="M571.5 1810.0H670.0"/>
+<path d="M522.3 1844.0H670.0"/>
+<path d="M423.8 1878.0H670.0"/>
+<path d="M374.6 1912.0H670.0"/>
+</g>
+<circle cx="670.0" cy="76.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="80.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Homo_sapiens</text>
+<text x="616.8" y="121.0" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<circle cx="670.0" cy="110.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="114.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Pan_troglodytes</text>
+<circle cx="670.0" cy="144.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="148.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Pan_paniscus</text>
+<text x="75.2" y="354.4" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<circle cx="670.0" cy="178.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="182.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Gorilla_gorilla</text>
+<text x="124.5" y="536.7" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<circle cx="670.0" cy="212.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="216.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Pongo_abelii</text>
+<text x="173.7" y="867.4" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<text x="419.8" y="465.2" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<text x="469.1" y="380.2" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">96</text>
+<text x="518.3" y="333.5" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<text x="567.5" y="291.0" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<text x="616.8" y="257.0" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<circle cx="670.0" cy="246.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="250.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Hylobates_agilis</text>
+<circle cx="670.0" cy="280.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="284.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Hylobates_muelleri</text>
+<text x="616.8" y="325.0" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<circle cx="670.0" cy="314.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="318.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Hylobates_klossii</text>
+<circle cx="670.0" cy="348.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="352.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Hylobates_moloch</text>
+<circle cx="670.0" cy="382.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="386.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Hylobates_pileatus</text>
+<text x="616.8" y="427.0" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">82</text>
+<circle cx="670.0" cy="416.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="420.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Hoolock_leuconedys</text>
+<circle cx="670.0" cy="450.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="454.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Symphalangus_syndactylus</text>
+<text x="518.3" y="550.2" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<text x="567.5" y="520.5" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">68</text>
+<text x="616.8" y="495.0" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<circle cx="670.0" cy="484.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="488.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Nomascus_leucogenys</text>
+<circle cx="670.0" cy="518.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="522.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Nomascus_siki</text>
+<circle cx="670.0" cy="552.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="556.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Nomascus_gabriellae</text>
+<circle cx="670.0" cy="586.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="590.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Nomascus_concolor</text>
+<text x="222.9" y="1269.6" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<text x="272.2" y="1003.8" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<text x="321.4" y="900.6" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<text x="370.6" y="745.2" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<text x="567.5" y="656.5" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<text x="616.8" y="631.0" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<circle cx="670.0" cy="620.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="624.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Macaca_mulatta</text>
+<circle cx="670.0" cy="654.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="658.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Macaca_fascicularis</text>
+<circle cx="670.0" cy="688.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="692.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Macaca_nemestrina</text>
+<text x="419.8" y="833.9" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<text x="567.5" y="767.0" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<text x="616.8" y="733.0" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<circle cx="670.0" cy="722.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="726.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Cercocebus_atys</text>
+<circle cx="670.0" cy="756.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="760.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Cercocebus_torquatus</text>
+<text x="616.8" y="801.0" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<circle cx="670.0" cy="790.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="794.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Mandrillus_leucophaeus</text>
+<circle cx="670.0" cy="824.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="828.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Mandrillus_sphinx</text>
+<text x="469.1" y="900.9" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<circle cx="670.0" cy="858.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="862.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Lophocebus_aterrimus</text>
+<text x="518.3" y="949.8" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<text x="616.8" y="903.0" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<circle cx="670.0" cy="892.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="896.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Papio_anubis</text>
+<circle cx="670.0" cy="926.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="930.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Papio_hamadryas</text>
+<text x="567.5" y="996.5" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">98</text>
+<text x="616.8" y="971.0" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">91</text>
+<circle cx="670.0" cy="960.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="964.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Papio_kindae</text>
+<circle cx="670.0" cy="994.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="998.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Papio_ursinus</text>
+<circle cx="670.0" cy="1028.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="1032.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Papio_cynocephalus</text>
+<circle cx="670.0" cy="1062.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="1066.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Chlorocebus_sabaeus</text>
+<text x="616.8" y="1107.0" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<circle cx="670.0" cy="1096.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="1100.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Rhinopithecus_roxellana</text>
+<circle cx="670.0" cy="1130.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="1134.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Rhinopithecus_bieti</text>
+<text x="272.2" y="1535.5" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<text x="370.6" y="1379.5" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<text x="419.8" y="1278.1" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<text x="567.5" y="1200.5" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<text x="616.8" y="1175.0" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<circle cx="670.0" cy="1164.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="1168.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Ateles_fusciceps</text>
+<circle cx="670.0" cy="1198.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="1202.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Ateles_hybridus</text>
+<circle cx="670.0" cy="1232.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="1236.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Alouatta_palliata</text>
+<text x="469.1" y="1355.6" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<text x="518.3" y="1298.2" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">91</text>
+<circle cx="670.0" cy="1266.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="1270.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Aotus_nancymaae</text>
+<text x="567.5" y="1336.5" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<text x="616.8" y="1311.0" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<circle cx="670.0" cy="1300.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="1304.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Callithrix_jacchus</text>
+<circle cx="670.0" cy="1334.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="1338.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Leontopithecus_rosalia</text>
+<circle cx="670.0" cy="1368.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="1372.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Saguinus_oedipus</text>
+<text x="616.8" y="1413.0" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<circle cx="670.0" cy="1402.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="1406.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Cebus_imitator</text>
+<circle cx="670.0" cy="1436.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="1440.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Saimiri_boliviensis</text>
+<text x="616.8" y="1481.0" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<circle cx="670.0" cy="1470.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="1474.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Cacajao_calvus</text>
+<circle cx="670.0" cy="1504.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="1508.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Plecturocebus_cupreus</text>
+<text x="321.4" y="1691.4" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<circle cx="670.0" cy="1538.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="1542.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Carlito_syrichta</text>
+<text x="370.6" y="1850.8" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<text x="419.8" y="1795.5" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<text x="469.1" y="1719.0" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<text x="518.3" y="1629.8" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<text x="616.8" y="1583.0" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<circle cx="670.0" cy="1572.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="1576.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Avahi_laniger</text>
+<circle cx="670.0" cy="1606.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="1610.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Propithecus_coquereli</text>
+<text x="567.5" y="1676.5" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<text x="616.8" y="1651.0" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<circle cx="670.0" cy="1640.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="1644.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Cheirogaleus_major</text>
+<circle cx="670.0" cy="1674.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="1678.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Cheirogaleus_medius</text>
+<circle cx="670.0" cy="1708.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="1712.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Microcebus_murinus</text>
+<text x="518.3" y="1808.2" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<text x="567.5" y="1778.5" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<text x="616.8" y="1753.0" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<circle cx="670.0" cy="1742.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="1746.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Lemur_catta</text>
+<circle cx="670.0" cy="1776.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="1780.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Prolemur_simus</text>
+<circle cx="670.0" cy="1810.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="1814.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Eulemur_rufifrons</text>
+<circle cx="670.0" cy="1844.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="1848.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Varecia_rubra</text>
+<circle cx="670.0" cy="1878.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="1882.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Daubentonia_madagascariensis</text>
+<circle cx="670.0" cy="1912.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="1916.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Otolemur_garnettii</text>
+</svg>

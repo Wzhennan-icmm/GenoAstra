@@ -1,0 +1,6 @@
+panel	target_n	tips	loci	chromosomes	sites	variable	informative	min_pair_bp	method	shared	ref_splits	inferred_splits	RF	RF_normalized	NJ_vs_ML_RF	status
+all	55	55	256	22	229071	92844	54189	56571	IQ-TREE GTR+G4 UFBoot 1000	46	52	52	12	0.115385	4	complete
+gibbon	12	12	500	22	446616	28470	6761	445239	IQ-TREE GTR+G4 UFBoot 1000	8	9	9	2	0.111111	2	complete
+papionini	11	11	100	21	89084	3288	1294	88769	IQ-TREE GTR+G4 UFBoot 1000	6	8	8	4	0.25	0	complete
+platyrrhini	12	12	78	19	69118	16476	4475	68006	IQ-TREE GTR+G4 UFBoot 1000	8	9	9	2	0.111111	2	complete
+strepsirrhini	11	11	42	17	37238	7183	2540	36603	IQ-TREE GTR+G4 UFBoot 1000	7	8	8	2	0.125	0	complete

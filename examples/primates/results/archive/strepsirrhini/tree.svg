@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="921" height="496" viewBox="0 0 921 496" font-family="system-ui, -apple-system, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif">
+<title>Strepsirrhini | 11 taxa, 42 loci</title>
+<rect width="100%" height="100%" fill="#fcfcfb"/>
+<text x="30.0" y="28.0" font-size="16" text-anchor="start" fill="#0b0b0b" font-weight="600">Strepsirrhini | 11 taxa, 42 loci</text>
+<text x="30.0" y="48.0" font-size="11" text-anchor="start" fill="#898781" font-weight="normal">IQ-TREE GTR+G4 UFBoot 1000 | display outgroup Otolemur_garnettii | unrooted RF 2</text>
+<g stroke="#52514e" stroke-width="1.6" fill="none" stroke-linecap="round">
+<path d="M30.0 76.0V337.4"/>
+<path d="M30.0 76.0H670.0"/>
+<path d="M30.0 337.4H136.7"/>
+<path d="M136.7 258.8V416.0"/>
+<path d="M136.7 258.8H243.3"/>
+<path d="M243.3 165.2V352.2"/>
+<path d="M243.3 165.2H350.0"/>
+<path d="M350.0 127.0V203.5"/>
+<path d="M350.0 127.0H563.3"/>
+<path d="M563.3 110.0V144.0"/>
+<path d="M563.3 110.0H670.0"/>
+<path d="M563.3 144.0H670.0"/>
+<path d="M350.0 203.5H456.7"/>
+<path d="M456.7 178.0V229.0"/>
+<path d="M456.7 178.0H670.0"/>
+<path d="M456.7 229.0H563.3"/>
+<path d="M563.3 212.0V246.0"/>
+<path d="M563.3 212.0H670.0"/>
+<path d="M563.3 246.0H670.0"/>
+<path d="M243.3 352.2H350.0"/>
+<path d="M350.0 322.5V382.0"/>
+<path d="M350.0 322.5H456.7"/>
+<path d="M456.7 297.0V348.0"/>
+<path d="M456.7 297.0H563.3"/>
+<path d="M563.3 280.0V314.0"/>
+<path d="M563.3 280.0H670.0"/>
+<path d="M563.3 314.0H670.0"/>
+<path d="M456.7 348.0H670.0"/>
+<path d="M350.0 382.0H670.0"/>
+<path d="M136.7 416.0H670.0"/>
+</g>
+<circle cx="670.0" cy="76.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="80.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Otolemur_garnettii</text>
+<text x="239.3" y="252.8" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<text x="346.0" y="159.2" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">96</text>
+<text x="559.3" y="121.0" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<circle cx="670.0" cy="110.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="114.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Propithecus_coquereli</text>
+<circle cx="670.0" cy="144.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="148.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Avahi_laniger</text>
+<text x="452.7" y="197.5" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<circle cx="670.0" cy="178.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="182.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Microcebus_murinus</text>
+<text x="559.3" y="223.0" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<circle cx="670.0" cy="212.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="216.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Cheirogaleus_medius</text>
+<circle cx="670.0" cy="246.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="250.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Cheirogaleus_major</text>
+<text x="346.0" y="346.2" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<text x="452.7" y="316.5" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">99</text>
+<text x="559.3" y="291.0" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<circle cx="670.0" cy="280.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="284.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Prolemur_simus</text>
+<circle cx="670.0" cy="314.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="318.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Lemur_catta</text>
+<circle cx="670.0" cy="348.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="352.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Eulemur_rufifrons</text>
+<circle cx="670.0" cy="382.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="386.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Varecia_rubra</text>
+<circle cx="670.0" cy="416.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="420.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Daubentonia_madagascariensis</text>
+</svg>

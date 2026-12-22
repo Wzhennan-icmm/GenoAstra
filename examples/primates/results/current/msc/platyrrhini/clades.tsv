@@ -1,0 +1,15 @@
+clade	PP1	first1	second1	ESS1	PP2	first2	second2	ESS2	abs_delta
+Afus,Ahyb	1	1	1	0.0	1	1	1	0.0	0.0
+Ccal,Pcup	1	1	1	0.0	1	1	1	0.0	0.0
+Cimi,Sbol	1	1	1	0.0	1	1	1	0.0	0.0
+Cjac,Lros	1	1	1	0.0	1	1	1	0.0	0.0
+Afus,Ahyb,Apal	1	1	1	0.0	1	1	1	0.0	0.0
+Anan,Cimi,Sbol	0.9085	0.9191	0.8979	184.19	0.96825	0.9918	0.9447	173.14	0.05975000000000008
+Cjac,Lros,Soed	1	1	1	0.0	1	1	1	0.0	0.0
+Anan,Cjac,Lros,Soed	0.06475	0.0559	0.0736	234.54	0.0239	0.008	0.0398	192.23	0.04085
+Afus,Ahyb,Apal,Ccal,Pcup	0.0003	NA	NA	NA	0.0043	NA	NA	NA	0.004
+Cimi,Cjac,Lros,Sbol,Soed	0.02675	NA	NA	NA	0.00785	NA	NA	NA	0.0189
+Anan,Cimi,Cjac,Lros,Sbol,Soed	1	1	1	0.0	1	1	1	0.0	0.0
+Anan,Ccal,Cimi,Cjac,Lros,Pcup,Sbol,Soed	0.00145	NA	NA	NA	0.01665	NA	NA	NA	0.015200000000000002
+Afus,Ahyb,Anan,Apal,Cimi,Cjac,Lros,Sbol,Soed	0.99825	1	0.9965	1119.12	0.97905	0.9665	0.9916	200.9	0.019199999999999995
+Afus,Ahyb,Anan,Apal,Ccal,Cimi,Cjac,Lros,Pcup,Sbol,Soed	1	1	1	0.0	1	1	1	0.0	0.0

@@ -1,0 +1,11 @@
+panel	group	loci	bp	chr	draws_each	rooted_RF	max_PP_difference	MAP_frequency1	MAP_frequency2	MAP1	MAP2
+current	backbone	31	27426	15	20000	0	0.0	1.0	1.0	(((((Hsap,Nleu),(Mmul,Rrox)),(Cimi,Cjac)),Csyr),(Mmur,Ogar));	(((((Hsap,Nleu),(Mmul,Rrox)),(Cimi,Cjac)),Csyr),(Mmur,Ogar));
+current	gibbon	500	449983	22	20000	0	0.12835	1.0	0.86705	((((((Hagi,Hmue),(Hklo,Hmol)),Hpil),(Hleu,Ssyn)),(((Nleu,Nsik),Ncon),Ngab)),Hsap);	((((((Hagi,Hmue),(Hklo,Hmol)),Hpil),(Hleu,Ssyn)),(((Nleu,Nsik),Ncon),Ngab)),Hsap);
+current	papionini	100	90000	11	20000	0	0.057	0.6722	0.70585	((((((Pcyn,Purs),Pkin),(Panu,Pham)),Late),((Caty,Ctor),(Mleu,Msph))),Mmul);	((((((Pcyn,Purs),Pkin),(Panu,Pham)),Late),((Caty,Ctor),(Mleu,Msph))),Mmul);
+current	platyrrhini	78	69867	20	20000	0	0.05975	0.90675	0.9473	((((((Cimi,Sbol),Anan),((Cjac,Lros),Soed)),((Afus,Ahyb),Apal)),(Ccal,Pcup)),Hsap);	((((((Cimi,Sbol),Anan),((Cjac,Lros),Soed)),((Afus,Ahyb),Apal)),(Ccal,Pcup)),Hsap);
+current	strepsirrhini	42	37080	18	20000	0	0.00305	0.9444	0.9445	((((((Cmaj,Cmed),Mmur),(Alan,Pcoq)),(((Lcat,Psim),Eruf),Vrub)),Dmad),Ogar);	((((((Cmaj,Cmed),Mmur),(Alan,Pcoq)),(((Lcat,Psim),Eruf),Vrub)),Dmad),Ogar);
+archive	backbone	31	27288	16	20000	0	0.0	1.0	1.0	(((((Hsap,Nleu),(Mmul,Rrox)),(Cimi,Cjac)),Csyr),(Mmur,Ogar));	(((((Hsap,Nleu),(Mmul,Rrox)),(Cimi,Cjac)),Csyr),(Mmur,Ogar));
+archive	gibbon	500	449956	22	20000	0	0.2629	0.9724	0.667	((((((Hagi,Hmue),(Hklo,Hmol)),Hpil),(Hleu,Ssyn)),(((Nleu,Nsik),Ncon),Ngab)),Hsap);	((((((Hagi,Hmue),(Hklo,Hmol)),Hpil),(Hleu,Ssyn)),(((Nleu,Nsik),Ncon),Ngab)),Hsap);
+archive	papionini	100	90000	11	20000	0	0.1202	0.74475	0.629	((((((Pcyn,Purs),Pkin),(Panu,Pham)),Late),((Caty,Ctor),(Mleu,Msph))),Mmul);	((((((Pcyn,Purs),Pkin),(Panu,Pham)),Late),((Caty,Ctor),(Mleu,Msph))),Mmul);
+archive	platyrrhini	78	69836	20	20000	0	0.0309	0.6316	0.61765	((((((Cimi,Sbol),Anan),((Cjac,Lros),Soed)),((Afus,Ahyb),Apal)),(Ccal,Pcup)),Hsap);	((((((Cimi,Sbol),Anan),((Cjac,Lros),Soed)),((Afus,Ahyb),Apal)),(Ccal,Pcup)),Hsap);
+archive	strepsirrhini	42	37038	18	20000	0	0.03725	0.92775	0.9628	((((((Cmaj,Cmed),Mmur),(Alan,Pcoq)),(((Lcat,Psim),Eruf),Vrub)),Dmad),Ogar);	((((((Cmaj,Cmed),Mmur),(Alan,Pcoq)),(((Lcat,Psim),Eruf),Vrub)),Dmad),Ogar);

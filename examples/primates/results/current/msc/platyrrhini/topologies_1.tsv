@@ -1,0 +1,6 @@
+n	frequency	rooted_newick
+18135	0.90675	((((((Cimi,Sbol),Anan),((Cjac,Lros),Soed)),((Afus,Ahyb),Apal)),(Ccal,Pcup)),Hsap);
+1295	0.06475	(((((((Cjac,Lros),Soed),Anan),(Cimi,Sbol)),((Afus,Ahyb),Apal)),(Ccal,Pcup)),Hsap);
+535	0.02675	(((((((Cjac,Lros),Soed),(Cimi,Sbol)),Anan),((Afus,Ahyb),Apal)),(Ccal,Pcup)),Hsap);
+29	0.00145	((((((Cimi,Sbol),Anan),((Cjac,Lros),Soed)),(Ccal,Pcup)),((Afus,Ahyb),Apal)),Hsap);
+6	0.0003	(((((Afus,Ahyb),Apal),(Ccal,Pcup)),(((Cimi,Sbol),Anan),((Cjac,Lros),Soed))),Hsap);

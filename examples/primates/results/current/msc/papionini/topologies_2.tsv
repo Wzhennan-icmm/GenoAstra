@@ -1,0 +1,6 @@
+n	frequency	rooted_newick
+14117	0.70585	((((((Pcyn,Purs),Pkin),(Panu,Pham)),Late),((Caty,Ctor),(Mleu,Msph))),Mmul);
+2641	0.13205	((((((Panu,Pham),Pkin),(Pcyn,Purs)),Late),((Caty,Ctor),(Mleu,Msph))),Mmul);
+2579	0.12895	((((((Panu,Pham),(Pcyn,Purs)),Pkin),Late),((Caty,Ctor),(Mleu,Msph))),Mmul);
+477	0.02385	((((((Pkin,Purs),Pcyn),(Panu,Pham)),Late),((Caty,Ctor),(Mleu,Msph))),Mmul);
+186	0.0093	((((((Pcyn,Pkin),Purs),(Panu,Pham)),Late),((Caty,Ctor),(Mleu,Msph))),Mmul);

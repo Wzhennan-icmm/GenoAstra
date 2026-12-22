@@ -1,0 +1,2106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1960" height="2035" viewBox="0 0 1960 2035">
+<title>Primate phylogeny and autosomal anchor recovery  /  55 tips</title>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="35" y="49" font-size="34" fill="#122E45" font-weight="700" text-anchor="start" >Primate phylogeny and autosomal anchor recovery  /  55 tips</text>
+<text x="36" y="84" font-size="20" fill="#415E73" font-weight="400" text-anchor="start" >IQ-TREE GTR+G4 UFBoot 1000   •   256 loci   •   Display root at the Strepsirrhini–Haplorhini split   •   Branch lengths omitted</text>
+<text x="36" y="130" font-size="18" fill="#415E73" font-weight="700" text-anchor="start" >Branch support (%)</text>
+<text x="260" y="130" font-size="18" fill="#B04A20" font-weight="700" text-anchor="start" >Below 95%</text>
+<text x="585" y="130" font-size="18" fill="#415E73" font-weight="700" text-anchor="start" >Chained anchors / human candidates</text>
+<rect x="935" y="106" width="3.1" height="17" fill="#eef3f6"/>
+<rect x="938" y="106" width="3.1" height="17" fill="#edf2f5"/>
+<rect x="941" y="106" width="3.1" height="17" fill="#ecf2f5"/>
+<rect x="944" y="106" width="3.1" height="17" fill="#ebf1f4"/>
+<rect x="947" y="106" width="3.1" height="17" fill="#e9f1f3"/>
+<rect x="950" y="106" width="3.1" height="17" fill="#e8f0f3"/>
+<rect x="953" y="106" width="3.1" height="17" fill="#e7f0f2"/>
+<rect x="956" y="106" width="3.1" height="17" fill="#e6eff2"/>
+<rect x="959" y="106" width="3.1" height="17" fill="#e5eff1"/>
+<rect x="962" y="106" width="3.1" height="17" fill="#e4eef0"/>
+<rect x="965" y="106" width="3.1" height="17" fill="#e2eef0"/>
+<rect x="968" y="106" width="3.1" height="17" fill="#e1edef"/>
+<rect x="971" y="106" width="3.1" height="17" fill="#e0edee"/>
+<rect x="974" y="106" width="3.1" height="17" fill="#dfecee"/>
+<rect x="977" y="106" width="3.1" height="17" fill="#deeced"/>
+<rect x="980" y="106" width="3.1" height="17" fill="#ddebed"/>
+<rect x="983" y="106" width="3.1" height="17" fill="#dcebec"/>
+<rect x="986" y="106" width="3.1" height="17" fill="#daeaeb"/>
+<rect x="989" y="106" width="3.1" height="17" fill="#d9eaeb"/>
+<rect x="992" y="106" width="3.1" height="17" fill="#d8e9ea"/>
+<rect x="995" y="106" width="3.1" height="17" fill="#d7e9e9"/>
+<rect x="998" y="106" width="3.1" height="17" fill="#d6e8e9"/>
+<rect x="1001" y="106" width="3.1" height="17" fill="#d5e8e8"/>
+<rect x="1004" y="106" width="3.1" height="17" fill="#d3e7e8"/>
+<rect x="1007" y="106" width="3.1" height="17" fill="#d2e7e7"/>
+<rect x="1010" y="106" width="3.1" height="17" fill="#d1e6e6"/>
+<rect x="1013" y="106" width="3.1" height="17" fill="#d0e6e6"/>
+<rect x="1016" y="106" width="3.1" height="17" fill="#cfe5e5"/>
+<rect x="1019" y="106" width="3.1" height="17" fill="#cee5e4"/>
+<rect x="1022" y="106" width="3.1" height="17" fill="#cce4e4"/>
+<rect x="1025" y="106" width="3.1" height="17" fill="#cbe4e3"/>
+<rect x="1028" y="106" width="3.1" height="17" fill="#cae3e3"/>
+<rect x="1031" y="106" width="3.1" height="17" fill="#c9e3e2"/>
+<rect x="1034" y="106" width="3.1" height="17" fill="#c8e2e1"/>
+<rect x="1037" y="106" width="3.1" height="17" fill="#c7e2e1"/>
+<rect x="1040" y="106" width="3.1" height="17" fill="#c6e1e0"/>
+<rect x="1043" y="106" width="3.1" height="17" fill="#c4e1df"/>
+<rect x="1046" y="106" width="3.1" height="17" fill="#c3e0df"/>
+<rect x="1049" y="106" width="3.1" height="17" fill="#c2e0de"/>
+<rect x="1052" y="106" width="3.1" height="17" fill="#c1dfde"/>
+<rect x="1055" y="106" width="3.1" height="17" fill="#c0dfdd"/>
+<rect x="1058" y="106" width="3.1" height="17" fill="#bededc"/>
+<rect x="1061" y="106" width="3.1" height="17" fill="#bcdedb"/>
+<rect x="1064" y="106" width="3.1" height="17" fill="#baddda"/>
+<rect x="1067" y="106" width="3.1" height="17" fill="#b8dcd9"/>
+<rect x="1070" y="106" width="3.1" height="17" fill="#b6dbd9"/>
+<rect x="1073" y="106" width="3.1" height="17" fill="#b4dbd8"/>
+<rect x="1076" y="106" width="3.1" height="17" fill="#b3dad7"/>
+<rect x="1079" y="106" width="3.1" height="17" fill="#b1d9d6"/>
+<rect x="1082" y="106" width="3.1" height="17" fill="#afd9d5"/>
+<rect x="1085" y="106" width="3.1" height="17" fill="#add8d4"/>
+<rect x="1088" y="106" width="3.1" height="17" fill="#abd7d3"/>
+<rect x="1091" y="106" width="3.1" height="17" fill="#a9d7d3"/>
+<rect x="1094" y="106" width="3.1" height="17" fill="#a7d6d2"/>
+<rect x="1097" y="106" width="3.1" height="17" fill="#a6d5d1"/>
+<rect x="1100" y="106" width="3.1" height="17" fill="#a4d5d0"/>
+<rect x="1103" y="106" width="3.1" height="17" fill="#a2d4cf"/>
+<rect x="1106" y="106" width="3.1" height="17" fill="#a0d3ce"/>
+<rect x="1109" y="106" width="3.1" height="17" fill="#9ed3cd"/>
+<rect x="1112" y="106" width="3.1" height="17" fill="#9cd2cd"/>
+<rect x="1115" y="106" width="3.1" height="17" fill="#9ad1cc"/>
+<rect x="1118" y="106" width="3.1" height="17" fill="#99d1cb"/>
+<rect x="1121" y="106" width="3.1" height="17" fill="#97d0ca"/>
+<rect x="1124" y="106" width="3.1" height="17" fill="#95cfc9"/>
+<rect x="1127" y="106" width="3.1" height="17" fill="#93cfc8"/>
+<rect x="1130" y="106" width="3.1" height="17" fill="#91cec7"/>
+<rect x="1133" y="106" width="3.1" height="17" fill="#8fcdc7"/>
+<rect x="1136" y="106" width="3.1" height="17" fill="#8dcdc6"/>
+<rect x="1139" y="106" width="3.1" height="17" fill="#8cccc5"/>
+<rect x="1142" y="106" width="3.1" height="17" fill="#8acbc4"/>
+<rect x="1145" y="106" width="3.1" height="17" fill="#88cbc3"/>
+<rect x="1148" y="106" width="3.1" height="17" fill="#86cac2"/>
+<rect x="1151" y="106" width="3.1" height="17" fill="#84c9c1"/>
+<rect x="1154" y="106" width="3.1" height="17" fill="#82c8c1"/>
+<rect x="1157" y="106" width="3.1" height="17" fill="#80c8c0"/>
+<rect x="1160" y="106" width="3.1" height="17" fill="#7fc7bf"/>
+<rect x="1163" y="106" width="3.1" height="17" fill="#7dc6be"/>
+<rect x="1166" y="106" width="3.1" height="17" fill="#7bc6bd"/>
+<rect x="1169" y="106" width="3.1" height="17" fill="#79c5bc"/>
+<rect x="1172" y="106" width="3.1" height="17" fill="#77c4bc"/>
+<rect x="1175" y="106" width="3.1" height="17" fill="#75c4bb"/>
+<rect x="1178" y="106" width="3.1" height="17" fill="#74c3ba"/>
+<rect x="1181" y="106" width="3.1" height="17" fill="#72c2b9"/>
+<rect x="1184" y="106" width="3.1" height="17" fill="#71c0b8"/>
+<rect x="1187" y="106" width="3.1" height="17" fill="#6fbfb7"/>
+<rect x="1190" y="106" width="3.1" height="17" fill="#6dbeb7"/>
+<rect x="1193" y="106" width="3.1" height="17" fill="#6cbdb6"/>
+<rect x="1196" y="106" width="3.1" height="17" fill="#6abcb5"/>
+<rect x="1199" y="106" width="3.1" height="17" fill="#68bbb4"/>
+<rect x="1202" y="106" width="3.1" height="17" fill="#67bab3"/>
+<rect x="1205" y="106" width="3.1" height="17" fill="#65b9b3"/>
+<rect x="1208" y="106" width="3.1" height="17" fill="#64b8b2"/>
+<rect x="1211" y="106" width="3.1" height="17" fill="#62b7b1"/>
+<rect x="1214" y="106" width="3.1" height="17" fill="#60b6b0"/>
+<rect x="1217" y="106" width="3.1" height="17" fill="#5fb5af"/>
+<rect x="1220" y="106" width="3.1" height="17" fill="#5db4af"/>
+<rect x="1223" y="106" width="3.1" height="17" fill="#5cb3ae"/>
+<rect x="1226" y="106" width="3.1" height="17" fill="#5ab2ad"/>
+<rect x="1229" y="106" width="3.1" height="17" fill="#58b1ac"/>
+<rect x="1232" y="106" width="3.1" height="17" fill="#57b0ab"/>
+<rect x="1235" y="106" width="3.1" height="17" fill="#55afab"/>
+<rect x="1238" y="106" width="3.1" height="17" fill="#54aeaa"/>
+<rect x="1241" y="106" width="3.1" height="17" fill="#52ada9"/>
+<rect x="1244" y="106" width="3.1" height="17" fill="#50aca8"/>
+<rect x="1247" y="106" width="3.1" height="17" fill="#4faba7"/>
+<rect x="1250" y="106" width="3.1" height="17" fill="#4daaa7"/>
+<rect x="1253" y="106" width="3.1" height="17" fill="#4ca9a6"/>
+<rect x="1256" y="106" width="3.1" height="17" fill="#4aa8a5"/>
+<rect x="1259" y="106" width="3.1" height="17" fill="#48a7a4"/>
+<rect x="1262" y="106" width="3.1" height="17" fill="#47a6a3"/>
+<rect x="1265" y="106" width="3.1" height="17" fill="#45a5a3"/>
+<rect x="1268" y="106" width="3.1" height="17" fill="#44a4a2"/>
+<rect x="1271" y="106" width="3.1" height="17" fill="#42a3a1"/>
+<rect x="1274" y="106" width="3.1" height="17" fill="#40a2a0"/>
+<rect x="1277" y="106" width="3.1" height="17" fill="#3fa19f"/>
+<rect x="1280" y="106" width="3.1" height="17" fill="#3da09f"/>
+<rect x="1283" y="106" width="3.1" height="17" fill="#3b9f9e"/>
+<rect x="1286" y="106" width="3.1" height="17" fill="#3a9d9d"/>
+<rect x="1289" y="106" width="3.1" height="17" fill="#389c9c"/>
+<rect x="1292" y="106" width="3.1" height="17" fill="#379b9b"/>
+<rect x="1295" y="106" width="3.1" height="17" fill="#369a9b"/>
+<rect x="1298" y="106" width="3.1" height="17" fill="#35999a"/>
+<rect x="1301" y="106" width="3.1" height="17" fill="#349899"/>
+<rect x="1304" y="106" width="3.1" height="17" fill="#339799"/>
+<rect x="1307" y="106" width="3.1" height="17" fill="#329598"/>
+<rect x="1310" y="106" width="3.1" height="17" fill="#319497"/>
+<rect x="1313" y="106" width="3.1" height="17" fill="#319397"/>
+<rect x="1316" y="106" width="3.1" height="17" fill="#309296"/>
+<rect x="1319" y="106" width="3.1" height="17" fill="#2f9095"/>
+<rect x="1322" y="106" width="3.1" height="17" fill="#2e8f94"/>
+<rect x="1325" y="106" width="3.1" height="17" fill="#2d8e94"/>
+<rect x="1328" y="106" width="3.1" height="17" fill="#2c8d93"/>
+<rect x="1331" y="106" width="3.1" height="17" fill="#2c8b92"/>
+<rect x="1334" y="106" width="3.1" height="17" fill="#2b8a92"/>
+<rect x="1337" y="106" width="3.1" height="17" fill="#2a8991"/>
+<rect x="1340" y="106" width="3.1" height="17" fill="#298890"/>
+<rect x="1343" y="106" width="3.1" height="17" fill="#288790"/>
+<rect x="1346" y="106" width="3.1" height="17" fill="#27858f"/>
+<rect x="1349" y="106" width="3.1" height="17" fill="#27848e"/>
+<rect x="1352" y="106" width="3.1" height="17" fill="#26838e"/>
+<rect x="1355" y="106" width="3.1" height="17" fill="#25828d"/>
+<rect x="1358" y="106" width="3.1" height="17" fill="#24808c"/>
+<rect x="1361" y="106" width="3.1" height="17" fill="#237f8c"/>
+<rect x="1364" y="106" width="3.1" height="17" fill="#227e8b"/>
+<rect x="1367" y="106" width="3.1" height="17" fill="#227d8a"/>
+<rect x="1370" y="106" width="3.1" height="17" fill="#217b8a"/>
+<rect x="1373" y="106" width="3.1" height="17" fill="#207a89"/>
+<rect x="1376" y="106" width="3.1" height="17" fill="#1f7988"/>
+<rect x="1379" y="106" width="3.1" height="17" fill="#1e7888"/>
+<rect x="1382" y="106" width="3.1" height="17" fill="#1d7787"/>
+<rect x="1385" y="106" width="3.1" height="17" fill="#1d7586"/>
+<rect x="1388" y="106" width="3.1" height="17" fill="#1c7486"/>
+<rect x="1391" y="106" width="3.1" height="17" fill="#1b7385"/>
+<rect x="1394" y="106" width="3.1" height="17" fill="#1a7284"/>
+<rect x="1397" y="106" width="3.1" height="17" fill="#197084"/>
+<rect x="1400" y="106" width="3.1" height="17" fill="#186f83"/>
+<rect x="1403" y="106" width="3.1" height="17" fill="#186e82"/>
+<rect x="1406" y="106" width="3.1" height="17" fill="#176d81"/>
+<rect x="1409" y="106" width="3.1" height="17" fill="#166b81"/>
+<rect x="1412" y="106" width="3.1" height="17" fill="#156a80"/>
+<rect x="1415" y="106" width="3.1" height="17" fill="#15697f"/>
+<rect x="1418" y="106" width="3.1" height="17" fill="#15687f"/>
+<rect x="1421" y="106" width="3.1" height="17" fill="#15677e"/>
+<rect x="1424" y="106" width="3.1" height="17" fill="#15667d"/>
+<rect x="1427" y="106" width="3.1" height="17" fill="#15657d"/>
+<rect x="1430" y="106" width="3.1" height="17" fill="#15637c"/>
+<rect x="1433" y="106" width="3.1" height="17" fill="#15627b"/>
+<rect x="1436" y="106" width="3.1" height="17" fill="#15617a"/>
+<rect x="1439" y="106" width="3.1" height="17" fill="#15607a"/>
+<rect x="1442" y="106" width="3.1" height="17" fill="#155f79"/>
+<rect x="1445" y="106" width="3.1" height="17" fill="#155e78"/>
+<rect x="1448" y="106" width="3.1" height="17" fill="#155d77"/>
+<rect x="1451" y="106" width="3.1" height="17" fill="#155c77"/>
+<rect x="1454" y="106" width="3.1" height="17" fill="#155a76"/>
+<rect x="1457" y="106" width="3.1" height="17" fill="#155975"/>
+<rect x="1460" y="106" width="3.1" height="17" fill="#155874"/>
+<rect x="1463" y="106" width="3.1" height="17" fill="#155774"/>
+<rect x="1466" y="106" width="3.1" height="17" fill="#155673"/>
+<rect x="1469" y="106" width="3.1" height="17" fill="#155572"/>
+<rect x="1472" y="106" width="3.1" height="17" fill="#155472"/>
+<rect x="1475" y="106" width="3.1" height="17" fill="#155271"/>
+<rect x="1478" y="106" width="3.1" height="17" fill="#155170"/>
+<rect x="1481" y="106" width="3.1" height="17" fill="#15506f"/>
+<rect x="1484" y="106" width="3.1" height="17" fill="#154f6f"/>
+<rect x="1487" y="106" width="3.1" height="17" fill="#154e6e"/>
+<rect x="1490" y="106" width="3.1" height="17" fill="#154d6d"/>
+<rect x="1493" y="106" width="3.1" height="17" fill="#154c6c"/>
+<rect x="1496" y="106" width="3.1" height="17" fill="#154b6c"/>
+<rect x="1499" y="106" width="3.1" height="17" fill="#15496b"/>
+<rect x="1502" y="106" width="3.1" height="17" fill="#15486a"/>
+<rect x="1505" y="106" width="3.1" height="17" fill="#15476a"/>
+<rect x="1508" y="106" width="3.1" height="17" fill="#154669"/>
+<rect x="1511" y="106" width="3.1" height="17" fill="#154568"/>
+<rect x="1514" y="106" width="3.1" height="17" fill="#154467"/>
+<rect x="1517" y="106" width="3.1" height="17" fill="#154367"/>
+<rect x="1520" y="106" width="3.1" height="17" fill="#154266"/>
+<rect x="1523" y="106" width="3.1" height="17" fill="#154065"/>
+<rect x="1526" y="106" width="3.1" height="17" fill="#153f64"/>
+<rect x="1529" y="106" width="3.1" height="17" fill="#153e64"/>
+<rect x="1532" y="106" width="3.1" height="17" fill="#153d63"/>
+<text x="935" y="143" font-size="15" fill="#415E73" font-weight="400" text-anchor="middle" >0%</text>
+<text x="1055" y="143" font-size="15" fill="#415E73" font-weight="400" text-anchor="middle" >20%</text>
+<text x="1175" y="143" font-size="15" fill="#415E73" font-weight="400" text-anchor="middle" >40%</text>
+<text x="1295" y="143" font-size="15" fill="#415E73" font-weight="400" text-anchor="middle" >60%</text>
+<text x="1415" y="143" font-size="15" fill="#415E73" font-weight="400" text-anchor="middle" >80%</text>
+<text x="1535" y="143" font-size="15" fill="#415E73" font-weight="400" text-anchor="middle" >100%</text>
+<text x="1610" y="128" font-size="18" fill="#122E45" font-weight="700" text-anchor="start" >17,689 human candidates</text>
+<text x="36" y="180" font-size="17" fill="#415E73" font-weight="700" text-anchor="start" >Topology</text>
+<text x="522" y="180" font-size="17" fill="#415E73" font-weight="700" text-anchor="start" >Code</text>
+<text x="586" y="180" font-size="17" fill="#415E73" font-weight="700" text-anchor="start" >Species</text>
+<text x="870" y="180" font-size="17" fill="#415E73" font-weight="700" text-anchor="start" >Assembly</text>
+<text x="989" y="180" font-size="17" fill="#415E73" font-weight="700" text-anchor="middle" >1</text>
+<text x="989" y="198" font-size="12" fill="#415E73" font-weight="400" text-anchor="middle" >1476</text>
+<text x="1023" y="180" font-size="17" fill="#415E73" font-weight="700" text-anchor="middle" >2</text>
+<text x="1023" y="198" font-size="12" fill="#415E73" font-weight="400" text-anchor="middle" >1598</text>
+<text x="1057" y="180" font-size="17" fill="#415E73" font-weight="700" text-anchor="middle" >3</text>
+<text x="1057" y="198" font-size="12" fill="#415E73" font-weight="400" text-anchor="middle" >1337</text>
+<text x="1091" y="180" font-size="17" fill="#415E73" font-weight="700" text-anchor="middle" >4</text>
+<text x="1091" y="198" font-size="12" fill="#415E73" font-weight="400" text-anchor="middle" >1285</text>
+<text x="1125" y="180" font-size="17" fill="#415E73" font-weight="700" text-anchor="middle" >5</text>
+<text x="1125" y="198" font-size="12" fill="#415E73" font-weight="400" text-anchor="middle" >1198</text>
+<text x="1159" y="180" font-size="17" fill="#415E73" font-weight="700" text-anchor="middle" >6</text>
+<text x="1159" y="198" font-size="12" fill="#415E73" font-weight="400" text-anchor="middle" >1122</text>
+<text x="1193" y="180" font-size="17" fill="#415E73" font-weight="700" text-anchor="middle" >7</text>
+<text x="1193" y="198" font-size="12" fill="#415E73" font-weight="400" text-anchor="middle" >1006</text>
+<text x="1227" y="180" font-size="17" fill="#415E73" font-weight="700" text-anchor="middle" >8</text>
+<text x="1227" y="198" font-size="12" fill="#415E73" font-weight="400" text-anchor="middle" >927</text>
+<text x="1261" y="180" font-size="17" fill="#415E73" font-weight="700" text-anchor="middle" >9</text>
+<text x="1261" y="198" font-size="12" fill="#415E73" font-weight="400" text-anchor="middle" >749</text>
+<text x="1295" y="180" font-size="17" fill="#415E73" font-weight="700" text-anchor="middle" >10</text>
+<text x="1295" y="198" font-size="12" fill="#415E73" font-weight="400" text-anchor="middle" >889</text>
+<text x="1329" y="180" font-size="17" fill="#415E73" font-weight="700" text-anchor="middle" >11</text>
+<text x="1329" y="198" font-size="12" fill="#415E73" font-weight="400" text-anchor="middle" >873</text>
+<text x="1363" y="180" font-size="17" fill="#415E73" font-weight="700" text-anchor="middle" >12</text>
+<text x="1363" y="198" font-size="12" fill="#415E73" font-weight="400" text-anchor="middle" >871</text>
+<text x="1397" y="180" font-size="17" fill="#415E73" font-weight="700" text-anchor="middle" >13</text>
+<text x="1397" y="198" font-size="12" fill="#415E73" font-weight="400" text-anchor="middle" >660</text>
+<text x="1431" y="180" font-size="17" fill="#415E73" font-weight="700" text-anchor="middle" >14</text>
+<text x="1431" y="198" font-size="12" fill="#415E73" font-weight="400" text-anchor="middle" >579</text>
+<text x="1465" y="180" font-size="17" fill="#415E73" font-weight="700" text-anchor="middle" >15</text>
+<text x="1465" y="198" font-size="12" fill="#415E73" font-weight="400" text-anchor="middle" >484</text>
+<text x="1499" y="180" font-size="17" fill="#415E73" font-weight="700" text-anchor="middle" >16</text>
+<text x="1499" y="198" font-size="12" fill="#415E73" font-weight="400" text-anchor="middle" >480</text>
+<text x="1533" y="180" font-size="17" fill="#415E73" font-weight="700" text-anchor="middle" >17</text>
+<text x="1533" y="198" font-size="12" fill="#415E73" font-weight="400" text-anchor="middle" >472</text>
+<text x="1567" y="180" font-size="17" fill="#415E73" font-weight="700" text-anchor="middle" >18</text>
+<text x="1567" y="198" font-size="12" fill="#415E73" font-weight="400" text-anchor="middle" >505</text>
+<text x="1601" y="180" font-size="17" fill="#415E73" font-weight="700" text-anchor="middle" >19</text>
+<text x="1601" y="198" font-size="12" fill="#415E73" font-weight="400" text-anchor="middle" >339</text>
+<text x="1635" y="180" font-size="17" fill="#415E73" font-weight="700" text-anchor="middle" >20</text>
+<text x="1635" y="198" font-size="12" fill="#415E73" font-weight="400" text-anchor="middle" >414</text>
+<text x="1669" y="180" font-size="17" fill="#415E73" font-weight="700" text-anchor="middle" >21</text>
+<text x="1669" y="198" font-size="12" fill="#415E73" font-weight="400" text-anchor="middle" >211</text>
+<text x="1703" y="180" font-size="17" fill="#415E73" font-weight="700" text-anchor="middle" >22</text>
+<text x="1703" y="198" font-size="12" fill="#415E73" font-weight="400" text-anchor="middle" >214</text>
+<text x="1798" y="180" font-size="16" fill="#415E73" font-weight="700" text-anchor="end" >Chained</text>
+<text x="1867" y="180" font-size="16" fill="#415E73" font-weight="700" text-anchor="end" >Rate</text>
+<text x="1936" y="180" font-size="16" fill="#415E73" font-weight="700" text-anchor="end" >Blocks</text>
+<path d="M32 203H1938" fill="none" stroke="#D3E0E7" stroke-width="1.7"/>
+<path d="M460.5 252V283" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M460.5 252H499.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M460.5 283H499.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M422.0 221V267.5" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M422.0 221H499.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M422.0 267.5H460.5" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<rect x="428.1" y="259.5" width="26.4" height="16" fill="white"/>
+<text x="441.2" y="272.4" font-size="14" fill="#122E45" font-weight="700" text-anchor="middle" >100</text>
+<path d="M383.5 244.2V314" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M383.5 244.2H422.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<rect x="389.6" y="236.2" width="26.4" height="16" fill="white"/>
+<text x="402.8" y="249.1" font-size="14" fill="#122E45" font-weight="700" text-anchor="middle" >100</text>
+<path d="M383.5 314H499.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M345.0 279.1V345" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M345.0 279.1H383.5" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<rect x="351.1" y="271.1" width="26.4" height="16" fill="white"/>
+<text x="364.2" y="284.0" font-size="14" fill="#122E45" font-weight="700" text-anchor="middle" >100</text>
+<path d="M345.0 345H499.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M460.5 376V407" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M460.5 376H499.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M460.5 407H499.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M460.5 438V469" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M460.5 438H499.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M460.5 469H499.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M422.0 391.5V453.5" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M422.0 391.5H460.5" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<rect x="428.1" y="383.5" width="26.4" height="16" fill="white"/>
+<text x="441.2" y="396.4" font-size="14" fill="#122E45" font-weight="700" text-anchor="middle" >100</text>
+<path d="M422.0 453.5H460.5" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<rect x="428.1" y="445.5" width="26.4" height="16" fill="white"/>
+<text x="441.2" y="458.4" font-size="14" fill="#122E45" font-weight="700" text-anchor="middle" >100</text>
+<path d="M383.5 422.5V500" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M383.5 422.5H422.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<rect x="389.6" y="414.5" width="26.4" height="16" fill="white"/>
+<text x="402.8" y="427.4" font-size="14" fill="#122E45" font-weight="700" text-anchor="middle" >100</text>
+<path d="M383.5 500H499.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M460.5 531V562" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M460.5 531H499.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M460.5 562H499.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M345.0 461.2V546.5" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M345.0 461.2H383.5" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<rect x="351.1" y="453.2" width="26.4" height="16" fill="white"/>
+<text x="364.2" y="466.1" font-size="14" fill="#122E45" font-weight="700" text-anchor="middle" >100</text>
+<path d="M345.0 546.5H460.5" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<rect x="393.6" y="538.5" width="18.2" height="16" fill="white"/>
+<text x="402.8" y="551.4" font-size="14" fill="#B04A20" font-weight="700" text-anchor="middle" >89</text>
+<path d="M460.5 593V624" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M460.5 593H499.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M460.5 624H499.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M422.0 608.5V655" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M422.0 608.5H460.5" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<rect x="428.1" y="600.5" width="26.4" height="16" fill="white"/>
+<text x="441.2" y="613.4" font-size="14" fill="#122E45" font-weight="700" text-anchor="middle" >100</text>
+<path d="M422.0 655H499.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M383.5 631.8V686" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M383.5 631.8H422.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<rect x="393.6" y="623.8" width="18.2" height="16" fill="white"/>
+<text x="402.8" y="636.7" font-size="14" fill="#B04A20" font-weight="700" text-anchor="middle" >54</text>
+<path d="M383.5 686H499.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M306.5 503.9V658.9" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M306.5 503.9H345.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<rect x="316.6" y="495.9" width="18.2" height="16" fill="white"/>
+<text x="325.8" y="508.8" font-size="14" fill="#122E45" font-weight="700" text-anchor="middle" >95</text>
+<path d="M306.5 658.9H383.5" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<rect x="331.8" y="650.9" width="26.4" height="16" fill="white"/>
+<text x="345.0" y="663.8" font-size="14" fill="#122E45" font-weight="700" text-anchor="middle" >100</text>
+<path d="M268.0 312.1V581.4" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M268.0 312.1H345.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<rect x="293.3" y="304.1" width="26.4" height="16" fill="white"/>
+<text x="306.5" y="317.0" font-size="14" fill="#122E45" font-weight="700" text-anchor="middle" >100</text>
+<path d="M268.0 581.4H306.5" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<rect x="274.1" y="573.4" width="26.4" height="16" fill="white"/>
+<text x="287.2" y="586.3" font-size="14" fill="#122E45" font-weight="700" text-anchor="middle" >100</text>
+<path d="M460.5 717V748" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M460.5 717H499.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M460.5 748H499.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M422.0 732.5V779" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M422.0 732.5H460.5" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<rect x="428.1" y="724.5" width="26.4" height="16" fill="white"/>
+<text x="441.2" y="737.4" font-size="14" fill="#122E45" font-weight="700" text-anchor="middle" >100</text>
+<path d="M422.0 779H499.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M460.5 810V841" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M460.5 810H499.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M460.5 841H499.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M460.5 872V903" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M460.5 872H499.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M460.5 903H499.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M422.0 825.5V887.5" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M422.0 825.5H460.5" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<rect x="428.1" y="817.5" width="26.4" height="16" fill="white"/>
+<text x="441.2" y="830.4" font-size="14" fill="#122E45" font-weight="700" text-anchor="middle" >100</text>
+<path d="M422.0 887.5H460.5" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<rect x="428.1" y="879.5" width="26.4" height="16" fill="white"/>
+<text x="441.2" y="892.4" font-size="14" fill="#122E45" font-weight="700" text-anchor="middle" >100</text>
+<path d="M460.5 965V996" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M460.5 965H499.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M460.5 996H499.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M460.5 1027V1058" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M460.5 1027H499.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M460.5 1058H499.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M422.0 1042.5V1089" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M422.0 1042.5H460.5" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<rect x="432.1" y="1034.5" width="18.2" height="16" fill="white"/>
+<text x="441.2" y="1047.4" font-size="14" fill="#B04A20" font-weight="700" text-anchor="middle" >62</text>
+<path d="M422.0 1089H499.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M383.5 980.5V1065.8" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M383.5 980.5H460.5" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<rect x="408.8" y="972.5" width="26.4" height="16" fill="white"/>
+<text x="422.0" y="985.4" font-size="14" fill="#122E45" font-weight="700" text-anchor="middle" >100</text>
+<path d="M383.5 1065.8H422.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<rect x="393.6" y="1057.8" width="18.2" height="16" fill="white"/>
+<text x="402.8" y="1070.7" font-size="14" fill="#122E45" font-weight="700" text-anchor="middle" >97</text>
+<path d="M345.0 934V1023.1" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M345.0 934H499.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M345.0 1023.1H383.5" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<rect x="351.1" y="1015.1" width="26.4" height="16" fill="white"/>
+<text x="364.2" y="1028.0" font-size="14" fill="#122E45" font-weight="700" text-anchor="middle" >100</text>
+<path d="M306.5 856.5V978.5" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M306.5 856.5H422.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<rect x="351.1" y="848.5" width="26.4" height="16" fill="white"/>
+<text x="364.2" y="861.4" font-size="14" fill="#122E45" font-weight="700" text-anchor="middle" >100</text>
+<path d="M306.5 978.5H345.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<rect x="312.6" y="970.5" width="26.4" height="16" fill="white"/>
+<text x="325.8" y="983.4" font-size="14" fill="#122E45" font-weight="700" text-anchor="middle" >100</text>
+<path d="M268.0 755.8V917.5" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M268.0 755.8H422.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<rect x="331.8" y="747.8" width="26.4" height="16" fill="white"/>
+<text x="345.0" y="760.7" font-size="14" fill="#122E45" font-weight="700" text-anchor="middle" >100</text>
+<path d="M268.0 917.5H306.5" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<rect x="274.1" y="909.5" width="26.4" height="16" fill="white"/>
+<text x="287.2" y="922.4" font-size="14" fill="#122E45" font-weight="700" text-anchor="middle" >100</text>
+<path d="M229.5 836.6V1120" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M229.5 836.6H268.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<rect x="235.6" y="828.6" width="26.4" height="16" fill="white"/>
+<text x="248.8" y="841.5" font-size="14" fill="#122E45" font-weight="700" text-anchor="middle" >100</text>
+<path d="M229.5 1120H499.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M460.5 1151V1182" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M460.5 1151H499.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M460.5 1182H499.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M191.0 978.3V1166.5" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M191.0 978.3H229.5" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<rect x="197.1" y="970.3" width="26.4" height="16" fill="white"/>
+<text x="210.2" y="983.2" font-size="14" fill="#122E45" font-weight="700" text-anchor="middle" >100</text>
+<path d="M191.0 1166.5H460.5" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<rect x="312.6" y="1158.5" width="26.4" height="16" fill="white"/>
+<text x="325.8" y="1171.4" font-size="14" fill="#122E45" font-weight="700" text-anchor="middle" >100</text>
+<path d="M152.5 446.8V1072.4" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M152.5 446.8H268.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<rect x="197.1" y="438.8" width="26.4" height="16" fill="white"/>
+<text x="210.2" y="451.7" font-size="14" fill="#122E45" font-weight="700" text-anchor="middle" >100</text>
+<path d="M152.5 1072.4H191.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<rect x="158.6" y="1064.4" width="26.4" height="16" fill="white"/>
+<text x="171.8" y="1077.3" font-size="14" fill="#122E45" font-weight="700" text-anchor="middle" >100</text>
+<path d="M460.5 1213V1244" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M460.5 1213H499.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M460.5 1244H499.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M422.0 1228.5V1275" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M422.0 1228.5H460.5" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<rect x="428.1" y="1220.5" width="26.4" height="16" fill="white"/>
+<text x="441.2" y="1233.4" font-size="14" fill="#122E45" font-weight="700" text-anchor="middle" >100</text>
+<path d="M422.0 1275H499.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M460.5 1337V1368" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M460.5 1337H499.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M460.5 1368H499.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M422.0 1306V1352.5" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M422.0 1306H499.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M422.0 1352.5H460.5" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<rect x="428.1" y="1344.5" width="26.4" height="16" fill="white"/>
+<text x="441.2" y="1357.4" font-size="14" fill="#122E45" font-weight="700" text-anchor="middle" >100</text>
+<path d="M460.5 1399V1430" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M460.5 1399H499.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M460.5 1430H499.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M422.0 1414.5V1461" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M422.0 1414.5H460.5" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<rect x="428.1" y="1406.5" width="26.4" height="16" fill="white"/>
+<text x="441.2" y="1419.4" font-size="14" fill="#122E45" font-weight="700" text-anchor="middle" >100</text>
+<path d="M422.0 1461H499.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M383.5 1329.2V1437.8" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M383.5 1329.2H422.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<rect x="393.6" y="1321.2" width="18.2" height="16" fill="white"/>
+<text x="402.8" y="1334.1" font-size="14" fill="#B04A20" font-weight="700" text-anchor="middle" >71</text>
+<path d="M383.5 1437.8H422.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<rect x="389.6" y="1429.8" width="26.4" height="16" fill="white"/>
+<text x="402.8" y="1442.7" font-size="14" fill="#122E45" font-weight="700" text-anchor="middle" >100</text>
+<path d="M345.0 1251.8V1383.5" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M345.0 1251.8H422.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<rect x="370.3" y="1243.8" width="26.4" height="16" fill="white"/>
+<text x="383.5" y="1256.7" font-size="14" fill="#122E45" font-weight="700" text-anchor="middle" >100</text>
+<path d="M345.0 1383.5H383.5" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<rect x="351.1" y="1375.5" width="26.4" height="16" fill="white"/>
+<text x="364.2" y="1388.4" font-size="14" fill="#122E45" font-weight="700" text-anchor="middle" >100</text>
+<path d="M460.5 1492V1523" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M460.5 1492H499.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M460.5 1523H499.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M306.5 1317.7V1507.5" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M306.5 1317.7H345.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<rect x="312.6" y="1309.7" width="26.4" height="16" fill="white"/>
+<text x="325.8" y="1322.6" font-size="14" fill="#122E45" font-weight="700" text-anchor="middle" >100</text>
+<path d="M306.5 1507.5H460.5" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<rect x="370.3" y="1499.5" width="26.4" height="16" fill="white"/>
+<text x="383.5" y="1512.4" font-size="14" fill="#122E45" font-weight="700" text-anchor="middle" >100</text>
+<path d="M114.0 759.6V1412.6" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M114.0 759.6H152.5" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<rect x="120.1" y="751.6" width="26.4" height="16" fill="white"/>
+<text x="133.2" y="764.5" font-size="14" fill="#122E45" font-weight="700" text-anchor="middle" >100</text>
+<path d="M114.0 1412.6H306.5" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<rect x="197.1" y="1404.6" width="26.4" height="16" fill="white"/>
+<text x="210.2" y="1417.5" font-size="14" fill="#122E45" font-weight="700" text-anchor="middle" >100</text>
+<path d="M75.5 1086.1V1554" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M75.5 1086.1H114.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<rect x="81.6" y="1078.1" width="26.4" height="16" fill="white"/>
+<text x="94.8" y="1091.0" font-size="14" fill="#122E45" font-weight="700" text-anchor="middle" >100</text>
+<path d="M75.5 1554H499.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M460.5 1585V1616" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M460.5 1585H499.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M460.5 1616H499.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M460.5 1647V1678" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M460.5 1647H499.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M460.5 1678H499.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M422.0 1662.5V1709" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M422.0 1662.5H460.5" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<rect x="428.1" y="1654.5" width="26.4" height="16" fill="white"/>
+<text x="441.2" y="1667.4" font-size="14" fill="#122E45" font-weight="700" text-anchor="middle" >100</text>
+<path d="M422.0 1709H499.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M383.5 1600.5V1685.8" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M383.5 1600.5H460.5" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<rect x="408.8" y="1592.5" width="26.4" height="16" fill="white"/>
+<text x="422.0" y="1605.4" font-size="14" fill="#122E45" font-weight="700" text-anchor="middle" >100</text>
+<path d="M383.5 1685.8H422.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<rect x="389.6" y="1677.8" width="26.4" height="16" fill="white"/>
+<text x="402.8" y="1690.7" font-size="14" fill="#122E45" font-weight="700" text-anchor="middle" >100</text>
+<path d="M460.5 1740V1771" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M460.5 1740H499.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M460.5 1771H499.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M422.0 1755.5V1802" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M422.0 1755.5H460.5" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<rect x="428.1" y="1747.5" width="26.4" height="16" fill="white"/>
+<text x="441.2" y="1760.4" font-size="14" fill="#122E45" font-weight="700" text-anchor="middle" >100</text>
+<path d="M422.0 1802H499.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M383.5 1778.8V1833" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M383.5 1778.8H422.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<rect x="389.6" y="1770.8" width="26.4" height="16" fill="white"/>
+<text x="402.8" y="1783.7" font-size="14" fill="#122E45" font-weight="700" text-anchor="middle" >100</text>
+<path d="M383.5 1833H499.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M345.0 1643.2V1805.9" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M345.0 1643.2H383.5" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<rect x="355.1" y="1635.2" width="18.2" height="16" fill="white"/>
+<text x="364.2" y="1648.1" font-size="14" fill="#122E45" font-weight="700" text-anchor="middle" >98</text>
+<path d="M345.0 1805.9H383.5" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<rect x="351.1" y="1797.9" width="26.4" height="16" fill="white"/>
+<text x="364.2" y="1810.8" font-size="14" fill="#122E45" font-weight="700" text-anchor="middle" >100</text>
+<path d="M306.5 1724.6V1864" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M306.5 1724.6H345.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<rect x="312.6" y="1716.6" width="26.4" height="16" fill="white"/>
+<text x="325.8" y="1729.5" font-size="14" fill="#122E45" font-weight="700" text-anchor="middle" >100</text>
+<path d="M306.5 1864H499.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M268.0 1794.3V1895" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M268.0 1794.3H306.5" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<rect x="274.1" y="1786.3" width="26.4" height="16" fill="white"/>
+<text x="287.2" y="1799.2" font-size="14" fill="#122E45" font-weight="700" text-anchor="middle" >100</text>
+<path d="M268.0 1895H499.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M37.0 1320.0V1844.7" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<path d="M37.0 1320.0H75.5" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<rect x="43.1" y="1312.0" width="26.4" height="16" fill="white"/>
+<text x="56.2" y="1324.9" font-size="14" fill="#122E45" font-weight="700" text-anchor="middle" >100</text>
+<path d="M37.0 1844.7H268.0" fill="none" stroke="#415E73" stroke-width="1.7"/>
+<rect x="513" y="207" width="1428" height="29" fill="#F4F7F9"/>
+<text x="522" y="227" font-size="16" fill="#126E68" font-weight="700" text-anchor="start" >Hsap</text>
+<text x="587" y="227" font-size="16" fill="#126E68" font-weight="400" text-anchor="start" font-style="italic">Homo sapiens</text>
+<text x="870" y="227" font-size="15" fill="#415E73" font-weight="400" text-anchor="start" >Chromosome</text>
+<rect x="973" y="208" width="32" height="26" fill="#153d63"/>
+<rect x="1007" y="208" width="32" height="26" fill="#153d63"/>
+<rect x="1041" y="208" width="32" height="26" fill="#153d63"/>
+<rect x="1075" y="208" width="32" height="26" fill="#153d63"/>
+<rect x="1109" y="208" width="32" height="26" fill="#153d63"/>
+<rect x="1143" y="208" width="32" height="26" fill="#153d63"/>
+<rect x="1177" y="208" width="32" height="26" fill="#153e64"/>
+<rect x="1211" y="208" width="32" height="26" fill="#153d63"/>
+<rect x="1245" y="208" width="32" height="26" fill="#153d63"/>
+<rect x="1279" y="208" width="32" height="26" fill="#153d63"/>
+<rect x="1313" y="208" width="32" height="26" fill="#153f64"/>
+<rect x="1347" y="208" width="32" height="26" fill="#153d63"/>
+<rect x="1381" y="208" width="32" height="26" fill="#153d63"/>
+<rect x="1415" y="208" width="32" height="26" fill="#153d63"/>
+<rect x="1449" y="208" width="32" height="26" fill="#153d63"/>
+<rect x="1483" y="208" width="32" height="26" fill="#153e64"/>
+<rect x="1517" y="208" width="32" height="26" fill="#153e64"/>
+<rect x="1551" y="208" width="32" height="26" fill="#153d63"/>
+<rect x="1585" y="208" width="32" height="26" fill="#153d63"/>
+<rect x="1619" y="208" width="32" height="26" fill="#153e63"/>
+<rect x="1653" y="208" width="32" height="26" fill="#153e64"/>
+<rect x="1687" y="208" width="32" height="26" fill="#153d63"/>
+<text x="1798" y="227" font-size="16" fill="#126E68" font-weight="400" text-anchor="end" >17,663</text>
+<text x="1867" y="227" font-size="16" fill="#126E68" font-weight="400" text-anchor="end" >99.9%</text>
+<text x="1936" y="227" font-size="16" fill="#126E68" font-weight="400" text-anchor="end" >102</text>
+<text x="522" y="258" font-size="16" fill="#122E45" font-weight="700" text-anchor="start" >Ptro</text>
+<text x="587" y="258" font-size="16" fill="#122E45" font-weight="400" text-anchor="start" font-style="italic">Pan troglodytes</text>
+<text x="870" y="258" font-size="15" fill="#415E73" font-weight="400" text-anchor="start" >T2T</text>
+<rect x="973" y="239" width="32" height="26" fill="#154568"/>
+<rect x="1007" y="239" width="32" height="26" fill="#154669"/>
+<rect x="1041" y="239" width="32" height="26" fill="#154266"/>
+<rect x="1075" y="239" width="32" height="26" fill="#154467"/>
+<rect x="1109" y="239" width="32" height="26" fill="#154468"/>
+<rect x="1143" y="239" width="32" height="26" fill="#154568"/>
+<rect x="1177" y="239" width="32" height="26" fill="#154a6c"/>
+<rect x="1211" y="239" width="32" height="26" fill="#154769"/>
+<rect x="1245" y="239" width="32" height="26" fill="#154568"/>
+<rect x="1279" y="239" width="32" height="26" fill="#154568"/>
+<rect x="1313" y="239" width="32" height="26" fill="#154769"/>
+<rect x="1347" y="239" width="32" height="26" fill="#154669"/>
+<rect x="1381" y="239" width="32" height="26" fill="#154669"/>
+<rect x="1415" y="239" width="32" height="26" fill="#154267"/>
+<rect x="1449" y="239" width="32" height="26" fill="#154266"/>
+<rect x="1483" y="239" width="32" height="26" fill="#154a6b"/>
+<rect x="1517" y="239" width="32" height="26" fill="#154e6e"/>
+<rect x="1551" y="239" width="32" height="26" fill="#154568"/>
+<rect x="1585" y="239" width="32" height="26" fill="#154e6e"/>
+<rect x="1619" y="239" width="32" height="26" fill="#15486a"/>
+<rect x="1653" y="239" width="32" height="26" fill="#154367"/>
+<rect x="1687" y="239" width="32" height="26" fill="#154b6c"/>
+<text x="1798" y="258" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >16,991</text>
+<text x="1867" y="258" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >96.1%</text>
+<text x="1936" y="258" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >171</text>
+<rect x="513" y="269" width="1428" height="29" fill="#F4F7F9"/>
+<text x="522" y="289" font-size="16" fill="#122E45" font-weight="700" text-anchor="start" >Ppan</text>
+<text x="587" y="289" font-size="16" fill="#122E45" font-weight="400" text-anchor="start" font-style="italic">Pan paniscus</text>
+<text x="870" y="289" font-size="15" fill="#415E73" font-weight="400" text-anchor="start" >T2T</text>
+<rect x="973" y="270" width="32" height="26" fill="#154568"/>
+<rect x="1007" y="270" width="32" height="26" fill="#154568"/>
+<rect x="1041" y="270" width="32" height="26" fill="#154266"/>
+<rect x="1075" y="270" width="32" height="26" fill="#154468"/>
+<rect x="1109" y="270" width="32" height="26" fill="#154467"/>
+<rect x="1143" y="270" width="32" height="26" fill="#154568"/>
+<rect x="1177" y="270" width="32" height="26" fill="#15496b"/>
+<rect x="1211" y="270" width="32" height="26" fill="#15496b"/>
+<rect x="1245" y="270" width="32" height="26" fill="#154468"/>
+<rect x="1279" y="270" width="32" height="26" fill="#154669"/>
+<rect x="1313" y="270" width="32" height="26" fill="#15486a"/>
+<rect x="1347" y="270" width="32" height="26" fill="#15486a"/>
+<rect x="1381" y="270" width="32" height="26" fill="#154467"/>
+<rect x="1415" y="270" width="32" height="26" fill="#154166"/>
+<rect x="1449" y="270" width="32" height="26" fill="#154367"/>
+<rect x="1483" y="270" width="32" height="26" fill="#154b6c"/>
+<rect x="1517" y="270" width="32" height="26" fill="#154e6e"/>
+<rect x="1551" y="270" width="32" height="26" fill="#154669"/>
+<rect x="1585" y="270" width="32" height="26" fill="#154a6b"/>
+<rect x="1619" y="270" width="32" height="26" fill="#15476a"/>
+<rect x="1653" y="270" width="32" height="26" fill="#154d6d"/>
+<rect x="1687" y="270" width="32" height="26" fill="#15496a"/>
+<text x="1798" y="289" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >16,993</text>
+<text x="1867" y="289" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >96.1%</text>
+<text x="1936" y="289" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >173</text>
+<text x="522" y="320" font-size="16" fill="#122E45" font-weight="700" text-anchor="start" >Ggor</text>
+<text x="587" y="320" font-size="16" fill="#122E45" font-weight="400" text-anchor="start" font-style="italic">Gorilla gorilla</text>
+<text x="870" y="320" font-size="15" fill="#415E73" font-weight="400" text-anchor="start" >T2T</text>
+<rect x="973" y="301" width="32" height="26" fill="#15486a"/>
+<rect x="1007" y="301" width="32" height="26" fill="#154568"/>
+<rect x="1041" y="301" width="32" height="26" fill="#154468"/>
+<rect x="1075" y="301" width="32" height="26" fill="#154769"/>
+<rect x="1109" y="301" width="32" height="26" fill="#154568"/>
+<rect x="1143" y="301" width="32" height="26" fill="#154669"/>
+<rect x="1177" y="301" width="32" height="26" fill="#154b6c"/>
+<rect x="1211" y="301" width="32" height="26" fill="#154568"/>
+<rect x="1245" y="301" width="32" height="26" fill="#154769"/>
+<rect x="1279" y="301" width="32" height="26" fill="#15496b"/>
+<rect x="1313" y="301" width="32" height="26" fill="#154a6b"/>
+<rect x="1347" y="301" width="32" height="26" fill="#154769"/>
+<rect x="1381" y="301" width="32" height="26" fill="#154a6c"/>
+<rect x="1415" y="301" width="32" height="26" fill="#154669"/>
+<rect x="1449" y="301" width="32" height="26" fill="#154669"/>
+<rect x="1483" y="301" width="32" height="26" fill="#154e6e"/>
+<rect x="1517" y="301" width="32" height="26" fill="#15506f"/>
+<rect x="1551" y="301" width="32" height="26" fill="#15476a"/>
+<rect x="1585" y="301" width="32" height="26" fill="#155774"/>
+<rect x="1619" y="301" width="32" height="26" fill="#154669"/>
+<rect x="1653" y="301" width="32" height="26" fill="#154468"/>
+<rect x="1687" y="301" width="32" height="26" fill="#154c6c"/>
+<text x="1798" y="320" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >16,851</text>
+<text x="1867" y="320" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >95.3%</text>
+<text x="1936" y="320" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >181</text>
+<rect x="513" y="331" width="1428" height="29" fill="#F4F7F9"/>
+<text x="522" y="351" font-size="16" fill="#122E45" font-weight="700" text-anchor="start" >Pabe</text>
+<text x="587" y="351" font-size="16" fill="#122E45" font-weight="400" text-anchor="start" font-style="italic">Pongo abelii</text>
+<text x="870" y="351" font-size="15" fill="#415E73" font-weight="400" text-anchor="start" >T2T</text>
+<rect x="973" y="332" width="32" height="26" fill="#154b6c"/>
+<rect x="1007" y="332" width="32" height="26" fill="#154b6c"/>
+<rect x="1041" y="332" width="32" height="26" fill="#154c6d"/>
+<rect x="1075" y="332" width="32" height="26" fill="#154d6d"/>
+<rect x="1109" y="332" width="32" height="26" fill="#154c6d"/>
+<rect x="1143" y="332" width="32" height="26" fill="#15496b"/>
+<rect x="1177" y="332" width="32" height="26" fill="#155774"/>
+<rect x="1211" y="332" width="32" height="26" fill="#154f6f"/>
+<rect x="1245" y="332" width="32" height="26" fill="#154c6d"/>
+<rect x="1279" y="332" width="32" height="26" fill="#155271"/>
+<rect x="1313" y="332" width="32" height="26" fill="#155270"/>
+<rect x="1347" y="332" width="32" height="26" fill="#154f6f"/>
+<rect x="1381" y="332" width="32" height="26" fill="#155371"/>
+<rect x="1415" y="332" width="32" height="26" fill="#15476a"/>
+<rect x="1449" y="332" width="32" height="26" fill="#154a6c"/>
+<rect x="1483" y="332" width="32" height="26" fill="#155371"/>
+<rect x="1517" y="332" width="32" height="26" fill="#15667d"/>
+<rect x="1551" y="332" width="32" height="26" fill="#154f6e"/>
+<rect x="1585" y="332" width="32" height="26" fill="#15667e"/>
+<rect x="1619" y="332" width="32" height="26" fill="#15496b"/>
+<rect x="1653" y="332" width="32" height="26" fill="#154c6d"/>
+<rect x="1687" y="332" width="32" height="26" fill="#155875"/>
+<text x="1798" y="351" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >16,275</text>
+<text x="1867" y="351" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >92.0%</text>
+<text x="1936" y="351" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >193</text>
+<text x="522" y="382" font-size="16" fill="#122E45" font-weight="700" text-anchor="start" >Hagi</text>
+<text x="587" y="382" font-size="16" fill="#122E45" font-weight="400" text-anchor="start" font-style="italic">Hylobates agilis</text>
+<text x="870" y="382" font-size="15" fill="#415E73" font-weight="400" text-anchor="start" >Scaffold</text>
+<rect x="973" y="363" width="32" height="26" fill="#eef3f6"/>
+<rect x="1007" y="363" width="32" height="26" fill="#eef3f6"/>
+<rect x="1041" y="363" width="32" height="26" fill="#eef3f6"/>
+<rect x="1075" y="363" width="32" height="26" fill="#eef3f6"/>
+<rect x="1109" y="363" width="32" height="26" fill="#eef3f6"/>
+<rect x="1143" y="363" width="32" height="26" fill="#eef3f6"/>
+<rect x="1177" y="363" width="32" height="26" fill="#eef3f6"/>
+<rect x="1211" y="363" width="32" height="26" fill="#eef3f6"/>
+<rect x="1245" y="363" width="32" height="26" fill="#eef3f6"/>
+<rect x="1279" y="363" width="32" height="26" fill="#eef3f6"/>
+<rect x="1313" y="363" width="32" height="26" fill="#eef3f6"/>
+<rect x="1347" y="363" width="32" height="26" fill="#eef3f6"/>
+<rect x="1381" y="363" width="32" height="26" fill="#eef3f6"/>
+<rect x="1415" y="363" width="32" height="26" fill="#eef3f6"/>
+<rect x="1449" y="363" width="32" height="26" fill="#eef3f6"/>
+<rect x="1483" y="363" width="32" height="26" fill="#eef3f6"/>
+<rect x="1517" y="363" width="32" height="26" fill="#eef3f6"/>
+<rect x="1551" y="363" width="32" height="26" fill="#eef3f6"/>
+<rect x="1585" y="363" width="32" height="26" fill="#eef3f6"/>
+<rect x="1619" y="363" width="32" height="26" fill="#eef3f6"/>
+<rect x="1653" y="363" width="32" height="26" fill="#eef3f6"/>
+<rect x="1687" y="363" width="32" height="26" fill="#eef3f6"/>
+<text x="1798" y="382" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >0</text>
+<text x="1867" y="382" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >0.0%</text>
+<text x="1936" y="382" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >0</text>
+<rect x="513" y="393" width="1428" height="29" fill="#F4F7F9"/>
+<text x="522" y="413" font-size="16" fill="#122E45" font-weight="700" text-anchor="start" >Hmue</text>
+<text x="587" y="413" font-size="16" fill="#122E45" font-weight="400" text-anchor="start" font-style="italic">Hylobates muelleri</text>
+<text x="870" y="413" font-size="15" fill="#415E73" font-weight="400" text-anchor="start" >Scaffold</text>
+<rect x="973" y="394" width="32" height="26" fill="#eef3f6"/>
+<rect x="1007" y="394" width="32" height="26" fill="#eef3f6"/>
+<rect x="1041" y="394" width="32" height="26" fill="#eef3f6"/>
+<rect x="1075" y="394" width="32" height="26" fill="#eef3f6"/>
+<rect x="1109" y="394" width="32" height="26" fill="#eef3f6"/>
+<rect x="1143" y="394" width="32" height="26" fill="#eef3f6"/>
+<rect x="1177" y="394" width="32" height="26" fill="#eef3f6"/>
+<rect x="1211" y="394" width="32" height="26" fill="#eef3f6"/>
+<rect x="1245" y="394" width="32" height="26" fill="#eef3f6"/>
+<rect x="1279" y="394" width="32" height="26" fill="#eef3f6"/>
+<rect x="1313" y="394" width="32" height="26" fill="#eef3f6"/>
+<rect x="1347" y="394" width="32" height="26" fill="#eef3f6"/>
+<rect x="1381" y="394" width="32" height="26" fill="#eef3f6"/>
+<rect x="1415" y="394" width="32" height="26" fill="#eef3f6"/>
+<rect x="1449" y="394" width="32" height="26" fill="#eef3f6"/>
+<rect x="1483" y="394" width="32" height="26" fill="#eef3f6"/>
+<rect x="1517" y="394" width="32" height="26" fill="#eef3f6"/>
+<rect x="1551" y="394" width="32" height="26" fill="#eef3f6"/>
+<rect x="1585" y="394" width="32" height="26" fill="#eef3f6"/>
+<rect x="1619" y="394" width="32" height="26" fill="#eef3f6"/>
+<rect x="1653" y="394" width="32" height="26" fill="#eef3f6"/>
+<rect x="1687" y="394" width="32" height="26" fill="#eef3f6"/>
+<text x="1798" y="413" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >0</text>
+<text x="1867" y="413" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >0.0%</text>
+<text x="1936" y="413" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >0</text>
+<text x="522" y="444" font-size="16" fill="#122E45" font-weight="700" text-anchor="start" >Hklo</text>
+<text x="587" y="444" font-size="16" fill="#122E45" font-weight="400" text-anchor="start" font-style="italic">Hylobates klossii</text>
+<text x="870" y="444" font-size="15" fill="#415E73" font-weight="400" text-anchor="start" >Scaffold</text>
+<rect x="973" y="425" width="32" height="26" fill="#eef3f6"/>
+<rect x="1007" y="425" width="32" height="26" fill="#eef3f6"/>
+<rect x="1041" y="425" width="32" height="26" fill="#eef3f6"/>
+<rect x="1075" y="425" width="32" height="26" fill="#eef3f6"/>
+<rect x="1109" y="425" width="32" height="26" fill="#eef3f6"/>
+<rect x="1143" y="425" width="32" height="26" fill="#eef3f6"/>
+<rect x="1177" y="425" width="32" height="26" fill="#eef3f6"/>
+<rect x="1211" y="425" width="32" height="26" fill="#eef3f6"/>
+<rect x="1245" y="425" width="32" height="26" fill="#eef3f6"/>
+<rect x="1279" y="425" width="32" height="26" fill="#eef3f6"/>
+<rect x="1313" y="425" width="32" height="26" fill="#eef3f6"/>
+<rect x="1347" y="425" width="32" height="26" fill="#eef3f6"/>
+<rect x="1381" y="425" width="32" height="26" fill="#eef3f6"/>
+<rect x="1415" y="425" width="32" height="26" fill="#eef3f6"/>
+<rect x="1449" y="425" width="32" height="26" fill="#eef3f6"/>
+<rect x="1483" y="425" width="32" height="26" fill="#eef3f6"/>
+<rect x="1517" y="425" width="32" height="26" fill="#eef3f6"/>
+<rect x="1551" y="425" width="32" height="26" fill="#eef3f6"/>
+<rect x="1585" y="425" width="32" height="26" fill="#eef3f6"/>
+<rect x="1619" y="425" width="32" height="26" fill="#eef3f6"/>
+<rect x="1653" y="425" width="32" height="26" fill="#eef3f6"/>
+<rect x="1687" y="425" width="32" height="26" fill="#eef3f6"/>
+<text x="1798" y="444" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >0</text>
+<text x="1867" y="444" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >0.0%</text>
+<text x="1936" y="444" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >0</text>
+<rect x="513" y="455" width="1428" height="29" fill="#F4F7F9"/>
+<text x="522" y="475" font-size="16" fill="#122E45" font-weight="700" text-anchor="start" >Hmol</text>
+<text x="587" y="475" font-size="16" fill="#122E45" font-weight="400" text-anchor="start" font-style="italic">Hylobates moloch</text>
+<text x="870" y="475" font-size="15" fill="#415E73" font-weight="400" text-anchor="start" >Scaffold</text>
+<rect x="973" y="456" width="32" height="26" fill="#15627b"/>
+<rect x="1007" y="456" width="32" height="26" fill="#155673"/>
+<rect x="1041" y="456" width="32" height="26" fill="#15627b"/>
+<rect x="1075" y="456" width="32" height="26" fill="#15657d"/>
+<rect x="1109" y="456" width="32" height="26" fill="#155f79"/>
+<rect x="1143" y="456" width="32" height="26" fill="#15677e"/>
+<rect x="1177" y="456" width="32" height="26" fill="#15657d"/>
+<rect x="1211" y="456" width="32" height="26" fill="#15617a"/>
+<rect x="1245" y="456" width="32" height="26" fill="#155a76"/>
+<rect x="1279" y="456" width="32" height="26" fill="#15607a"/>
+<rect x="1313" y="456" width="32" height="26" fill="#15607a"/>
+<rect x="1347" y="456" width="32" height="26" fill="#15667d"/>
+<rect x="1381" y="456" width="32" height="26" fill="#15617b"/>
+<rect x="1415" y="456" width="32" height="26" fill="#155b76"/>
+<rect x="1449" y="456" width="32" height="26" fill="#155f79"/>
+<rect x="1483" y="456" width="32" height="26" fill="#15657d"/>
+<rect x="1517" y="456" width="32" height="26" fill="#298890"/>
+<rect x="1551" y="456" width="32" height="26" fill="#155975"/>
+<rect x="1585" y="456" width="32" height="26" fill="#2c8c93"/>
+<rect x="1619" y="456" width="32" height="26" fill="#15647c"/>
+<rect x="1653" y="456" width="32" height="26" fill="#15647c"/>
+<rect x="1687" y="456" width="32" height="26" fill="#217d8a"/>
+<text x="1798" y="475" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >14,729</text>
+<text x="1867" y="475" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >83.3%</text>
+<text x="1936" y="475" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >295</text>
+<text x="522" y="506" font-size="16" fill="#122E45" font-weight="700" text-anchor="start" >Hpil</text>
+<text x="587" y="506" font-size="16" fill="#122E45" font-weight="400" text-anchor="start" font-style="italic">Hylobates pileatus</text>
+<text x="870" y="506" font-size="15" fill="#415E73" font-weight="400" text-anchor="start" >Chromosome</text>
+<rect x="973" y="487" width="32" height="26" fill="#15677e"/>
+<rect x="1007" y="487" width="32" height="26" fill="#15607a"/>
+<rect x="1041" y="487" width="32" height="26" fill="#15617a"/>
+<rect x="1075" y="487" width="32" height="26" fill="#196f83"/>
+<rect x="1109" y="487" width="32" height="26" fill="#227d8b"/>
+<rect x="1143" y="487" width="32" height="26" fill="#15657d"/>
+<rect x="1177" y="487" width="32" height="26" fill="#197083"/>
+<rect x="1211" y="487" width="32" height="26" fill="#15687f"/>
+<rect x="1245" y="487" width="32" height="26" fill="#166b81"/>
+<rect x="1279" y="487" width="32" height="26" fill="#15657d"/>
+<rect x="1313" y="487" width="32" height="26" fill="#15697f"/>
+<rect x="1347" y="487" width="32" height="26" fill="#176d82"/>
+<rect x="1381" y="487" width="32" height="26" fill="#207b89"/>
+<rect x="1415" y="487" width="32" height="26" fill="#15677e"/>
+<rect x="1449" y="487" width="32" height="26" fill="#155c77"/>
+<rect x="1483" y="487" width="32" height="26" fill="#156b80"/>
+<rect x="1517" y="487" width="32" height="26" fill="#25818d"/>
+<rect x="1551" y="487" width="32" height="26" fill="#15627b"/>
+<rect x="1585" y="487" width="32" height="26" fill="#50aca8"/>
+<rect x="1619" y="487" width="32" height="26" fill="#155e78"/>
+<rect x="1653" y="487" width="32" height="26" fill="#15627b"/>
+<rect x="1687" y="487" width="32" height="26" fill="#1b7385"/>
+<text x="1798" y="506" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >14,072</text>
+<text x="1867" y="506" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >79.6%</text>
+<text x="1936" y="506" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >400</text>
+<rect x="513" y="517" width="1428" height="29" fill="#F4F7F9"/>
+<text x="522" y="537" font-size="16" fill="#122E45" font-weight="700" text-anchor="start" >Hleu</text>
+<text x="587" y="537" font-size="16" fill="#122E45" font-weight="400" text-anchor="start" font-style="italic">Hoolock leuconedys</text>
+<text x="870" y="537" font-size="15" fill="#415E73" font-weight="400" text-anchor="start" >Chromosome</text>
+<rect x="973" y="518" width="32" height="26" fill="#155c77"/>
+<rect x="1007" y="518" width="32" height="26" fill="#155472"/>
+<rect x="1041" y="518" width="32" height="26" fill="#155774"/>
+<rect x="1075" y="518" width="32" height="26" fill="#155b76"/>
+<rect x="1109" y="518" width="32" height="26" fill="#155e78"/>
+<rect x="1143" y="518" width="32" height="26" fill="#155b76"/>
+<rect x="1177" y="518" width="32" height="26" fill="#15627b"/>
+<rect x="1211" y="518" width="32" height="26" fill="#155e78"/>
+<rect x="1245" y="518" width="32" height="26" fill="#155874"/>
+<rect x="1279" y="518" width="32" height="26" fill="#15607a"/>
+<rect x="1313" y="518" width="32" height="26" fill="#155c77"/>
+<rect x="1347" y="518" width="32" height="26" fill="#15617a"/>
+<rect x="1381" y="518" width="32" height="26" fill="#155d78"/>
+<rect x="1415" y="518" width="32" height="26" fill="#155e78"/>
+<rect x="1449" y="518" width="32" height="26" fill="#154b6c"/>
+<rect x="1483" y="518" width="32" height="26" fill="#155c77"/>
+<rect x="1517" y="518" width="32" height="26" fill="#1a7284"/>
+<rect x="1551" y="518" width="32" height="26" fill="#155875"/>
+<rect x="1585" y="518" width="32" height="26" fill="#25818d"/>
+<rect x="1619" y="518" width="32" height="26" fill="#155371"/>
+<rect x="1653" y="518" width="32" height="26" fill="#155d78"/>
+<rect x="1687" y="518" width="32" height="26" fill="#176e82"/>
+<text x="1798" y="537" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >15,230</text>
+<text x="1867" y="537" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >86.1%</text>
+<text x="1936" y="537" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >270</text>
+<text x="522" y="568" font-size="16" fill="#122E45" font-weight="700" text-anchor="start" >Ssyn</text>
+<text x="587" y="568" font-size="16" fill="#122E45" font-weight="400" text-anchor="start" font-style="italic">Symphalangus syndactylus</text>
+<text x="870" y="568" font-size="15" fill="#415E73" font-weight="400" text-anchor="start" >T2T</text>
+<rect x="973" y="549" width="32" height="26" fill="#155f79"/>
+<rect x="1007" y="549" width="32" height="26" fill="#155673"/>
+<rect x="1041" y="549" width="32" height="26" fill="#155875"/>
+<rect x="1075" y="549" width="32" height="26" fill="#155d77"/>
+<rect x="1109" y="549" width="32" height="26" fill="#155f79"/>
+<rect x="1143" y="549" width="32" height="26" fill="#155975"/>
+<rect x="1177" y="549" width="32" height="26" fill="#15617a"/>
+<rect x="1211" y="549" width="32" height="26" fill="#155e78"/>
+<rect x="1245" y="549" width="32" height="26" fill="#155774"/>
+<rect x="1279" y="549" width="32" height="26" fill="#155f79"/>
+<rect x="1313" y="549" width="32" height="26" fill="#155e78"/>
+<rect x="1347" y="549" width="32" height="26" fill="#15617a"/>
+<rect x="1381" y="549" width="32" height="26" fill="#15647c"/>
+<rect x="1415" y="549" width="32" height="26" fill="#155f79"/>
+<rect x="1449" y="549" width="32" height="26" fill="#154b6c"/>
+<rect x="1483" y="549" width="32" height="26" fill="#155a75"/>
+<rect x="1517" y="549" width="32" height="26" fill="#176d82"/>
+<rect x="1551" y="549" width="32" height="26" fill="#155975"/>
+<rect x="1585" y="549" width="32" height="26" fill="#26838e"/>
+<rect x="1619" y="549" width="32" height="26" fill="#155170"/>
+<rect x="1653" y="549" width="32" height="26" fill="#15647c"/>
+<rect x="1687" y="549" width="32" height="26" fill="#176d81"/>
+<text x="1798" y="568" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >15,164</text>
+<text x="1867" y="568" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >85.7%</text>
+<text x="1936" y="568" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >293</text>
+<rect x="513" y="579" width="1428" height="29" fill="#F4F7F9"/>
+<text x="522" y="599" font-size="16" fill="#122E45" font-weight="700" text-anchor="start" >Nleu</text>
+<text x="587" y="599" font-size="16" fill="#122E45" font-weight="400" text-anchor="start" font-style="italic">Nomascus leucogenys</text>
+<text x="870" y="599" font-size="15" fill="#415E73" font-weight="400" text-anchor="start" >Chromosome</text>
+<rect x="973" y="580" width="32" height="26" fill="#155f79"/>
+<rect x="1007" y="580" width="32" height="26" fill="#155472"/>
+<rect x="1041" y="580" width="32" height="26" fill="#155673"/>
+<rect x="1075" y="580" width="32" height="26" fill="#155c77"/>
+<rect x="1109" y="580" width="32" height="26" fill="#15607a"/>
+<rect x="1143" y="580" width="32" height="26" fill="#155975"/>
+<rect x="1177" y="580" width="32" height="26" fill="#156079"/>
+<rect x="1211" y="580" width="32" height="26" fill="#155f79"/>
+<rect x="1245" y="580" width="32" height="26" fill="#155c77"/>
+<rect x="1279" y="580" width="32" height="26" fill="#15637c"/>
+<rect x="1313" y="580" width="32" height="26" fill="#155d78"/>
+<rect x="1347" y="580" width="32" height="26" fill="#15617a"/>
+<rect x="1381" y="580" width="32" height="26" fill="#156079"/>
+<rect x="1415" y="580" width="32" height="26" fill="#155e78"/>
+<rect x="1449" y="580" width="32" height="26" fill="#154e6e"/>
+<rect x="1483" y="580" width="32" height="26" fill="#155874"/>
+<rect x="1517" y="580" width="32" height="26" fill="#1d7687"/>
+<rect x="1551" y="580" width="32" height="26" fill="#155975"/>
+<rect x="1585" y="580" width="32" height="26" fill="#298890"/>
+<rect x="1619" y="580" width="32" height="26" fill="#155170"/>
+<rect x="1653" y="580" width="32" height="26" fill="#155b76"/>
+<rect x="1687" y="580" width="32" height="26" fill="#15667d"/>
+<text x="1798" y="599" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >15,164</text>
+<text x="1867" y="599" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >85.7%</text>
+<text x="1936" y="599" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >281</text>
+<text x="522" y="630" font-size="16" fill="#122E45" font-weight="700" text-anchor="start" >Nsik</text>
+<text x="587" y="630" font-size="16" fill="#122E45" font-weight="400" text-anchor="start" font-style="italic">Nomascus siki</text>
+<text x="870" y="630" font-size="15" fill="#415E73" font-weight="400" text-anchor="start" >Scaffold</text>
+<rect x="973" y="611" width="32" height="26" fill="#156a80"/>
+<rect x="1007" y="611" width="32" height="26" fill="#155e78"/>
+<rect x="1041" y="611" width="32" height="26" fill="#155d77"/>
+<rect x="1075" y="611" width="32" height="26" fill="#176c81"/>
+<rect x="1109" y="611" width="32" height="26" fill="#156a80"/>
+<rect x="1143" y="611" width="32" height="26" fill="#15627b"/>
+<rect x="1177" y="611" width="32" height="26" fill="#186e82"/>
+<rect x="1211" y="611" width="32" height="26" fill="#15667e"/>
+<rect x="1245" y="611" width="32" height="26" fill="#15627b"/>
+<rect x="1279" y="611" width="32" height="26" fill="#156a80"/>
+<rect x="1313" y="611" width="32" height="26" fill="#15667e"/>
+<rect x="1347" y="611" width="32" height="26" fill="#176d82"/>
+<rect x="1381" y="611" width="32" height="26" fill="#15667d"/>
+<rect x="1415" y="611" width="32" height="26" fill="#15657d"/>
+<rect x="1449" y="611" width="32" height="26" fill="#155472"/>
+<rect x="1483" y="611" width="32" height="26" fill="#15657d"/>
+<rect x="1517" y="611" width="32" height="26" fill="#25828d"/>
+<rect x="1551" y="611" width="32" height="26" fill="#156079"/>
+<rect x="1585" y="611" width="32" height="26" fill="#3d9f9e"/>
+<rect x="1619" y="611" width="32" height="26" fill="#155a76"/>
+<rect x="1653" y="611" width="32" height="26" fill="#1d7586"/>
+<rect x="1687" y="611" width="32" height="26" fill="#1e7787"/>
+<text x="1798" y="630" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >14,362</text>
+<text x="1867" y="630" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >81.2%</text>
+<text x="1936" y="630" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >474</text>
+<rect x="513" y="641" width="1428" height="29" fill="#F4F7F9"/>
+<text x="522" y="661" font-size="16" fill="#122E45" font-weight="700" text-anchor="start" >Ngab</text>
+<text x="587" y="661" font-size="16" fill="#122E45" font-weight="400" text-anchor="start" font-style="italic">Nomascus gabriellae</text>
+<text x="870" y="661" font-size="15" fill="#415E73" font-weight="400" text-anchor="start" >Scaffold</text>
+<rect x="973" y="642" width="32" height="26" fill="#eef3f6"/>
+<rect x="1007" y="642" width="32" height="26" fill="#eef3f6"/>
+<rect x="1041" y="642" width="32" height="26" fill="#eef3f6"/>
+<rect x="1075" y="642" width="32" height="26" fill="#eef3f6"/>
+<rect x="1109" y="642" width="32" height="26" fill="#eef3f6"/>
+<rect x="1143" y="642" width="32" height="26" fill="#eef3f6"/>
+<rect x="1177" y="642" width="32" height="26" fill="#eef3f6"/>
+<rect x="1211" y="642" width="32" height="26" fill="#eef3f6"/>
+<rect x="1245" y="642" width="32" height="26" fill="#eef3f6"/>
+<rect x="1279" y="642" width="32" height="26" fill="#eef3f6"/>
+<rect x="1313" y="642" width="32" height="26" fill="#eef3f6"/>
+<rect x="1347" y="642" width="32" height="26" fill="#eef3f6"/>
+<rect x="1381" y="642" width="32" height="26" fill="#eef3f6"/>
+<rect x="1415" y="642" width="32" height="26" fill="#eef3f6"/>
+<rect x="1449" y="642" width="32" height="26" fill="#eef3f6"/>
+<rect x="1483" y="642" width="32" height="26" fill="#eef3f6"/>
+<rect x="1517" y="642" width="32" height="26" fill="#eef3f6"/>
+<rect x="1551" y="642" width="32" height="26" fill="#eef3f6"/>
+<rect x="1585" y="642" width="32" height="26" fill="#eef3f6"/>
+<rect x="1619" y="642" width="32" height="26" fill="#eef3f6"/>
+<rect x="1653" y="642" width="32" height="26" fill="#eef3f6"/>
+<rect x="1687" y="642" width="32" height="26" fill="#eef3f6"/>
+<text x="1798" y="661" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >0</text>
+<text x="1867" y="661" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >0.0%</text>
+<text x="1936" y="661" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >0</text>
+<text x="522" y="692" font-size="16" fill="#122E45" font-weight="700" text-anchor="start" >Ncon</text>
+<text x="587" y="692" font-size="16" fill="#122E45" font-weight="400" text-anchor="start" font-style="italic">Nomascus concolor</text>
+<text x="870" y="692" font-size="15" fill="#415E73" font-weight="400" text-anchor="start" >Scaffold</text>
+<rect x="973" y="673" width="32" height="26" fill="#eef3f6"/>
+<rect x="1007" y="673" width="32" height="26" fill="#eef3f6"/>
+<rect x="1041" y="673" width="32" height="26" fill="#eef3f6"/>
+<rect x="1075" y="673" width="32" height="26" fill="#eef3f6"/>
+<rect x="1109" y="673" width="32" height="26" fill="#eef3f6"/>
+<rect x="1143" y="673" width="32" height="26" fill="#eef3f6"/>
+<rect x="1177" y="673" width="32" height="26" fill="#eef3f6"/>
+<rect x="1211" y="673" width="32" height="26" fill="#eef3f6"/>
+<rect x="1245" y="673" width="32" height="26" fill="#eef3f6"/>
+<rect x="1279" y="673" width="32" height="26" fill="#eef3f6"/>
+<rect x="1313" y="673" width="32" height="26" fill="#eef3f6"/>
+<rect x="1347" y="673" width="32" height="26" fill="#eef3f6"/>
+<rect x="1381" y="673" width="32" height="26" fill="#eef3f6"/>
+<rect x="1415" y="673" width="32" height="26" fill="#eef3f6"/>
+<rect x="1449" y="673" width="32" height="26" fill="#eef3f6"/>
+<rect x="1483" y="673" width="32" height="26" fill="#eef3f6"/>
+<rect x="1517" y="673" width="32" height="26" fill="#eef3f6"/>
+<rect x="1551" y="673" width="32" height="26" fill="#eef3f6"/>
+<rect x="1585" y="673" width="32" height="26" fill="#eef3f6"/>
+<rect x="1619" y="673" width="32" height="26" fill="#eef3f6"/>
+<rect x="1653" y="673" width="32" height="26" fill="#eef3f6"/>
+<rect x="1687" y="673" width="32" height="26" fill="#eef3f6"/>
+<text x="1798" y="692" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >0</text>
+<text x="1867" y="692" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >0.0%</text>
+<text x="1936" y="692" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >0</text>
+<rect x="513" y="703" width="1428" height="29" fill="#F4F7F9"/>
+<text x="522" y="723" font-size="16" fill="#122E45" font-weight="700" text-anchor="start" >Mmul</text>
+<text x="587" y="723" font-size="16" fill="#122E45" font-weight="400" text-anchor="start" font-style="italic">Macaca mulatta</text>
+<text x="870" y="723" font-size="15" fill="#415E73" font-weight="400" text-anchor="start" >T2T</text>
+<rect x="973" y="704" width="32" height="26" fill="#15657d"/>
+<rect x="1007" y="704" width="32" height="26" fill="#15627b"/>
+<rect x="1041" y="704" width="32" height="26" fill="#15607a"/>
+<rect x="1075" y="704" width="32" height="26" fill="#15657d"/>
+<rect x="1109" y="704" width="32" height="26" fill="#15627b"/>
+<rect x="1143" y="704" width="32" height="26" fill="#15637b"/>
+<rect x="1177" y="704" width="32" height="26" fill="#186f83"/>
+<rect x="1211" y="704" width="32" height="26" fill="#15667d"/>
+<rect x="1245" y="704" width="32" height="26" fill="#15667e"/>
+<rect x="1279" y="704" width="32" height="26" fill="#15677e"/>
+<rect x="1313" y="704" width="32" height="26" fill="#176d81"/>
+<rect x="1347" y="704" width="32" height="26" fill="#15697f"/>
+<rect x="1381" y="704" width="32" height="26" fill="#1c7486"/>
+<rect x="1415" y="704" width="32" height="26" fill="#155e79"/>
+<rect x="1449" y="704" width="32" height="26" fill="#15657c"/>
+<rect x="1483" y="704" width="32" height="26" fill="#186e82"/>
+<rect x="1517" y="704" width="32" height="26" fill="#24808c"/>
+<rect x="1551" y="704" width="32" height="26" fill="#15667d"/>
+<rect x="1585" y="704" width="32" height="26" fill="#48a7a4"/>
+<rect x="1619" y="704" width="32" height="26" fill="#155f79"/>
+<rect x="1653" y="704" width="32" height="26" fill="#217b89"/>
+<rect x="1687" y="704" width="32" height="26" fill="#217d8a"/>
+<text x="1798" y="723" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >14,305</text>
+<text x="1867" y="723" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >80.9%</text>
+<text x="1936" y="723" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >253</text>
+<text x="522" y="754" font-size="16" fill="#122E45" font-weight="700" text-anchor="start" >Mfas</text>
+<text x="587" y="754" font-size="16" fill="#122E45" font-weight="400" text-anchor="start" font-style="italic">Macaca fascicularis</text>
+<text x="870" y="754" font-size="15" fill="#415E73" font-weight="400" text-anchor="start" >T2T</text>
+<rect x="973" y="735" width="32" height="26" fill="#15647c"/>
+<rect x="1007" y="735" width="32" height="26" fill="#15637b"/>
+<rect x="1041" y="735" width="32" height="26" fill="#156079"/>
+<rect x="1075" y="735" width="32" height="26" fill="#15647c"/>
+<rect x="1109" y="735" width="32" height="26" fill="#15637b"/>
+<rect x="1143" y="735" width="32" height="26" fill="#15627b"/>
+<rect x="1177" y="735" width="32" height="26" fill="#186e82"/>
+<rect x="1211" y="735" width="32" height="26" fill="#15657d"/>
+<rect x="1245" y="735" width="32" height="26" fill="#15667d"/>
+<rect x="1279" y="735" width="32" height="26" fill="#15667d"/>
+<rect x="1313" y="735" width="32" height="26" fill="#176d82"/>
+<rect x="1347" y="735" width="32" height="26" fill="#166b81"/>
+<rect x="1381" y="735" width="32" height="26" fill="#197083"/>
+<rect x="1415" y="735" width="32" height="26" fill="#155f79"/>
+<rect x="1449" y="735" width="32" height="26" fill="#15647c"/>
+<rect x="1483" y="735" width="32" height="26" fill="#176e82"/>
+<rect x="1517" y="735" width="32" height="26" fill="#25828d"/>
+<rect x="1551" y="735" width="32" height="26" fill="#15687f"/>
+<rect x="1585" y="735" width="32" height="26" fill="#389c9c"/>
+<rect x="1619" y="735" width="32" height="26" fill="#155e78"/>
+<rect x="1653" y="735" width="32" height="26" fill="#1e7888"/>
+<rect x="1687" y="735" width="32" height="26" fill="#25828d"/>
+<text x="1798" y="754" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >14,329</text>
+<text x="1867" y="754" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >81.0%</text>
+<text x="1936" y="754" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >257</text>
+<rect x="513" y="765" width="1428" height="29" fill="#F4F7F9"/>
+<text x="522" y="785" font-size="16" fill="#122E45" font-weight="700" text-anchor="start" >Mnem</text>
+<text x="587" y="785" font-size="16" fill="#122E45" font-weight="400" text-anchor="start" font-style="italic">Macaca nemestrina</text>
+<text x="870" y="785" font-size="15" fill="#415E73" font-weight="400" text-anchor="start" >Chromosome</text>
+<rect x="973" y="766" width="32" height="26" fill="#15657d"/>
+<rect x="1007" y="766" width="32" height="26" fill="#15637c"/>
+<rect x="1041" y="766" width="32" height="26" fill="#156079"/>
+<rect x="1075" y="766" width="32" height="26" fill="#15667e"/>
+<rect x="1109" y="766" width="32" height="26" fill="#166c81"/>
+<rect x="1143" y="766" width="32" height="26" fill="#15617b"/>
+<rect x="1177" y="766" width="32" height="26" fill="#1d7686"/>
+<rect x="1211" y="766" width="32" height="26" fill="#15657d"/>
+<rect x="1245" y="766" width="32" height="26" fill="#166b81"/>
+<rect x="1279" y="766" width="32" height="26" fill="#156980"/>
+<rect x="1313" y="766" width="32" height="26" fill="#176d81"/>
+<rect x="1347" y="766" width="32" height="26" fill="#176d82"/>
+<rect x="1381" y="766" width="32" height="26" fill="#197083"/>
+<rect x="1415" y="766" width="32" height="26" fill="#155f79"/>
+<rect x="1449" y="766" width="32" height="26" fill="#15687f"/>
+<rect x="1483" y="766" width="32" height="26" fill="#186e82"/>
+<rect x="1517" y="766" width="32" height="26" fill="#28868f"/>
+<rect x="1551" y="766" width="32" height="26" fill="#15687f"/>
+<rect x="1585" y="766" width="32" height="26" fill="#47a6a4"/>
+<rect x="1619" y="766" width="32" height="26" fill="#15617a"/>
+<rect x="1653" y="766" width="32" height="26" fill="#217c8a"/>
+<rect x="1687" y="766" width="32" height="26" fill="#28868f"/>
+<text x="1798" y="785" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >14,150</text>
+<text x="1867" y="785" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >80.0%</text>
+<text x="1936" y="785" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >258</text>
+<text x="522" y="816" font-size="16" fill="#122E45" font-weight="700" text-anchor="start" >Caty</text>
+<text x="587" y="816" font-size="16" fill="#122E45" font-weight="400" text-anchor="start" font-style="italic">Cercocebus atys</text>
+<text x="870" y="816" font-size="15" fill="#415E73" font-weight="400" text-anchor="start" >Scaffold</text>
+<rect x="973" y="797" width="32" height="26" fill="#166c81"/>
+<rect x="1007" y="797" width="32" height="26" fill="#15677e"/>
+<rect x="1041" y="797" width="32" height="26" fill="#15627b"/>
+<rect x="1075" y="797" width="32" height="26" fill="#166b81"/>
+<rect x="1109" y="797" width="32" height="26" fill="#15647c"/>
+<rect x="1143" y="797" width="32" height="26" fill="#15657d"/>
+<rect x="1177" y="797" width="32" height="26" fill="#1a7284"/>
+<rect x="1211" y="797" width="32" height="26" fill="#15687f"/>
+<rect x="1245" y="797" width="32" height="26" fill="#166c81"/>
+<rect x="1279" y="797" width="32" height="26" fill="#176d82"/>
+<rect x="1313" y="797" width="32" height="26" fill="#1b7385"/>
+<rect x="1347" y="797" width="32" height="26" fill="#176c81"/>
+<rect x="1381" y="797" width="32" height="26" fill="#1a7184"/>
+<rect x="1415" y="797" width="32" height="26" fill="#15637c"/>
+<rect x="1449" y="797" width="32" height="26" fill="#176d82"/>
+<rect x="1483" y="797" width="32" height="26" fill="#1a7284"/>
+<rect x="1517" y="797" width="32" height="26" fill="#298890"/>
+<rect x="1551" y="797" width="32" height="26" fill="#156a80"/>
+<rect x="1585" y="797" width="32" height="26" fill="#5eb5af"/>
+<rect x="1619" y="797" width="32" height="26" fill="#15647c"/>
+<rect x="1653" y="797" width="32" height="26" fill="#24808c"/>
+<rect x="1687" y="797" width="32" height="26" fill="#2f9196"/>
+<text x="1798" y="816" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >13,945</text>
+<text x="1867" y="816" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >78.8%</text>
+<text x="1936" y="816" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >484</text>
+<rect x="513" y="827" width="1428" height="29" fill="#F4F7F9"/>
+<text x="522" y="847" font-size="16" fill="#122E45" font-weight="700" text-anchor="start" >Ctor</text>
+<text x="587" y="847" font-size="16" fill="#122E45" font-weight="400" text-anchor="start" font-style="italic">Cercocebus torquatus</text>
+<text x="870" y="847" font-size="15" fill="#415E73" font-weight="400" text-anchor="start" >Scaffold</text>
+<rect x="973" y="828" width="32" height="26" fill="#eef3f6"/>
+<rect x="1007" y="828" width="32" height="26" fill="#eef3f6"/>
+<rect x="1041" y="828" width="32" height="26" fill="#eef3f6"/>
+<rect x="1075" y="828" width="32" height="26" fill="#eef3f6"/>
+<rect x="1109" y="828" width="32" height="26" fill="#eef3f6"/>
+<rect x="1143" y="828" width="32" height="26" fill="#eef3f6"/>
+<rect x="1177" y="828" width="32" height="26" fill="#eef3f6"/>
+<rect x="1211" y="828" width="32" height="26" fill="#eef3f6"/>
+<rect x="1245" y="828" width="32" height="26" fill="#eef3f6"/>
+<rect x="1279" y="828" width="32" height="26" fill="#edf3f6"/>
+<rect x="1313" y="828" width="32" height="26" fill="#eef3f6"/>
+<rect x="1347" y="828" width="32" height="26" fill="#eef3f6"/>
+<rect x="1381" y="828" width="32" height="26" fill="#eef3f6"/>
+<rect x="1415" y="828" width="32" height="26" fill="#eef3f6"/>
+<rect x="1449" y="828" width="32" height="26" fill="#eef3f6"/>
+<rect x="1483" y="828" width="32" height="26" fill="#eef3f6"/>
+<rect x="1517" y="828" width="32" height="26" fill="#eef3f6"/>
+<rect x="1551" y="828" width="32" height="26" fill="#eef3f6"/>
+<rect x="1585" y="828" width="32" height="26" fill="#eef3f6"/>
+<rect x="1619" y="828" width="32" height="26" fill="#eef3f6"/>
+<rect x="1653" y="828" width="32" height="26" fill="#eef3f6"/>
+<rect x="1687" y="828" width="32" height="26" fill="#eef3f6"/>
+<text x="1798" y="847" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >6</text>
+<text x="1867" y="847" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >0.0%</text>
+<text x="1936" y="847" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >2</text>
+<text x="522" y="878" font-size="16" fill="#122E45" font-weight="700" text-anchor="start" >Mleu</text>
+<text x="587" y="878" font-size="16" fill="#122E45" font-weight="400" text-anchor="start" font-style="italic">Mandrillus leucophaeus</text>
+<text x="870" y="878" font-size="15" fill="#415E73" font-weight="400" text-anchor="start" >Scaffold</text>
+<rect x="973" y="859" width="32" height="26" fill="#359a9a"/>
+<rect x="1007" y="859" width="32" height="26" fill="#2f9095"/>
+<rect x="1041" y="859" width="32" height="26" fill="#2e8e94"/>
+<rect x="1075" y="859" width="32" height="26" fill="#369b9b"/>
+<rect x="1109" y="859" width="32" height="26" fill="#2e8f94"/>
+<rect x="1143" y="859" width="32" height="26" fill="#389c9c"/>
+<rect x="1177" y="859" width="32" height="26" fill="#369a9b"/>
+<rect x="1211" y="859" width="32" height="26" fill="#35999a"/>
+<rect x="1245" y="859" width="32" height="26" fill="#52ada9"/>
+<rect x="1279" y="859" width="32" height="26" fill="#35999a"/>
+<rect x="1313" y="859" width="32" height="26" fill="#369a9b"/>
+<rect x="1347" y="859" width="32" height="26" fill="#43a3a2"/>
+<rect x="1381" y="859" width="32" height="26" fill="#43a3a1"/>
+<rect x="1415" y="859" width="32" height="26" fill="#2e8f95"/>
+<rect x="1449" y="859" width="32" height="26" fill="#3b9e9d"/>
+<rect x="1483" y="859" width="32" height="26" fill="#4ba9a6"/>
+<rect x="1517" y="859" width="32" height="26" fill="#8acbc4"/>
+<rect x="1551" y="859" width="32" height="26" fill="#359a9a"/>
+<rect x="1585" y="859" width="32" height="26" fill="#dcebec"/>
+<rect x="1619" y="859" width="32" height="26" fill="#2b8b92"/>
+<rect x="1653" y="859" width="32" height="26" fill="#4eaaa7"/>
+<rect x="1687" y="859" width="32" height="26" fill="#96d0ca"/>
+<text x="1798" y="878" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >10,343</text>
+<text x="1867" y="878" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >58.5%</text>
+<text x="1936" y="878" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >1,206</text>
+<rect x="513" y="889" width="1428" height="29" fill="#F4F7F9"/>
+<text x="522" y="909" font-size="16" fill="#122E45" font-weight="700" text-anchor="start" >Msph</text>
+<text x="587" y="909" font-size="16" fill="#122E45" font-weight="400" text-anchor="start" font-style="italic">Mandrillus sphinx</text>
+<text x="870" y="909" font-size="15" fill="#415E73" font-weight="400" text-anchor="start" >Contig</text>
+<rect x="973" y="890" width="32" height="26" fill="#186e82"/>
+<rect x="1007" y="890" width="32" height="26" fill="#166c81"/>
+<rect x="1041" y="890" width="32" height="26" fill="#197083"/>
+<rect x="1075" y="890" width="32" height="26" fill="#1a7284"/>
+<rect x="1109" y="890" width="32" height="26" fill="#15697f"/>
+<rect x="1143" y="890" width="32" height="26" fill="#15697f"/>
+<rect x="1177" y="890" width="32" height="26" fill="#1a7284"/>
+<rect x="1211" y="890" width="32" height="26" fill="#156b80"/>
+<rect x="1245" y="890" width="32" height="26" fill="#197083"/>
+<rect x="1279" y="890" width="32" height="26" fill="#1e7787"/>
+<rect x="1313" y="890" width="32" height="26" fill="#1c7586"/>
+<rect x="1347" y="890" width="32" height="26" fill="#156b80"/>
+<rect x="1381" y="890" width="32" height="26" fill="#207a89"/>
+<rect x="1415" y="890" width="32" height="26" fill="#15647c"/>
+<rect x="1449" y="890" width="32" height="26" fill="#15687f"/>
+<rect x="1483" y="890" width="32" height="26" fill="#1a7284"/>
+<rect x="1517" y="890" width="32" height="26" fill="#27858f"/>
+<rect x="1551" y="890" width="32" height="26" fill="#15687f"/>
+<rect x="1585" y="890" width="32" height="26" fill="#4daaa7"/>
+<rect x="1619" y="890" width="32" height="26" fill="#155f79"/>
+<rect x="1653" y="890" width="32" height="26" fill="#207a89"/>
+<rect x="1687" y="890" width="32" height="26" fill="#52ada9"/>
+<text x="1798" y="909" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >13,675</text>
+<text x="1867" y="909" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >77.3%</text>
+<text x="1936" y="909" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >442</text>
+<text x="522" y="940" font-size="16" fill="#122E45" font-weight="700" text-anchor="start" >Late</text>
+<text x="587" y="940" font-size="16" fill="#122E45" font-weight="400" text-anchor="start" font-style="italic">Lophocebus aterrimus</text>
+<text x="870" y="940" font-size="15" fill="#415E73" font-weight="400" text-anchor="start" >Contig</text>
+<rect x="973" y="921" width="32" height="26" fill="#186f83"/>
+<rect x="1007" y="921" width="32" height="26" fill="#176d81"/>
+<rect x="1041" y="921" width="32" height="26" fill="#156a80"/>
+<rect x="1075" y="921" width="32" height="26" fill="#197184"/>
+<rect x="1109" y="921" width="32" height="26" fill="#186f83"/>
+<rect x="1143" y="921" width="32" height="26" fill="#15697f"/>
+<rect x="1177" y="921" width="32" height="26" fill="#1c7486"/>
+<rect x="1211" y="921" width="32" height="26" fill="#196f83"/>
+<rect x="1245" y="921" width="32" height="26" fill="#207b89"/>
+<rect x="1279" y="921" width="32" height="26" fill="#197084"/>
+<rect x="1313" y="921" width="32" height="26" fill="#1c7486"/>
+<rect x="1347" y="921" width="32" height="26" fill="#1d7787"/>
+<rect x="1381" y="921" width="32" height="26" fill="#1f7888"/>
+<rect x="1415" y="921" width="32" height="26" fill="#186e82"/>
+<rect x="1449" y="921" width="32" height="26" fill="#176d81"/>
+<rect x="1483" y="921" width="32" height="26" fill="#25818d"/>
+<rect x="1517" y="921" width="32" height="26" fill="#309396"/>
+<rect x="1551" y="921" width="32" height="26" fill="#166c81"/>
+<rect x="1585" y="921" width="32" height="26" fill="#7bc6bd"/>
+<rect x="1619" y="921" width="32" height="26" fill="#156a80"/>
+<rect x="1653" y="921" width="32" height="26" fill="#2b8a92"/>
+<rect x="1687" y="921" width="32" height="26" fill="#349899"/>
+<text x="1798" y="940" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >13,443</text>
+<text x="1867" y="940" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >76.0%</text>
+<text x="1936" y="940" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >684</text>
+<rect x="513" y="951" width="1428" height="29" fill="#F4F7F9"/>
+<text x="522" y="971" font-size="16" fill="#122E45" font-weight="700" text-anchor="start" >Panu</text>
+<text x="587" y="971" font-size="16" fill="#122E45" font-weight="400" text-anchor="start" font-style="italic">Papio anubis</text>
+<text x="870" y="971" font-size="15" fill="#415E73" font-weight="400" text-anchor="start" >Chromosome</text>
+<rect x="973" y="952" width="32" height="26" fill="#15697f"/>
+<rect x="1007" y="952" width="32" height="26" fill="#156a80"/>
+<rect x="1041" y="952" width="32" height="26" fill="#15677e"/>
+<rect x="1075" y="952" width="32" height="26" fill="#15687f"/>
+<rect x="1109" y="952" width="32" height="26" fill="#15687e"/>
+<rect x="1143" y="952" width="32" height="26" fill="#15687f"/>
+<rect x="1177" y="952" width="32" height="26" fill="#197184"/>
+<rect x="1211" y="952" width="32" height="26" fill="#166b81"/>
+<rect x="1245" y="952" width="32" height="26" fill="#1d7686"/>
+<rect x="1279" y="952" width="32" height="26" fill="#166b81"/>
+<rect x="1313" y="952" width="32" height="26" fill="#1e7887"/>
+<rect x="1347" y="952" width="32" height="26" fill="#166c81"/>
+<rect x="1381" y="952" width="32" height="26" fill="#1e7787"/>
+<rect x="1415" y="952" width="32" height="26" fill="#15647c"/>
+<rect x="1449" y="952" width="32" height="26" fill="#4aa8a5"/>
+<rect x="1483" y="952" width="32" height="26" fill="#1f7988"/>
+<rect x="1517" y="952" width="32" height="26" fill="#2a8991"/>
+<rect x="1551" y="952" width="32" height="26" fill="#176d82"/>
+<rect x="1585" y="952" width="32" height="26" fill="#79c5bc"/>
+<rect x="1619" y="952" width="32" height="26" fill="#15627b"/>
+<rect x="1653" y="952" width="32" height="26" fill="#26838e"/>
+<rect x="1687" y="952" width="32" height="26" fill="#2b8a92"/>
+<text x="1798" y="971" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >13,668</text>
+<text x="1867" y="971" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >77.3%</text>
+<text x="1936" y="971" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >332</text>
+<text x="522" y="1002" font-size="16" fill="#122E45" font-weight="700" text-anchor="start" >Pham</text>
+<text x="587" y="1002" font-size="16" fill="#122E45" font-weight="400" text-anchor="start" font-style="italic">Papio hamadryas</text>
+<text x="870" y="1002" font-size="15" fill="#415E73" font-weight="400" text-anchor="start" >Contig</text>
+<rect x="973" y="983" width="32" height="26" fill="#1d7686"/>
+<rect x="1007" y="983" width="32" height="26" fill="#217c8a"/>
+<rect x="1041" y="983" width="32" height="26" fill="#237f8c"/>
+<rect x="1075" y="983" width="32" height="26" fill="#27858f"/>
+<rect x="1109" y="983" width="32" height="26" fill="#26848e"/>
+<rect x="1143" y="983" width="32" height="26" fill="#24808c"/>
+<rect x="1177" y="983" width="32" height="26" fill="#2a8a91"/>
+<rect x="1211" y="983" width="32" height="26" fill="#25828d"/>
+<rect x="1245" y="983" width="32" height="26" fill="#288790"/>
+<rect x="1279" y="983" width="32" height="26" fill="#237f8c"/>
+<rect x="1313" y="983" width="32" height="26" fill="#26838e"/>
+<rect x="1347" y="983" width="32" height="26" fill="#25828d"/>
+<rect x="1381" y="983" width="32" height="26" fill="#2a8a91"/>
+<rect x="1415" y="983" width="32" height="26" fill="#166b81"/>
+<rect x="1449" y="983" width="32" height="26" fill="#2d8e94"/>
+<rect x="1483" y="983" width="32" height="26" fill="#24808c"/>
+<rect x="1517" y="983" width="32" height="26" fill="#3a9d9d"/>
+<rect x="1551" y="983" width="32" height="26" fill="#227d8b"/>
+<rect x="1585" y="983" width="32" height="26" fill="#6ebfb7"/>
+<rect x="1619" y="983" width="32" height="26" fill="#176d82"/>
+<rect x="1653" y="983" width="32" height="26" fill="#2e8f94"/>
+<rect x="1687" y="983" width="32" height="26" fill="#339799"/>
+<text x="1798" y="1002" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >12,379</text>
+<text x="1867" y="1002" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >70.0%</text>
+<text x="1936" y="1002" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >721</text>
+<rect x="513" y="1013" width="1428" height="29" fill="#F4F7F9"/>
+<text x="522" y="1033" font-size="16" fill="#122E45" font-weight="700" text-anchor="start" >Pkin</text>
+<text x="587" y="1033" font-size="16" fill="#122E45" font-weight="400" text-anchor="start" font-style="italic">Papio kindae</text>
+<text x="870" y="1033" font-size="15" fill="#415E73" font-weight="400" text-anchor="start" >Scaffold</text>
+<rect x="973" y="1014" width="32" height="26" fill="#eef3f6"/>
+<rect x="1007" y="1014" width="32" height="26" fill="#eef3f6"/>
+<rect x="1041" y="1014" width="32" height="26" fill="#eef3f6"/>
+<rect x="1075" y="1014" width="32" height="26" fill="#eef3f6"/>
+<rect x="1109" y="1014" width="32" height="26" fill="#eef3f6"/>
+<rect x="1143" y="1014" width="32" height="26" fill="#eef3f6"/>
+<rect x="1177" y="1014" width="32" height="26" fill="#eef3f6"/>
+<rect x="1211" y="1014" width="32" height="26" fill="#eef3f6"/>
+<rect x="1245" y="1014" width="32" height="26" fill="#eef3f6"/>
+<rect x="1279" y="1014" width="32" height="26" fill="#eef3f6"/>
+<rect x="1313" y="1014" width="32" height="26" fill="#eef3f6"/>
+<rect x="1347" y="1014" width="32" height="26" fill="#eef3f6"/>
+<rect x="1381" y="1014" width="32" height="26" fill="#eef3f6"/>
+<rect x="1415" y="1014" width="32" height="26" fill="#eef3f6"/>
+<rect x="1449" y="1014" width="32" height="26" fill="#eef3f6"/>
+<rect x="1483" y="1014" width="32" height="26" fill="#eef3f6"/>
+<rect x="1517" y="1014" width="32" height="26" fill="#eef3f6"/>
+<rect x="1551" y="1014" width="32" height="26" fill="#eef3f6"/>
+<rect x="1585" y="1014" width="32" height="26" fill="#eef3f6"/>
+<rect x="1619" y="1014" width="32" height="26" fill="#eef3f6"/>
+<rect x="1653" y="1014" width="32" height="26" fill="#eef3f6"/>
+<rect x="1687" y="1014" width="32" height="26" fill="#eef3f6"/>
+<text x="1798" y="1033" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >0</text>
+<text x="1867" y="1033" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >0.0%</text>
+<text x="1936" y="1033" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >0</text>
+<text x="522" y="1064" font-size="16" fill="#122E45" font-weight="700" text-anchor="start" >Purs</text>
+<text x="587" y="1064" font-size="16" fill="#122E45" font-weight="400" text-anchor="start" font-style="italic">Papio ursinus</text>
+<text x="870" y="1064" font-size="15" fill="#415E73" font-weight="400" text-anchor="start" >Scaffold</text>
+<rect x="973" y="1045" width="32" height="26" fill="#eef3f6"/>
+<rect x="1007" y="1045" width="32" height="26" fill="#eef3f6"/>
+<rect x="1041" y="1045" width="32" height="26" fill="#eef3f6"/>
+<rect x="1075" y="1045" width="32" height="26" fill="#eef3f6"/>
+<rect x="1109" y="1045" width="32" height="26" fill="#eef3f6"/>
+<rect x="1143" y="1045" width="32" height="26" fill="#eef3f6"/>
+<rect x="1177" y="1045" width="32" height="26" fill="#eef3f6"/>
+<rect x="1211" y="1045" width="32" height="26" fill="#eef3f6"/>
+<rect x="1245" y="1045" width="32" height="26" fill="#eef3f6"/>
+<rect x="1279" y="1045" width="32" height="26" fill="#eef3f6"/>
+<rect x="1313" y="1045" width="32" height="26" fill="#eef3f6"/>
+<rect x="1347" y="1045" width="32" height="26" fill="#eef3f6"/>
+<rect x="1381" y="1045" width="32" height="26" fill="#eef3f6"/>
+<rect x="1415" y="1045" width="32" height="26" fill="#eef3f6"/>
+<rect x="1449" y="1045" width="32" height="26" fill="#eef3f6"/>
+<rect x="1483" y="1045" width="32" height="26" fill="#eef3f6"/>
+<rect x="1517" y="1045" width="32" height="26" fill="#eef3f6"/>
+<rect x="1551" y="1045" width="32" height="26" fill="#eef3f6"/>
+<rect x="1585" y="1045" width="32" height="26" fill="#eef3f6"/>
+<rect x="1619" y="1045" width="32" height="26" fill="#eef3f6"/>
+<rect x="1653" y="1045" width="32" height="26" fill="#eef3f6"/>
+<rect x="1687" y="1045" width="32" height="26" fill="#eef3f6"/>
+<text x="1798" y="1064" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >3</text>
+<text x="1867" y="1064" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >0.0%</text>
+<text x="1936" y="1064" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >1</text>
+<rect x="513" y="1075" width="1428" height="29" fill="#F4F7F9"/>
+<text x="522" y="1095" font-size="16" fill="#122E45" font-weight="700" text-anchor="start" >Pcyn</text>
+<text x="587" y="1095" font-size="16" fill="#122E45" font-weight="400" text-anchor="start" font-style="italic">Papio cynocephalus</text>
+<text x="870" y="1095" font-size="15" fill="#415E73" font-weight="400" text-anchor="start" >Contig</text>
+<rect x="973" y="1076" width="32" height="26" fill="#15647c"/>
+<rect x="1007" y="1076" width="32" height="26" fill="#15667e"/>
+<rect x="1041" y="1076" width="32" height="26" fill="#155f79"/>
+<rect x="1075" y="1076" width="32" height="26" fill="#15647c"/>
+<rect x="1109" y="1076" width="32" height="26" fill="#15637b"/>
+<rect x="1143" y="1076" width="32" height="26" fill="#15647c"/>
+<rect x="1177" y="1076" width="32" height="26" fill="#186e82"/>
+<rect x="1211" y="1076" width="32" height="26" fill="#15677e"/>
+<rect x="1245" y="1076" width="32" height="26" fill="#15697f"/>
+<rect x="1279" y="1076" width="32" height="26" fill="#15647c"/>
+<rect x="1313" y="1076" width="32" height="26" fill="#186e82"/>
+<rect x="1347" y="1076" width="32" height="26" fill="#15697f"/>
+<rect x="1381" y="1076" width="32" height="26" fill="#197083"/>
+<rect x="1415" y="1076" width="32" height="26" fill="#155c77"/>
+<rect x="1449" y="1076" width="32" height="26" fill="#1d7586"/>
+<rect x="1483" y="1076" width="32" height="26" fill="#1e7787"/>
+<rect x="1517" y="1076" width="32" height="26" fill="#2b8b92"/>
+<rect x="1551" y="1076" width="32" height="26" fill="#15667d"/>
+<rect x="1585" y="1076" width="32" height="26" fill="#54aeaa"/>
+<rect x="1619" y="1076" width="32" height="26" fill="#155e78"/>
+<rect x="1653" y="1076" width="32" height="26" fill="#1f7988"/>
+<rect x="1687" y="1076" width="32" height="26" fill="#2d8e94"/>
+<text x="1798" y="1095" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >14,187</text>
+<text x="1867" y="1095" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >80.2%</text>
+<text x="1936" y="1095" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >279</text>
+<text x="522" y="1126" font-size="16" fill="#122E45" font-weight="700" text-anchor="start" >Csab</text>
+<text x="587" y="1126" font-size="16" fill="#122E45" font-weight="400" text-anchor="start" font-style="italic">Chlorocebus sabaeus</text>
+<text x="870" y="1126" font-size="15" fill="#415E73" font-weight="400" text-anchor="start" >Chromosome</text>
+<rect x="973" y="1107" width="32" height="26" fill="#15667e"/>
+<rect x="1007" y="1107" width="32" height="26" fill="#15637c"/>
+<rect x="1041" y="1107" width="32" height="26" fill="#15607a"/>
+<rect x="1075" y="1107" width="32" height="26" fill="#15657d"/>
+<rect x="1109" y="1107" width="32" height="26" fill="#15607a"/>
+<rect x="1143" y="1107" width="32" height="26" fill="#15647c"/>
+<rect x="1177" y="1107" width="32" height="26" fill="#176e82"/>
+<rect x="1211" y="1107" width="32" height="26" fill="#15657d"/>
+<rect x="1245" y="1107" width="32" height="26" fill="#15667d"/>
+<rect x="1279" y="1107" width="32" height="26" fill="#15647c"/>
+<rect x="1313" y="1107" width="32" height="26" fill="#166c81"/>
+<rect x="1347" y="1107" width="32" height="26" fill="#15697f"/>
+<rect x="1381" y="1107" width="32" height="26" fill="#197083"/>
+<rect x="1415" y="1107" width="32" height="26" fill="#15617a"/>
+<rect x="1449" y="1107" width="32" height="26" fill="#15617a"/>
+<rect x="1483" y="1107" width="32" height="26" fill="#15697f"/>
+<rect x="1517" y="1107" width="32" height="26" fill="#207a89"/>
+<rect x="1551" y="1107" width="32" height="26" fill="#15637c"/>
+<rect x="1585" y="1107" width="32" height="26" fill="#3c9f9e"/>
+<rect x="1619" y="1107" width="32" height="26" fill="#156a80"/>
+<rect x="1653" y="1107" width="32" height="26" fill="#1f7988"/>
+<rect x="1687" y="1107" width="32" height="26" fill="#25818d"/>
+<text x="1798" y="1126" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >14,336</text>
+<text x="1867" y="1126" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >81.0%</text>
+<text x="1936" y="1126" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >273</text>
+<rect x="513" y="1137" width="1428" height="29" fill="#F4F7F9"/>
+<text x="522" y="1157" font-size="16" fill="#122E45" font-weight="700" text-anchor="start" >Rrox</text>
+<text x="587" y="1157" font-size="16" fill="#122E45" font-weight="400" text-anchor="start" font-style="italic">Rhinopithecus roxellana</text>
+<text x="870" y="1157" font-size="15" fill="#415E73" font-weight="400" text-anchor="start" >Chromosome</text>
+<rect x="973" y="1138" width="32" height="26" fill="#1b7385"/>
+<rect x="1007" y="1138" width="32" height="26" fill="#1b7385"/>
+<rect x="1041" y="1138" width="32" height="26" fill="#156a80"/>
+<rect x="1075" y="1138" width="32" height="26" fill="#1b7385"/>
+<rect x="1109" y="1138" width="32" height="26" fill="#1c7586"/>
+<rect x="1143" y="1138" width="32" height="26" fill="#1c7586"/>
+<rect x="1177" y="1138" width="32" height="26" fill="#227d8b"/>
+<rect x="1211" y="1138" width="32" height="26" fill="#176d82"/>
+<rect x="1245" y="1138" width="32" height="26" fill="#1e7787"/>
+<rect x="1279" y="1138" width="32" height="26" fill="#1d7586"/>
+<rect x="1313" y="1138" width="32" height="26" fill="#1f7888"/>
+<rect x="1347" y="1138" width="32" height="26" fill="#1b7385"/>
+<rect x="1381" y="1138" width="32" height="26" fill="#207a89"/>
+<rect x="1415" y="1138" width="32" height="26" fill="#15627b"/>
+<rect x="1449" y="1138" width="32" height="26" fill="#176d81"/>
+<rect x="1483" y="1138" width="32" height="26" fill="#27858f"/>
+<rect x="1517" y="1138" width="32" height="26" fill="#2d8d93"/>
+<rect x="1551" y="1138" width="32" height="26" fill="#1a7184"/>
+<rect x="1585" y="1138" width="32" height="26" fill="#6dbeb7"/>
+<rect x="1619" y="1138" width="32" height="26" fill="#15677e"/>
+<rect x="1653" y="1138" width="32" height="26" fill="#2d8e94"/>
+<rect x="1687" y="1138" width="32" height="26" fill="#369a9b"/>
+<text x="1798" y="1157" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >13,279</text>
+<text x="1867" y="1157" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >75.1%</text>
+<text x="1936" y="1157" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >616</text>
+<text x="522" y="1188" font-size="16" fill="#122E45" font-weight="700" text-anchor="start" >Rbie</text>
+<text x="587" y="1188" font-size="16" fill="#122E45" font-weight="400" text-anchor="start" font-style="italic">Rhinopithecus bieti</text>
+<text x="870" y="1188" font-size="15" fill="#415E73" font-weight="400" text-anchor="start" >Scaffold</text>
+<rect x="973" y="1169" width="32" height="26" fill="#2b8b92"/>
+<rect x="1007" y="1169" width="32" height="26" fill="#2f9095"/>
+<rect x="1041" y="1169" width="32" height="26" fill="#27848e"/>
+<rect x="1075" y="1169" width="32" height="26" fill="#369b9b"/>
+<rect x="1109" y="1169" width="32" height="26" fill="#309296"/>
+<rect x="1143" y="1169" width="32" height="26" fill="#349799"/>
+<rect x="1177" y="1169" width="32" height="26" fill="#379c9c"/>
+<rect x="1211" y="1169" width="32" height="26" fill="#2d8e94"/>
+<rect x="1245" y="1169" width="32" height="26" fill="#329598"/>
+<rect x="1279" y="1169" width="32" height="26" fill="#298891"/>
+<rect x="1313" y="1169" width="32" height="26" fill="#2e8f94"/>
+<rect x="1347" y="1169" width="32" height="26" fill="#319397"/>
+<rect x="1381" y="1169" width="32" height="26" fill="#35999a"/>
+<rect x="1415" y="1169" width="32" height="26" fill="#24808c"/>
+<rect x="1449" y="1169" width="32" height="26" fill="#1d7687"/>
+<rect x="1483" y="1169" width="32" height="26" fill="#2a8991"/>
+<rect x="1517" y="1169" width="32" height="26" fill="#3d9f9e"/>
+<rect x="1551" y="1169" width="32" height="26" fill="#26838e"/>
+<rect x="1585" y="1169" width="32" height="26" fill="#94cfc9"/>
+<rect x="1619" y="1169" width="32" height="26" fill="#25828d"/>
+<rect x="1653" y="1169" width="32" height="26" fill="#4ca9a6"/>
+<rect x="1687" y="1169" width="32" height="26" fill="#5ab2ad"/>
+<text x="1798" y="1188" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >11,290</text>
+<text x="1867" y="1188" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >63.8%</text>
+<text x="1936" y="1188" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >1,284</text>
+<rect x="513" y="1199" width="1428" height="29" fill="#F4F7F9"/>
+<text x="522" y="1219" font-size="16" fill="#122E45" font-weight="700" text-anchor="start" >Afus</text>
+<text x="587" y="1219" font-size="16" fill="#122E45" font-weight="400" text-anchor="start" font-style="italic">Ateles fusciceps</text>
+<text x="870" y="1219" font-size="15" fill="#415E73" font-weight="400" text-anchor="start" >Scaffold</text>
+<rect x="973" y="1200" width="32" height="26" fill="#52ada9"/>
+<rect x="1007" y="1200" width="32" height="26" fill="#3d9f9e"/>
+<rect x="1041" y="1200" width="32" height="26" fill="#4ca9a6"/>
+<rect x="1075" y="1200" width="32" height="26" fill="#5db4af"/>
+<rect x="1109" y="1200" width="32" height="26" fill="#3fa1a0"/>
+<rect x="1143" y="1200" width="32" height="26" fill="#46a5a3"/>
+<rect x="1177" y="1200" width="32" height="26" fill="#5eb5af"/>
+<rect x="1211" y="1200" width="32" height="26" fill="#5cb3ae"/>
+<rect x="1245" y="1200" width="32" height="26" fill="#35999a"/>
+<rect x="1279" y="1200" width="32" height="26" fill="#60b6b0"/>
+<rect x="1313" y="1200" width="32" height="26" fill="#3b9e9d"/>
+<rect x="1347" y="1200" width="32" height="26" fill="#3ea09f"/>
+<rect x="1381" y="1200" width="32" height="26" fill="#42a3a1"/>
+<rect x="1415" y="1200" width="32" height="26" fill="#389d9c"/>
+<rect x="1449" y="1200" width="32" height="26" fill="#55afab"/>
+<rect x="1483" y="1200" width="32" height="26" fill="#6ebfb7"/>
+<rect x="1517" y="1200" width="32" height="26" fill="#8bccc5"/>
+<rect x="1551" y="1200" width="32" height="26" fill="#43a3a1"/>
+<rect x="1585" y="1200" width="32" height="26" fill="#d4e8e8"/>
+<rect x="1619" y="1200" width="32" height="26" fill="#47a6a3"/>
+<rect x="1653" y="1200" width="32" height="26" fill="#6fc0b8"/>
+<rect x="1687" y="1200" width="32" height="26" fill="#a2d4cf"/>
+<text x="1798" y="1219" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >9,138</text>
+<text x="1867" y="1219" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >51.7%</text>
+<text x="1936" y="1219" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >857</text>
+<text x="522" y="1250" font-size="16" fill="#122E45" font-weight="700" text-anchor="start" >Ahyb</text>
+<text x="587" y="1250" font-size="16" fill="#122E45" font-weight="400" text-anchor="start" font-style="italic">Ateles hybridus</text>
+<text x="870" y="1250" font-size="15" fill="#415E73" font-weight="400" text-anchor="start" >Scaffold</text>
+<rect x="973" y="1231" width="32" height="26" fill="#4faba8"/>
+<rect x="1007" y="1231" width="32" height="26" fill="#349899"/>
+<rect x="1041" y="1231" width="32" height="26" fill="#48a6a4"/>
+<rect x="1075" y="1231" width="32" height="26" fill="#4faba7"/>
+<rect x="1109" y="1231" width="32" height="26" fill="#35999a"/>
+<rect x="1143" y="1231" width="32" height="26" fill="#3da09f"/>
+<rect x="1177" y="1231" width="32" height="26" fill="#53ada9"/>
+<rect x="1211" y="1231" width="32" height="26" fill="#56b0ab"/>
+<rect x="1245" y="1231" width="32" height="26" fill="#329597"/>
+<rect x="1279" y="1231" width="32" height="26" fill="#5eb5af"/>
+<rect x="1313" y="1231" width="32" height="26" fill="#359a9a"/>
+<rect x="1347" y="1231" width="32" height="26" fill="#3a9d9d"/>
+<rect x="1381" y="1231" width="32" height="26" fill="#34999a"/>
+<rect x="1415" y="1231" width="32" height="26" fill="#349899"/>
+<rect x="1449" y="1231" width="32" height="26" fill="#4ca9a6"/>
+<rect x="1483" y="1231" width="32" height="26" fill="#6bbdb5"/>
+<rect x="1517" y="1231" width="32" height="26" fill="#79c5bc"/>
+<rect x="1551" y="1231" width="32" height="26" fill="#42a3a1"/>
+<rect x="1585" y="1231" width="32" height="26" fill="#d1e6e6"/>
+<rect x="1619" y="1231" width="32" height="26" fill="#389c9c"/>
+<rect x="1653" y="1231" width="32" height="26" fill="#74c2ba"/>
+<rect x="1687" y="1231" width="32" height="26" fill="#b5dbd8"/>
+<text x="1798" y="1250" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >9,548</text>
+<text x="1867" y="1250" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >54.0%</text>
+<text x="1936" y="1250" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >684</text>
+<rect x="513" y="1261" width="1428" height="29" fill="#F4F7F9"/>
+<text x="522" y="1281" font-size="16" fill="#122E45" font-weight="700" text-anchor="start" >Apal</text>
+<text x="587" y="1281" font-size="16" fill="#122E45" font-weight="400" text-anchor="start" font-style="italic">Alouatta palliata</text>
+<text x="870" y="1281" font-size="15" fill="#415E73" font-weight="400" text-anchor="start" >Scaffold</text>
+<rect x="973" y="1262" width="32" height="26" fill="#eaf1f4"/>
+<rect x="1007" y="1262" width="32" height="26" fill="#e7f0f2"/>
+<rect x="1041" y="1262" width="32" height="26" fill="#e6f0f2"/>
+<rect x="1075" y="1262" width="32" height="26" fill="#edf3f5"/>
+<rect x="1109" y="1262" width="32" height="26" fill="#e9f1f3"/>
+<rect x="1143" y="1262" width="32" height="26" fill="#ecf2f5"/>
+<rect x="1177" y="1262" width="32" height="26" fill="#e8f0f3"/>
+<rect x="1211" y="1262" width="32" height="26" fill="#ecf2f5"/>
+<rect x="1245" y="1262" width="32" height="26" fill="#e7f0f2"/>
+<rect x="1279" y="1262" width="32" height="26" fill="#ecf2f5"/>
+<rect x="1313" y="1262" width="32" height="26" fill="#e4eff1"/>
+<rect x="1347" y="1262" width="32" height="26" fill="#ebf2f4"/>
+<rect x="1381" y="1262" width="32" height="26" fill="#e8f0f3"/>
+<rect x="1415" y="1262" width="32" height="26" fill="#eaf1f4"/>
+<rect x="1449" y="1262" width="32" height="26" fill="#ebf2f4"/>
+<rect x="1483" y="1262" width="32" height="26" fill="#e8f0f3"/>
+<rect x="1517" y="1262" width="32" height="26" fill="#e7f0f2"/>
+<rect x="1551" y="1262" width="32" height="26" fill="#e6f0f2"/>
+<rect x="1585" y="1262" width="32" height="26" fill="#eef3f6"/>
+<rect x="1619" y="1262" width="32" height="26" fill="#e7f0f2"/>
+<rect x="1653" y="1262" width="32" height="26" fill="#e6f0f2"/>
+<rect x="1687" y="1262" width="32" height="26" fill="#eef3f6"/>
+<text x="1798" y="1281" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >372</text>
+<text x="1867" y="1281" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >2.1%</text>
+<text x="1936" y="1281" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >117</text>
+<text x="522" y="1312" font-size="16" fill="#122E45" font-weight="700" text-anchor="start" >Anan</text>
+<text x="587" y="1312" font-size="16" fill="#122E45" font-weight="400" text-anchor="start" font-style="italic">Aotus nancymaae</text>
+<text x="870" y="1312" font-size="15" fill="#415E73" font-weight="400" text-anchor="start" >Contig</text>
+<rect x="973" y="1293" width="32" height="26" fill="#54aeaa"/>
+<rect x="1007" y="1293" width="32" height="26" fill="#44a4a2"/>
+<rect x="1041" y="1293" width="32" height="26" fill="#5bb2ad"/>
+<rect x="1075" y="1293" width="32" height="26" fill="#4eaaa7"/>
+<rect x="1109" y="1293" width="32" height="26" fill="#389c9c"/>
+<rect x="1143" y="1293" width="32" height="26" fill="#379b9b"/>
+<rect x="1177" y="1293" width="32" height="26" fill="#5cb3ae"/>
+<rect x="1211" y="1293" width="32" height="26" fill="#65b9b3"/>
+<rect x="1245" y="1293" width="32" height="26" fill="#3ea09f"/>
+<rect x="1279" y="1293" width="32" height="26" fill="#5eb4af"/>
+<rect x="1313" y="1293" width="32" height="26" fill="#3da09f"/>
+<rect x="1347" y="1293" width="32" height="26" fill="#47a6a4"/>
+<rect x="1381" y="1293" width="32" height="26" fill="#4ca9a6"/>
+<rect x="1415" y="1293" width="32" height="26" fill="#389c9c"/>
+<rect x="1449" y="1293" width="32" height="26" fill="#6bbdb6"/>
+<rect x="1483" y="1293" width="32" height="26" fill="#69bbb4"/>
+<rect x="1517" y="1293" width="32" height="26" fill="#88cbc3"/>
+<rect x="1551" y="1293" width="32" height="26" fill="#4ca9a6"/>
+<rect x="1585" y="1293" width="32" height="26" fill="#cde5e4"/>
+<rect x="1619" y="1293" width="32" height="26" fill="#3fa19f"/>
+<rect x="1653" y="1293" width="32" height="26" fill="#77c4bb"/>
+<rect x="1687" y="1293" width="32" height="26" fill="#b9dcda"/>
+<text x="1798" y="1312" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >9,049</text>
+<text x="1867" y="1312" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >51.2%</text>
+<text x="1936" y="1312" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >707</text>
+<rect x="513" y="1323" width="1428" height="29" fill="#F4F7F9"/>
+<text x="522" y="1343" font-size="16" fill="#122E45" font-weight="700" text-anchor="start" >Cimi</text>
+<text x="587" y="1343" font-size="16" fill="#122E45" font-weight="400" text-anchor="start" font-style="italic">Cebus imitator</text>
+<text x="870" y="1343" font-size="15" fill="#415E73" font-weight="400" text-anchor="start" >Scaffold</text>
+<rect x="973" y="1324" width="32" height="26" fill="#72c1b9"/>
+<rect x="1007" y="1324" width="32" height="26" fill="#4eaaa7"/>
+<rect x="1041" y="1324" width="32" height="26" fill="#6abcb5"/>
+<rect x="1075" y="1324" width="32" height="26" fill="#67bab3"/>
+<rect x="1109" y="1324" width="32" height="26" fill="#57b0ab"/>
+<rect x="1143" y="1324" width="32" height="26" fill="#53ada9"/>
+<rect x="1177" y="1324" width="32" height="26" fill="#70c0b8"/>
+<rect x="1211" y="1324" width="32" height="26" fill="#6ebfb7"/>
+<rect x="1245" y="1324" width="32" height="26" fill="#51aca9"/>
+<rect x="1279" y="1324" width="32" height="26" fill="#73c2b9"/>
+<rect x="1313" y="1324" width="32" height="26" fill="#5bb3ad"/>
+<rect x="1347" y="1324" width="32" height="26" fill="#63b8b2"/>
+<rect x="1381" y="1324" width="32" height="26" fill="#52ada9"/>
+<rect x="1415" y="1324" width="32" height="26" fill="#55afab"/>
+<rect x="1449" y="1324" width="32" height="26" fill="#74c3ba"/>
+<rect x="1483" y="1324" width="32" height="26" fill="#8bccc5"/>
+<rect x="1517" y="1324" width="32" height="26" fill="#7ac5bd"/>
+<rect x="1551" y="1324" width="32" height="26" fill="#5fb5af"/>
+<rect x="1585" y="1324" width="32" height="26" fill="#c9e3e2"/>
+<rect x="1619" y="1324" width="32" height="26" fill="#55afab"/>
+<rect x="1653" y="1324" width="32" height="26" fill="#8acbc4"/>
+<rect x="1687" y="1324" width="32" height="26" fill="#b5dbd8"/>
+<text x="1798" y="1343" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >7,969</text>
+<text x="1867" y="1343" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >45.1%</text>
+<text x="1936" y="1343" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >1,008</text>
+<text x="522" y="1374" font-size="16" fill="#122E45" font-weight="700" text-anchor="start" >Sbol</text>
+<text x="587" y="1374" font-size="16" fill="#122E45" font-weight="400" text-anchor="start" font-style="italic">Saimiri boliviensis</text>
+<text x="870" y="1374" font-size="15" fill="#415E73" font-weight="400" text-anchor="start" >Chromosome</text>
+<rect x="973" y="1355" width="32" height="26" fill="#76c4bb"/>
+<rect x="1007" y="1355" width="32" height="26" fill="#59b1ad"/>
+<rect x="1041" y="1355" width="32" height="26" fill="#75c4bb"/>
+<rect x="1075" y="1355" width="32" height="26" fill="#6fbfb7"/>
+<rect x="1109" y="1355" width="32" height="26" fill="#4daaa6"/>
+<rect x="1143" y="1355" width="32" height="26" fill="#55afaa"/>
+<rect x="1177" y="1355" width="32" height="26" fill="#7ec7be"/>
+<rect x="1211" y="1355" width="32" height="26" fill="#8ecdc6"/>
+<rect x="1245" y="1355" width="32" height="26" fill="#56afab"/>
+<rect x="1279" y="1355" width="32" height="26" fill="#7ac5bd"/>
+<rect x="1313" y="1355" width="32" height="26" fill="#5db4ae"/>
+<rect x="1347" y="1355" width="32" height="26" fill="#65b9b2"/>
+<rect x="1381" y="1355" width="32" height="26" fill="#5fb5b0"/>
+<rect x="1415" y="1355" width="32" height="26" fill="#46a5a3"/>
+<rect x="1449" y="1355" width="32" height="26" fill="#76c4bb"/>
+<rect x="1483" y="1355" width="32" height="26" fill="#91cec7"/>
+<rect x="1517" y="1355" width="32" height="26" fill="#a1d4cf"/>
+<rect x="1551" y="1355" width="32" height="26" fill="#5bb3ad"/>
+<rect x="1585" y="1355" width="32" height="26" fill="#d4e8e8"/>
+<rect x="1619" y="1355" width="32" height="26" fill="#67bab4"/>
+<rect x="1653" y="1355" width="32" height="26" fill="#9ad1cb"/>
+<rect x="1687" y="1355" width="32" height="26" fill="#cde5e4"/>
+<text x="1798" y="1374" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >7,559</text>
+<text x="1867" y="1374" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >42.7%</text>
+<text x="1936" y="1374" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >791</text>
+<rect x="513" y="1385" width="1428" height="29" fill="#F4F7F9"/>
+<text x="522" y="1405" font-size="16" fill="#122E45" font-weight="700" text-anchor="start" >Cjac</text>
+<text x="587" y="1405" font-size="16" fill="#122E45" font-weight="400" text-anchor="start" font-style="italic">Callithrix jacchus</text>
+<text x="870" y="1405" font-size="15" fill="#415E73" font-weight="400" text-anchor="start" >Chromosome</text>
+<rect x="973" y="1386" width="32" height="26" fill="#6fbfb7"/>
+<rect x="1007" y="1386" width="32" height="26" fill="#5db4af"/>
+<rect x="1041" y="1386" width="32" height="26" fill="#69bcb5"/>
+<rect x="1075" y="1386" width="32" height="26" fill="#65b9b3"/>
+<rect x="1109" y="1386" width="32" height="26" fill="#5bb3ae"/>
+<rect x="1143" y="1386" width="32" height="26" fill="#55afab"/>
+<rect x="1177" y="1386" width="32" height="26" fill="#6cbeb6"/>
+<rect x="1211" y="1386" width="32" height="26" fill="#6bbdb6"/>
+<rect x="1245" y="1386" width="32" height="26" fill="#54aeaa"/>
+<rect x="1279" y="1386" width="32" height="26" fill="#7bc6bd"/>
+<rect x="1313" y="1386" width="32" height="26" fill="#67bbb4"/>
+<rect x="1347" y="1386" width="32" height="26" fill="#69bcb4"/>
+<rect x="1381" y="1386" width="32" height="26" fill="#65b9b2"/>
+<rect x="1415" y="1386" width="32" height="26" fill="#54aeaa"/>
+<rect x="1449" y="1386" width="32" height="26" fill="#93cec8"/>
+<rect x="1483" y="1386" width="32" height="26" fill="#8cccc5"/>
+<rect x="1517" y="1386" width="32" height="26" fill="#8dccc5"/>
+<rect x="1551" y="1386" width="32" height="26" fill="#60b6b0"/>
+<rect x="1585" y="1386" width="32" height="26" fill="#d1e6e6"/>
+<rect x="1619" y="1386" width="32" height="26" fill="#63b8b2"/>
+<rect x="1653" y="1386" width="32" height="26" fill="#98d0cb"/>
+<rect x="1687" y="1386" width="32" height="26" fill="#bededc"/>
+<text x="1798" y="1405" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >7,684</text>
+<text x="1867" y="1405" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >43.4%</text>
+<text x="1936" y="1405" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >757</text>
+<text x="522" y="1436" font-size="16" fill="#122E45" font-weight="700" text-anchor="start" >Lros</text>
+<text x="587" y="1436" font-size="16" fill="#122E45" font-weight="400" text-anchor="start" font-style="italic">Leontopithecus rosalia</text>
+<text x="870" y="1436" font-size="15" fill="#415E73" font-weight="400" text-anchor="start" >Chromosome</text>
+<rect x="973" y="1417" width="32" height="26" fill="#80c8c0"/>
+<rect x="1007" y="1417" width="32" height="26" fill="#5bb3ad"/>
+<rect x="1041" y="1417" width="32" height="26" fill="#6bbdb6"/>
+<rect x="1075" y="1417" width="32" height="26" fill="#8acbc4"/>
+<rect x="1109" y="1417" width="32" height="26" fill="#69bcb5"/>
+<rect x="1143" y="1417" width="32" height="26" fill="#6bbdb5"/>
+<rect x="1177" y="1417" width="32" height="26" fill="#79c5bd"/>
+<rect x="1211" y="1417" width="32" height="26" fill="#7ec7bf"/>
+<rect x="1245" y="1417" width="32" height="26" fill="#6cbdb6"/>
+<rect x="1279" y="1417" width="32" height="26" fill="#84c9c1"/>
+<rect x="1313" y="1417" width="32" height="26" fill="#71c1b8"/>
+<rect x="1347" y="1417" width="32" height="26" fill="#72c1b9"/>
+<rect x="1381" y="1417" width="32" height="26" fill="#67bbb4"/>
+<rect x="1415" y="1417" width="32" height="26" fill="#63b8b1"/>
+<rect x="1449" y="1417" width="32" height="26" fill="#94cfc9"/>
+<rect x="1483" y="1417" width="32" height="26" fill="#9fd3ce"/>
+<rect x="1517" y="1417" width="32" height="26" fill="#9dd2cd"/>
+<rect x="1551" y="1417" width="32" height="26" fill="#68bbb4"/>
+<rect x="1585" y="1417" width="32" height="26" fill="#d0e6e6"/>
+<rect x="1619" y="1417" width="32" height="26" fill="#70c0b8"/>
+<rect x="1653" y="1417" width="32" height="26" fill="#9dd2cd"/>
+<rect x="1687" y="1417" width="32" height="26" fill="#c7e2e1"/>
+<text x="1798" y="1436" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >7,011</text>
+<text x="1867" y="1436" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >39.6%</text>
+<text x="1936" y="1436" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >808</text>
+<rect x="513" y="1447" width="1428" height="29" fill="#F4F7F9"/>
+<text x="522" y="1467" font-size="16" fill="#122E45" font-weight="700" text-anchor="start" >Soed</text>
+<text x="587" y="1467" font-size="16" fill="#122E45" font-weight="400" text-anchor="start" font-style="italic">Saguinus oedipus</text>
+<text x="870" y="1467" font-size="15" fill="#415E73" font-weight="400" text-anchor="start" >Chromosome</text>
+<rect x="973" y="1448" width="32" height="26" fill="#6fc0b8"/>
+<rect x="1007" y="1448" width="32" height="26" fill="#58b1ac"/>
+<rect x="1041" y="1448" width="32" height="26" fill="#69bcb5"/>
+<rect x="1075" y="1448" width="32" height="26" fill="#83c9c1"/>
+<rect x="1109" y="1448" width="32" height="26" fill="#5eb5af"/>
+<rect x="1143" y="1448" width="32" height="26" fill="#5db4af"/>
+<rect x="1177" y="1448" width="32" height="26" fill="#6dbeb6"/>
+<rect x="1211" y="1448" width="32" height="26" fill="#76c4bb"/>
+<rect x="1245" y="1448" width="32" height="26" fill="#5db4af"/>
+<rect x="1279" y="1448" width="32" height="26" fill="#7bc6bd"/>
+<rect x="1313" y="1448" width="32" height="26" fill="#59b1ac"/>
+<rect x="1347" y="1448" width="32" height="26" fill="#6cbeb6"/>
+<rect x="1381" y="1448" width="32" height="26" fill="#5db4ae"/>
+<rect x="1415" y="1448" width="32" height="26" fill="#50aba8"/>
+<rect x="1449" y="1448" width="32" height="26" fill="#9ad1cc"/>
+<rect x="1483" y="1448" width="32" height="26" fill="#8acbc4"/>
+<rect x="1517" y="1448" width="32" height="26" fill="#91cec8"/>
+<rect x="1551" y="1448" width="32" height="26" fill="#59b1ac"/>
+<rect x="1585" y="1448" width="32" height="26" fill="#daeaeb"/>
+<rect x="1619" y="1448" width="32" height="26" fill="#60b6b0"/>
+<rect x="1653" y="1448" width="32" height="26" fill="#95cfc9"/>
+<rect x="1687" y="1448" width="32" height="26" fill="#c5e1e0"/>
+<text x="1798" y="1467" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >7,540</text>
+<text x="1867" y="1467" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >42.6%</text>
+<text x="1936" y="1467" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >794</text>
+<text x="522" y="1498" font-size="16" fill="#122E45" font-weight="700" text-anchor="start" >Ccal</text>
+<text x="587" y="1498" font-size="16" fill="#122E45" font-weight="400" text-anchor="start" font-style="italic">Cacajao calvus</text>
+<text x="870" y="1498" font-size="15" fill="#415E73" font-weight="400" text-anchor="start" >Scaffold</text>
+<rect x="973" y="1479" width="32" height="26" fill="#ecf2f5"/>
+<rect x="1007" y="1479" width="32" height="26" fill="#eef3f6"/>
+<rect x="1041" y="1479" width="32" height="26" fill="#ecf2f5"/>
+<rect x="1075" y="1479" width="32" height="26" fill="#eef3f6"/>
+<rect x="1109" y="1479" width="32" height="26" fill="#edf3f6"/>
+<rect x="1143" y="1479" width="32" height="26" fill="#edf2f5"/>
+<rect x="1177" y="1479" width="32" height="26" fill="#edf3f6"/>
+<rect x="1211" y="1479" width="32" height="26" fill="#edf3f6"/>
+<rect x="1245" y="1479" width="32" height="26" fill="#ecf2f5"/>
+<rect x="1279" y="1479" width="32" height="26" fill="#edf3f6"/>
+<rect x="1313" y="1479" width="32" height="26" fill="#edf3f6"/>
+<rect x="1347" y="1479" width="32" height="26" fill="#eef3f6"/>
+<rect x="1381" y="1479" width="32" height="26" fill="#eef3f6"/>
+<rect x="1415" y="1479" width="32" height="26" fill="#edf2f5"/>
+<rect x="1449" y="1479" width="32" height="26" fill="#eef3f6"/>
+<rect x="1483" y="1479" width="32" height="26" fill="#edf2f5"/>
+<rect x="1517" y="1479" width="32" height="26" fill="#eef3f6"/>
+<rect x="1551" y="1479" width="32" height="26" fill="#eef3f6"/>
+<rect x="1585" y="1479" width="32" height="26" fill="#ecf2f5"/>
+<rect x="1619" y="1479" width="32" height="26" fill="#ecf2f5"/>
+<rect x="1653" y="1479" width="32" height="26" fill="#ebf2f4"/>
+<rect x="1687" y="1479" width="32" height="26" fill="#eef3f6"/>
+<text x="1798" y="1498" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >67</text>
+<text x="1867" y="1498" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >0.4%</text>
+<text x="1936" y="1498" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >22</text>
+<rect x="513" y="1509" width="1428" height="29" fill="#F4F7F9"/>
+<text x="522" y="1529" font-size="16" fill="#122E45" font-weight="700" text-anchor="start" >Pcup</text>
+<text x="587" y="1529" font-size="16" fill="#122E45" font-weight="400" text-anchor="start" font-style="italic">Plecturocebus cupreus</text>
+<text x="870" y="1529" font-size="15" fill="#415E73" font-weight="400" text-anchor="start" >Chromosome</text>
+<rect x="973" y="1510" width="32" height="26" fill="#5cb3ae"/>
+<rect x="1007" y="1510" width="32" height="26" fill="#42a3a1"/>
+<rect x="1041" y="1510" width="32" height="26" fill="#52ada9"/>
+<rect x="1075" y="1510" width="32" height="26" fill="#4faba8"/>
+<rect x="1109" y="1510" width="32" height="26" fill="#35999a"/>
+<rect x="1143" y="1510" width="32" height="26" fill="#45a5a2"/>
+<rect x="1177" y="1510" width="32" height="26" fill="#58b1ac"/>
+<rect x="1211" y="1510" width="32" height="26" fill="#5cb3ae"/>
+<rect x="1245" y="1510" width="32" height="26" fill="#359a9b"/>
+<rect x="1279" y="1510" width="32" height="26" fill="#53aeaa"/>
+<rect x="1313" y="1510" width="32" height="26" fill="#40a2a0"/>
+<rect x="1347" y="1510" width="32" height="26" fill="#48a6a4"/>
+<rect x="1381" y="1510" width="32" height="26" fill="#43a3a1"/>
+<rect x="1415" y="1510" width="32" height="26" fill="#339799"/>
+<rect x="1449" y="1510" width="32" height="26" fill="#63b8b2"/>
+<rect x="1483" y="1510" width="32" height="26" fill="#6fc0b8"/>
+<rect x="1517" y="1510" width="32" height="26" fill="#8cccc5"/>
+<rect x="1551" y="1510" width="32" height="26" fill="#4daaa7"/>
+<rect x="1585" y="1510" width="32" height="26" fill="#c5e1e0"/>
+<rect x="1619" y="1510" width="32" height="26" fill="#35999a"/>
+<rect x="1653" y="1510" width="32" height="26" fill="#7ac6bd"/>
+<rect x="1687" y="1510" width="32" height="26" fill="#a1d4cf"/>
+<text x="1798" y="1529" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >9,165</text>
+<text x="1867" y="1529" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >51.8%</text>
+<text x="1936" y="1529" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >697</text>
+<text x="522" y="1560" font-size="16" fill="#122E45" font-weight="700" text-anchor="start" >Csyr</text>
+<text x="587" y="1560" font-size="16" fill="#122E45" font-weight="400" text-anchor="start" font-style="italic">Carlito syrichta</text>
+<text x="870" y="1560" font-size="15" fill="#415E73" font-weight="400" text-anchor="start" >Scaffold</text>
+<rect x="973" y="1541" width="32" height="26" fill="#eef3f6"/>
+<rect x="1007" y="1541" width="32" height="26" fill="#eef3f6"/>
+<rect x="1041" y="1541" width="32" height="26" fill="#eef3f6"/>
+<rect x="1075" y="1541" width="32" height="26" fill="#eef3f6"/>
+<rect x="1109" y="1541" width="32" height="26" fill="#eef3f6"/>
+<rect x="1143" y="1541" width="32" height="26" fill="#eef3f6"/>
+<rect x="1177" y="1541" width="32" height="26" fill="#eef3f6"/>
+<rect x="1211" y="1541" width="32" height="26" fill="#eef3f6"/>
+<rect x="1245" y="1541" width="32" height="26" fill="#eef3f6"/>
+<rect x="1279" y="1541" width="32" height="26" fill="#eef3f6"/>
+<rect x="1313" y="1541" width="32" height="26" fill="#eef3f6"/>
+<rect x="1347" y="1541" width="32" height="26" fill="#eef3f6"/>
+<rect x="1381" y="1541" width="32" height="26" fill="#eef3f6"/>
+<rect x="1415" y="1541" width="32" height="26" fill="#eef3f6"/>
+<rect x="1449" y="1541" width="32" height="26" fill="#eef3f6"/>
+<rect x="1483" y="1541" width="32" height="26" fill="#eef3f6"/>
+<rect x="1517" y="1541" width="32" height="26" fill="#eef3f6"/>
+<rect x="1551" y="1541" width="32" height="26" fill="#eef3f6"/>
+<rect x="1585" y="1541" width="32" height="26" fill="#eef3f6"/>
+<rect x="1619" y="1541" width="32" height="26" fill="#eef3f6"/>
+<rect x="1653" y="1541" width="32" height="26" fill="#eef3f6"/>
+<rect x="1687" y="1541" width="32" height="26" fill="#eef3f6"/>
+<text x="1798" y="1560" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >0</text>
+<text x="1867" y="1560" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >0.0%</text>
+<text x="1936" y="1560" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >0</text>
+<rect x="513" y="1571" width="1428" height="29" fill="#F4F7F9"/>
+<text x="522" y="1591" font-size="16" fill="#122E45" font-weight="700" text-anchor="start" >Alan</text>
+<text x="587" y="1591" font-size="16" fill="#122E45" font-weight="400" text-anchor="start" font-style="italic">Avahi laniger</text>
+<text x="870" y="1591" font-size="15" fill="#415E73" font-weight="400" text-anchor="start" >Scaffold</text>
+<rect x="973" y="1572" width="32" height="26" fill="#eef3f6"/>
+<rect x="1007" y="1572" width="32" height="26" fill="#eef3f6"/>
+<rect x="1041" y="1572" width="32" height="26" fill="#eef3f6"/>
+<rect x="1075" y="1572" width="32" height="26" fill="#eef3f6"/>
+<rect x="1109" y="1572" width="32" height="26" fill="#eef3f6"/>
+<rect x="1143" y="1572" width="32" height="26" fill="#eef3f6"/>
+<rect x="1177" y="1572" width="32" height="26" fill="#eef3f6"/>
+<rect x="1211" y="1572" width="32" height="26" fill="#eef3f6"/>
+<rect x="1245" y="1572" width="32" height="26" fill="#eef3f6"/>
+<rect x="1279" y="1572" width="32" height="26" fill="#eef3f6"/>
+<rect x="1313" y="1572" width="32" height="26" fill="#eef3f6"/>
+<rect x="1347" y="1572" width="32" height="26" fill="#eef3f6"/>
+<rect x="1381" y="1572" width="32" height="26" fill="#eef3f6"/>
+<rect x="1415" y="1572" width="32" height="26" fill="#eef3f6"/>
+<rect x="1449" y="1572" width="32" height="26" fill="#eef3f6"/>
+<rect x="1483" y="1572" width="32" height="26" fill="#eef3f6"/>
+<rect x="1517" y="1572" width="32" height="26" fill="#eef3f6"/>
+<rect x="1551" y="1572" width="32" height="26" fill="#eef3f6"/>
+<rect x="1585" y="1572" width="32" height="26" fill="#eef3f6"/>
+<rect x="1619" y="1572" width="32" height="26" fill="#eef3f6"/>
+<rect x="1653" y="1572" width="32" height="26" fill="#eef3f6"/>
+<rect x="1687" y="1572" width="32" height="26" fill="#eef3f6"/>
+<text x="1798" y="1591" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >0</text>
+<text x="1867" y="1591" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >0.0%</text>
+<text x="1936" y="1591" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >0</text>
+<text x="522" y="1622" font-size="16" fill="#122E45" font-weight="700" text-anchor="start" >Pcoq</text>
+<text x="587" y="1622" font-size="16" fill="#122E45" font-weight="400" text-anchor="start" font-style="italic">Propithecus coquereli</text>
+<text x="870" y="1622" font-size="15" fill="#415E73" font-weight="400" text-anchor="start" >Scaffold</text>
+<rect x="973" y="1603" width="32" height="26" fill="#eef3f6"/>
+<rect x="1007" y="1603" width="32" height="26" fill="#edf2f5"/>
+<rect x="1041" y="1603" width="32" height="26" fill="#edf3f6"/>
+<rect x="1075" y="1603" width="32" height="26" fill="#edf3f6"/>
+<rect x="1109" y="1603" width="32" height="26" fill="#edf3f6"/>
+<rect x="1143" y="1603" width="32" height="26" fill="#edf3f6"/>
+<rect x="1177" y="1603" width="32" height="26" fill="#eef3f6"/>
+<rect x="1211" y="1603" width="32" height="26" fill="#edf3f5"/>
+<rect x="1245" y="1603" width="32" height="26" fill="#eef3f6"/>
+<rect x="1279" y="1603" width="32" height="26" fill="#edf3f6"/>
+<rect x="1313" y="1603" width="32" height="26" fill="#eef3f6"/>
+<rect x="1347" y="1603" width="32" height="26" fill="#eef3f6"/>
+<rect x="1381" y="1603" width="32" height="26" fill="#ecf2f5"/>
+<rect x="1415" y="1603" width="32" height="26" fill="#eef3f6"/>
+<rect x="1449" y="1603" width="32" height="26" fill="#eef3f6"/>
+<rect x="1483" y="1603" width="32" height="26" fill="#eef3f6"/>
+<rect x="1517" y="1603" width="32" height="26" fill="#eef3f6"/>
+<rect x="1551" y="1603" width="32" height="26" fill="#eef3f6"/>
+<rect x="1585" y="1603" width="32" height="26" fill="#eef3f6"/>
+<rect x="1619" y="1603" width="32" height="26" fill="#eef3f6"/>
+<rect x="1653" y="1603" width="32" height="26" fill="#eef3f6"/>
+<rect x="1687" y="1603" width="32" height="26" fill="#eef3f6"/>
+<text x="1798" y="1622" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >38</text>
+<text x="1867" y="1622" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >0.2%</text>
+<text x="1936" y="1622" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >12</text>
+<rect x="513" y="1633" width="1428" height="29" fill="#F4F7F9"/>
+<text x="522" y="1653" font-size="16" fill="#122E45" font-weight="700" text-anchor="start" >Cmaj</text>
+<text x="587" y="1653" font-size="16" fill="#122E45" font-weight="400" text-anchor="start" font-style="italic">Cheirogaleus major</text>
+<text x="870" y="1653" font-size="15" fill="#415E73" font-weight="400" text-anchor="start" >Scaffold</text>
+<rect x="973" y="1634" width="32" height="26" fill="#eef3f6"/>
+<rect x="1007" y="1634" width="32" height="26" fill="#eef3f6"/>
+<rect x="1041" y="1634" width="32" height="26" fill="#eef3f6"/>
+<rect x="1075" y="1634" width="32" height="26" fill="#eef3f6"/>
+<rect x="1109" y="1634" width="32" height="26" fill="#eef3f6"/>
+<rect x="1143" y="1634" width="32" height="26" fill="#eef3f6"/>
+<rect x="1177" y="1634" width="32" height="26" fill="#eef3f6"/>
+<rect x="1211" y="1634" width="32" height="26" fill="#eef3f6"/>
+<rect x="1245" y="1634" width="32" height="26" fill="#eef3f6"/>
+<rect x="1279" y="1634" width="32" height="26" fill="#eef3f6"/>
+<rect x="1313" y="1634" width="32" height="26" fill="#eef3f6"/>
+<rect x="1347" y="1634" width="32" height="26" fill="#eef3f6"/>
+<rect x="1381" y="1634" width="32" height="26" fill="#eef3f6"/>
+<rect x="1415" y="1634" width="32" height="26" fill="#eef3f6"/>
+<rect x="1449" y="1634" width="32" height="26" fill="#eef3f6"/>
+<rect x="1483" y="1634" width="32" height="26" fill="#eef3f6"/>
+<rect x="1517" y="1634" width="32" height="26" fill="#eef3f6"/>
+<rect x="1551" y="1634" width="32" height="26" fill="#eef3f6"/>
+<rect x="1585" y="1634" width="32" height="26" fill="#eef3f6"/>
+<rect x="1619" y="1634" width="32" height="26" fill="#eef3f6"/>
+<rect x="1653" y="1634" width="32" height="26" fill="#eef3f6"/>
+<rect x="1687" y="1634" width="32" height="26" fill="#eef3f6"/>
+<text x="1798" y="1653" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >0</text>
+<text x="1867" y="1653" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >0.0%</text>
+<text x="1936" y="1653" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >0</text>
+<text x="522" y="1684" font-size="16" fill="#122E45" font-weight="700" text-anchor="start" >Cmed</text>
+<text x="587" y="1684" font-size="16" fill="#122E45" font-weight="400" text-anchor="start" font-style="italic">Cheirogaleus medius</text>
+<text x="870" y="1684" font-size="15" fill="#415E73" font-weight="400" text-anchor="start" >Chromosome</text>
+<rect x="973" y="1665" width="32" height="26" fill="#edf3f5"/>
+<rect x="1007" y="1665" width="32" height="26" fill="#edf2f5"/>
+<rect x="1041" y="1665" width="32" height="26" fill="#eef3f6"/>
+<rect x="1075" y="1665" width="32" height="26" fill="#edf3f6"/>
+<rect x="1109" y="1665" width="32" height="26" fill="#edf2f5"/>
+<rect x="1143" y="1665" width="32" height="26" fill="#edf3f6"/>
+<rect x="1177" y="1665" width="32" height="26" fill="#edf3f6"/>
+<rect x="1211" y="1665" width="32" height="26" fill="#eef3f6"/>
+<rect x="1245" y="1665" width="32" height="26" fill="#eef3f6"/>
+<rect x="1279" y="1665" width="32" height="26" fill="#eef3f6"/>
+<rect x="1313" y="1665" width="32" height="26" fill="#eef3f6"/>
+<rect x="1347" y="1665" width="32" height="26" fill="#eef3f6"/>
+<rect x="1381" y="1665" width="32" height="26" fill="#edf3f5"/>
+<rect x="1415" y="1665" width="32" height="26" fill="#eef3f6"/>
+<rect x="1449" y="1665" width="32" height="26" fill="#edf2f5"/>
+<rect x="1483" y="1665" width="32" height="26" fill="#eef3f6"/>
+<rect x="1517" y="1665" width="32" height="26" fill="#eef3f6"/>
+<rect x="1551" y="1665" width="32" height="26" fill="#eef3f6"/>
+<rect x="1585" y="1665" width="32" height="26" fill="#eef3f6"/>
+<rect x="1619" y="1665" width="32" height="26" fill="#eef3f6"/>
+<rect x="1653" y="1665" width="32" height="26" fill="#eef3f6"/>
+<rect x="1687" y="1665" width="32" height="26" fill="#eef3f6"/>
+<text x="1798" y="1684" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >37</text>
+<text x="1867" y="1684" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >0.2%</text>
+<text x="1936" y="1684" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >12</text>
+<rect x="513" y="1695" width="1428" height="29" fill="#F4F7F9"/>
+<text x="522" y="1715" font-size="16" fill="#122E45" font-weight="700" text-anchor="start" >Mmur</text>
+<text x="587" y="1715" font-size="16" fill="#122E45" font-weight="400" text-anchor="start" font-style="italic">Microcebus murinus</text>
+<text x="870" y="1715" font-size="15" fill="#415E73" font-weight="400" text-anchor="start" >Chromosome</text>
+<rect x="973" y="1696" width="32" height="26" fill="#eef3f6"/>
+<rect x="1007" y="1696" width="32" height="26" fill="#edf2f5"/>
+<rect x="1041" y="1696" width="32" height="26" fill="#eef3f6"/>
+<rect x="1075" y="1696" width="32" height="26" fill="#edf3f6"/>
+<rect x="1109" y="1696" width="32" height="26" fill="#eef3f6"/>
+<rect x="1143" y="1696" width="32" height="26" fill="#eef3f6"/>
+<rect x="1177" y="1696" width="32" height="26" fill="#eef3f6"/>
+<rect x="1211" y="1696" width="32" height="26" fill="#eef3f6"/>
+<rect x="1245" y="1696" width="32" height="26" fill="#eef3f6"/>
+<rect x="1279" y="1696" width="32" height="26" fill="#eef3f6"/>
+<rect x="1313" y="1696" width="32" height="26" fill="#edf3f6"/>
+<rect x="1347" y="1696" width="32" height="26" fill="#eef3f6"/>
+<rect x="1381" y="1696" width="32" height="26" fill="#ecf2f5"/>
+<rect x="1415" y="1696" width="32" height="26" fill="#eef3f6"/>
+<rect x="1449" y="1696" width="32" height="26" fill="#edf2f5"/>
+<rect x="1483" y="1696" width="32" height="26" fill="#eef3f6"/>
+<rect x="1517" y="1696" width="32" height="26" fill="#eef3f6"/>
+<rect x="1551" y="1696" width="32" height="26" fill="#eef3f6"/>
+<rect x="1585" y="1696" width="32" height="26" fill="#eef3f6"/>
+<rect x="1619" y="1696" width="32" height="26" fill="#eef3f6"/>
+<rect x="1653" y="1696" width="32" height="26" fill="#eef3f6"/>
+<rect x="1687" y="1696" width="32" height="26" fill="#eef3f6"/>
+<text x="1798" y="1715" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >23</text>
+<text x="1867" y="1715" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >0.1%</text>
+<text x="1936" y="1715" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >7</text>
+<text x="522" y="1746" font-size="16" fill="#122E45" font-weight="700" text-anchor="start" >Lcat</text>
+<text x="587" y="1746" font-size="16" fill="#122E45" font-weight="400" text-anchor="start" font-style="italic">Lemur catta</text>
+<text x="870" y="1746" font-size="15" fill="#415E73" font-weight="400" text-anchor="start" >Chromosome</text>
+<rect x="973" y="1727" width="32" height="26" fill="#eef3f6"/>
+<rect x="1007" y="1727" width="32" height="26" fill="#edf3f6"/>
+<rect x="1041" y="1727" width="32" height="26" fill="#eef3f6"/>
+<rect x="1075" y="1727" width="32" height="26" fill="#eef3f6"/>
+<rect x="1109" y="1727" width="32" height="26" fill="#edf3f6"/>
+<rect x="1143" y="1727" width="32" height="26" fill="#eef3f6"/>
+<rect x="1177" y="1727" width="32" height="26" fill="#edf3f6"/>
+<rect x="1211" y="1727" width="32" height="26" fill="#eef3f6"/>
+<rect x="1245" y="1727" width="32" height="26" fill="#eef3f6"/>
+<rect x="1279" y="1727" width="32" height="26" fill="#eef3f6"/>
+<rect x="1313" y="1727" width="32" height="26" fill="#edf3f6"/>
+<rect x="1347" y="1727" width="32" height="26" fill="#eef3f6"/>
+<rect x="1381" y="1727" width="32" height="26" fill="#ecf2f5"/>
+<rect x="1415" y="1727" width="32" height="26" fill="#eef3f6"/>
+<rect x="1449" y="1727" width="32" height="26" fill="#edf2f5"/>
+<rect x="1483" y="1727" width="32" height="26" fill="#eef3f6"/>
+<rect x="1517" y="1727" width="32" height="26" fill="#eef3f6"/>
+<rect x="1551" y="1727" width="32" height="26" fill="#eef3f6"/>
+<rect x="1585" y="1727" width="32" height="26" fill="#eef3f6"/>
+<rect x="1619" y="1727" width="32" height="26" fill="#eef3f6"/>
+<rect x="1653" y="1727" width="32" height="26" fill="#eef3f6"/>
+<rect x="1687" y="1727" width="32" height="26" fill="#eef3f6"/>
+<text x="1798" y="1746" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >26</text>
+<text x="1867" y="1746" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >0.1%</text>
+<text x="1936" y="1746" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >8</text>
+<rect x="513" y="1757" width="1428" height="29" fill="#F4F7F9"/>
+<text x="522" y="1777" font-size="16" fill="#122E45" font-weight="700" text-anchor="start" >Psim</text>
+<text x="587" y="1777" font-size="16" fill="#122E45" font-weight="400" text-anchor="start" font-style="italic">Prolemur simus</text>
+<text x="870" y="1777" font-size="15" fill="#415E73" font-weight="400" text-anchor="start" >Scaffold</text>
+<rect x="973" y="1758" width="32" height="26" fill="#eef3f6"/>
+<rect x="1007" y="1758" width="32" height="26" fill="#edf3f5"/>
+<rect x="1041" y="1758" width="32" height="26" fill="#edf3f5"/>
+<rect x="1075" y="1758" width="32" height="26" fill="#eef3f6"/>
+<rect x="1109" y="1758" width="32" height="26" fill="#edf3f6"/>
+<rect x="1143" y="1758" width="32" height="26" fill="#edf3f6"/>
+<rect x="1177" y="1758" width="32" height="26" fill="#edf3f6"/>
+<rect x="1211" y="1758" width="32" height="26" fill="#eef3f6"/>
+<rect x="1245" y="1758" width="32" height="26" fill="#eef3f6"/>
+<rect x="1279" y="1758" width="32" height="26" fill="#edf3f6"/>
+<rect x="1313" y="1758" width="32" height="26" fill="#edf3f6"/>
+<rect x="1347" y="1758" width="32" height="26" fill="#eef3f6"/>
+<rect x="1381" y="1758" width="32" height="26" fill="#ecf2f5"/>
+<rect x="1415" y="1758" width="32" height="26" fill="#eef3f6"/>
+<rect x="1449" y="1758" width="32" height="26" fill="#eef3f6"/>
+<rect x="1483" y="1758" width="32" height="26" fill="#eef3f6"/>
+<rect x="1517" y="1758" width="32" height="26" fill="#eef3f6"/>
+<rect x="1551" y="1758" width="32" height="26" fill="#eef3f6"/>
+<rect x="1585" y="1758" width="32" height="26" fill="#eef3f6"/>
+<rect x="1619" y="1758" width="32" height="26" fill="#eef3f6"/>
+<rect x="1653" y="1758" width="32" height="26" fill="#eef3f6"/>
+<rect x="1687" y="1758" width="32" height="26" fill="#eef3f6"/>
+<text x="1798" y="1777" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >34</text>
+<text x="1867" y="1777" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >0.2%</text>
+<text x="1936" y="1777" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >10</text>
+<text x="522" y="1808" font-size="16" fill="#122E45" font-weight="700" text-anchor="start" >Eruf</text>
+<text x="587" y="1808" font-size="16" fill="#122E45" font-weight="400" text-anchor="start" font-style="italic">Eulemur rufifrons</text>
+<text x="870" y="1808" font-size="15" fill="#415E73" font-weight="400" text-anchor="start" >Chromosome</text>
+<rect x="973" y="1789" width="32" height="26" fill="#eef3f6"/>
+<rect x="1007" y="1789" width="32" height="26" fill="#edf3f5"/>
+<rect x="1041" y="1789" width="32" height="26" fill="#edf3f6"/>
+<rect x="1075" y="1789" width="32" height="26" fill="#edf3f6"/>
+<rect x="1109" y="1789" width="32" height="26" fill="#eef3f6"/>
+<rect x="1143" y="1789" width="32" height="26" fill="#edf3f6"/>
+<rect x="1177" y="1789" width="32" height="26" fill="#edf3f6"/>
+<rect x="1211" y="1789" width="32" height="26" fill="#eef3f6"/>
+<rect x="1245" y="1789" width="32" height="26" fill="#eef3f6"/>
+<rect x="1279" y="1789" width="32" height="26" fill="#edf3f6"/>
+<rect x="1313" y="1789" width="32" height="26" fill="#edf3f6"/>
+<rect x="1347" y="1789" width="32" height="26" fill="#eef3f6"/>
+<rect x="1381" y="1789" width="32" height="26" fill="#ecf2f5"/>
+<rect x="1415" y="1789" width="32" height="26" fill="#ecf2f5"/>
+<rect x="1449" y="1789" width="32" height="26" fill="#edf2f5"/>
+<rect x="1483" y="1789" width="32" height="26" fill="#eef3f6"/>
+<rect x="1517" y="1789" width="32" height="26" fill="#eef3f6"/>
+<rect x="1551" y="1789" width="32" height="26" fill="#eef3f6"/>
+<rect x="1585" y="1789" width="32" height="26" fill="#eef3f6"/>
+<rect x="1619" y="1789" width="32" height="26" fill="#eef3f6"/>
+<rect x="1653" y="1789" width="32" height="26" fill="#eef3f6"/>
+<rect x="1687" y="1789" width="32" height="26" fill="#eef3f6"/>
+<text x="1798" y="1808" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >44</text>
+<text x="1867" y="1808" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >0.2%</text>
+<text x="1936" y="1808" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >13</text>
+<rect x="513" y="1819" width="1428" height="29" fill="#F4F7F9"/>
+<text x="522" y="1839" font-size="16" fill="#122E45" font-weight="700" text-anchor="start" >Vrub</text>
+<text x="587" y="1839" font-size="16" fill="#122E45" font-weight="400" text-anchor="start" font-style="italic">Varecia rubra</text>
+<text x="870" y="1839" font-size="15" fill="#415E73" font-weight="400" text-anchor="start" >Chromosome</text>
+<rect x="973" y="1820" width="32" height="26" fill="#eef3f6"/>
+<rect x="1007" y="1820" width="32" height="26" fill="#edf3f5"/>
+<rect x="1041" y="1820" width="32" height="26" fill="#eef3f6"/>
+<rect x="1075" y="1820" width="32" height="26" fill="#edf3f6"/>
+<rect x="1109" y="1820" width="32" height="26" fill="#edf3f6"/>
+<rect x="1143" y="1820" width="32" height="26" fill="#edf3f6"/>
+<rect x="1177" y="1820" width="32" height="26" fill="#edf3f6"/>
+<rect x="1211" y="1820" width="32" height="26" fill="#eef3f6"/>
+<rect x="1245" y="1820" width="32" height="26" fill="#eef3f6"/>
+<rect x="1279" y="1820" width="32" height="26" fill="#eef3f6"/>
+<rect x="1313" y="1820" width="32" height="26" fill="#edf3f6"/>
+<rect x="1347" y="1820" width="32" height="26" fill="#eef3f6"/>
+<rect x="1381" y="1820" width="32" height="26" fill="#edf3f5"/>
+<rect x="1415" y="1820" width="32" height="26" fill="#edf2f5"/>
+<rect x="1449" y="1820" width="32" height="26" fill="#edf2f5"/>
+<rect x="1483" y="1820" width="32" height="26" fill="#eef3f6"/>
+<rect x="1517" y="1820" width="32" height="26" fill="#eef3f6"/>
+<rect x="1551" y="1820" width="32" height="26" fill="#edf2f5"/>
+<rect x="1585" y="1820" width="32" height="26" fill="#eef3f6"/>
+<rect x="1619" y="1820" width="32" height="26" fill="#eef3f6"/>
+<rect x="1653" y="1820" width="32" height="26" fill="#eef3f6"/>
+<rect x="1687" y="1820" width="32" height="26" fill="#eef3f6"/>
+<text x="1798" y="1839" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >34</text>
+<text x="1867" y="1839" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >0.2%</text>
+<text x="1936" y="1839" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >11</text>
+<text x="522" y="1870" font-size="16" fill="#122E45" font-weight="700" text-anchor="start" >Dmad</text>
+<text x="587" y="1870" font-size="16" fill="#122E45" font-weight="400" text-anchor="start" font-style="italic">Daubentonia madagascariensis</text>
+<text x="870" y="1870" font-size="15" fill="#415E73" font-weight="400" text-anchor="start" >Scaffold</text>
+<rect x="973" y="1851" width="32" height="26" fill="#ecf2f5"/>
+<rect x="1007" y="1851" width="32" height="26" fill="#ecf2f5"/>
+<rect x="1041" y="1851" width="32" height="26" fill="#ecf2f5"/>
+<rect x="1075" y="1851" width="32" height="26" fill="#edf3f6"/>
+<rect x="1109" y="1851" width="32" height="26" fill="#ebf2f4"/>
+<rect x="1143" y="1851" width="32" height="26" fill="#ebf2f5"/>
+<rect x="1177" y="1851" width="32" height="26" fill="#edf3f6"/>
+<rect x="1211" y="1851" width="32" height="26" fill="#ecf2f5"/>
+<rect x="1245" y="1851" width="32" height="26" fill="#ecf2f5"/>
+<rect x="1279" y="1851" width="32" height="26" fill="#eef3f6"/>
+<rect x="1313" y="1851" width="32" height="26" fill="#ecf2f5"/>
+<rect x="1347" y="1851" width="32" height="26" fill="#ecf2f5"/>
+<rect x="1381" y="1851" width="32" height="26" fill="#ebf1f4"/>
+<rect x="1415" y="1851" width="32" height="26" fill="#eef3f6"/>
+<rect x="1449" y="1851" width="32" height="26" fill="#edf2f5"/>
+<rect x="1483" y="1851" width="32" height="26" fill="#eef3f6"/>
+<rect x="1517" y="1851" width="32" height="26" fill="#eef3f6"/>
+<rect x="1551" y="1851" width="32" height="26" fill="#e9f1f3"/>
+<rect x="1585" y="1851" width="32" height="26" fill="#eef3f6"/>
+<rect x="1619" y="1851" width="32" height="26" fill="#ecf2f5"/>
+<rect x="1653" y="1851" width="32" height="26" fill="#eef3f6"/>
+<rect x="1687" y="1851" width="32" height="26" fill="#eef3f6"/>
+<text x="1798" y="1870" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >125</text>
+<text x="1867" y="1870" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >0.7%</text>
+<text x="1936" y="1870" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >38</text>
+<rect x="513" y="1881" width="1428" height="29" fill="#F4F7F9"/>
+<text x="522" y="1901" font-size="16" fill="#122E45" font-weight="700" text-anchor="start" >Ogar</text>
+<text x="587" y="1901" font-size="16" fill="#122E45" font-weight="400" text-anchor="start" font-style="italic">Otolemur garnettii</text>
+<text x="870" y="1901" font-size="15" fill="#415E73" font-weight="400" text-anchor="start" >Scaffold</text>
+<rect x="973" y="1882" width="32" height="26" fill="#eef3f6"/>
+<rect x="1007" y="1882" width="32" height="26" fill="#eef3f6"/>
+<rect x="1041" y="1882" width="32" height="26" fill="#eef3f6"/>
+<rect x="1075" y="1882" width="32" height="26" fill="#eef3f6"/>
+<rect x="1109" y="1882" width="32" height="26" fill="#eef3f6"/>
+<rect x="1143" y="1882" width="32" height="26" fill="#eef3f6"/>
+<rect x="1177" y="1882" width="32" height="26" fill="#eef3f6"/>
+<rect x="1211" y="1882" width="32" height="26" fill="#eef3f6"/>
+<rect x="1245" y="1882" width="32" height="26" fill="#eef3f6"/>
+<rect x="1279" y="1882" width="32" height="26" fill="#eef3f6"/>
+<rect x="1313" y="1882" width="32" height="26" fill="#eef3f6"/>
+<rect x="1347" y="1882" width="32" height="26" fill="#eef3f6"/>
+<rect x="1381" y="1882" width="32" height="26" fill="#eef3f6"/>
+<rect x="1415" y="1882" width="32" height="26" fill="#eef3f6"/>
+<rect x="1449" y="1882" width="32" height="26" fill="#eef3f6"/>
+<rect x="1483" y="1882" width="32" height="26" fill="#eef3f6"/>
+<rect x="1517" y="1882" width="32" height="26" fill="#eef3f6"/>
+<rect x="1551" y="1882" width="32" height="26" fill="#eef3f6"/>
+<rect x="1585" y="1882" width="32" height="26" fill="#eef3f6"/>
+<rect x="1619" y="1882" width="32" height="26" fill="#eef3f6"/>
+<rect x="1653" y="1882" width="32" height="26" fill="#eef3f6"/>
+<rect x="1687" y="1882" width="32" height="26" fill="#eef3f6"/>
+<text x="1798" y="1901" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >0</text>
+<text x="1867" y="1901" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >0.0%</text>
+<text x="1936" y="1901" font-size="16" fill="#122E45" font-weight="400" text-anchor="end" >0</text>
+<path d="M32 1917H1938" fill="none" stroke="#D3E0E7" stroke-width="1.7"/>
+<text x="36" y="1950" font-size="18" fill="#415E73" font-weight="400" text-anchor="start" >Each column shows a human autosome. Numbers below chromosome labels give self-filtered 3 kb windows. The human row is a self-alignment control.</text>
+<text x="36" y="1983" font-size="18" fill="#415E73" font-weight="400" text-anchor="start" >The heatmap counts chained anchors. The tree uses selected windows, including unchained hits. Assembly continuity and divergence affect recovery.</text>
+</g></svg>

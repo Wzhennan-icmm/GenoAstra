@@ -1,0 +1,4 @@
+n	frequency	rooted_newick
+3106	0.8874285714285715	((((((Hagi,Hmue),(Hklo,Hmol)),Hpil),(Hleu,Ssyn)),(((Nleu,Nsik),Ncon),Ngab)),Hsap);
+367	0.10485714285714286	((((((Hagi,Hmue),(Hklo,Hmol)),Hpil),(Hleu,Ssyn)),(((Nleu,Nsik),Ngab),Ncon)),Hsap);
+27	0.007714285714285714	((((((Hagi,Hmue),(Hklo,Hmol)),Hpil),(Hleu,Ssyn)),((Ncon,Ngab),(Nleu,Nsik))),Hsap);

@@ -1,0 +1,8 @@
+clade	PP1	first1	second1	ESS1	PP2	first2	second2	ESS2	abs_delta
+Cimi,Cjac	1	1	1	0.0	1	1	1	0.0	0.0
+Hsap,Nleu	1	1	1	0.0	1	1	1	0.0	0.0
+Mmul,Rrox	1	1	1	0.0	1	1	1	0.0	0.0
+Mmur,Ogar	1	1	1	0.0	1	1	1	0.0	0.0
+Hsap,Mmul,Nleu,Rrox	1	1	1	0.0	1	1	1	0.0	0.0
+Cimi,Cjac,Hsap,Mmul,Nleu,Rrox	1	1	1	0.0	1	1	1	0.0	0.0
+Cimi,Cjac,Csyr,Hsap,Mmul,Nleu,Rrox	1	1	1	0.0	1	1	1	0.0	0.0

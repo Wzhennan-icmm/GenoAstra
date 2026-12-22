@@ -1,0 +1,11 @@
+panel	comparator	shared_splits	RF	normalized_RF
+current	historical	47	10	0.096154
+archive	historical	46	12	0.115385
+archive	current	51	2	0.019231
+matched_current	historical	47	10	0.096154
+matched_current	current	48	8	0.076923
+matched_current	archive	47	10	0.096154
+matched_archive	historical	46	12	0.115385
+matched_archive	current	47	10	0.096154
+matched_archive	archive	48	8	0.076923
+matched_archive	matched_current	51	2	0.019231

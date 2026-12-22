@@ -1,0 +1,11 @@
+panel	group	loci	bp	ML_vs_reference	ML_vs_A01_chain1	ML_vs_A01_chain2
+current	backbone	31	27426	0	0	0
+current	gibbon	500	449983	2	2	2
+current	papionini	100	90000	4	2	2
+current	platyrrhini	78	69867	4	2	2
+current	strepsirrhini	42	37080	2	0	0
+archive	backbone	31	27288	0	0	0
+archive	gibbon	500	449956	4	4	4
+archive	papionini	100	90000	4	2	2
+archive	platyrrhini	78	69836	4	2	2
+archive	strepsirrhini	42	37038	2	0	0

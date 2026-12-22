@@ -1,0 +1,7 @@
+n	frequency	rooted_newick
+18888	0.9444	((((((Cmaj,Cmed),Mmur),(Alan,Pcoq)),(((Lcat,Psim),Eruf),Vrub)),Dmad),Ogar);
+571	0.02855	(((((((Lcat,Psim),Eruf),Vrub),(Alan,Pcoq)),((Cmaj,Cmed),Mmur)),Dmad),Ogar);
+480	0.024	(((((((Lcat,Psim),Eruf),Vrub),((Cmaj,Cmed),Mmur)),(Alan,Pcoq)),Dmad),Ogar);
+33	0.00165	((((((Cmaj,Cmed),Mmur),(Alan,Pcoq)),(((Lcat,Psim),Vrub),Eruf)),Dmad),Ogar);
+23	0.00115	((((((Cmaj,Cmed),Mmur),(Alan,Pcoq)),((Eruf,Vrub),(Lcat,Psim))),Dmad),Ogar);
+5	0.00025	((((((Cmaj,Cmed),Mmur),((Eruf,Vrub),(Lcat,Psim))),(Alan,Pcoq)),Dmad),Ogar);

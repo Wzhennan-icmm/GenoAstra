@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="875" height="530" viewBox="0 0 875 530" font-family="system-ui, -apple-system, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif">
+<title>Platyrrhini | 12 taxa, 78 loci</title>
+<rect width="100%" height="100%" fill="#fcfcfb"/>
+<text x="30.0" y="28.0" font-size="16" text-anchor="start" fill="#0b0b0b" font-weight="600">Platyrrhini | 12 taxa, 78 loci</text>
+<text x="30.0" y="48.0" font-size="11" text-anchor="start" fill="#898781" font-weight="normal">IQ-TREE GTR+G4 UFBoot 1000 | display outgroup Homo_sapiens | unrooted RF 2</text>
+<g stroke="#52514e" stroke-width="1.6" fill="none" stroke-linecap="round">
+<path d="M30.0 76.0V356.5"/>
+<path d="M30.0 76.0H670.0"/>
+<path d="M30.0 356.5H136.7"/>
+<path d="M136.7 280.0V433.0"/>
+<path d="M136.7 280.0H243.3"/>
+<path d="M243.3 203.5V356.5"/>
+<path d="M243.3 203.5H350.0"/>
+<path d="M350.0 152.5V254.5"/>
+<path d="M350.0 152.5H456.7"/>
+<path d="M456.7 127.0V178.0"/>
+<path d="M456.7 127.0H563.3"/>
+<path d="M563.3 110.0V144.0"/>
+<path d="M563.3 110.0H670.0"/>
+<path d="M563.3 144.0H670.0"/>
+<path d="M456.7 178.0H670.0"/>
+<path d="M350.0 254.5H456.7"/>
+<path d="M456.7 229.0V280.0"/>
+<path d="M456.7 229.0H563.3"/>
+<path d="M563.3 212.0V246.0"/>
+<path d="M563.3 212.0H670.0"/>
+<path d="M563.3 246.0H670.0"/>
+<path d="M456.7 280.0H670.0"/>
+<path d="M243.3 356.5H456.7"/>
+<path d="M456.7 331.0V382.0"/>
+<path d="M456.7 331.0H563.3"/>
+<path d="M563.3 314.0V348.0"/>
+<path d="M563.3 314.0H670.0"/>
+<path d="M563.3 348.0H670.0"/>
+<path d="M456.7 382.0H670.0"/>
+<path d="M136.7 433.0H563.3"/>
+<path d="M563.3 416.0V450.0"/>
+<path d="M563.3 416.0H670.0"/>
+<path d="M563.3 450.0H670.0"/>
+</g>
+<circle cx="670.0" cy="76.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="80.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Homo_sapiens</text>
+<text x="239.3" y="274.0" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<text x="346.0" y="197.5" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<text x="452.7" y="146.5" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">74</text>
+<text x="559.3" y="121.0" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<circle cx="670.0" cy="110.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="114.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Cebus_imitator</text>
+<circle cx="670.0" cy="144.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="148.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Saimiri_boliviensis</text>
+<circle cx="670.0" cy="178.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="182.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Aotus_nancymaae</text>
+<text x="452.7" y="248.5" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<text x="559.3" y="223.0" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<circle cx="670.0" cy="212.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="216.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Callithrix_jacchus</text>
+<circle cx="670.0" cy="246.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="250.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Leontopithecus_rosalia</text>
+<circle cx="670.0" cy="280.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="284.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Saguinus_oedipus</text>
+<text x="452.7" y="350.5" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<text x="559.3" y="325.0" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<circle cx="670.0" cy="314.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="318.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Ateles_fusciceps</text>
+<circle cx="670.0" cy="348.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="352.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Ateles_hybridus</text>
+<circle cx="670.0" cy="382.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="386.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Alouatta_palliata</text>
+<text x="559.3" y="427.0" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<circle cx="670.0" cy="416.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="420.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Plecturocebus_cupreus</text>
+<circle cx="670.0" cy="450.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="454.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Cacajao_calvus</text>
+</svg>
