@@ -1,0 +1,32 @@
+name: Check 55-species chains with explicit population sizes
+on:
+  push:
+    branches: [examples/primate-55]
+    paths: ['.github/workflows/msc-full-first.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  report:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51089936610
+          pattern: 'full-*'
+          path: fit
+          merge-multiple: true
+      - run: |
+          python3 -m venv .venv
+          source .venv/bin/activate
+          python3 -m pip install -q numpy==1.26.4 scipy==1.14.1 arviz==0.21.0 xarray==2024.11.0 pandas==2.2.3 matplotlib==3.9.3
+          export OPENBLAS_NUM_THREADS=1
+          python3 examples/primates/conflict/monitor.py fit summary
+          cut -f1-11 summary/chains.tsv
+          head -n 1 summary/clades.tsv
+          awk -F '\t' '$1=="full216"&&$7>0.1 {print $0}' summary/clades.tsv
