@@ -45,11 +45,13 @@ def sig(p,g,v):
     if v!='families':sub[panel(g,v)[-1]]='O'
     x=['+'.join(sorted(sub.get(t,t) for t in s)) for s in sides]
     return min('|'.join(l[i:]+l[:i]) for l in [x,x[::-1]] for i in range(len(l)))
-def pred(p):
+def pred(p,training):
+    obs={tuple(r[:4]):list(map(float,r[4:7])) for r in read(training)}
     rows=read(p);res={}
     for a in rows:
         assert len(a)==10
         tip=tuple(a[:4]);pred=list(map(float,a[7:]))
+        assert max(abs(x-y) for x,y in zip(map(float,a[4:7]),obs[tip]))<1e-7,(training,tip)
         assert min(pred)>-1e-8 and abs(sum(pred)-1)<1e-5
         res[tip]=pred
     assert len(rows)==len(res)
@@ -81,7 +83,7 @@ def run(src,fits,dst):
                         if tag.startswith('boot'):hist[signature]+=1
                         if tag=='all':origin=signature
                     if not tag.startswith('boot'):
-                        m=pred(work/('h%d.pred.csv'%h))
+                        m=pred(work/('h%d.pred.csv'%h),f/'CF.csv')
                         assert set(m)==set(qs),(list(m)[:3],qs[:3])
                         fitters[tag,h]=m
             if hist:

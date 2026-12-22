@@ -49,6 +49,7 @@ else
 fi
 python3 "$d/sites.py" data sites
 python3 "$d/relatives.py" data siblings
+python3 "$d/external.py" data siblings
 if [[ $mode == sites ]]; then
   for p in sites/*.tsv siblings/*.tsv; do cmp "$p" "$r/tables/$(basename "$p")"; done
   exit 0

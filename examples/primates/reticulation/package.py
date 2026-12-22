@@ -41,8 +41,9 @@ def package(out):
         shutil.copy(Path('count')/g/'by_chr.tsv',t/(g+'_quartet_chr.tsv'))
     assert [list(classes.values()).count(m) for m in ['exact','same_accession','external']]==[32,6,2]
     ct.write(t/'provenance.tsv','panel code taxon accession source bytes md5 sha256 url',v)
-    for name in ['sites','siblings','scores','matched','count']:
+    for name in ['sites','siblings','scores','matched','count','cross']:
         for p in Path(name).glob('*.tsv'):shutil.copy(p,t)
+    assert all((t/f).exists() for f in ['four_tip.tsv','neighborhood.tsv','four_tip_chromosomes.tsv'])
     archive(out/'networks.zip',['count','fits'])
     for fn in sorted(t.glob('*.tsv')):
         rows=ct.read(fn);assert len(rows)>0 and all(None not in r and None not in r.values() for r in rows)
