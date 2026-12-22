@@ -1,0 +1,16 @@
+n	frequency	rooted_newick
+20526	0.41052	((((((Pcyn,Purs),Pkin),(Panu,Pham)),Late),((Caty,Ctor),(Mleu,Msph))),Mmul);
+11846	0.23692	((((((Panu,Pham),(Pcyn,Purs)),Pkin),Late),((Caty,Ctor),(Mleu,Msph))),Mmul);
+9172	0.18344	((((((Panu,Pham),Pkin),(Pcyn,Purs)),Late),((Caty,Ctor),(Mleu,Msph))),Mmul);
+3750	0.075	((((((Pkin,Purs),Pcyn),(Panu,Pham)),Late),((Caty,Ctor),(Mleu,Msph))),Mmul);
+1673	0.03346	((((((Pcyn,Pkin),Purs),(Panu,Pham)),Late),((Caty,Ctor),(Mleu,Msph))),Mmul);
+1485	0.0297	((((((Panu,Pham),Pcyn),(Pkin,Purs)),Late),((Caty,Ctor),(Mleu,Msph))),Mmul);
+629	0.01258	(((((((Panu,Pham),Pcyn),Purs),Pkin),Late),((Caty,Ctor),(Mleu,Msph))),Mmul);
+271	0.00542	((((((Panu,Pham),(Pkin,Purs)),Pcyn),Late),((Caty,Ctor),(Mleu,Msph))),Mmul);
+247	0.00494	(((((((Panu,Pham),Pcyn),Pkin),Purs),Late),((Caty,Ctor),(Mleu,Msph))),Mmul);
+156	0.00312	(((((((Panu,Pham),Pkin),Purs),Pcyn),Late),((Caty,Ctor),(Mleu,Msph))),Mmul);
+155	0.0031	(((((((Panu,Pham),Pkin),Pcyn),Purs),Late),((Caty,Ctor),(Mleu,Msph))),Mmul);
+55	0.0011	(((((((Panu,Pham),Purs),Pcyn),Pkin),Late),((Caty,Ctor),(Mleu,Msph))),Mmul);
+20	0.0004	(((((((Panu,Pham),Purs),Pkin),Pcyn),Late),((Caty,Ctor),(Mleu,Msph))),Mmul);
+12	0.00024	((((((Panu,Pham),(Pcyn,Pkin)),Purs),Late),((Caty,Ctor),(Mleu,Msph))),Mmul);
+3	6e-05	((((((Panu,Pham),Purs),(Pcyn,Pkin)),Late),((Caty,Ctor),(Mleu,Msph))),Mmul);

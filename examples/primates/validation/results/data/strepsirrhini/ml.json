@@ -1,0 +1,11 @@
+{
+  "group": "strepsirrhini",
+  "tips": 11,
+  "loci": 72,
+  "sites": 61035,
+  "splits": 8,
+  "strong": 8,
+  "RF_previous": 0,
+  "RF_archive": 0,
+  "RF_legacy": 2
+}

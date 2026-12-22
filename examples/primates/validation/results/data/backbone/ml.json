@@ -1,0 +1,11 @@
+{
+  "group": "backbone",
+  "tips": 9,
+  "loci": 60,
+  "sites": 51297,
+  "splits": 6,
+  "strong": 6,
+  "RF_previous": 0,
+  "RF_archive": 0,
+  "RF_legacy": 0
+}

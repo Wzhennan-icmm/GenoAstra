@@ -1,0 +1,2 @@
+group	requested_draws	burnin	loci	bp	chromosomes	initial_records_removed_1	trees1	MAP1_freq	MAP1	initial_records_removed_2	trees2	MAP2_freq	MAP2	rooted_RF	unrooted_RF	max_PP_difference	topology_TV	rooted_RF1_historical	rooted_RF2_historical	status
+gibbon	20000	5000	220	195067	22	1	20000	0.7538	(((((((Nleu,Nsik),Ncon),Ngab),Ssyn),Hleu),(((Hagi,Hmue),(Hklo,Hmol)),Hpil)),Hsap);	1	20000	0.81505	(((((((Nleu,Nsik),Ncon),Ngab),Ssyn),Hleu),(((Hagi,Hmue),(Hklo,Hmol)),Hpil)),Hsap);	0	0	0.05545	0.06880000000000001	4	4	complete

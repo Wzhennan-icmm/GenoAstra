@@ -1,0 +1,26 @@
+{
+  "group": "gibbon",
+  "loci": 220,
+  "bp": 195067,
+  "requested_draws": 50000,
+  "burnin": 10000,
+  "seeds": [
+    362617,
+    590641
+  ],
+  "initial_records_removed_1": 1,
+  "trees1": 50000,
+  "MAP1_freq": 0.72084,
+  "MAP1": "(((((((Nleu,Nsik),Ncon),Ngab),Ssyn),Hleu),(((Hagi,Hmue),(Hklo,Hmol)),Hpil)),Hsap);",
+  "initial_records_removed_2": 1,
+  "trees2": 50000,
+  "MAP2_freq": 0.64104,
+  "MAP2": "(((((((Nleu,Nsik),Ncon),Ngab),Ssyn),Hleu),(((Hagi,Hmue),(Hklo,Hmol)),Hpil)),Hsap);",
+  "rooted_RF": 0,
+  "unrooted_RF": 0,
+  "max_PP_difference": 0.053239999999999954,
+  "topology_TV": 0.08303999999999999,
+  "rooted_RF1_historical": 4,
+  "rooted_RF2_historical": 4,
+  "status": "complete"
+}

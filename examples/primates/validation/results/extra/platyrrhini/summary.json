@@ -1,0 +1,24 @@
+{
+  "group": "platyrrhini",
+  "loci": 144,
+  "bp": 120905,
+  "requested_draws": 32000,
+  "burnin": 10000,
+  "seeds": [
+    362617,
+    590641
+  ],
+  "initial_records_removed_1": 1,
+  "trees1": 32000,
+  "MAP1_freq": 0.810125,
+  "MAP1": "(((((((Cjac,Lros),Soed),Anan),(Cimi,Sbol)),((Afus,Ahyb),Apal)),(Ccal,Pcup)),Hsap);",
+  "initial_records_removed_2": 1,
+  "trees2": 32000,
+  "MAP2_freq": 0.8675625,
+  "MAP2": "(((((((Cjac,Lros),Soed),Anan),(Cimi,Sbol)),((Afus,Ahyb),Apal)),(Ccal,Pcup)),Hsap);",
+  "rooted_RF": 0,
+  "unrooted_RF": 0,
+  "max_PP_difference": 0.08531250000000001,
+  "topology_TV": 0.08531250000000003,
+  "status": "complete"
+}

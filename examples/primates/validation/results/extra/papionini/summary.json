@@ -1,0 +1,24 @@
+{
+  "group": "papionini",
+  "loci": 160,
+  "bp": 140947,
+  "requested_draws": 50000,
+  "burnin": 10000,
+  "seeds": [
+    362617,
+    590641
+  ],
+  "initial_records_removed_1": 1,
+  "trees1": 50000,
+  "MAP1_freq": 0.41052,
+  "MAP1": "((((((Pcyn,Purs),Pkin),(Panu,Pham)),Late),((Caty,Ctor),(Mleu,Msph))),Mmul);",
+  "initial_records_removed_2": 1,
+  "trees2": 50000,
+  "MAP2_freq": 0.31978,
+  "MAP2": "((((((Pcyn,Purs),Pkin),(Panu,Pham)),Late),((Caty,Ctor),(Mleu,Msph))),Mmul);",
+  "rooted_RF": 0,
+  "unrooted_RF": 0,
+  "max_PP_difference": 0.11946000000000001,
+  "topology_TV": 0.14172,
+  "status": "complete"
+}

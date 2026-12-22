@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="883" height="428" viewBox="0 0 883 428" font-family="system-ui, -apple-system, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif">
+<title>Backbone | 9 taxa, 60 held-out loci</title>
+<rect width="100%" height="100%" fill="#fcfcfb"/>
+<text x="30.0" y="28.0" font-size="16" text-anchor="start" fill="#0b0b0b" font-weight="600">Backbone | 9 taxa, 60 held-out loci</text>
+<text x="30.0" y="48.0" font-size="11" text-anchor="start" fill="#898781" font-weight="normal">IQ-TREE GTR+G4 | 1,000 ultrafast bootstraps | unrooted, arbitrary display node</text>
+<g stroke="#52514e" stroke-width="1.6" fill="none" stroke-linecap="round">
+<path d="M30.0 76.0V214.1"/>
+<path d="M30.0 76.0H670.0"/>
+<path d="M30.0 110.0H670.0"/>
+<path d="M30.0 214.1H158.0"/>
+<path d="M158.0 161.0V267.2"/>
+<path d="M158.0 161.0H542.0"/>
+<path d="M542.0 144.0V178.0"/>
+<path d="M542.0 144.0H670.0"/>
+<path d="M542.0 178.0H670.0"/>
+<path d="M158.0 267.2H286.0"/>
+<path d="M286.0 229.0V305.5"/>
+<path d="M286.0 229.0H542.0"/>
+<path d="M542.0 212.0V246.0"/>
+<path d="M542.0 212.0H670.0"/>
+<path d="M542.0 246.0H670.0"/>
+<path d="M286.0 305.5H414.0"/>
+<path d="M414.0 280.0V331.0"/>
+<path d="M414.0 280.0H670.0"/>
+<path d="M414.0 331.0H542.0"/>
+<path d="M542.0 314.0V348.0"/>
+<path d="M542.0 314.0H670.0"/>
+<path d="M542.0 348.0H670.0"/>
+</g>
+<circle cx="670.0" cy="76.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="80.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Homo_sapiens</text>
+<circle cx="670.0" cy="110.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="114.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Nomascus_leucogenys</text>
+<text x="154.0" y="208.1" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<text x="538.0" y="155.0" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<circle cx="670.0" cy="144.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="148.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Macaca_mulatta</text>
+<circle cx="670.0" cy="178.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="182.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Rhinopithecus_roxellana</text>
+<text x="282.0" y="261.2" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<text x="538.0" y="223.0" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<circle cx="670.0" cy="212.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="216.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Callithrix_jacchus</text>
+<circle cx="670.0" cy="246.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="250.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Cebus_imitator</text>
+<text x="410.0" y="299.5" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<circle cx="670.0" cy="280.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="284.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Carlito_syrichta</text>
+<text x="538.0" y="325.0" font-size="10" text-anchor="end" fill="#898781" font-weight="normal">100</text>
+<circle cx="670.0" cy="314.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="318.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Microcebus_murinus</text>
+<circle cx="670.0" cy="348.0" r="3.5" fill="#2a78d6"/>
+<text x="679.0" y="352.5" font-size="13" text-anchor="start" fill="#0b0b0b" font-weight="normal">Otolemur_garnettii</text>
+</svg>

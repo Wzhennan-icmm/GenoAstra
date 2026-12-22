@@ -1,0 +1,10 @@
+code	species	callable_loci	callable_bases	min_pair_bp
+Hsap	Homo_sapiens	60	51297	51297
+Nleu	Nomascus_leucogenys	60	51297	51297
+Mmul	Macaca_mulatta	60	51297	51297
+Rrox	Rhinopithecus_roxellana	60	51297	51297
+Cjac	Callithrix_jacchus	60	51297	51297
+Cimi	Cebus_imitator	60	51297	51297
+Csyr	Carlito_syrichta	60	51297	51297
+Mmur	Microcebus_murinus	60	51297	51297
+Ogar	Otolemur_garnettii	60	51297	51297

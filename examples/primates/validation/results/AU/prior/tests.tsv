@@ -1,0 +1,16 @@
+test	panel	tree	pair1	pair2	alternative	outside	ML_topology	logL	deltaL	p_AU
+gibbon	gibbon	1	Hagi,Hmue,Hklo,Hmol,Hpil	Nleu,Nsik,Ncon,Ngab	Hleu,Ssyn	Hsap	1	-816132.7988	0	0.985
+gibbon	gibbon	2	Hagi,Hmue,Hklo,Hmol,Hpil	Hleu,Ssyn	Nleu,Nsik,Ncon,Ngab	Hsap	0	-816177.5161	44.717	0.0198
+gibbon	gibbon	3	Nleu,Nsik,Ncon,Ngab	Hleu,Ssyn	Hagi,Hmue,Hklo,Hmol,Hpil	Hsap	0	-816174.2913	41.493	0.0251
+southern_baboons	papionini	1	Pcyn	Purs	Pkin	Mmul,Panu,Mleu,Caty,Msph,Late,Pham,Ctor	0	-146011.2391	51.489	0.0556
+southern_baboons	papionini	2	Pcyn	Pkin	Purs	Mmul,Panu,Mleu,Caty,Msph,Late,Pham,Ctor	0	-146046.4926	86.742	0.00018
+southern_baboons	papionini	3	Purs	Pkin	Pcyn	Mmul,Panu,Mleu,Caty,Msph,Late,Pham,Ctor	1	-145959.7505	0	0.947
+northern_baboons	papionini	1	Panu	Pham	Pcyn,Purs,Pkin	Mmul,Mleu,Caty,Msph,Late,Ctor	1	-145959.7505	0	1
+northern_baboons	papionini	2	Panu	Pcyn,Purs,Pkin	Pham	Mmul,Mleu,Caty,Msph,Late,Ctor	0	-146119.284	159.53	1.8e-08
+northern_baboons	papionini	3	Pham	Pcyn,Purs,Pkin	Panu	Mmul,Mleu,Caty,Msph,Late,Ctor	0	-146107.6574	147.91	5.64e-05
+night_monkey	platyrrhini	1	Anan	Cimi,Sbol	Cjac,Lros,Soed	Hsap,Afus,Ahyb,Apal,Pcup,Ccal	0	-159788.5657	5.6268	0.309
+night_monkey	platyrrhini	2	Anan	Cjac,Lros,Soed	Cimi,Sbol	Hsap,Afus,Ahyb,Apal,Pcup,Ccal	0	-159788.4005	5.4616	0.306
+night_monkey	platyrrhini	3	Cimi,Sbol	Cjac,Lros,Soed	Anan	Hsap,Afus,Ahyb,Apal,Pcup,Ccal	1	-159782.9389	0	0.745
+lemurs	strepsirrhini	1	Alan,Pcoq	Cmaj,Cmed,Mmur	Eruf,Lcat,Psim,Vrub	Dmad,Ogar	1	-97126.47567	0	0.988
+lemurs	strepsirrhini	2	Alan,Pcoq	Eruf,Lcat,Psim,Vrub	Cmaj,Cmed,Mmur	Dmad,Ogar	0	-97158.52773	32.052	0.00704
+lemurs	strepsirrhini	3	Cmaj,Cmed,Mmur	Eruf,Lcat,Psim,Vrub	Alan,Pcoq	Dmad,Ogar	0	-97153.64135	27.166	0.0199

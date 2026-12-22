@@ -1,0 +1,21 @@
+{
+  "group": "joint",
+  "requested_draws": 5000,
+  "burnin": 2000,
+  "loci": 72,
+  "bp": 64652,
+  "chromosomes": 22,
+  "initial_records_removed_1": 1,
+  "trees1": 5000,
+  "MAP1_freq": 0.1308,
+  "MAP1": "((((((((((((Panu,Pham),Pcyn),(Pkin,Purs)),Late),((Caty,Ctor),(Mleu,Msph))),((Mfas,Mmul),Mnem)),Csab),(Rbie,Rrox)),((((((Hagi,Hmue),(Hklo,Hmol)),Hpil),(Hleu,Ssyn)),(((Nleu,Nsik),Ncon),Ngab)),((((Ppan,Ptro),Hsap),Ggor),Pabe))),(((((Cimi,Sbol),Anan),((Cjac,Lros),Soed)),((Afus,Ahyb),Apal)),(Ccal,Pcup))),Csyr),((((((Cmaj,Cmed),Mmur),(Alan,Pcoq)),(((Lcat,Psim),Eruf),Vrub)),Dmad),Ogar));",
+  "initial_records_removed_2": 1,
+  "trees2": 5000,
+  "MAP2_freq": 0.2522,
+  "MAP2": "((((((((((((Panu,Pham),(Pkin,Purs)),Pcyn),Late),((Caty,Ctor),(Mleu,Msph))),((Mfas,Mmul),Mnem)),Csab),(Rbie,Rrox)),(((((((Hagi,Hmue),(Hklo,Hmol)),Hpil),Ssyn),Hleu),((Ncon,Ngab),(Nleu,Nsik))),((((Ppan,Ptro),Hsap),Ggor),Pabe))),(((((Cimi,Sbol),Anan),((Cjac,Lros),Soed)),((Afus,Ahyb),Apal)),(Ccal,Pcup))),Csyr),((((((Cmaj,Cmed),Mmur),(Alan,Pcoq)),(((Lcat,Psim),Eruf),Vrub)),Dmad),Ogar));",
+  "rooted_RF": 6,
+  "unrooted_RF": 6,
+  "max_PP_difference": 0.5258,
+  "topology_TV": 0.973,
+  "status": "complete"
+}

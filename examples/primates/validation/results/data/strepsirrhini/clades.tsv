@@ -1,0 +1,12 @@
+clade	PP1	first1	second1	ESS1	PP2	first2	second2	ESS2	abs_delta
+Alan,Pcoq	1	1	1	NA	1	1	1	NA	0.0
+Cmaj,Cmed	1	1	1	NA	1	1	1	NA	0.0
+Lcat,Psim	1	1	1	NA	1	1	1	NA	0.0
+Cmaj,Cmed,Mmur	1	1	1	NA	1	1	1	NA	0.0
+Eruf,Lcat,Psim	1	1	1	NA	1	1	1	NA	0.0
+Eruf,Lcat,Psim,Vrub	1	1	1	NA	1	1	1	NA	0.0
+Alan,Cmaj,Cmed,Mmur,Pcoq	0.91975	0.9195	0.92	219.39	0.92355	0.9093	0.9378	235.65	0.0038000000000000256
+Alan,Eruf,Lcat,Pcoq,Psim,Vrub	0.05895	0.0582	0.0597	255.86	0.0471	0.0537	0.0405	303.46	0.01185
+Cmaj,Cmed,Eruf,Lcat,Mmur,Psim,Vrub	0.0213	NA	NA	NA	0.02935	NA	NA	NA	0.008050000000000002
+Alan,Cmaj,Cmed,Eruf,Lcat,Mmur,Pcoq,Psim,Vrub	1	1	1	NA	1	1	1	NA	0.0
+Alan,Cmaj,Cmed,Dmad,Eruf,Lcat,Mmur,Pcoq,Psim,Vrub	1	1	1	NA	1	1	1	NA	0.0

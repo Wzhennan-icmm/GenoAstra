@@ -1,0 +1,2 @@
+group	requested_draws	burnin	loci	bp	chromosomes	initial_records_removed_1	trees1	MAP1_freq	MAP1	initial_records_removed_2	trees2	MAP2_freq	MAP2	rooted_RF	unrooted_RF	max_PP_difference	topology_TV	status
+backbone	20000	4000	60	51297	22	1	20000	1.0	(((((Hsap,Nleu),(Mmul,Rrox)),(Cimi,Cjac)),Csyr),(Mmur,Ogar));	1	20000	1.0	(((((Hsap,Nleu),(Mmul,Rrox)),(Cimi,Cjac)),Csyr),(Mmur,Ogar));	0	0	0.0	0.0	complete

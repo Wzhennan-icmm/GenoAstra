@@ -1,0 +1,23 @@
+{
+  "group": "gibbon",
+  "requested_draws": 20000,
+  "burnin": 5000,
+  "loci": 220,
+  "bp": 195067,
+  "chromosomes": 22,
+  "initial_records_removed_1": 1,
+  "trees1": 20000,
+  "MAP1_freq": 0.7538,
+  "MAP1": "(((((((Nleu,Nsik),Ncon),Ngab),Ssyn),Hleu),(((Hagi,Hmue),(Hklo,Hmol)),Hpil)),Hsap);",
+  "initial_records_removed_2": 1,
+  "trees2": 20000,
+  "MAP2_freq": 0.81505,
+  "MAP2": "(((((((Nleu,Nsik),Ncon),Ngab),Ssyn),Hleu),(((Hagi,Hmue),(Hklo,Hmol)),Hpil)),Hsap);",
+  "rooted_RF": 0,
+  "unrooted_RF": 0,
+  "max_PP_difference": 0.05545,
+  "topology_TV": 0.06880000000000001,
+  "rooted_RF1_historical": 4,
+  "rooted_RF2_historical": 4,
+  "status": "complete"
+}

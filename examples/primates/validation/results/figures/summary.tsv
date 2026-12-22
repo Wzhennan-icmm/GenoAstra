@@ -1,0 +1,12 @@
+code	species	accession	chromosomes	chrom_bases	reversed_for_display	input_blocks	displayed_blocks	min_span	target_chr_with_blocks	reference_chr_with_blocks
+Ptro	Pan_troglodytes	GCF_028858775.2	25	3177739762	4	210	125	500000	25	24
+Pabe	Pongo_abelii	GCF_028885655.2	25	3259084148	4	255	148	500000	25	24
+Nleu	Nomascus_leucogenys	GCF_040113115.1	27	2971257876	10	362	222	500000	27	24
+Mmul	Macaca_mulatta	GCF_049350105.2	22	3115120525	7	298	155	500000	22	24
+Panu	Papio_anubis	GCA_008728515.2	21	2691626162	8	398	193	500000	21	23
+Rrox	Rhinopithecus_roxellana	GCF_007565055.1	22	2964016442	9	744	538	500000	22	24
+Sbol	Saimiri_boliviensis	GCF_048565385.1	23	2734444470	13	380	224	500000	22	24
+Cjac	Callithrix_jacchus	GCF_049354715.1	24	2933409465	8	416	262	500000	23	24
+Pcup	Plecturocebus_cupreus	GCA_040437455.1	23	2713895417	17	464	276	500000	23	24
+Lcat	Lemur_catta	GCF_020740605.2	29	2172678573	14	401	268	500000	27	23
+Mmur	Microcebus_murinus	GCF_040939455.1	33	2320594370	18	389	261	500000	31	24

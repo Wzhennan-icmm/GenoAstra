@@ -1,0 +1,2 @@
+group	requested_draws	burnin	loci	bp	chromosomes	initial_records_removed_1	trees1	MAP1_freq	MAP1	initial_records_removed_2	trees2	MAP2_freq	MAP2	rooted_RF	unrooted_RF	max_PP_difference	topology_TV	status
+papionini	20000	4000	160	140947	22	1	20000	0.335	((((((Pcyn,Purs),Pkin),(Panu,Pham)),Late),((Caty,Ctor),(Mleu,Msph))),Mmul);	1	20000	0.3991	((((((Pcyn,Purs),Pkin),(Panu,Pham)),Late),((Caty,Ctor),(Mleu,Msph))),Mmul);	0	0	0.13894999999999996	0.24334999999999998	complete

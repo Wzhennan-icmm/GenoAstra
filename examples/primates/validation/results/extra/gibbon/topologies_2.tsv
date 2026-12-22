@@ -1,0 +1,11 @@
+n	frequency	rooted_newick
+32052	0.64104	(((((((Nleu,Nsik),Ncon),Ngab),Ssyn),Hleu),(((Hagi,Hmue),(Hklo,Hmol)),Hpil)),Hsap);
+11849	0.23698	((((((Nleu,Nsik),Ncon),Ngab),(Hleu,Ssyn)),(((Hagi,Hmue),(Hklo,Hmol)),Hpil)),Hsap);
+3589	0.07178	(((((((Nleu,Nsik),Ncon),Ngab),Hleu),Ssyn),(((Hagi,Hmue),(Hklo,Hmol)),Hpil)),Hsap);
+1335	0.0267	(((((((Nleu,Nsik),Ngab),Ncon),Ssyn),Hleu),(((Hagi,Hmue),(Hklo,Hmol)),Hpil)),Hsap);
+624	0.01248	((((((Nleu,Nsik),Ngab),Ncon),(Hleu,Ssyn)),(((Hagi,Hmue),(Hklo,Hmol)),Hpil)),Hsap);
+257	0.00514	(((((((Nleu,Nsik),Ngab),Ncon),Hleu),Ssyn),(((Hagi,Hmue),(Hklo,Hmol)),Hpil)),Hsap);
+222	0.00444	((((((Ncon,Ngab),(Nleu,Nsik)),Ssyn),Hleu),(((Hagi,Hmue),(Hklo,Hmol)),Hpil)),Hsap);
+47	0.00094	((((((Hagi,Hmue),Hmol),Hklo),Hpil),((((Nleu,Nsik),Ncon),Ngab),(Hleu,Ssyn))),Hsap);
+15	0.0003	((((((Hagi,Hmue),Hklo),Hmol),Hpil),((((Nleu,Nsik),Ncon),Ngab),(Hleu,Ssyn))),Hsap);
+10	0.0002	((((((Ncon,Ngab),(Nleu,Nsik)),Hleu),Ssyn),(((Hagi,Hmue),(Hklo,Hmol)),Hpil)),Hsap);

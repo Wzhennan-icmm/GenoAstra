@@ -1,0 +1,21 @@
+{
+  "group": "strepsirrhini",
+  "requested_draws": 20000,
+  "burnin": 4000,
+  "loci": 72,
+  "bp": 61035,
+  "chromosomes": 22,
+  "initial_records_removed_1": 1,
+  "trees1": 20000,
+  "MAP1_freq": 0.91975,
+  "MAP1": "((((((Cmaj,Cmed),Mmur),(Alan,Pcoq)),(((Lcat,Psim),Eruf),Vrub)),Dmad),Ogar);",
+  "initial_records_removed_2": 1,
+  "trees2": 20000,
+  "MAP2_freq": 0.92355,
+  "MAP2": "((((((Cmaj,Cmed),Mmur),(Alan,Pcoq)),(((Lcat,Psim),Eruf),Vrub)),Dmad),Ogar);",
+  "rooted_RF": 0,
+  "unrooted_RF": 0,
+  "max_PP_difference": 0.01185,
+  "topology_TV": 0.011850000000000013,
+  "status": "complete"
+}

@@ -1,0 +1,10 @@
+n	frequency	rooted_newick
+36042	0.72084	(((((((Nleu,Nsik),Ncon),Ngab),Ssyn),Hleu),(((Hagi,Hmue),(Hklo,Hmol)),Hpil)),Hsap);
+10540	0.2108	((((((Nleu,Nsik),Ncon),Ngab),(Hleu,Ssyn)),(((Hagi,Hmue),(Hklo,Hmol)),Hpil)),Hsap);
+3024	0.06048	(((((((Nleu,Nsik),Ncon),Ngab),Hleu),Ssyn),(((Hagi,Hmue),(Hklo,Hmol)),Hpil)),Hsap);
+161	0.00322	((((((Nleu,Nsik),Ngab),Ncon),(Hleu,Ssyn)),(((Hagi,Hmue),(Hklo,Hmol)),Hpil)),Hsap);
+101	0.00202	(((((((Nleu,Nsik),Ncon),Ngab),Ssyn),Hleu),((((Hagi,Hmue),Hmol),Hklo),Hpil)),Hsap);
+63	0.00126	(((((((Nleu,Nsik),Ngab),Ncon),Ssyn),Hleu),(((Hagi,Hmue),(Hklo,Hmol)),Hpil)),Hsap);
+57	0.00114	(((((((Nleu,Nsik),Ncon),Ngab),Ssyn),Hleu),((((Hagi,Hmue),Hklo),Hmol),Hpil)),Hsap);
+8	0.00016	((((((Ncon,Ngab),(Nleu,Nsik)),Ssyn),Hleu),(((Hagi,Hmue),(Hklo,Hmol)),Hpil)),Hsap);
+4	8e-05	(((((Hagi,Hmue),(Hklo,Hmol)),Hpil),(((Ncon,Ngab),(Nleu,Nsik)),(Hleu,Ssyn))),Hsap);

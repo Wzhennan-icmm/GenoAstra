@@ -1,0 +1,2 @@
+group	loci	bp	requested_draws	burnin	seeds	initial_records_removed_1	trees1	MAP1_freq	MAP1	initial_records_removed_2	trees2	MAP2_freq	MAP2	rooted_RF	unrooted_RF	max_PP_difference	topology_TV	rooted_RF1_historical	rooted_RF2_historical	status
+gibbon	220	195067	50000	10000	[362617, 590641]	1	50000	0.72084	(((((((Nleu,Nsik),Ncon),Ngab),Ssyn),Hleu),(((Hagi,Hmue),(Hklo,Hmol)),Hpil)),Hsap);	1	50000	0.64104	(((((((Nleu,Nsik),Ncon),Ngab),Ssyn),Hleu),(((Hagi,Hmue),(Hklo,Hmol)),Hpil)),Hsap);	0	0	0.053239999999999954	0.08303999999999999	4	4	complete

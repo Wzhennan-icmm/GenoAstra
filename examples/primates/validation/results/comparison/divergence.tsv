@@ -1,0 +1,8 @@
+panel	pairs	minimum_shared_sites	median_p	most_distant_1	most_distant_2	maximum_p	over_10pct
+all	1485	136912	0.0620738	Ogar	Csyr	0.1179371	510
+joint	1485	55630	0.0485459	Ogar	Csyr	0.1176082	61
+backbone	36	51297	0.0850147	Ogar	Csyr	0.1132815	6
+gibbon	66	195067	0.0131519	Hpil	Hsap	0.034788	0
+papionini	55	140947	0.0114227	Msph	Mmul	0.0136292	0
+platyrrhini	66	120905	0.0526323	Sbol	Hsap	0.0864977	0
+strepsirrhini	55	61035	0.0367822	Mmur	Ogar	0.0845417	0

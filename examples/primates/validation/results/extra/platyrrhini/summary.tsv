@@ -1,0 +1,2 @@
+group	loci	bp	requested_draws	burnin	seeds	initial_records_removed_1	trees1	MAP1_freq	MAP1	initial_records_removed_2	trees2	MAP2_freq	MAP2	rooted_RF	unrooted_RF	max_PP_difference	topology_TV	status
+platyrrhini	144	120905	32000	10000	[362617, 590641]	1	32000	0.810125	(((((((Cjac,Lros),Soed),Anan),(Cimi,Sbol)),((Afus,Ahyb),Apal)),(Ccal,Pcup)),Hsap);	1	32000	0.8675625	(((((((Cjac,Lros),Soed),Anan),(Cimi,Sbol)),((Afus,Ahyb),Apal)),(Ccal,Pcup)),Hsap);	0	0	0.08531250000000001	0.08531250000000003	complete

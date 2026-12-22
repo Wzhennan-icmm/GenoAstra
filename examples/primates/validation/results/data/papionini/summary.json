@@ -1,0 +1,21 @@
+{
+  "group": "papionini",
+  "requested_draws": 20000,
+  "burnin": 4000,
+  "loci": 160,
+  "bp": 140947,
+  "chromosomes": 22,
+  "initial_records_removed_1": 1,
+  "trees1": 20000,
+  "MAP1_freq": 0.335,
+  "MAP1": "((((((Pcyn,Purs),Pkin),(Panu,Pham)),Late),((Caty,Ctor),(Mleu,Msph))),Mmul);",
+  "initial_records_removed_2": 1,
+  "trees2": 20000,
+  "MAP2_freq": 0.3991,
+  "MAP2": "((((((Pcyn,Purs),Pkin),(Panu,Pham)),Late),((Caty,Ctor),(Mleu,Msph))),Mmul);",
+  "rooted_RF": 0,
+  "unrooted_RF": 0,
+  "max_PP_difference": 0.13894999999999996,
+  "topology_TV": 0.24334999999999998,
+  "status": "complete"
+}

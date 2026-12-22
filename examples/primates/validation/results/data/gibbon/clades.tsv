@@ -1,0 +1,15 @@
+clade	PP1	first1	second1	ESS1	PP2	first2	second2	ESS2	abs_delta
+Hagi,Hmue	1	1	1	NA	1	1	1	NA	0.0
+Hklo,Hmol	1	1	1	NA	1	1	1	NA	0.0
+Hleu,Ssyn	0.1204	0.1739	0.0669	164.58	0.1077	0.1256	0.0898	178.93	0.012699999999999989
+Ncon,Ngab	0.016	NA	NA	NA	0.0082	NA	NA	NA	0.0078
+Nleu,Nsik	1	1	1	NA	1	1	1	NA	0.0
+Ncon,Nleu,Nsik	0.9195	1	0.839	159.01	0.97495	1	0.9499	190.9	0.05545
+Ngab,Nleu,Nsik	0.0645	0	0.129	174.74	0.01685	0	0.0337	214.91	0.04765
+Hagi,Hklo,Hmol,Hmue	1	1	1	NA	1	1	1	NA	0.0
+Ncon,Ngab,Nleu,Nsik	1	1	1	NA	1	1	1	NA	0.0
+Hagi,Hklo,Hmol,Hmue,Hpil	1	1	1	NA	1	1	1	NA	0.0
+Hleu,Ncon,Ngab,Nleu,Nsik	0.0453	0.0535	0.0371	511.47	0.05285	0.056	0.0497	383.52	0.007550000000000001
+Ncon,Ngab,Nleu,Nsik,Ssyn	0.8343	0.7726	0.896	177.24	0.83945	0.8184	0.8605	200.44	0.005149999999999988
+Hleu,Ncon,Ngab,Nleu,Nsik,Ssyn	1	1	1	NA	1	1	1	NA	0.0
+Hagi,Hklo,Hleu,Hmol,Hmue,Hpil,Ncon,Ngab,Nleu,Nsik,Ssyn	1	1	1	NA	1	1	1	NA	0.0
