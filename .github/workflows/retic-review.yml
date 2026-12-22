@@ -1,0 +1,113 @@
+name: Audit network scores and render GenoAstra case figures
+on:
+  push:
+    branches: [examples/primate-55]
+    paths: ['.github/workflows/retic-review.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  job:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51168526673
+          pattern: 'data'
+          path: data
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51168912447
+          pattern: 'sites'
+          path: sites
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51171088920
+          pattern: 'cross'
+          path: siblings
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51172229092
+          pattern: 'external'
+          path: siblings
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51169054799
+          pattern: 'matched'
+          path: matched
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51169413320
+          pattern: 'siblings'
+          path: siblings
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51170552645
+          pattern: 'count'
+          path: count
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51170733667
+          pattern: 'snaq-*'
+          path: fits
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51166459378
+          pattern: 'julia'
+          path: bundle
+          merge-multiple: true
+      - run: |
+          d=examples/primates/reticulation
+          python3 "$d/score.py" count fits scores
+          fig=results/figures
+          python3 "$d/figures.py" sites count scores fits "$fig"
+          mkdir -p results/julia
+          cp bundle/*.toml results/julia
+          sudo apt-get -o Acquire::Retries=2 update -qq
+          sudo apt-get install -y -qq librsvg2-bin imagemagick fonts-dejavu-core
+          for z in "$fig"/*.svg; do
+            rsvg-convert -w 3200 "$z" -o "${z%.svg}.png"
+            rsvg-convert -f pdf "$z" -o "${z%.svg}.pdf"
+            rsvg-convert -w 1250 "$z" -o tmp.png
+            convert tmp.png -quality 79 -strip tmp.jpg
+            echo PREVIEW "$z"
+            base64 -w 4000 tmp.jpg
+            echo END_PREVIEW
+          done
+          python3 "$d/package.py" results
+          (cd results && sha256sum -c SHA256SUMS)
+          python3 - <<'PY'
+          from pathlib import Path
+          import csv
+          for file in ['models','cv','relatives','matched']:
+              for r in csv.DictReader(open('results/tables/'+file+'.tsv'),delimiter='\t'):
+                  if file=='models' and r['panel'] in ('primary','switch','weak','switchsh') and r['train'] in ('all','odd','even'):print('FIT',*r.values())
+                  if file=='cv' and r['panel'] in ('primary','switch','weak','switchsh','outgroup') and r['scope'] in ('all','trio','external'):print('HOLD',*[r[t] for t in ('group','panel','test','scope','gain1','gain2','positive1')])
+                  if file=='relatives' and r['test'] in ('yellow_swap','clade','buff_cheek','white_cheek') and (r['P3'] in ['Panu','Ncon','Nleu']):print('COMPARE',*[r[t] for t in ('test','mask','P1','P2','P3','O','D','holm')])
+                  if file=='matched':print('MATCH',*[r[t] for t in ('group','mask','O','D','holm')])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release
+          path: results/
+          retention-days: 14
