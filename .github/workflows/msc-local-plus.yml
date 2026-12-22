@@ -1,0 +1,49 @@
+name: Retest disjoint panels with increased taxon sampling
+on:
+  push:
+    branches: [examples/primate-55]
+    paths: ['.github/workflows/msc-local-plus.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  focal:
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        group: [Papio6,Nomascus5,Macaca5]
+        panel: [A,B]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    env:
+      G: ${{ matrix.group }}
+      S: ${{ matrix.panel }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51092207666
+          pattern: 'extended'
+          path: data
+          merge-multiple: true
+      - run: |
+          d=examples/primates/conflict
+          curl -fLsS --retry 3 https://github.com/bpp/bpp/releases/download/v4.8.7/bpp-4.8.7-linux-x86_64.tar.gz -o bpp.tar.gz
+          echo "577306b8dafa80114d09e61f460633dd567eff9c67d5f878bbc7ae9d74cf69f2  bpp.tar.gz" | sha256sum -c -
+          mkdir binbpp
+          tar -xf bpp.tar.gz -C binbpp
+          exe=$(realpath "$(find binbpp -type f -name bpp | head -1)")
+          "$exe" --version
+
+          python3 "$d/local.py" "$G" "$S" data fit "$exe" || { tail -n 10 fit/*/C*/run.log; exit 1; }
+          gzip -n fit/*/C*/run.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: focal-${{ matrix.group }}-${{ matrix.panel }}
+          path: fit/
+          retention-days: 14
