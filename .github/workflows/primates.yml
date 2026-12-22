@@ -1,4 +1,4 @@
-name: Primate example input checks
+name: GenoAstra primate anchor regression
 on:
   push:
     branches: [examples/primate-55]
@@ -6,20 +6,75 @@ on:
 permissions:
   contents: read
 jobs:
-  provenance:
+  reference:
     runs-on: ubuntu-24.04
-    timeout-minutes: 6
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Verify the case engine, public assembly URLs and Wiki conventions
-        run: |
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq minimap2
           python3 scripts/genoastra.py --version
-          git clone -q --depth 1 https://github.com/Wzhennan-icmm/GenoAstra.wiki.git "$RUNNER_TEMP/wiki" && (cd "$RUNNER_TEMP/wiki" && ls -1 && head -60 Home.md) || echo 'Wiki unavailable'
-          for f in https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/028/858/775/GCF_028858775.2_NHGRI_mPanTro3-v2.1_pri/GCF_028858775.2_NHGRI_mPanTro3-v2.1_pri_genomic.fna.gz https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/001/405/GCF_000001405.40_GRCh38.p14/GCF_000001405.40_GRCh38.p14_genomic.fna.gz https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/963/574/845/GCA_963574845.1_PGDP_NomCon/GCA_963574845.1_PGDP_NomCon_genomic.fna.gz https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/062/065/600/GCA_062065600.1_hifiasm.1002.hap1.2024/GCA_062065600.1_hifiasm.1002.hap1.2024_genomic.fna.gz; do
-            echo "$f"
-            curl -fsSLI --max-time 30 --retry 1 "$f" | grep -iE 'HTTP|content-length' || true
+          minimap2 --version
+          python3 examples/primates/anchors.py Hsap
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ref
+          path: |
+            queries.fa
+            collected/
+          retention-days: 7
+  compare:
+    needs: reference
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        include:
+          - {batch: b1, taxa: 'Ptro Caty Anan'}
+          - {batch: b2, taxa: 'Ppan Ctor Cimi'}
+          - {batch: b3, taxa: 'Ggor Mleu Sbol'}
+          - {batch: b4, taxa: 'Pabe Msph Cjac'}
+          - {batch: b5, taxa: 'Hagi Late Lros'}
+          - {batch: b6, taxa: 'Hmue Panu Soed'}
+          - {batch: b7, taxa: 'Hklo Pham Csyr'}
+          - {batch: b8, taxa: 'Hmol Pkin Alan'}
+          - {batch: b9, taxa: 'Hpil Pcyn Pcoq'}
+          - {batch: b10, taxa: 'Hleu Purs Cmaj'}
+          - {batch: b11, taxa: 'Ssyn Csab Cmed'}
+          - {batch: b12, taxa: 'Nleu Rrox Mmur'}
+          - {batch: b13, taxa: 'Nsik Rbie Lcat'}
+          - {batch: b14, taxa: 'Ncon Afus Psim'}
+          - {batch: b15, taxa: 'Ngab Ahyb Eruf'}
+          - {batch: b16, taxa: 'Mmul Apal Vrub'}
+          - {batch: b17, taxa: 'Mfas Ccal Dmad'}
+          - {batch: b18, taxa: 'Mnem Pcup Ogar'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: ref
+      - name: Check three public assemblies against the same human anchors
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq minimap2
+          minimap2 --version
+          mv collected ref-results
+          status=0
+          for code in ${{ matrix.taxa }}; do
+            python3 examples/primates/anchors.py "$code" || status=1
           done
-          df -h .
-          free -h
+          exit $status
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: anchors-${{ matrix.batch }}
+          path: collected/
+          if-no-files-found: error
+          retention-days: 7
