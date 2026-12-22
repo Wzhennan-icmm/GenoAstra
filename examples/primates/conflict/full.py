@@ -2,7 +2,7 @@
 """Cross the two historical starts with two SNL probabilities on exactly the same data."""
 from pathlib import Path
 import shutil,subprocess,re,sys
-def run(inputdir,out,k,exe):
+def run(inputdir,out,k,exe,integrate=False):
     src=Path(inputdir)
     start=(k-1)%2+1
     w=Path(out)/'full216'
@@ -18,10 +18,13 @@ def run(inputdir,out,k,exe):
     for key,value in settings.items():
         ctl,n=re.subn('(?m)^'+key+r' = .+$',key+' = '+str(value),ctl)
         assert n==1
+    if integrate:
+        assert 'thetaprior = invgamma 3 0.004 e' in ctl
+        ctl=ctl.replace('thetaprior = invgamma 3 0.004 e','thetaprior = invgamma 3 0.004 int')
     (a/'bpp.ctl').write_text(ctl)
     with (a/'run.log').open('w') as f:
         subprocess.run([str(Path(exe).resolve()),'--cfile','bpp.ctl'],cwd=a,stdout=f,stderr=subprocess.STDOUT,check=True)
     assert sum(1 for t in open(a/'out.mcmc.txt') if t.strip())==15001
     print('PASS full216',k,start,settings)
 if __name__=='__main__':
-    run(sys.argv[1],sys.argv[2],int(sys.argv[3]),sys.argv[4])
+    run(sys.argv[1],sys.argv[2],int(sys.argv[3]),sys.argv[4],'--integrate' in sys.argv)
