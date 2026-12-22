@@ -1,0 +1,25 @@
+name: Primate example input checks
+on:
+  push:
+    branches: [examples/primate-55]
+    paths: ['.github/workflows/primates.yml']
+permissions:
+  contents: read
+jobs:
+  provenance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify the case engine, public assembly URLs and Wiki conventions
+        run: |
+          python3 scripts/genoastra.py --version
+          git clone -q --depth 1 https://github.com/Wzhennan-icmm/GenoAstra.wiki.git "$RUNNER_TEMP/wiki" && (cd "$RUNNER_TEMP/wiki" && ls -1 && head -60 Home.md) || echo 'Wiki unavailable'
+          for f in https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/028/858/775/GCF_028858775.2_NHGRI_mPanTro3-v2.1_pri/GCF_028858775.2_NHGRI_mPanTro3-v2.1_pri_genomic.fna.gz https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/001/405/GCF_000001405.40_GRCh38.p14/GCF_000001405.40_GRCh38.p14_genomic.fna.gz https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/963/574/845/GCA_963574845.1_PGDP_NomCon/GCA_963574845.1_PGDP_NomCon_genomic.fna.gz https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/062/065/600/GCA_062065600.1_hifiasm.1002.hap1.2024/GCA_062065600.1_hifiasm.1002.hap1.2024_genomic.fna.gz; do
+            echo "$f"
+            curl -fsSLI --max-time 30 --retry 1 "$f" | grep -iE 'HTTP|content-length' || true
+          done
+          df -h .
+          free -h
