@@ -1,0 +1,51 @@
+name: Fit SNaQ reference networks and chromosome replicates
+on:
+  push:
+    branches: [examples/primate-55]
+    paths: ['.github/workflows/retic-fit.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  fit:
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      JULIA_DEPOT_PATH: ${{ github.workspace }}/depot
+      JULIA_NUM_PRECOMPILE_TASKS: 3
+      JULIA_PKG_PRECOMPILE_AUTO: "0"
+      OPENBLAS_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: '1.11'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51166459378
+          pattern: 'julia'
+          path: bundle
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51170552645
+          pattern: 'count'
+          path: count
+          merge-multiple: true
+      - run: |
+          d=examples/primates/reticulation
+          tar -xzf bundle/Julia.tar.gz
+          julia --project=tools "$d/fit.jl" count fits ${{ matrix.chunk }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: snaq-${{ matrix.chunk }}
+          path: fits/
+          retention-days: 14
