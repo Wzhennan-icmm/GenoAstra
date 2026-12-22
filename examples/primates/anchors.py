@@ -13,6 +13,7 @@ def get(url,out):
 def download(row):
     url=row['url']
     dst=Path(url.rsplit('/',1)[1])
+    if dst.exists() or dst.is_symlink(): raise FileExistsError(dst)
     print('Downloading',dst,flush=True)
     assert dst.name.startswith(row['accession']+'_') and dst.name.endswith('_genomic.fna.gz')
     root=os.getenv('ASSEMBLIES')
@@ -26,6 +27,12 @@ def download(row):
         md5={a.split()[-1].removeprefix('./'):a.split()[0] for a in open('md5checksums.txt') if a.strip()}
         if md5[dst.name]!=digest.hexdigest():raise ValueError("NCBI checksum mismatch "+dst.name)
     elif not root:raise ValueError('OFFLINE requires ASSEMBLIES')
+    else:
+        # Fail closed for local inputs. Accept only a known digest and accession.
+        table=Path(__file__).with_name("assemblies.tsv")
+        known={x['selected_accession']:x['NCBI_md5'] for x in csv.DictReader(open(table),delimiter='\t')}
+        if known.get(row['accession'])!=digest.hexdigest():
+            raise ValueError('Unverified offline assembly: '+row['accession'])
     return dst,digest.hexdigest()
 def records(f):
     name=None
