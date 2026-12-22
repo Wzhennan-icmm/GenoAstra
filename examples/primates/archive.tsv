@@ -39,7 +39,7 @@ Pcup	Plecturocebus_cupreus	GCA_040437455.1	Chromosome	https://ftp.ncbi.nlm.nih.g
 Anan	Aotus_nancymaae	GCA_000952055.2	Scaffold	https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/952/055/GCA_000952055.2_Anan_2.0/GCA_000952055.2_Anan_2.0_genomic.fna.gz
 Cimi	Cebus_imitator	GCA_001604975.1	Scaffold	https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/001/604/975/GCA_001604975.1_Cebus_imitator-1.0/GCA_001604975.1_Cebus_imitator-1.0_genomic.fna.gz
 Sbol	Saimiri_boliviensis	GCA_000235385.1	Scaffold	https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/235/385/GCA_000235385.1_SaiBol1.0/GCA_000235385.1_SaiBol1.0_genomic.fna.gz
-Cjac	Callithrix_jacchus	GCA_011100555.1	Chromosome	https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/011/100/555/GCA_011100555.1_mCalJa1.2.pat.X/GCA_011100555.1_mCalJa1.2.pat.X_genomic.fna.gz
+Cjac	Callithrix_jacchus	GCA_011100555.1	Chromosome	https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/011/100/555/GCA_011100555.1_mCalJac1.pat.X/GCA_011100555.1_mCalJac1.pat.X_genomic.fna.gz
 Lros	Leontopithecus_rosalia	GCA_054824895.1	Chromosome	https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/054/824/895/GCA_054824895.1_mLeoRos1.hap1/GCA_054824895.1_mLeoRos1.hap1_genomic.fna.gz
 Soed	Saguinus_oedipus	GCA_031835075.1	Chromosome	https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/031/835/075/GCA_031835075.1_ASM3183507v1/GCA_031835075.1_ASM3183507v1_genomic.fna.gz
 Csyr	Carlito_syrichta	GCA_000164805.2	Scaffold	https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/000/164/805/GCA_000164805.2_Tarsius_syrichta-2.0.1/GCA_000164805.2_Tarsius_syrichta-2.0.1_genomic.fna.gz
