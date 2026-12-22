@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent longer A01 sensitivity runs in the two disputed radiation panels."""
+"""Independent longer A01 sensitivity runs in the disputed panels."""
 from pathlib import Path
 import sys,csv,shutil,subprocess,json
 from types import SimpleNamespace
@@ -13,11 +13,17 @@ src,out=Path(folder),Path(dest)
 out.mkdir(parents=True,exist_ok=False)
 for name in ('loci.phy','imap.txt','loci.tsv'):
     shutil.copyfile(src/name,out/name)
-assert group in ('gibbon','papionini')
+assert group in ('gibbon','papionini','platyrrhini')
 seeds=[362617,590641]
 if group=='papionini':
     starts=['((((((Pcyn,Purs),Pkin),(Panu,Pham)),Late),((Caty,Ctor),(Mleu,Msph))),Mmul);',
             '((((((Pkin,Purs),Pcyn),(Panu,Pham)),Late),((Caty,Ctor),(Mleu,Msph))),Mmul);']
+elif group=='platyrrhini':
+    a='((Afus,Ahyb),Apal)'
+    p='(Ccal,Pcup)'
+    c='(Cimi,Sbol)'
+    m='((Cjac,Lros),Soed)'
+    starts=[f'((((({c},Anan),{m}),{a}),{p}),Hsap);',f'((((({m},Anan),{c}),{a}),{p}),Hsap);']
 else:
     h='(Hpil,((Hmol,Hklo),(Hagi,Hmue)))'
     n='(((Nleu,Nsik),Ncon),Ngab)'
@@ -26,9 +32,10 @@ names,_,co.theta,co.tau,_,co.seed=co.PARAMS[group]
 co.tips=names.split()
 co.starts=starts
 co.ga=ga
-co.args=SimpleNamespace(out=out,samples=50000,burnin=10000,prepare=True,group=group)
+draws=32000 if group=="platyrrhini" else 50000
+co.args=SimpleNamespace(out=out,samples=draws,burnin=10000,prepare=True,group=group)
 rows=list(csv.DictReader(open(out/'loci.tsv'),delimiter='\t'))
-co.result=dict(group=group,loci=len(rows),bp=sum(int(r['length']) for r in rows),requested_draws=50000,burnin=10000,seeds=seeds)
+co.result=dict(group=group,loci=len(rows),bp=sum(int(r['length']) for r in rows),requested_draws=draws,burnin=10000,seeds=seeds)
 binary=str(Path(shutil.which(exe)).resolve())
 def execute(i):
     assert co.run(i)=='prepared'
