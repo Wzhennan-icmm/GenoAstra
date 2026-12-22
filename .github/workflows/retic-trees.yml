@@ -1,0 +1,40 @@
+name: Estimate matched gene trees in locally anchored windows
+on:
+  push:
+    branches: [examples/primate-55]
+    paths: ['.github/workflows/retic-trees.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  gene:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        panel: [bab, ape]
+        chunk: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51168526673
+          pattern: 'data'
+          path: inputs
+          merge-multiple: true
+      - run: |
+          sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=20 update -qq
+          sudo apt-get install -y -qq iqtree
+          export PATH="/usr/lib/iqtree/bin:$PATH"
+          iqtree2 --version || iqtree --version
+          python3 examples/primates/reticulation/genes.py inputs/${{ matrix.panel }} shards ${{ matrix.chunk }} 6
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trees-${{ matrix.panel }}-${{ matrix.chunk }}
+          path: shards/
+          retention-days: 14
