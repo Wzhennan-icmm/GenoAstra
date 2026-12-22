@@ -16,7 +16,7 @@ def check(row):
             if line.startswith('# Assembly level:'):level=line.split(':',1)[1].strip()
             if line.startswith('#') or not line:continue
             s=line.split('\t')
-            if s[1]=='assembled-molecule' and s[2].lower().removeprefix('chr') in ('1','01','1a','1b'):
+            if s[1]=='assembled-molecule' and s[2].lower().removeprefix('chr').removeprefix('lg') in ('1','01','1a','1b'):
                 chrom+=s[4 if acc.startswith('GCA') else 6]+':'+s[8]+','
         return [code,acc,name,level,chrom.rstrip(','),source]
     except Exception as e:

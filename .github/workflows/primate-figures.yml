@@ -1,0 +1,53 @@
+name: Validate 55 primate block tables and render figures
+on:
+  push:
+    branches: [examples/primate-55]
+    paths: ['.github/workflows/primate-figures.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51008775184
+          pattern: '*'
+          path: dense
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51009046136
+          pattern: '*'
+          path: mainpanel
+          merge-multiple: true
+      - name: Check all coordinate and orientation records
+        run: |
+          d=examples/primates
+          bash -n "$d/reproduce.sh"
+          python3 -m compileall -q "$d"
+          python3 "$d/dense_report.py" dense chr1
+          head -n 20 chr1/summary.tsv
+          du -ah mainpanel chr1 | sort -rh | head -n 30
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq librsvg2-bin imagemagick
+          for f in mainpanel/atlas/atlas.svg chr1/ribbons.svg; do
+            rsvg-convert -w 1100 "$f" -o preview.png
+            identify preview.png
+            convert preview.png -quality 84 -strip thumb.jpg
+            echo "PREVIEW $f"
+            base64 -w 4000 thumb.jpg
+            echo END_PREVIEW
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chr1-tables
+          path: chr1/
+          retention-days: 14
