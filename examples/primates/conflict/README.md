@@ -6,7 +6,7 @@ This directory accompanies the 60-assembly analysis. GenoAstra projects syntenic
 
 ## Reproduce the figures and audit the tables
 
-Start in the repository root on branch `examples/primate-55`. The stored reports, including failed diagnostic screens, are sufficient to redraw the figures. The optional last commands repeat the model diagnostics from the full parameter traces. Use a new working directory to avoid reusing results from an earlier fit.
+Start in the repository root on branch `examples/primate-55`. The stored reports, including failed diagnostic screens, are sufficient to redraw the figures. The optional last commands repeat the model diagnostics from the full parameter traces. You can unpack the unthinned artifact into audit/PrimateConflict before running the replay commands. The replay script regenerates missing samples and can take many hours. Use a new working directory to avoid reusing results from an earlier fit.
 
 ```bash
 d=examples/primates/conflict
@@ -32,6 +32,8 @@ python3 "$d/reference60.py" "$s/trees" "$s/tables"
 python3 "$d/matched.py" "$s/local"
 python3 "$d/monitor.py" "$s/local/extended/fit" audit/extended
 python3 "$d/full_report.py" "$s/global"
+# Optional. Regenerates missing A00 trajectories using the archived input files.
+python3 "$d/replay_a00.py" "$s"
 python3 "$d/network_report.py" "$s/models/initial/fit" audit/initial
 python3 "$d/network_report.py" "$s/models/long/fit" audit/long --long
 python3 "$d/network_report.py" "$s/models/extra/fit" audit/extra --extra
@@ -58,8 +60,8 @@ cp "$x/C1/bpp.ctl" audit/rerun/C1/
 
 - **PrimateConflict.zip** contains the five extra assembly records, four expanded alignments, nine tree analyses, site-pattern counts and sensitivities, topology-only traces and all BPP controls and input alignments. The two earlier releases supply the original full-panel and subgroup data. The main 384 loci and the new local 88-locus replicates serve different purposes.
 - **HoldoutTrees.zip** contains the two large test alignments, locus IDs and trees. The site-pattern counts for each window are in the main archive. The two clades can use the same reference coordinates. Their total of 20,234 is a count of panel-by-window analyses.
-- **Traces_*.zip** contain the conditional MSC and MSci parameter samples, split by trio and batch for file size. Unzip all parts into the same directory. Each part contains a manifest. The reports include every sampled scalar, the chain-specific 2.5%, 50% and 97.5% quantiles and a joint diagnostic flag.
-- **[tables](results/tables)** contains readable summaries, taxon-pruned comparisons, per-branch concordance factors and the conservative [55-tip scaffold](results/tables/scaffold55.nwk). ASTRAL and concatenation Newicks in this directory tree use species codes. ASTRAL internal labels are local posterior probabilities. The full IQ-TREE output also preserves the ML branch lengths.
+- **A00_plot_samples.zip** preserves every 50th retained parameter draw for plotting. All diagnostic estimates use every draw. To keep the unthinned scalar traces out of git history we preserved them as a [time-limited Actions artifact](https://github.com/Wzhennan-icmm/GenoAstra/actions/runs/51108864195) with a requested 90-day retention period. GitHub may require sign-in. Unpack this artifact directly into `audit/PrimateConflict/` and check `unthinned.sha256` from there. Controls and [trace hashes](results/tables/traces.tsv) are permanent in the case directory. The reports include every sampled scalar, the chain-specific 2.5%, 50% and 97.5% quantiles and a joint diagnostic flag.
+- **[tables](results/tables)** contains readable summaries, taxon-pruned comparisons, per-branch concordance factors and the conservative [55-tip scaffold](results/tables/scaffold55.nwk). ASTRAL and concatenation Newicks in this directory tree use species codes. ASTRAL internal labels are local posterior probabilities. The archived IQ-TREE output also preserves the ML branch lengths.
 - **[local](results/local)** and **[global](results/global)** contain separate diagnostic tables. The first 40,000 draws from the 200,000-draw integrated runs are a length control. They are not additional chains. For three species only the rooted RF comparison is informative. In two-chain subsets of the full fits, the C1 and C2 columns in clades.tsv are the first and second runs of that subset. See chains.tsv for the original run identifiers.
 
 ## Design and interpretation

@@ -59,7 +59,22 @@ for label in ('tree','sharing','diagnostics'):
     for ext in ('.png','.svg','.pdf'):assert (out/'figures'/(label+ext)).stat().st_size>8000
 archive('PrimateConflict',main)
 archive('HoldoutTrees',hold)
-for name,files in model.items():archive('Traces_'+name,files)
+# Full diagnostics above were computed before any thinning. Store 1:50 for plotting
+# and a manifest of the original streams. Full replay uses the supplied controls.
+preview=[];raw=[]
+for name,files in sorted(model.items()):
+    for p in sorted(files):
+        f=p.relative_to(root)
+        target=p.with_name('every50.tsv.gz')
+        with gzip.open(p,'rb') as s:
+            first=next(s)
+            rows=s.readlines()
+        assert len(rows)=={'initial':20000,'long':80000,'extra':200000,'followup':80000}[f.parts[1]]
+        target.write_bytes(gzip.compress(first+b''.join(rows[49::50]),mtime=0))
+        preview.append(target)
+        raw.append([f.as_posix(),len(rows),hashlib.sha256(p.read_bytes()).hexdigest(),hashlib.sha256(first+b''.join(rows)).hexdigest()])
+write(out/'tables/traces.tsv','file draws gzip_SHA256 text_SHA256',raw)
+archive('A00_plot_samples',preview)
 with (out/'SHA256SUMS').open('w') as g:
     for p in sorted(out.rglob('*')):
         if p.is_file() and p.name!='SHA256SUMS':
