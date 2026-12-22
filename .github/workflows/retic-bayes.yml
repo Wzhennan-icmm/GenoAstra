@@ -1,0 +1,60 @@
+name: Fit BPP species trees and competing introgression histories
+on:
+  push:
+    branches: [examples/primate-55]
+    paths: ['.github/workflows/retic-bayes.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  msc:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        include:
+          - {test: 'south', sample: 'A', opts: ''}
+          - {test: 'south', sample: 'B', opts: ''}
+          - {test: 'south2', sample: 'A', opts: ''}
+          - {test: 'south2', sample: 'B', opts: ''}
+          - {test: 'white', sample: 'A', opts: ''}
+          - {test: 'white', sample: 'B', opts: ''}
+          - {test: 'white2', sample: 'A', opts: ''}
+          - {test: 'white2', sample: 'B', opts: ''}
+          - {test: 'north', sample: 'A', opts: ''}
+          - {test: 'north', sample: 'B', opts: ''}
+          - {test: 'north2', sample: 'A', opts: ''}
+          - {test: 'north2', sample: 'B', opts: ''}
+          - {test: 'buff', sample: 'A', opts: ''}
+          - {test: 'buff', sample: 'B', opts: ''}
+          - {test: 'whiteAlt', sample: 'A', opts: ''}
+          - {test: 'whiteAlt', sample: 'B', opts: ''}
+          - {test: 'southAlt', sample: 'A', opts: ''}
+          - {test: 'southAlt', sample: 'B', opts: ''}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51168526673
+          pattern: 'data'
+          path: data
+          merge-multiple: true
+      - run: |
+          curl -fLsS --retry 4 https://github.com/bpp/bpp/releases/download/v4.8.7/bpp-4.8.7-linux-x86_64.tar.gz -o bpp.tar.gz
+          sha256sum bpp.tar.gz
+          mkdir binary
+          tar -xzf bpp.tar.gz -C binary
+          exe=$(find binary -type f -name bpp | head -1)
+          test -n "$exe"
+          "$exe" --version
+          python3 examples/primates/reticulation/bpp.py ${{ matrix.test }} ${{ matrix.sample }} data out "$exe" 80000 ${{ matrix.opts }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chains-${{ matrix.test }}-${{ matrix.sample }}
+          path: out/
+          retention-days: 14
