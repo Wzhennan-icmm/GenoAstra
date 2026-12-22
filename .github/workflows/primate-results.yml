@@ -1,0 +1,125 @@
+name: Assemble verified primate case outputs
+on:
+  push:
+    branches: [examples/primate-55]
+    paths: ['.github/workflows/primate-results.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51009046136
+          pattern: '*'
+          path: stage/current
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51009328795
+          pattern: '*'
+          path: stage/archive
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51010758650
+          pattern: '*'
+          path: stage/matched
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51012375755
+          pattern: '*'
+          path: stage/chr1
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51010272676
+          pattern: '*'
+          path: stage/current/networks
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51009046068
+          pattern: '*'
+          path: base
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51010272644
+          pattern: '*'
+          path: long
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51009805309
+          pattern: '*'
+          path: stage/archive/msc
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51011694006
+          pattern: 'match-current'
+          path: stage/current/same_loci
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51011694006
+          pattern: 'match-archive'
+          path: stage/archive/same_loci
+          merge-multiple: true
+      - name: Verify topology traces and every final comparison
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq librsvg2-bin python3-numpy
+          d=examples/primates
+          mkdir -p stage/current/msc
+          mv base/{papionini,platyrrhini,strepsirrhini,backbone} stage/current/msc/
+          mv long/gibbon stage/current/msc/
+          python3 "$d/coalescent.py" --data base --group gibbon --out base/gibbon --rescore
+          mkdir -p stage/pilot
+          cp base/gibbon/{summary.json,clades.tsv,topologies_1.tsv,topologies_2.tsv} stage/pilot/
+          for p in current archive; do
+            for g in gibbon papionini platyrrhini strepsirrhini backbone; do
+              folder=stage/$p/msc/$g
+              python3 "$d/coalescent.py" --data "$folder" --group "$g" --out "$folder" --rescore
+            done
+          done
+          sed -i 's/The heatmap uses all mapped windows.*placement\./The heatmap counts chained anchors. The tree uses selected windows, including unchained hits. Assembly continuity and divergence affect recovery./' stage/{current,archive}/atlas/atlas.svg
+          sed -i 's#primates/panel.tsv#primates/archive.tsv#' stage/archive/atlas/README.md
+          python3 "$d/compare.py" stage
+          python3 "$d/package.py" stage
+          (cd "$d/results" && sha256sum -c SHA256SUMS > /dev/null)
+          du -sh "$d/results"
+          (cd "$RUNNER_TEMP" && unzip -qq "$GITHUB_WORKSPACE/$d/results/Primate55.zip" && cd Primate55 && sha256sum -c SHA256SUMS > /dev/null)
+          echo "Validation complete"
+      - name: Record results only on the example branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$GITHUB_REF_NAME" = examples/primate-55
+          git add -f -- examples/primates/results
+          test "$(git diff --cached --name-only | grep -vc '^examples/primates/results/' || true)" = 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Publish verified autosomal trees, chromosome 1 maps and primate replication tables"
+          git -c credential.helper='!gh auth git-credential' push origin HEAD:refs/heads/examples/primate-55
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = "$(git ls-remote origin refs/heads/examples/primate-55 | cut -f1)"
+          echo "CASE_COMMIT=$(git rev-parse HEAD)"

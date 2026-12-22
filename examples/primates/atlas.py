@@ -280,7 +280,7 @@ def draw(args, tree, note, fit, rows, tracks, denom, keys):
     for svg in [a, b]:
         svg.path(f"M32 {end-9}H1938", RULE)
     a.text(36, end+24, "Each column shows a human autosome. Numbers below chromosome labels give self-filtered 3 kb windows. The human row is a self-alignment control.", 18, SLATE)
-    a.text(36, end+57, "The heatmap uses all mapped windows, while tree fitting selects a subset. Assembly continuity and divergence affect recovery. Blank tree rows have no inferred placement.", 18, SLATE)
+    a.text(36, end+57, "The heatmap counts chained anchors. The tree uses selected windows, including unchained hits. Assembly continuity and divergence affect recovery.", 18, SLATE)
     b.text(36, end+24, "Each stripe represents one 140 kb sampling cell. Only a 3 kb window was queried. Seqs counts distinct query sequences in chr1 chains. Shade alternates at sequence changes.", 18, SLATE)
     b.text(36, end+57, "Orientation is relative to GRCh38. Reverse scaffolds can reflect assembly orientation. Missing hits alone cannot establish deletions.", 18, SLATE)
     a.save(args.out / "atlas.svg")
@@ -313,7 +313,7 @@ def main():
 Run from the GenoAstra checkout after anchors.py and fit.py.
 
 ```sh
-python3 examples/primates/atlas.py --data collected --panel examples/primates/panel.tsv --result result --out atlas
+python3 examples/primates/atlas.py --data collected --panel examples/primates/{args.panel.name} --result result --out atlas
 ```
 
 [Atlas](atlas.svg) pairs {len(tree["keys"])} inferred tips with the panel. {fit}. {note}. Branch labels retain the input split support (%) and the display root adds no independent support value. Species outside the tree follow the last tip.

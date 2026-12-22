@@ -19,7 +19,6 @@ for p in sorted(stage.rglob('*')):
     if p.suffix in ('.fa','.phy','.iqtree') or p.name in ('blocks.tsv.gz','draws.nwk'):continue
     if p.suffix=='.svg':
         ET.parse(p)
-    if p.name=='tree.svg' and p.parent.name!='all':continue
     copy(p,out/rel)
 for p in (out/'current/atlas/atlas.svg',out/'current/atlas/chr1.svg',out/'archive/atlas/atlas.svg',out/'chr1/ribbons.svg'):
     subprocess.run(['rsvg-convert','-w','1960',str(p),'-o',str(p.with_suffix('.png'))],check=True)
@@ -45,7 +44,18 @@ with zipfile.ZipFile(out/'Primate55.zip','w',compression=zipfile.ZIP_DEFLATED,co
                 j=next(i for i,k in enumerate(h) if k.lower().startswith('phi'))
                 values=[line.split()[j] for line in f if line.strip()]
             z.writestr(str(Path('Primate55')/p.relative_to(stage).with_name('phi.tsv')),h[j]+'\n'+'\n'.join(values)+'\n')
-    z.write(source/'README.md','Primate55/README.md')
+    import re
+    page=(source/'README.md').read_text()
+    page=page.replace('[Results ZIP](results/Primate55.zip) · ','').replace('](results/','](').replace('.png)', '.svg)')
+    page=re.sub(r'\]\(([a-zA-Z_.0-9]+\.py)\)',r'](code/\1)',page)
+    page=re.sub(r'\]\(([a-zA-Z_.0-9]+\.tsv)\)',lambda m:']('+('' if m[1]=='methods.tsv' else 'inputs/')+m[1]+')',page)
+    for p in sorted(source.glob('*.py'))+[source/'reproduce.sh']:
+        z.write(p,'Primate55/code/'+p.name)
+    z.writestr('Primate55/README.md',page)
+    checksum_lines=[]
+    for entry in sorted(z.namelist()):
+        checksum_lines.append(hashlib.sha256(z.read(entry)).hexdigest()+'  '+entry.split('/',1)[1])
+    z.writestr('Primate55/SHA256SUMS','\n'.join(checksum_lines)+'\n')
 with zipfile.ZipFile(out/'Primate55.zip') as z:
     assert len(z.namelist())==len(set(z.namelist()))
     assert sum(p.endswith('/alignment.fa') for p in z.namelist())==22
