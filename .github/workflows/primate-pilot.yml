@@ -1,0 +1,53 @@
+name: Check BPP support for a 55-species partially observed matrix
+on:
+  push:
+    branches: [examples/primate-55]
+    paths: ['.github/workflows/primate-pilot.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          git clone -q --depth 1 https://github.com/Wzhennan-icmm/GenoAstra.wiki.git "$RUNNER_TEMP/wiki"
+          (cd "$RUNNER_TEMP/wiki" && git rev-parse HEAD && ls -a && cat Home.md && head -20 Rice-phylogenomics.md)
+          curl -LfsS --retry 3 "https://raw.githubusercontent.com/ecgenomics/agingprimates/1c33fa8f2fa39bbcd62aa14963df23c108271d7f/inputs/science.abn7829_data_s4.nex.tree" -o s4.nwk
+          md5sum s4.nwk
+          sha256sum s4.nwk
+          curl -fLsS --retry 3 https://github.com/bpp/bpp/releases/download/v4.8.7/bpp-4.8.7-linux-x86_64.tar.gz -o bpp.tar.gz
+          echo "577306b8dafa80114d09e61f460633dd567eff9c67d5f878bbc7ae9d74cf69f2  bpp.tar.gz" | sha256sum -c -
+          mkdir binbpp
+          tar -xf bpp.tar.gz -C binbpp
+          exe=$(find binbpp -type f -name bpp | head -1)
+          "$exe" --version
+          python3 - <<'PY'
+          import zipfile,sys,csv
+          from pathlib import Path
+          sys.path.insert(0,'scripts')
+          import mumsyn as ga
+          src=Path('examples/primates')
+          m={a['species']:a['code'] for a in csv.DictReader(open(src/'panel.tsv'),delimiter='\t')}
+          x=Path('trial')
+          x.mkdir()
+          z=zipfile.ZipFile(src/'results/Primate55.zip')
+          p=x/'alignment.fa'
+          p.write_bytes(z.read('Primate55/matched/current/all/alignment.fa'))
+          db=dict(ga.read_fasta_str(p))
+          (x/'imap.txt').write_text(''.join(t+' '+t+'\n' for t in m.values()))
+          with open(x/'loci.phy','w') as f,open(x/'loci.tsv','w') as idx:
+              print('anchor\tlength',file=idx)
+              for row in csv.DictReader(open(src/'results/matched/current/all/loci.tsv'),delimiter='\t'):
+                  a,b=int(row['concat_start1'])-1,int(row['concat_end1'])
+                  seqs={m[n]:s[a:b] for n,s in db.items() if s[a:b].strip('-')}
+                  print(len(seqs),b-a,file=f)
+                  for t,s in seqs.items():print(t+'^'+t,s,file=f)
+                  print(file=f)
+                  print(row['anchor'],b-a,sep='\t',file=idx)
+          PY
+          python3 examples/primates/validation/msc.py joint trial --bpp "$exe" --pilot
