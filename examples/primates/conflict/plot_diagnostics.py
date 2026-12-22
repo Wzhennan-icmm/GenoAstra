@@ -7,7 +7,7 @@ from drawing import Figure,ink,slate,light,teal,gold,blue,purple
 root=Path(sys.argv[1])
 local=read(root/'local/comparison.tsv')
 full=read(root/'global/comparison.tsv')
-f=Figure(1570,1520,'GENOASTRA    /    BPP DIAGNOSTICS                                        03     •     MULTISPECIES COALESCENT',
+f=Figure(1570,1880,'GENOASTRA    /    BPP DIAGNOSTICS                                        03     •     MULTISPECIES COALESCENT',
          'Do four chains agree on the same loci?',
          'Each pair of bars shows the largest between-chain gap and the largest within-chain half shift in rooted clade frequency.')
 names={'genera':'Gibbon genera','Hylobates':'Hylobates','Nomascus':'Nomascus (4)','Nomascus5':'Nomascus (5)','Papio':'Papio (5)','Papio6':'Papio (6)','Macaca':'Macaca (3)','Macaca5':'Macaca (5)','Aotus':'Aotus placement'}
@@ -66,4 +66,17 @@ for i,s in enumerate([
     'Full panels retain 15,000 draws per chain. RF compares modal rooted trees. TV is the largest pairwise total variation distance over trees.',
     'Agreement between different sets of loci is reported separately. These screens cannot establish that a topology is biologically correct.']):
     f.txt(42,1276+i*40,s,18,slate)
+f.line(38,1518,1524,1518)
+f.txt(42,1565,'C    Independent 800k runs on the same 88-locus sets',24,b=True)
+f.txt(42,1605,'Four new seeds per panel, 20,000 burn-in iterations and integrated θ. The bar scale and diagnostic rules are unchanged.',18,slate)
+long=read(root/'local/extended/report/summary.tsv')
+for i,taxon in enumerate(['genera','Hylobates','Nomascus5','Papio6']):
+    x=42+i*370
+    f.txt(x,1654,names[taxon],19,ink,b=True)
+    for j,tag in enumerate('AB'):
+        r,=[v for v in long if v['panel']==taxon+'_'+tag]
+        y=1702+j*58
+        f.txt(x,y+6,tag,18,slate,b=True)
+        pair(x+32,y,r)
+f.txt(42,1836,'Different seeds and a longer burn-in make the 800k fits a separate replication. The 40k and 200k integrated fits share their first 40k draws.',18,slate)
 f.save(root/'figures/diagnostics.svg')

@@ -40,7 +40,7 @@ def run(g,model,src,wd,exe,long_run=False,extra=False):
         elif model=='reverse':
             tree=f'(({a},({b},{incoming})T)S,({c})H[&tau-parent=yes])R;'
         else:raise ValueError(model)
-        extra='' if model=='MSC' else ('phiprior = 1 4\n' if model=='prior' else 'phiprior = 1 1\n')
+        phi_setting='' if model=='MSC' else ('phiprior = 1 4\n' if model=='prior' else 'phiprior = 1 1\n')
         seed=int(hashlib.sha256((('extra/' if extra else 'long/' if long_run else '')+g+'/'+model+'/'+str(k)).encode()).hexdigest()[:7],16)+1
         text=f'''seed = {seed}
 seqfile = ../loci.phy
@@ -56,7 +56,7 @@ nloci = {len(loci)}
 cleandata = 0
 thetaprior = invgamma 3 0.004
 tauprior = invgamma 3 {prior}
-{extra}locusrate = 1 0 0 5 iid
+{phi_setting}locusrate = 1 0 0 5 iid
 finetune = 1
 print = 1 0 0 0
 burnin = {30000 if extra else 15000 if long_run else 5000}

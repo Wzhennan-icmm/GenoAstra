@@ -33,7 +33,8 @@ for p in root.rglob('*'):
         copy(p,out/f);continue
     if u[0]=='models' and u[2]=='fit':
         if p.name=='out.mcmc.txt.gz':
-            model.setdefault(u[3],[]).append(p)
+            k=u[3] if u[1]!='extra' else u[3]+'_extra'
+            model.setdefault(k,[]).append(p)
             continue
         if p.name not in ('bpp.ctl','loci.phy','imap.txt'):continue
     if u[0]=='replicate':
@@ -42,15 +43,17 @@ for p in root.rglob('*'):
     if u[0]=='tables' or (u[0] in ('local','global','models') and ('report' in u or len(u)==2) and p.suffix=='.tsv') or (u[0]=='flow' and p.name in ('primary.tsv','sensitivity.tsv','quartets.tsv','alternatives.tsv','summary.tsv')) or (u[0]=='data' and (p.name in ('taxa.tsv','summary.tsv','sources.tsv'))) or (u[0] in ('trees','replicate') and p.name in ('concat.nwk','astral.nwk','astral_sh50.nwk','rf.tsv','concordance.tsv')):
         copy(p,out/f)
 assert len(read(root/'tables/datasets.tsv'))==9
+assert len(read(root/'models/extra/report/network.tsv'))==4
+assert len(read(root/'local/extended/report/summary.tsv'))==8
 assert len(read(root/'tables/replication.tsv'))==4
 assert len(read(root/'tables/concordant_tests.tsv'))==28
 assert len(read(root/'local/comparison.tsv'))==68
 assert len(read(root/'global/comparison.tsv'))==6
 assert len(read(root/'models/long/report/network.tsv'))==13
 assert len(read(root/'models/initial/report/network.tsv'))==16
-assert len([p for p in main if p.name=='bpp.ctl'])==72*2+56+8+84
-assert len([p for p in main if p.name=='trees.nwk.gz'])==72*2+56+8
-assert len(model)==4 and sum(map(len,model.values()))==84
+assert len([p for p in main if p.name=='bpp.ctl'])==72*2+56+8+32+100
+assert len([p for p in main if p.name=='trees.nwk.gz'])==72*2+56+8+32
+assert len(model)==7 and sum(map(len,model.values()))==100
 for label in ('tree','sharing','diagnostics'):
     for ext in ('.png','.svg','.pdf'):assert (out/'figures'/(label+ext)).stat().st_size>8000
 archive('PrimateConflict',main)
