@@ -33,5 +33,9 @@ for t in Ptro Pabe Nleu Mmul Panu Rrox Sbol Cjac Pcup Lcat Mmur; do
 done
 python3 "$base/genome.py" merge
 python3 "$base/plot_genomes.py" --data wga --out figures --tree "$base/../results/current/all/tree.nwk"
-rsvg-convert -w 3400 figures/primates.svg -o figures/primates.png
-rsvg-convert -f pdf figures/primates.svg -o figures/primates.pdf
+python3 "$base/chromosome_pairs.py" figures
+python3 "$base/stability.py" data figures
+for name in stability primates; do
+    rsvg-convert -w 3400 "figures/$name.svg" -o "figures/$name.png"
+    rsvg-convert -f pdf "figures/$name.svg" -o "figures/$name.pdf"
+done
