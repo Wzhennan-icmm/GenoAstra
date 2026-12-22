@@ -101,7 +101,7 @@ def select(out,code,md5,dst,source,names):
             a=ga.Aln(r,p[5],rs,int(start)+int(p[3])-1,int(p[7])+1,int(p[8]),p[4],100*int(p[9])/int(p[10]))
             anchors.append(a);ret[id(a)]=tag
             fh.write('\t'.join(map(str,[tag,r,rs,a.re,a.q,a.qs,a.qe,a.strand,round(a.idy,4),p[11],p[6]]))+'\n')
-    if names:shutil.move('queries.fa.tmp','queries.fa')
+    if names and not os.getenv('ARCHIVE'):shutil.move('queries.fa.tmp','queries.fa')
     if len(anchors)<150:raise ValueError("too few anchors for "+code)
     blocks=ga.build_blocks(anchors,600000,200000,3)
     fields='r rs re q qs qe strand n aligned idy'.split()
@@ -113,14 +113,17 @@ def select(out,code,md5,dst,source,names):
     print("RESULT",*report,flush=True)
     (out/(code+'.qc')).write_text('\t'.join(map(str,report))+'\n')
 def run(code):
-    panel={a['code']:a for a in csv.DictReader(open(Path(__file__).with_name('panel.tsv')),delimiter='\t')}
+    panel={a['code']:a for a in csv.DictReader(open(Path(__file__).with_name('archive.tsv' if os.getenv('ARCHIVE') else 'panel.tsv')),delimiter='\t')}
     out=Path('collected');out.mkdir(exist_ok=True)
     dst,md5=download(panel[code])
-    names=tile(dst) if code=='Hsap' else {}
+    names=tile(dst) if code=='Hsap' and not os.getenv('ARCHIVE') else {}
     query='candidates.fa' if names else 'queries.fa'
     source={n:b.decode() for n,b in records(open(query,'rb'))} if names else {}
     with open('aln.paf','w') as fh:
         subprocess.run(['minimap2','-x','asm20','-k15','-w16','-I8G','-t3','-N20','-p0.55','-c','--cs=long',str(dst),query],stdout=fh,check=True)
+    if code=='Hsap' and os.getenv('ARCHIVE'):
+        names={'chr'+str(i):'CM%06d.2'%(662+i) for i in range(1,23)}
+        source={n:b.decode() for n,b in records(open(query,'rb'))}
     select(out,code,md5,dst,source,names)
     dst.unlink()
     Path('aln.paf').unlink()

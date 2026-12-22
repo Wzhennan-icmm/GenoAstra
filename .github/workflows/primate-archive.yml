@@ -1,0 +1,54 @@
+name: Primate assembly version sensitivity
+on:
+  push:
+    branches: [examples/primate-55]
+    paths: ['.github/workflows/primate-archive.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    env:
+      ARCHIVE: '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include:
+          - {batch: a1, taxa: 'Hsap Mnem Cimi'}
+          - {batch: a2, taxa: 'Ptro Caty Sbol'}
+          - {batch: a3, taxa: 'Ppan Mleu Cjac'}
+          - {batch: a4, taxa: 'Ggor Panu Csyr'}
+          - {batch: a5, taxa: 'Pabe Csab Pcoq'}
+          - {batch: a6, taxa: 'Nleu Rrox Mmur'}
+          - {batch: a7, taxa: 'Mmul Rbie Ogar'}
+          - {batch: a8, taxa: 'Mfas Anan'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: ref
+          run-id: 51007030277
+          github-token: ${{ github.token }}
+      - name: Check original accessions against the same human anchors
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq minimap2
+          minimap2 --version
+          mv collected ref-results
+          status=0
+          for code in ${{ matrix.taxa }}; do
+            python3 examples/primates/anchors.py "$code" || status=1
+          done
+          exit $status
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: original-${{ matrix.batch }}
+          path: collected/
+          if-no-files-found: error
+          retention-days: 7
