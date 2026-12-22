@@ -1,0 +1,55 @@
+name: Release chain diagnostics and plot conditional evidence
+on:
+  push:
+    branches: [examples/primate-55]
+    paths: ['.github/workflows/retic-post.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  job:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51179637146
+          pattern: 'posterior'
+          path: diagnostics
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51178426579
+          pattern: 'posterior'
+          path: initial
+          merge-multiple: true
+      - run: |
+          d=examples/primates/reticulation
+          fig=bayes/figures
+          mkdir -p bayes/tables
+          cp diagnostics/*.tsv bayes/tables
+          python3 "$d/posterior_plot.py" diagnostics "$fig"
+          (cd diagnostics && zip -q -r ../bayes/bpp.zip inputs)
+          du -sh bayes/*
+          mkdir bayes/first_pass && cp initial/*.tsv bayes/first_pass/
+          (cd initial && zip -q -r ../bayes/first_pass/bpp.zip inputs)
+          sudo apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=1 update -qq
+          sudo apt-get install -y -qq librsvg2-bin imagemagick fonts-dejavu-core
+          for z in "$fig"/*.svg; do
+            rsvg-convert -w 3200 "$z" -o "${z%.svg}.png"
+            rsvg-convert -f pdf "$z" -o "${z%.svg}.pdf"
+            rsvg-convert -w 1250 "$z" -o tmp.png
+            convert tmp.png -quality 79 -strip tmp.jpg
+            echo PREVIEW "$z"
+            base64 -w 4000 tmp.jpg
+            echo END_PREVIEW
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bayes
+          path: bayes/
+          retention-days: 14
