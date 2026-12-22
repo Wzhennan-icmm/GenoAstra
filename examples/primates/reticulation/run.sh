@@ -23,8 +23,9 @@ if [[ $mode == audit || $mode == sites || $mode == trees ]]; then
     python3 "$d/fit_check.py" fits scores
     for p in scores/*.tsv; do cmp "$p" "$r/tables/$(basename "$p")"; done
     python3 "$d/figures.py" "$r/tables" count scores fits figures
+    python3 "$d/posterior_plot.py" "$r/tables" figures
     for p in figures/*.svg; do cmp "$p" "$r/$p"; done
-    echo "Verified chromosome scores, cycle counts and three SVGs."
+    echo "Verified chromosome scores, cycle counts and four SVGs."
     exit 0
   fi
 elif [[ $mode == full ]]; then

@@ -53,4 +53,33 @@ The compressed bundles [bab.zip](results/bab.zip) and [ape.zip](results/ape.zip)
 
 Use the full genus and alternate-assembly panels for interpretation. `weak` and `switchsh` repeat those fits on collapsed trees. `outgroup` changes the fourth taxon to *Lophocebus aterrimus* or *Symphalangus syndactylus*. `olive` replaces the reference tip with Panubis1.0 **without remapping**. COP and DH79 replace the yellow tip as hybrid-labelled comparisons. `families` widens the outgroup sampling and changes the ingroup set for baboons. See [design.py](design.py) for each list. Each of the four main panels has 20 additional chromosome bootstrap fits. The cycle signature suppresses the root, collapses off-cycle subtrees and preserves the cyclic order up to rotation and reflection. It ignores edge lengths, hybrid orientation and order within pendant groups. The number of matching layouts is a coarse stability check.
 
-[figures.py](figures.py) uses the GenoAstra SVG writer. The three SVGs have PNG and PDF counterparts. Underlying tables are [outgroups](results/tables/outgroups.tsv), [cycle counts](results/tables/cycle_bootstrap.tsv), [scores](results/tables/cv.tsv) and [quartets](results/tables/quartets.tsv). The original tree and BPP diagnostics remain in [Case 2](https://github.com/Wzhennan-icmm/GenoAstra/wiki/Primate-phylogenomics).
+[figures.py](figures.py) uses the GenoAstra SVG writer. The three network and sharing SVGs have PNG and PDF counterparts. Underlying tables are [outgroups](results/tables/outgroups.tsv), [cycle counts](results/tables/cycle_bootstrap.tsv), [scores](results/tables/cv.tsv) and [quartets](results/tables/quartets.tsv). The original tree and BPP diagnostics remain in [Case 2](https://github.com/Wzhennan-icmm/GenoAstra/wiki/Primate-phylogenomics).
+
+### BPP analysis
+
+The optional BPP stage uses two sets of 100 loci per panel. Prerequisites are Linux, BPP 4.8.7 in PATH ([Linux binary](https://github.com/bpp/bpp/releases/download/v4.8.7/bpp-4.8.7-linux-x86_64.tar.gz), SHA256 577306b8dafa80114d09e61f460633dd567eff9c67d5f878bbc7ae9d74cf69f2) and a clean Python 3.12 virtual environment. From the repository root run
+
+```bash
+python3 -m pip install numpy==1.26.4 scipy==1.14.1 arviz==0.21.0 xarray==2024.11.0 pandas==2.2.3 matplotlib==3.9.3
+bash examples/primates/reticulation/run-bpp.sh ../bpp03
+```
+
+[Selection and models](bpp.py) · [Diagnostics](diagnose.py) · [Control files, sequence inputs and reduced traces](results/bpp.zip) · [A01](results/tables/bpp_summary.tsv) · [Model diagnostics](results/tables/bpp_fits.tsv) · [Interval tests](results/tables/bpp_intervals.tsv)
+
+For a single chain, unzip bpp.zip, choose a panel under `inputs/`, create a fresh subdirectory and copy a control there as `bpp.ctl`. For example, from the root of the unpacked archive run
+
+```bash
+mkdir inputs/white_A/run
+cp inputs/white_A/C1.ctl inputs/white_A/run/bpp.ctl
+(cd inputs/white_A/run && bpp --cfile bpp.ctl)
+```
+
+Order loci within each chromosome by SHA-256 of the anchor with the same group-specific prefix in all taxon draws. Sets A and B use the first and second groups of five windows on each baboon chromosome or four on each gibbon chromosome. We included invariant sites and used neither site patterns nor tree support for window selection. The two sets have no windows in common. They are subsamples of the matrices used by D and SNaQ and share assemblies. Loci are assumed free of intralocus recombination and independent across loci.
+
+For each triplet run unconstrained A01 from all three rooted resolutions, fixed-tree A00 under the MSC and three A00 fits under MSci. The species order in [fits](results/tables/bpp_fits.tsv) is A,B,C with fixed guide ((A,B),C). The horizontal BPP edge H←T denotes a pulse C to B (`forward`) or B to C (`reverse`) in forward time. Both use a Beta(1,1) prior on φ. The additional `prior` run repeats forward with Beta(1,4). The four MSci starts have φ = 0.05, 0.25, 0.55 and 0.80. θ has inverse-gamma shape 3 and scale 0.004. Root τ has the same shape and scale 0.004 in baboons or 0.008 in gibbons. Each tip contributes one assembled sequence. Analyse the A01 topologies separately from parameters conditional on a fixed history.
+
+Each of the four chains discards 15,000 steps and retains 80,000 draws without thinning. A01 removes the initial tree, then uses the Case 2 [mixing screen](../conflict/monitor.py). It checks agreement of rooted modal trees, a maximum clade-frequency gap and half-chain shift of 0.05, and for variable clades split R-hat below 1.01, bulk ESS at least 400 and changes in every chain. Concentrated or invariant topologies are distinguished from demonstrated mixing. In fixed histories, all scalars must have rank-normalized R-hat below 1.01, bulk ESS and tail ESS at least 400. Under the fixed MSC, total gene genealogy discordance is (2/3) exp[−2(τR−τS)/θS]. It does not include estimation error.
+
+Interval evidence is conditional on one MSci history. For ε = 0.01 or 0.05 let p be the posterior fraction of draws with φ ≤ ε and q = 1 − (1 − ε)^b its prior probability under Beta(1,b). The Bayes factor for φ > ε against φ ≤ ε is (1−p) q / [p (1−q)]. The two hypotheses use the corresponding normalized restrictions of the same prior. This quantity does not compare a point null φ = 0 to an MSci model or rank directions. The candidate edges were informed by overlapping data. The comparisons are exploratory.
+
+We withhold the ratio for failed scalar fits, constant interval indicators, indicator split R-hat ≥ 1.01, bulk ESS < 400, fewer than 20 estimated effective samples in the rarer tail or fewer than five recorded draws per side in any chain. We approximate the standard error of log BF as 1/sqrt(ESS × p × (1 − p)) using the binary indicator ESS. Reported values have Monte Carlo uncertainty even after screening. See [parameter summaries](results/tables/bpp_parameters.tsv), [per-chain topology counts](results/tables/bpp_chains.tsv) and [unthinned trace hashes](results/tables/bpp_manifest.tsv). The ZIP stores every sampled A01 topology after removing the starting tree, plus every 100th target draw from each scalar fit for inspection. Diagnostics always use the full unthinned traces, which can be regenerated with the supplied controls. The `jobname` is shared, so use a separate directory per chain.
