@@ -55,7 +55,7 @@ def report(tag,dirs,dest,store):
         counts.add(len(y))
         store['chains'].append([tag,a.name,seed,nloci,p,len(y),len(freq[-1]),sw,n,num(n/len(y)),sum(v==n for v in freq[-1].values()),start,best])
     assert len(counts)==1 and len(set(seeds))==nchain
-    if not tag.startswith('full'):assert len(set(starts))==nchain
+    if not tag.startswith('full'):assert len(set(starts))==(3 if len(ga.tree_splits(starts[0])[1])==3 else nchain)
     draws=len(rows[0]);trees=sorted(set.union(*(set(f) for f in freq)))
     ix={t:i for i,t in enumerate(trees)}
     indices=np.array([[ix[z] for z in r] for r in rows],dtype=np.int32)
