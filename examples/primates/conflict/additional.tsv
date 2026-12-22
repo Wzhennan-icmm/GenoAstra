@@ -1,0 +1,6 @@
+code	species	accession	assembly	bytes	url
+Ppap	Papio_papio	GCA_965153135.1	BT15_assembly	933243483	https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/965/153/135/GCA_965153135.1_BT15_assembly/GCA_965153135.1_BT15_assembly_genomic.fna.gz
+Tgel	Theropithecus_gelada	GCF_040869185.1	ASM4086918v1	913002888	https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/040/869/185/GCF_040869185.1_ASM4086918v1/GCF_040869185.1_ASM4086918v1_genomic.fna.gz
+Nann	Nomascus_annamensis	GCA_963574525.1	PGDP_NomAnn	861051364	https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/963/574/525/GCA_963574525.1_PGDP_NomAnn/GCA_963574525.1_PGDP_NomAnn_genomic.fna.gz
+Mcyc	Macaca_cyclopis	GCA_026956025.1	MCyc01	881756764	https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/026/956/025/GCA_026956025.1_MCyc01/GCA_026956025.1_MCyc01_genomic.fna.gz
+Mthi	Macaca_thibetana_thibetana	GCF_024542745.1	ASM2454274v1	887225967	https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/024/542/745/GCF_024542745.1_ASM2454274v1/GCF_024542745.1_ASM2454274v1_genomic.fna.gz
