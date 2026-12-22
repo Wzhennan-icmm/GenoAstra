@@ -1,0 +1,40 @@
+name: Calibrate quartet fitting on the archived genus panels
+on:
+  push:
+    branches: [examples/primate-55]
+    paths: ['.github/workflows/retic-pilot.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  demo:
+    runs-on: ubuntu-24.04
+    env:
+      JULIA_DEPOT_PATH: ${{ github.workspace }}/depot
+      JULIA_NUM_PRECOMPILE_TASKS: 3
+      JULIA_PKG_PRECOMPILE_AUTO: "0"
+      OPENBLAS_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: '1.11'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51166459378
+          pattern: 'julia'
+          path: bundle
+          merge-multiple: true
+      - run: |
+          d=examples/primates/reticulation
+          git clone --depth 1 -q https://github.com/Wzhennan-icmm/GenoAstra.wiki.git "$RUNNER_TEMP/wiki"
+          (cd "$RUNNER_TEMP/wiki" && git rev-parse HEAD && ls && grep -iE 'case|primate|案例' Home.md)
+          awk -F '\t' '$2~/^(DH79|COP|Pcyn|Nsik)$/ {print $9}' "$d/assemblies.tsv" | while read url; do curl -fsSL "${url%_genomic.fna.gz}_assembly_report.txt" | grep -E '^# (Assembly name:|Organism name:|BioSample:|BioProject:|Infraspecific name:|Isolate:|Submitter:)' || true; done
+          tar -xzf bundle/Julia.tar.gz
+          python3 "$d/pilot.py"
+          julia --project=tools "$d/fit.jl" test testfit demo
+          head -2 testfit/bab/h1.pred.csv
+          cat testfit/bab/h1.edges.csv
