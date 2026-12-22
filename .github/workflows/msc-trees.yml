@@ -1,0 +1,44 @@
+name: Infer locus trees, ASTRAL species trees and two concordance factors
+on:
+  push:
+    branches: [examples/primate-55]
+    paths: ['.github/workflows/msc-trees.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  astral:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 125
+    strategy:
+      fail-fast: false
+      matrix:
+        tag: [all,joint216,gibbon3,papionini3,platyrrhini3]
+    env:
+      G: ${{ matrix.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          d=examples/primates/conflict
+          a=examples/primates/multispecies/results/PrimateMultispecies.zip
+          b=examples/primates/validation/results/PrimateValidation.zip
+          echo "ee8bf178954ec21297bbdbb3499fe194000be03c7290a847c3815914932c0b20  $a" | sha256sum -c -
+          unzip -q "$a" 'PrimateMultispecies/data/*'
+          mv PrimateMultispecies/data data
+          unzip -q "$b" 'PrimateValidation/data/all/*'
+          mv PrimateValidation validation
+          cp -r validation/data/all data/
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq iqtree default-jre-headless unzip curl
+          export PATH="/usr/lib/iqtree/bin:$PATH"
+          bash "$d/get_astral.sh"
+          iqtree2 --version || iqtree --version
+          python3 "$d/conflict_trees.py" "data/$G" "analysis/trees/$G"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: trees-${{ matrix.tag }}
+          path: analysis/
+          retention-days: 14
