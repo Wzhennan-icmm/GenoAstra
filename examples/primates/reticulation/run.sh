@@ -20,6 +20,7 @@ if [[ $mode == audit || $mode == sites || $mode == trees ]]; then
       for p in cross/*.tsv; do cmp "$p" "$r/tables/$(basename "$p")"; done
     fi
     python3 "$d/score.py" count fits scores
+    python3 "$d/fit_check.py" fits scores
     for p in scores/*.tsv; do cmp "$p" "$r/tables/$(basename "$p")"; done
     python3 "$d/figures.py" "$r/tables" count scores fits figures
     for p in figures/*.svg; do cmp "$p" "$r/$p"; done
@@ -63,6 +64,7 @@ cp -r "$r/julia" env
 julia --project=env -e 'using Pkg; Pkg.instantiate()'
 for i in {0..9}; do julia --project=env "$d/fit.jl" count fits "$i"; done
 python3 "$d/score.py" count fits scores
+    python3 "$d/fit_check.py" fits scores
 python3 "$d/figures.py" sites count scores fits figures
 for z in figures/*.svg; do
   rsvg-convert -w 3200 "$z" -o "${z%.svg}.png"

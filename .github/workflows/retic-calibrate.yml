@@ -1,0 +1,46 @@
+name: Verify training scores and round negligible gains consistently
+on:
+  push:
+    branches: [examples/primate-55]
+    paths: ['.github/workflows/retic-calibrate.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  job:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51176786904
+          pattern: 'release'
+          path: results
+          merge-multiple: true
+      - run: |
+          d=examples/primates/reticulation
+          unzip -q results/networks.zip
+          python3 "$d/fit_check.py" fits results/tables
+          fig=results/figures
+          python3 "$d/figures.py" results/tables count results/tables fits "$fig"
+          sudo apt-get -o Acquire::Retries=2 update -qq
+          sudo apt-get install -y -qq librsvg2-bin imagemagick fonts-dejavu-core
+          for z in "$fig"/*.svg; do
+            rsvg-convert -w 3200 "$z" -o "${z%.svg}.png"
+            rsvg-convert -f pdf "$z" -o "${z%.svg}.pdf"
+            rsvg-convert -w 1250 "$z" -o tmp.png
+            convert tmp.png -quality 79 -strip tmp.jpg
+            echo PREVIEW "$z"
+            base64 -w 4000 tmp.jpg
+            echo END_PREVIEW
+          done
+          (cd results && find . -type f ! -name SHA256SUMS -printf '%P\n' | LC_ALL=C sort | xargs sha256sum > SHA256SUMS)
+          (cd results && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release
+          path: results/
+          retention-days: 14

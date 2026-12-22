@@ -99,7 +99,7 @@ def network(count,model,fit,dst):
                     f.line(px,py,tx,ty,slate,2.2)
                     f.dot(px,py,6,color[j],'white')
                     align='start' if tx>cx+20 else 'end' if tx<cx-20 else 'middle'
-                    names=sorted(s,key=lambda a:a==panel(g,v)[-1])
+                    names=sorted(s,key=abbr)
                     if align=='middle':
                         tx=cx;ty+=-12 if ty<cy else 25
                         ss=['  ·  '.join(abbr(tip) for tip in names)]
@@ -118,7 +118,7 @@ def network(count,model,fit,dst):
                 left=off+14+365*t
                 f.txt(left,y+417,a,19,slate)
                 sc=float(select[b]['gain1'])
-                f.txt(left+316,y+417,n(sc),22,teal if sc>0 else gold,'end',True)
+                f.txt(left+316,y+417,n(sc) if abs(sc)>=.0005 else '≈0',22,slate if abs(sc)<.0005 else (teal if sc>0 else gold),'end',True)
             f.line(off+14,y+387,off+726,y+387)
     f.line(800,164,800,1101)
     f.line(40,1125,1560,1125)
