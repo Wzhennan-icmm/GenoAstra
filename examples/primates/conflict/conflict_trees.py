@@ -143,6 +143,13 @@ def run_astral(loci,name):
         meta[k]=x
         n.label=x['pp1']
     t.label=''
+    # ASTRAL emits an artificial root on a pendant edge. Suppress it so
+    # IQ-TREE does not treat the complementary singleton as a CF row.
+    if len(t.children)==2:
+        leaf,inner=sorted(t.children,key=lambda n:len(n.leaves()))
+        assert len(leaf.leaves())==1 and len(inner.children)==2
+        t.children=[leaf]+inner.children
+    assert len(t.children)==3 and set(splits(t))==set(meta)
     (out/(name+'.nwk')).write_text(t.render()+';\n')
     return meta
 def concordance(name):
@@ -214,7 +221,7 @@ def run():
     rows=[]
     for ref,table in tables.items():
         for k,v in sorted(table.items()):
-            assert sum(int(v[t]) for t in ['gCF_N','gDF1_N','gDF2_N','gDFP_N'])==int(v['gN'])
+            assert sum(int(float(v[t])) for t in ['gCF_N','gDF1_N','gDF2_N','gDFP_N'])==int(float(v['gN']))
             row=[panel,ref,k,ml.get(k,'-'),int(k in primary),int(k in sensitivity),sensitivity.get(k,{}).get('pp1','-')]
             row+=[primary.get(k,{}).get(t,'-') for t in astral_fields]+[v.get(t,'NA') for t in fields]
             rows.append(row)
