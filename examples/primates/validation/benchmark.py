@@ -89,6 +89,18 @@ write('discordance','tree reference taxa only_in smaller_side',diffs)
 write('methods','panel tips loci sites samples_per_chain RF_ML_first256 RF_ML_A01_1 RF_ML_A01_2 RF_between_A01 MAP1_freq MAP2_freq max_clade_PP_delta',[
     match(g) for g in (() if preview else ('joint','backbone','gibbon','papionini','platyrrhini','strepsirrhini'))]+([] if preview else [match(g,True) for g in ('gibbon','papionini','platyrrhini','backbone')]))
 write('support','panel smaller_side ML_UFBoot_pct unrooted_PP1 unrooted_PP2 abs_delta',supports)
+if not preview:
+    checks=[]
+    for group in ('gibbon','papionini','platyrrhini','backbone'):
+        batches=[{r['clade']:(float(r['PP1']),float(r['PP2'])) for r in read(path/'clades.tsv')}
+                 for path in (data/group,data.parent/'extra'/group)]
+        for clade in sorted(batches[0].keys() | batches[1].keys()):
+            freqs=[val for batch in batches for val in batch.get(clade,(0.,0.))]
+            if max(freqs)>=.01:
+                checks.append([group,clade,*freqs,round(max(freqs)-min(freqs),6)])
+    write('across_runs','group rooted_clade initial_1 initial_2 sensitivity_1 sensitivity_2 range',checks)
+    for group in ('gibbon','papionini','platyrrhini','backbone'):
+        print('RANGE',*max([r for r in checks if r[0]==group],key=lambda r:r[-1]))
 new,t,u=fit.split_info(trees['fresh384'])
 prev=read(r/'split_support.tsv')
 lookup={x['smaller_side']:x for x in prev}

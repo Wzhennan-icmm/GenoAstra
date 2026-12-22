@@ -63,6 +63,7 @@ The work path must be new. The scripts check assembly MD5 against NCBI and the s
 | `extra/backbone/` | GTR with independently varying branch rates. Each of two A01 chains uses 5,000 burn-in iterations and 10,000 retained trees. The label is `backbone_relaxed`. |
 | `comparison/{divergence,pairwise}.tsv` | Raw pairwise mismatch fractions on shared A/C/G/T sites. The comparison excludes gaps in either tip. |
 | `comparison/{support,splits55,methods}.tsv` | ML support, posterior frequencies of **unrooted** splits and cross-method distances. The two chain modes are separate. |
+| `comparison/across_runs.tsv` | Rooted clade frequencies for four chains per panel when any frequency is ≥0.01. The backbone sensitivity changes the model. The other sensitivity fits change seed, start and run length. The final column gives the maximum minus minimum frequency. |
 | `AU/{prior,fresh}/tests.tsv` | IQ-TREE AU tests for alternative local relationships. Pair columns identify the two units joined in each constrained search. The unconstrained optimum is included if distinct. |
 | `neighbours/{neighbours,logL}.tsv` | Resampling frequencies and per-window scores for alternative resolutions of selected internal edges on the original 256-window tree. |
 | `wga/`, `figures/` | Chromosome assignments, approximate anchors, chained blocks, plotted subset, axis orientations, atlas and native GenoAstra pairwise plots. |
