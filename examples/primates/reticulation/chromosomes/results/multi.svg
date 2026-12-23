@@ -851,7 +851,7 @@
 <text x="2357.8" y="1214.0" font-size="17" text-anchor="middle" fill="#102F46" font-weight="bold">17′</text>
 <rect x="2394.25" y="1196.00" width="82.09" height="24.00" rx="1.5" fill="#DFE9EE" ><title>Hleu X′ · CM104452.1 · 142,999,521 bp</title></rect>
 <text x="2435.3" y="1214.0" font-size="17" text-anchor="middle" fill="#102F46" font-weight="bold">X′</text>
-<text x="170.0" y="1351.0" font-size="22.4306" text-anchor="start" fill="#102F46" font-weight="bold" font-style="italic">Symphalangus syndactylus</text>
+<text x="170.0" y="1351.0" font-size="19.9306" text-anchor="start" fill="#102F46" font-weight="bold" font-style="italic">Symphalangus syndactylus</text>
 <text x="170.0" y="1383.0" font-size="22" text-anchor="start" fill="#405F72" font-weight="normal">Siamang</text>
 <text x="170.0" y="1416.0" font-size="20" text-anchor="start" fill="#047668" font-weight="bold">2,436.4 Mb  ·  74.7%</text>
 <rect x="499.00" y="1355.00" width="2172.00" height="26.00" rx="0" fill="#FFFFFF" ></rect>
@@ -952,7 +952,9 @@
 <rect x="2316.34" y="1516.00" width="48.41" height="24.00" rx="1.5" fill="#DFE9EE" ><title>Hpil LG20 · CM038535.1 · 84,332,650 bp</title></rect>
 <text x="2340.5" y="1534.0" font-size="17" text-anchor="middle" fill="#102F46" font-weight="bold">LG20</text>
 <rect x="2375.75" y="1516.00" width="35.20" height="24.00" rx="1.5" fill="#DFE9EE" ><title>Hpil LG21′ · CM038536.1 · 61,316,151 bp</title></rect>
-<text x="2393.4" y="1534.0" font-size="17" text-anchor="middle" fill="#102F46" font-weight="bold">LG21′</text>
+<path d="M2393.4,1533 v14" fill="none" stroke="#67899C" stroke-width="1" stroke-linejoin="round"/>
+<rect x="2360.91" y="1545.00" width="64.88" height="20.00" rx="2" fill="#FFFFFF" ></rect>
+<text x="2393.4" y="1561.0" font-size="17" text-anchor="middle" fill="#102F46" font-weight="bold">LG21′</text>
 <rect x="2421.95" y="1516.00" width="89.51" height="24.00" rx="1.5" fill="#DFE9EE" ><title>Hpil LG06′ · CM038521.1 · 155,938,859 bp</title></rect>
 <text x="2466.7" y="1534.0" font-size="17" text-anchor="middle" fill="#102F46" font-weight="bold">LG06′</text>
 <path d="M119.75,248 V408" fill="none" stroke="#67899C" stroke-width="2.5" stroke-linejoin="round"/>
