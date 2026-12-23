@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Find runs of markers with the same order and orientation in all twelve genomes."""
+"""Find runs of markers with the same order and orientation in all input genomes."""
 from pathlib import Path
 import bisect,csv,sys,itertools,gzip,collections
 import numpy as np
@@ -7,7 +7,8 @@ from chains import codes,chrom,length,read,write
 from collections import defaultdict
 out=Path(sys.argv[1])
 C=len(codes)
-assert C==12
+assert C>=2
+P=C*(C-1)//2
 indices={t:{s:i for i,s in enumerate(chrom[t])} for t in codes}
 # An exact canonical marker must occur once on the assembled chromosomes of
 # every genome. The orientation in the file is relative to the canonical word.
@@ -15,7 +16,7 @@ keys=[];records=[]
 with gzip.open(out/'common.tsv.gz','rt') as f:
     for line in f:
         key,*values=line.strip().split('\t')
-        assert len(values)==12
+        assert len(values)==C
         records.append([tuple(map(int,t.split(':'))) for t in values])
         keys.append(int(key))
 assert len(set(keys))==len(keys)>100
@@ -49,10 +50,10 @@ for i,j in itertools.combinations(range(C),2):
     r=detail[a,b]
     assert len(db[a,b])==int(r['blocks'])
     pairs.append([a,b,r['anchors'],r['runs'],r['blocks'],int(ok.sum())])
-assert len(pairs)==66
-usable=np.flatnonzero(support==66)
-write(out/'pairs.tsv','a b anchors runs blocks contained12 shared12',[r+[len(usable)] for r in pairs])
-print('PASS matched on all 66 pairs',len(usable),collections.Counter(map(int,support)).most_common(6),flush=True)
+assert len(pairs)==P
+usable=np.flatnonzero(support==P)
+write(out/'pairs.tsv',f'a b anchors runs blocks contained{C} shared{C}',[r+[len(usable)] for r in pairs])
+print(f'PASS matched on all {P} pairs',len(usable),collections.Counter(map(int,support)).most_common(6),flush=True)
 sign=1-2*(rev^rev[:,0:1])
 oriented=sign*pos
 groups=defaultdict(list)
@@ -87,14 +88,14 @@ def build(gap):
             occupied=used[t,sc];loc=bisect.bisect_left(occupied,(x,y))
             if (loc and occupied[loc-1][1]>=x) or (loc<len(occupied) and occupied[loc][0]<=y):break
             tiles.append((t,sc,x,y,'+' if sign[first,i]==1 else '-',n))
-        if len(tiles)!=12:continue
+        if len(tiles)!=C:continue
         for t,sc,x,y,_,_ in tiles:bisect.insort(used[t,sc],(x,y))
         retained.append((path,tiles))
     return sorted(retained,key=lambda p:(seq[p[0][0],0],pos[p[0][0],0]))
 sensitivity=[]
 for gap in [250000,500000,1000000]:
     selected=build(gap)
-    spans=np.sum([[r[3]-r[2]+1 for r in t] for p,t in selected],axis=0) if selected else np.zeros(12)
+    spans=np.sum([[r[3]-r[2]+1 for r in t] for p,t in selected],axis=0) if selected else np.zeros(C)
     sensitivity.append([gap,len(selected),sum(len(p) for p,t in selected),*map(int,spans)])
     print('SUMMARY',*sensitivity[-1],flush=True)
     if gap==500000:main=selected
@@ -103,11 +104,11 @@ assert len(main)>0
 segments=[];relation={};evidence=[]
 for i,(path,tiles) in enumerate(main,1):
     label=f'M{i:05d}'
-    assert len(tiles)==12
+    assert len(tiles)==C
     assert np.all((np.diff(oriented[path],axis=0)>=21)&(np.diff(oriented[path],axis=0)<=500000))
     for r in tiles:segments.append([label,*r])
     for j,x in enumerate(path,1):
-        assert x not in relation and support[x]==66
+        assert x not in relation and support[x]==P
         relation[x]=(label,j)
     evidence.append([label,len(path),keys[path[0]],keys[path[-1]],int(np.max(np.diff(oriented[path],axis=0)))])
 write(out/'segments.tsv','block code seq start end strand anchors',segments)

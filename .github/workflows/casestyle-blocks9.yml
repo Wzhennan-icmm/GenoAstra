@@ -1,0 +1,53 @@
+name: Compute all 36 GenoAstra comparisons and assemble nine-way blocks
+on:
+  push:
+    branches: [examples/primate-55]
+    paths: ['.github/workflows/casestyle-blocks9.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  combine:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /examples/primates/reticulation/chromosomes/
+            /examples/primates/multispecies/markers.cpp
+            /examples/primates/multispecies/chains.py
+            /examples/primates/multispecies/core.py
+            /scripts/mumsyn.py
+      - name: Await successful completion of the preceding step
+        timeout-minutes: 30
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          while true; do
+            state=$(gh api repos/Wzhennan-icmm/GenoAstra/actions/runs/51245499719 --jq '.conclusion // .status')
+            if [ "$state" = success ]; then break; fi
+            case "$state" in queued|in_progress|waiting) sleep 12 ;; *) exit 1 ;; esac
+          done
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51245499719
+          pattern: 'tracks-*'
+          path: index/
+          merge-multiple: true
+      - run: |
+          python3 -m pip install -q --disable-pip-version-check --target "$RUNNER_TEMP/deps" numpy
+          export PYTHONPATH="$RUNNER_TEMP/deps"
+          bash examples/primates/reticulation/chromosomes/combine.sh
+          du -h results/*
+          cat results/sensitivity.tsv
+          cat results/checksums.tsv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nine-chains
+          path: results/
+          if-no-files-found: error
+          retention-days: 1

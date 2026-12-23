@@ -2,6 +2,7 @@
 // Each exact canonical 21-mer is sampled by sequence, irrespective of species.
 #include <algorithm>
 #include <array>
+#include <cstdlib>
 #include <cassert>
 #include <cstdio>
 #include <cstdint>
@@ -112,9 +113,15 @@ static void pairs(string a,string b,const vector<Seed>&A,const vector<Seed>&B){
 }
 int main(int argc,char **argv){
     if(argc==4 && string(argv[1])=="scan"){scan(argv[2],argv[3]);return 0;}
-    assert(argc==13);
-    vector<vector<Seed>> db(12);vector<size_t> off(12);
-    for(int i=0;i<12;i++){
+    const int taxa=argc-1;
+    if(taxa<2) return 2;
+    // Additional deterministic thinning only for the multi-genome intersection.
+    // All pairwise chains always use the original 1/128 sketch.
+    const char *option=getenv("GENOASTRA_JOINT_DENOMINATOR");
+    const U sampling=option?stoull(option):128;
+    if(sampling<128 || (sampling&(sampling-1))) return 3;
+    vector<vector<Seed>> db(taxa);vector<size_t> off(taxa);
+    for(int i=0;i<taxa;i++){
         ifstream in(string(argv[i+1])+".bin",ios::binary|ios::ate);
         size_t size=in.tellg();assert(size%sizeof(Seed)==0&&size>16000000);
         db[i].resize(size/sizeof(Seed));in.seekg(0);in.read((char*)db[i].data(),size);assert(in);
@@ -123,14 +130,14 @@ int main(int argc,char **argv){
     size_t count=0;
     for(const auto &seed:db[0]){
         bool shared=true;
-        for(int i=1;i<12;i++){
+        for(int i=1;i<taxa;i++){
             auto &j=off[i];auto &v=db[i];
             while(j<v.size()&&v[j].key<seed.key)j++;
             if(j==v.size()||v[j].key!=seed.key){shared=false;break;}
         }
-        if(shared){
+        if(shared && (mix(seed.key)&(sampling-1))==0){
             gzprintf(f,"%llu",(unsigned long long)seed.key);
-            for(int i=0;i<12;i++){
+            for(int i=0;i<taxa;i++){
                 const auto &s=i==0?seed:db[i][off[i]];
                 gzprintf(f,"\t%u:%u:%u",s.chr,s.pos,s.rev);
             }
@@ -138,9 +145,9 @@ int main(int argc,char **argv){
         }
     }
     int status=gzclose(f);assert(status==Z_OK);
-    cout<<"PASS unique across 12 "<<count<<endl;
+    cout<<"PASS unique across "<<taxa<<" at 1/"<<sampling<<": "<<count<<endl;
     vector<pair<int,int>> todo;
-    for(int i=0;i<12;i++)for(int j=i+1;j<12;j++)todo.emplace_back(i,j);
+    for(int i=0;i<taxa;i++)for(int j=i+1;j<taxa;j++)todo.emplace_back(i,j);
     #pragma omp parallel for schedule(dynamic)
     for(int k=0;k<int(todo.size());k++){
         auto [i,j]=todo[k];pairs(argv[i+1],argv[j+1],db[i],db[j]);

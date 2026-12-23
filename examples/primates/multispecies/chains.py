@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Build 66 direct GenoAstra chromosome comparisons using independent marker sketches."""
+"""Build direct GenoAstra chromosome comparisons using independent marker sketches."""
 from pathlib import Path
-import csv,sys,itertools,gzip,shutil
+import os,csv,sys,itertools,gzip,shutil
 from concurrent.futures import ProcessPoolExecutor
 from collections import defaultdict
 sys.path.insert(0,str(Path('scripts').resolve()))
 import mumsyn as ga
 base=Path(__file__).resolve().parents[1]
-manifest=base/'validation/results/wga'
+manifest=Path(os.environ.get('GENOASTRA_PANEL',base/'validation/results/wga'))
 def read(p):
     with p.open() as f:return list(csv.DictReader(f,delimiter='\t'))
 def write(p,heads,rows):
@@ -49,7 +49,7 @@ if __name__=='__main__':
     with ProcessPoolExecutor(4) as pool:
         for counts,items in pool.map(run,itertools.combinations(codes,2)):
             links.extend(items);pairs.append(counts)
-    assert len(pairs)==66
+    assert len(pairs)==len(codes)*(len(codes)-1)//2
     write(out/'links.tsv','a b r rs re q qs qe strand n',links)
     write(out/'direct.tsv','a b anchors runs blocks',pairs)
     shutil.copyfile(raw/'common.tsv.gz',out/'common.tsv.gz')
