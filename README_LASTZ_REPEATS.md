@@ -54,6 +54,21 @@ With the filter enabled, target sequences stay together so all workers see the s
 
 The bundled native programs accept `--seed-quantile=0.9998`, for example `lastz-mt -t 1 'ref.fa[multiple]' qry.fa --seed-quantile=0.9998 --format=paf`. Do not combine this filter with `--maxwordcount`, `--targetcapsule`, `--segments` or `--infer`. It is designed for nucleotide targets.
 
+## Parallel runs and progress
+
+For a fixed number of query groups, the scheduler minimizes the largest total sequence length in any group. It keeps whole query records in input order. Target grouping and the seed filtering thresholds stay unchanged. A repeat-rich query can still take longer than other groups of the same length.
+
+To log each worker's target group, query group, strand, process ID, completion status and elapsed time, enable diagnostics for the current command.
+
+```bash
+GENOASTRA_LASTZ_PROGRESS=1 nucmer --aligner lastz --preset fast \
+  --lastz-repeat auto -t 8 --paf run.paf -p run ref.fa qry.fa 2> run.log
+```
+
+For the standalone wrapper, use `lastz-mt --mt-verbose`. Progress counts completed jobs. Each worker writes to a temporary file. The merged PAF and delta may remain empty until all workers finish.
+
+The bundled aligner maintains small directories over its original alignment lists. They preserve the order of equal coordinates and skip blocks that cannot overlap the query interval. Long segment lists are indexed on demand. These optimizations do not change the scoring parameters. The extra indexes use memory, and densely overlapping intervals can still require substantial work.
+
 ## Validation and limitations
 
 Repeat-only matches can disappear. A low-copy flank can still seed an alignment that crosses a filtered repeat. LASTZ may also report a trivial match to an identical whole target partition independently of the seed filter. Keep an unfiltered control when analyzing recent duplications, paralogs or homeologs. Compare coverage and known copy placements before adopting a setting.
@@ -79,4 +94,19 @@ make -j4 nucmer mummer-lastz lastz-mt delta-filter mumsyn genoastra mumsyn-gui
 python3 gpu_tests/lastz_repeat_test.py .
 python3 gpu_tests/lastz_repeat_frontends.py .
 python3 gpu_tests/lastz_repeat_mammals.py .
+```
+
+### Parallelism and extension regression tests
+
+Use the build directory containing `lastz-mt` in place of `.` if needed. The tests use synthetic inputs.
+
+```bash
+python3 gpu_tests/lastz_partition_test.py .
+python3 gpu_tests/lastz_workers_test.py .
+# Linux with GNU-compatible linker. Add -fsanitize=address,undefined
+# if the compiler's sanitizer runtimes are installed.
+cc -O2 -ffunction-sections -fdata-sections -Wl,--gc-sections \
+  -Dmax_sequence_index=32 -Dmax_malloc_index=40 \
+  gpu_tests/lastz_order_test.c -lm -o /tmp/lastz-order-test
+/tmp/lastz-order-test
 ```
