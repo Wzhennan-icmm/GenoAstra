@@ -253,6 +253,8 @@ def track_labels(svg, t, data, y, palette, reference="Hsap"):
         cx = x+w/2
         size = 17 if w >= 20 else 15
         half = .33*size*len(c) + (3 if seq in t.flip else 0)
+        if c.startswith("LG") and len(c)>=4:
+            half += 6
         row = next((k for k, right in enumerate(ends) if cx-half >= right+2), None)
         if row is None:
             raise ValueError(f"Label collision {t.name} {name}")
@@ -323,7 +325,9 @@ def main():
             layout.append([code, i, seq, data[code][seq][0], t.lens[seq],
                            int(seq in t.flip), round(t.x0[seq], 4), round(t.lens[seq]*scale, 4), y])
         species = meta[code]["species"].replace("_", " ")
-        text(svg, 170, y-17, species, min(26, 323/(0.6*len(species))), NAVY, True, italic=True)
+        # Leave space before the first ribbon for particularly long genus names.
+        width = 287 if args.names and len(species) >= 23 else 323
+        text(svg, 170, y-17, species, min(26, width/(0.6*len(species))), NAVY, True, italic=True)
         text(svg, 170, y+15, names[code], min(22, 323/(0.58*len(names[code]))), SLATE)
         text(svg, 170, y+48, f"{span/1e6:,.1f} Mb  ·  {rate:.1f}%", 20, TEAL, True)
         track_labels(svg, t, data, y, palette, reference)
