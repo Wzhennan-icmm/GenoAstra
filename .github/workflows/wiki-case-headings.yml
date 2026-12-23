@@ -1,0 +1,76 @@
+name: Align GenoAstra case numbers on the index and case pages
+on:
+  push:
+    branches: [examples/primate-55]
+    paths: ['.github/workflows/wiki-case-headings.yml']
+permissions:
+  contents: write
+jobs:
+  wiki:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Read current headings and number the first two cases
+        run: |
+          remote=https://github.com/Wzhennan-icmm/GenoAstra.wiki.git
+          git clone -q --depth 1 "$remote" wiki
+          cd wiki
+          git rev-parse HEAD
+          ls -1
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          pages=['Rice-phylogenomics','Primate-phylogenomics','Reticulate-primate-evolution']
+          home=Path('Home.md')
+          original=home.read_bytes().decode()
+          index=original
+          for i,slug in enumerate(pages,1):
+              p=Path(slug+'.md')
+              content=p.read_bytes().decode()
+              print('ORIGINAL',slug,content[:200].splitlines()[0])
+              m=re.search(r'(?m)^(#{1,3} +)([^\r\n]+)',content)
+              assert m and not content[:m.start()].strip().strip('\ufeff'),(slug,content[:180])
+              title=m.group(2)
+              print('SOURCE',slug,title)
+              link='](https://github.com/Wzhennan-icmm/GenoAstra/wiki/'+slug+')'
+              hit=[s for s in index.splitlines() if s.startswith('**[') and link in s]
+              assert len(hit)==1,hit
+              line=hit[0]
+              label=line.split('[',1)[1].split('](',1)[0]
+              prefix=f'Case {i} · '
+              if i<3:
+                  if not label.startswith(prefix):
+                      assert not re.match(r'(?i)case\s*\d',label)
+                      index=index.replace(line,line.replace('**[','**['+prefix,1),1)
+                  if not title.startswith(prefix):
+                      assert not re.match(r'(?i)case\s*\d',title)
+                      new=content[:m.start(2)]+prefix+content[m.start(2):]
+                      assert new.replace(prefix,'',1)==content
+                      p.write_bytes(new.encode())
+              else:
+                  assert label.startswith(prefix) and title.startswith(prefix)
+              assert ('**['+prefix) in next(s for s in index.splitlines() if link in s)
+              assert p.read_text().splitlines()[0].lstrip('\ufeff# ').startswith(prefix)
+          assert re.findall(r'\]\(([^)]+)\)',index)==re.findall(r'\]\(([^)]+)\)',original)
+          home.write_bytes(index.encode())
+          PY
+          git diff --check
+          git diff --unified=0
+      - name: Publish and verify a fresh clone
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd wiki
+          git config user.name "github-actions[bot]"
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- Home.md Rice-phylogenomics.md Primate-phylogenomics.md
+          if ! git diff --cached --quiet; then
+            git commit -q -m "Number the rice and primate cases consistently with Case 3"
+            git -c credential.helper='!gh auth git-credential' push origin HEAD
+          fi
+          git clone -q --depth 1 https://github.com/Wzhennan-icmm/GenoAstra.wiki.git ../readback
+          for p in Home.md Rice-phylogenomics.md Primate-phylogenomics.md Reticulate-primate-evolution.md; do
+            cmp "$p" "../readback/$p"
+            head -n 1 "../readback/$p"
+          done
+          grep -E '^\*\*\[Case [123] ·' ../readback/Home.md
+          echo VERIFIED=$(git -C ../readback rev-parse HEAD)
