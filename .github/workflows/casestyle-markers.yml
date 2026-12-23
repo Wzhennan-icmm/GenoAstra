@@ -1,0 +1,33 @@
+name: Extract unique whole-genome markers for nine primates
+on:
+  push:
+    branches: [examples/primate-55]
+    paths: ['.github/workflows/casestyle-markers.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  index:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        species: [Panu, Purs, Pkin, Pcyn, Nleu, Nsik, Nann, Ngab, Ncon]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /examples/primates/reticulation/synteny/
+            /examples/primates/reticulation/results/tables/provenance.tsv
+      - run: |
+          cd examples/primates/reticulation/synteny/
+          g++ -O3 -std=c++17 scan.cpp -lz -o scan
+          bash index.sh ${{ matrix.species }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: genome-${{ matrix.species }}
+          path: examples/primates/reticulation/synteny/index/
+          compression-level: 1
+          retention-days: 1
