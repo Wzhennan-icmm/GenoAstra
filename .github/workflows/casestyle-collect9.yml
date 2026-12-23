@@ -1,0 +1,56 @@
+name: Collect the verified species indexes and check reproducibility across 36 comparisons
+on:
+  push:
+    branches: [examples/primate-55]
+    paths: ['.github/workflows/casestyle-collect9.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  combine:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /examples/primates/reticulation/chromosomes/
+            /examples/primates/multispecies/markers.cpp
+            /examples/primates/multispecies/chains.py
+            /examples/primates/multispecies/core.py
+            /scripts/mumsyn.py
+      - name: Collect the independent sketches with bounded retries
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p index
+          python3 - <<'PY'
+          import subprocess, concurrent.futures, pathlib
+          def collect(code):
+              for trial in range(3):
+                  cmd=['timeout','100','gh','run','download','51245499719','--repo','Wzhennan-icmm/GenoAstra','--name','tracks-'+code,'--dir',f'staging/{trial}/{code}']
+                  if subprocess.run(cmd).returncode: continue
+                  src=pathlib.Path('staging')/str(trial)/code
+                  if len(list(src.glob(code+'.*')))!=4: continue
+                  for file in src.glob(code+'.*'):file.rename(pathlib.Path('index')/file.name)
+                  print('INDEX',code,flush=True)
+                  return
+              raise RuntimeError(code)
+          with concurrent.futures.ThreadPoolExecutor(5) as pool:
+              list(pool.map(collect,'Panu Ppap Tgel Mmul Mnem Nleu Hleu Ssyn Hpil'.split()))
+          PY
+      - run: |
+          python3 -m pip install -q --disable-pip-version-check --target "$RUNNER_TEMP/deps" numpy
+          export PYTHONPATH="$RUNNER_TEMP/deps"
+          bash examples/primates/reticulation/chromosomes/combine.sh
+          du -h results/*
+          cat results/sensitivity.tsv
+          cat results/checksums.tsv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nine-chains
+          path: results/
+          if-no-files-found: error
+          retention-days: 1
