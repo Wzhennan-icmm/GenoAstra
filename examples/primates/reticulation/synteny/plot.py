@@ -81,20 +81,21 @@ colors=dict(zip(ref,palette))
 W=1640
 left,right=50,W-50
 gap=12
+def pad(s): return 36 if s in ref and chrom[s][0] in ('19','20A') else gap
 scale=min((right-left-gap*(len(row)-1))/sum(chrom[s][1] for s in row) for row in (ref,query))
 x0={}
 for row in (ref,query):
-    x=(W-(len(row)-1)*gap-sum(chrom[s][1]*scale for s in row))/2
+    x=(W-sum(pad(s) for s in row[:-1])-sum(chrom[s][1]*scale for s in row))/2
     for s in row:
         x0[s]=x
-        x+=chrom[s][1]*scale+gap
+        x+=chrom[s][1]*scale+pad(s)
 def pos(s,x):
     return x0[s]+scale*(chrom[s][1]-x if s in rev else x)
 def interval(ns,i):
     s=B[ns[0]][i][0]
     a,b=extent(ns,i)
     return sorted([pos(s,a-1),pos(s,b)])
-f=Figure(W,1440,'GENOASTRA     /     CASE 3                                         COMPARATIVE GENOMICS',
+f=Figure(W,1440,'GENOASTRA   /   CASE 3   ·   COMPARATIVE GENOMICS',
          'Shared synteny in baboons and crested gibbons',
          f'4 Papio and 5 Nomascus genomes     ·     {len(B):,} collinear blocks     ·     {sum(M.values()):,} shared markers     ·     5 kb minimum span per genome')
 def band(l,r,u,v,y,z,col,alpha):
@@ -111,7 +112,7 @@ def ruler(x,y,w,l):
 panel(185,'A','Chromosomal distribution of nine-way blocks')
 f.txt(1592,184,'Ribbon color follows the olive baboon chromosome',19,slate,'end')
 f.txt(50,236,taxa[0],22,ink,b=True,i=True)
-f.txt(251,236,'Olive baboon',19,slate)
+f.txt(245,236,'Olive baboon',19,slate)
 ruler(1430,229,1e8*scale,'100 Mb')
 ya,yb=299,601
 for t in sorted(T,key=lambda ns:-abs(sum(interval(ns,0))-sum(interval(ns,4)))):
@@ -129,19 +130,22 @@ for i,y,dy in [(0,ya-9,-1),(4,yb+8,1)]:
     f.dot(x,y,7,'white',ink)
     f.dot(x,y,3,ink)
 f.txt(50,684,taxa[4],22,ink,b=True,i=True)
-f.txt(335,684,'Northern white-cheeked gibbon',19,slate)
-f.txt(1592,684,'′  Reversed for display       ◉  Region in panel B',19,slate,'end')
+f.txt(353,684,'Northern white-cheeked gibbon',19,slate)
+f.txt(1325,684,'′  Reversed for display',19,slate,'end')
+f.dot(1372,677,7,'white',ink)
+f.dot(1372,677,3,ink)
+f.txt(1394,684,'Region in panel B',19,slate)
 f.txt(50,726,f'{len(T):,} ribbons summarize {len(shown):,} of {len(B):,} blocks. Each ribbon spans at least five blocks on the two chromosome tracks and includes intervening gaps.',18,slate)
 f.line(44,753,1595,753)
 panel(802,'B','A conserved interval in all nine assemblies')
 f.txt(1590,801,f'{len(Z)} blocks     ·     {sum(M[n] for n in Z):,} shared markers',20,teal,'end',True)
-xs,xe=330,1225
+xs,xe=348,1225
 length=max(extent(Z,i)[1]-extent(Z,i)[0]+1 for i in I)
 sc=(xe-xs)/length
 zz=['#196C8E','#41A998','#DE9543','#B34C70','#7667B2','#418DC0','#94AD56','#D2654B','#15817F']
 f.txt(50,857,'Species',18,slate,b=True)
 f.txt(1276,857,'Sequence and native range (bp)',18,slate,b=True)
-f.txt(330,857,'Blocks in olive baboon order',18,slate,b=True)
+f.txt(348,857,'Block order and shared markers',18,slate,b=True)
 kb=next(z for z in [100,50,20,10,5,2,1] if z*1000*sc<=115)
 ruler(1036,850,kb*1000*sc,str(kb)+' kb')
 def span(n,i):
@@ -149,6 +153,11 @@ def span(n,i):
     l,r=extent(Z,i)
     return ((xs+(x-l)*sc,xs+(y-l+1)*sc) if t=='+' else (xs+(r-y)*sc,xs+(r-x+1)*sc))
 def track(i): return 902+i*53
+markers=[]
+for row in rows(D/'anchors.tsv.gz'):
+    if int(row['block'])>max(Z): break
+    if int(row['block']) in Z: markers.append(row)
+assert len(markers)==sum(M[n] for n in Z)
 for i in range(8):
     for j,n in enumerate(Z):
         band(*span(n,i),*span(n,i+1),track(i)+8,track(i+1)-8,zz[j%len(zz)],.32)
@@ -159,16 +168,20 @@ for i in I:
     yy=track(i)
     f.box(46,yy-14,5,28,c)
     f.txt(64,yy+7,taxa[i],20,ink,i=True)
-    f.txt(304,yy+6,'+' if t=='+' else '−',20,c,'middle',True)
+    f.txt(316,yy+6,'+' if t=='+' else '−',20,c,'middle',True)
     f.line(xs,yy,xs+(r-l+1)*sc,yy,'#BDCDD5',4)
     for j,n in enumerate(Z):
         a,b=span(n,i)
         f.box(a,yy-9,b-a,18,zz[j%len(zz)])
+    for row in markers:
+        mid=int(row[codes[i]])+10
+        xx=xs+sc*((mid-l+.5) if t=='+' else (r-mid+.5))
+        f.line(xx,yy-9,xx,yy-2,'#FFFFFF',1.4)
     label=('   ·   chr '+chrom[s][0]) if i in (0,4) else ''
     f.txt(1276,yy-2,s+label,16,ink,b=True)
     f.txt(1276,yy+18,f'{l:,}–{r:,}',16,slate)
 f.line(44,1365,1595,1365)
-f.txt(47,1407,'Each row follows one native sequence. Signs give its orientation relative to P. anubis. Colors distinguish neighboring blocks. Gray lines mark gaps.',18,slate)
+f.txt(47,1407,'Signs show orientation relative to P. anubis. Colors mark blocks, white ticks locate shared 21-mers and gray lines show gaps.',18,slate)
 f.save(D/'synteny.svg')
 with open(D/'detail.tsv','w') as out:
     print('block','code','species','sequence','start','end','strand','markers','color',sep='\t',file=out)

@@ -1,0 +1,62 @@
+name: Draw nine-way synteny and verify assembly coordinates
+on:
+  push:
+    branches: [examples/primate-55]
+    paths: ['.github/workflows/casestyle-release.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  view:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /examples/primates/reticulation/synteny/
+            /scripts/mumsyn.py
+            /examples/primates/conflict/drawing.py
+            /examples/primates/reticulation/results/tables/provenance.tsv
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51244217185
+          pattern: 'joint-blocks'
+          path: examples/primates/reticulation/synteny/results/
+          merge-multiple: true
+      - run: |
+          cd examples/primates/reticulation/synteny/
+          python3 -u plot.py
+          python3 -m pip install --disable-pip-version-check --target "$RUNNER_TEMP/render" cairosvg pillow
+          export PYTHONPATH="$RUNNER_TEMP/render"
+          python3 export.py
+          python3 - <<'PY'
+          from PIL import Image
+          im=Image.open('results/synteny.png')
+          assert im.width==3600
+          im.thumbnail((1460,1460))
+          im.convert('RGB').save('/tmp/check.jpg',quality=84)
+          PY
+          echo PREVIEW
+          base64 -w 4000 /tmp/check.jpg
+          echo END_PREVIEW
+      - name: Check marker order, display ranges and sequence identity
+        run: |
+          cd examples/primates/reticulation/synteny/
+          python3 verify.py
+          cd results
+          sha256sum *.tsv *.gz *.svg *.pdf *.png > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - name: Publish the new synteny tables and figures
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f -- examples/primates/reticulation/synteny/results/
+          git diff --cached --check
+          git commit -qm 'Publish validated nine-species synteny blocks, marker coordinates and vector figures'
+          git -c credential.helper='!gh auth git-credential' push origin HEAD:refs/heads/examples/primate-55
+          echo COMMIT=$(git rev-parse HEAD)
