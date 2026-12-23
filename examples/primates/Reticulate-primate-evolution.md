@@ -4,7 +4,7 @@
 
 [Study design](#study-design) · [Phylogenetic results](#phylogenetic-results) · [Genome synteny](#genome-synteny) · [Interpretation](#interpretation-and-limitations) · [Reproducibility](#data-and-reproducibility) · [中文摘要](#中文摘要)
 
-[Synteny PDF](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/da36992ea84c0e8364daeedffd9f45b67e58a70f/examples/primates/reticulation/synteny/results/synteny.pdf) · [Network PDF](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/f8972c58c65eaccd9dcb94d0390f5d9086e72b15/examples/primates/reticulation/results/figures/networks.pdf) · [Assemblies](https://github.com/Wzhennan-icmm/GenoAstra/blob/f8972c58c65eaccd9dcb94d0390f5d9086e72b15/examples/primates/reticulation/results/tables/provenance.tsv) · [Data](https://github.com/Wzhennan-icmm/GenoAstra/tree/f8972c58c65eaccd9dcb94d0390f5d9086e72b15/examples/primates/reticulation/results) · [Analysis code](https://github.com/Wzhennan-icmm/GenoAstra/blob/f8972c58c65eaccd9dcb94d0390f5d9086e72b15/examples/primates/reticulation/README.md)
+[Synteny PDF](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/c7013f6186b0f370753cbff75c742d905ed84533/examples/primates/reticulation/chromosomes/results/multi.pdf) · [Network PDF](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/f8972c58c65eaccd9dcb94d0390f5d9086e72b15/examples/primates/reticulation/results/figures/networks.pdf) · [Assemblies](https://github.com/Wzhennan-icmm/GenoAstra/blob/f8972c58c65eaccd9dcb94d0390f5d9086e72b15/examples/primates/reticulation/results/tables/provenance.tsv) · [Data](https://github.com/Wzhennan-icmm/GenoAstra/tree/f8972c58c65eaccd9dcb94d0390f5d9086e72b15/examples/primates/reticulation/results) · [Analysis code](https://github.com/Wzhennan-icmm/GenoAstra/blob/f8972c58c65eaccd9dcb94d0390f5d9086e72b15/examples/primates/reticulation/README.md)
 
 ### Study design
 
@@ -134,28 +134,51 @@ We drew two non-overlapping sets of 100 windows, five per baboon chromosome or f
 
 ### Genome synteny
 
-We selected the six species in the two focal triplets and three close relatives. *P. anubis* provides the comparison for the two yellow baboons. *N. leucogenys* and *N. annamensis* let us compare the white-cheeked and buff-cheeked species within each group. We used one assembly per species, including yellow baboon 1002 and *N. siki* KIZ-2021_17.
+How do chromosome arrangements differ across the two groups? We compared **five papionins and four gibbons** using the same chromosome-scale layout as [Case 2](https://github.com/Wzhennan-icmm/GenoAstra/wiki/Primate-phylogenomics#genome-synteny). Every ribbon connects the same block across all nine genomes. The map includes both *Papio* species with chromosome assemblies in the screen and representatives of all four gibbon genera.
 
-[![Chromosomal distribution of shared blocks and a nine-track view of the original Papio and Nomascus sequences](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/da36992ea84c0e8364daeedffd9f45b67e58a70f/examples/primates/reticulation/synteny/results/synteny.png)](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/da36992ea84c0e8364daeedffd9f45b67e58a70f/examples/primates/reticulation/synteny/results/synteny.pdf)
+[![Nine full genome tracks ordered by the Case 2 tree, with chromosome-scale ribbons connecting all five papionins and four gibbons](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/c7013f6186b0f370753cbff75c742d905ed84533/examples/primates/reticulation/chromosomes/results/multi.png)](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/c7013f6186b0f370753cbff75c742d905ed84533/examples/primates/reticulation/chromosomes/results/multi.pdf)
 
-**Figure 5. Nine-way synteny in four baboons and five crested gibbons.** **Panel A** maps the nine-species blocks to autosomal positions in the two chromosome assemblies. The 170 ribbons summarize 26,689 of the 26,850 blocks. Colors follow the olive baboon chromosome. **Panel B** enlarges the marked interval, which contains five blocks and 88 shared 21-mers. White ticks mark the 21-mers on the original sequences in all nine assemblies. Signs give the orientation of each sequence relative to *P. anubis*. Colors in B identify individual blocks. The gray segments are gaps between blocks.
+**Figure 5. Genome-wide synteny in papionins and gibbons.** Each of the **474 ribbons** passes through nine tracks on a common physical scale. Colors identify the *Papio anubis* chromosome. The tree on the left gives the order of the species in the pruned 60-taxon maximum-likelihood tree. Chromosome labels follow each assembly. A prime (′) marks reversal for display. The values beside each species give the total non-overlapping block span and its percentage of the plotted track.
 
-[Vector PDF](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/da36992ea84c0e8364daeedffd9f45b67e58a70f/examples/primates/reticulation/synteny/results/synteny.pdf) · [Editable SVG](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/da36992ea84c0e8364daeedffd9f45b67e58a70f/examples/primates/reticulation/synteny/results/synteny.svg) · [Full PNG](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/da36992ea84c0e8364daeedffd9f45b67e58a70f/examples/primates/reticulation/synteny/results/synteny.png) · [All 241,650 intervals](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/da36992ea84c0e8364daeedffd9f45b67e58a70f/examples/primates/reticulation/synteny/results/blocks.tsv.gz) · [Detail coordinates](https://github.com/Wzhennan-icmm/GenoAstra/blob/da36992ea84c0e8364daeedffd9f45b67e58a70f/examples/primates/reticulation/synteny/results/detail.tsv) · [Plotting script](https://github.com/Wzhennan-icmm/GenoAstra/blob/da36992ea84c0e8364daeedffd9f45b67e58a70f/examples/primates/reticulation/synteny/plot.py)
+[Vector PDF](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/c7013f6186b0f370753cbff75c742d905ed84533/examples/primates/reticulation/chromosomes/results/multi.pdf) · [Editable SVG](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/c7013f6186b0f370753cbff75c742d905ed84533/examples/primates/reticulation/chromosomes/results/multi.svg) · [Full PNG](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/c7013f6186b0f370753cbff75c742d905ed84533/examples/primates/reticulation/chromosomes/results/multi.png) · [All 4,266 intervals](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/c7013f6186b0f370753cbff75c742d905ed84533/examples/primates/reticulation/chromosomes/results/segments.tsv) · [Chromosome order](https://github.com/Wzhennan-icmm/GenoAstra/blob/c7013f6186b0f370753cbff75c742d905ed84533/examples/primates/reticulation/chromosomes/results/layout.tsv) · [Display tree](https://github.com/Wzhennan-icmm/GenoAstra/blob/c7013f6186b0f370753cbff75c742d905ed84533/examples/primates/reticulation/chromosomes/results/display_tree.nwk) · [Per-genome coverage](https://github.com/Wzhennan-icmm/GenoAstra/blob/c7013f6186b0f370753cbff75c742d905ed84533/examples/primates/reticulation/chromosomes/results/summary.tsv)
 
-**Follow olive baboon chromosome 1.** Its 2,607 blocks map to four chromosomes of the northern white-cheeked gibbon. Chromosome 12 carries 1,376, chromosome 5 carries 758, chromosome 9 carries 282 and chromosome 24 carries 191. Panel B follows a 47,085 bp interval on olive baboon chromosome 1 (195,546,103–195,593,187) to chromosome 12 of the gibbon (38,215,306–38,262,097). This correspondence alone cannot place a rearrangement on a particular branch.
+**Follow the blue ribbons from chromosome 1.** All 27 blocks on olive baboon chromosome 1 map to chromosome 1 in both the Guinea baboon and the gelada. In the northern white-cheeked gibbon, the same blocks occur on chromosomes 12 (11 blocks), 24 (8), 5 (6) and 9 (2). In the eastern hoolock gibbon they span five chromosomes. The map shows how these intervals are distributed today. Assigning individual rearrangements to ancestral branches would require additional evidence.
 
-**What the blocks measure.** The nine-way screen retained **26,850 blocks** supported by **448,857 shared markers**. The non-overlapping spans cover 190.79 Mb of *P. anubis* (7.36% of the autosomal sequence) and 190.75 Mb of *N. leucogenys* (6.78%). These spans include bases between markers. Raising the minimum span from 5 to 10 kb in every species retains 2,504 blocks. The selection favors conserved sequence and cannot measure the fraction of either genome that has been introgressed.
+The **4,266 intervals** span 74.7–90.7% of the plotted sequence per genome. Four Y chromosomes have no qualifying nine-way blocks and remain visible on the map.
+
+**Scope of the comparison.** We retained *P. anubis* and *Nomascus leucogenys*, the two reference species used for window discovery. The other seven assemblies in the earlier comparison were at scaffold or contig level. We selected chromosome-scale relatives for this map, including chromosome-level versions of *P. papio* and *Theropithecus gelada*. The D, SNaQ and BPP analyses above retain their original species and samples. The ribbons show chromosome structure and cannot identify the direction or boundaries of gene flow.
 
 <details>
-<summary>Marker selection, chaining and display rules</summary>
+<summary>Genome accessions and sequence coverage</summary>
 
-We sampled canonical 21-mers at a deterministic rate of 1/128. Each marker had to occur exactly once in each complete assembly, including unplaced sequences. Of 3,054,761 common markers, 3,033,702 mapped to autosomes in both chromosome references. We kept *P. anubis* 20A and 20B separate.
+| Species | Assembly | Records | Track length (Mb) | Primary nuclear assembly represented |
+|---|---|---:|---:|---:|
+| *Papio anubis* | [GCA_008728515.2](https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_008728515.2/) | 23 | 2741.6 | 95.5% |
+| *Papio papio* | [GCA_028645565.1](https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_028645565.1/) | 21 | 2443.9 | 84.0% |
+| *Theropithecus gelada* | [GCA_028533075.1](https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_028533075.1/) | 21 | 2568.4 | 89.2% |
+| *Macaca mulatta* | [GCF_049350105.2](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_049350105.2/) | 22 | 3115.1 | 100.0% |
+| *Macaca nemestrina* | [GCF_043159975.1](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_043159975.1/) | 22 | 3060.6 | 98.2% |
+| *Nomascus leucogenys* | [GCF_040113115.1](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_040113115.1/) | 27 | 2971.3 | 96.8% |
+| *Hoolock leuconedys* | [GCA_047372625.1](https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_047372625.1/) | 19 | 2760.6 | 100.0% |
+| *Symphalangus syndactylus* | [GCF_028878055.3](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_028878055.3/) | 26 | 3262.9 | 100.0% |
+| *Hylobates pileatus* | [GCA_021498465.1](https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_021498465.1/) | 22 | 2825.5 | 99.1% |
 
-A block requires at least six non-overlapping markers, a span of at least 5 kb per species, consistent orientation and uninterrupted marker order on a single sequence in each assembly. Consecutive starts are at most 1.5 kb apart. Their distances differ by at most 100 bp across the nine tracks. GenoAstra’s `build_blocks` must retain the identical marker set on all eight projections from *P. anubis*. The figure uses the GenoAstra SVG renderer with a [case-specific plotting script](https://github.com/Wzhennan-icmm/GenoAstra/blob/da36992ea84c0e8364daeedffd9f45b67e58a70f/examples/primates/reticulation/synteny/plot.py).
+The 203 chromosome and linkage-group records span 25.75 Gb. The last column divides displayed sequence length by the size of the primary nuclear assembly. Available sex chromosomes are included. We retained the two separately deposited parts of *P. anubis* chromosome 20 as 20A and 20B. LG01–LG22 are the deposited linkage groups of the pileated gibbon. The remaining unlocalized and unplaced sequences are excluded.
 
-Panel A groups blocks on the same chromosome pair and strand with gaps up to 3 Mb and gap differences up to 1 Mb. Ribbons span at least five blocks and include gaps. The gibbon chromosomes follow the median position of their blocks in the baboon assembly. A prime marks a display reversal. Panel B selects a region by cumulative shared block span, independently of D or network scores. Each row uses one original sequence. The direction of a scaffold alone provides no evidence of an evolutionary inversion.
+[Assembly manifest](https://github.com/Wzhennan-icmm/GenoAstra/blob/c7013f6186b0f370753cbff75c742d905ed84533/examples/primates/reticulation/chromosomes/panel.tsv) · [Sequence accessions and lengths](https://github.com/Wzhennan-icmm/GenoAstra/blob/c7013f6186b0f370753cbff75c742d905ed84533/examples/primates/reticulation/chromosomes/results/chromosomes.tsv) · [FASTA and report checksums](https://github.com/Wzhennan-icmm/GenoAstra/blob/c7013f6186b0f370753cbff75c742d905ed84533/examples/primates/reticulation/chromosomes/results/checksums.tsv)
 
-[Exact marker positions](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/da36992ea84c0e8364daeedffd9f45b67e58a70f/examples/primates/reticulation/synteny/results/anchors.tsv.gz) · [Per-species totals](https://github.com/Wzhennan-icmm/GenoAstra/blob/da36992ea84c0e8364daeedffd9f45b67e58a70f/examples/primates/reticulation/synteny/results/totals.tsv) · [Ribbons and block IDs](https://github.com/Wzhennan-icmm/GenoAstra/blob/da36992ea84c0e8364daeedffd9f45b67e58a70f/examples/primates/reticulation/synteny/results/ribbons.tsv) · [Display order](https://github.com/Wzhennan-icmm/GenoAstra/blob/da36992ea84c0e8364daeedffd9f45b67e58a70f/examples/primates/reticulation/synteny/results/layout.tsv) · [Methods and assembly accessions](https://github.com/Wzhennan-icmm/GenoAstra/blob/da36992ea84c0e8364daeedffd9f45b67e58a70f/examples/primates/reticulation/synteny/README.md)
+</details>
+
+<details>
+<summary>Shared-block criteria and sensitivity to marker spacing</summary>
+
+GenoAstra evaluated all 36 species pairs. For each pair we sampled canonical 21-mers at 1/128, restricted them to unique occurrences in the chromosome sets and chained collinear runs. For the nine-way intersection, we used a deterministic subset at 1/2,048. Of 110,273 markers shared by the nine assemblies, 106,135 fell within strand-compatible chain intervals in all 36 comparisons.
+
+Each block requires at least five non-overlapping markers in consistent order on every chromosome track, at least 100 kb of span per species and a maximum threefold length ratio. We allowed successive markers to be at most 500 kb apart on every track. After excluding overlapping intervals, the map retained 103,100 markers. All accepted blocks are drawn.
+
+Changing the maximum step to 250 kb or 1 Mb yielded 846 and 361 blocks, respectively. Spans include intervening gaps. The percentage in the figure measures the union of block spans on a track. An uncolored interval may reflect divergence, assembly gaps or failure of the shared-block criteria in any one of the nine species.
+
+[Pairwise evidence](https://github.com/Wzhennan-icmm/GenoAstra/blob/c7013f6186b0f370753cbff75c742d905ed84533/examples/primates/reticulation/chromosomes/results/pairs.tsv) · [Shared markers](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/c7013f6186b0f370753cbff75c742d905ed84533/examples/primates/reticulation/chromosomes/results/evidence.tsv.gz) · [Block boundaries](https://github.com/Wzhennan-icmm/GenoAstra/blob/c7013f6186b0f370753cbff75c742d905ed84533/examples/primates/reticulation/chromosomes/results/blocks.tsv) · [Spacing sensitivity](https://github.com/Wzhennan-icmm/GenoAstra/blob/c7013f6186b0f370753cbff75c742d905ed84533/examples/primates/reticulation/chromosomes/results/sensitivity.tsv) · [Coordinates used in the SVG](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/c7013f6186b0f370753cbff75c742d905ed84533/examples/primates/reticulation/chromosomes/results/displayed.tsv)
 
 </details>
 
@@ -184,21 +207,25 @@ Mapping used minimap2 2.26. IQ-TREE 2.0.7 estimated the window trees under HKY. 
 
 #### Verify and redraw Figure 5
 
-From the repository root in the checkout above, switch to the archived synteny analysis. The commands verify every published file and check the block membership, coordinates and marker order before redrawing the SVG.
+From the repository root in the checkout above, switch to the archived chromosome analysis. The following commands verify the figure and redraw it from the published native intervals.
 
 ```bash
-git checkout da36992ea84c0e8364daeedffd9f45b67e58a70f
-cd examples/primates/reticulation/synteny
-(cd results && sha256sum -c SHA256SUMS)
-python3 verify.py
-python3 plot.py
+git checkout c7013f6186b0f370753cbff75c742d905ed84533
+d=examples/primates/reticulation/chromosomes
+(cd "$d/results" && sha256sum -c SHA256SUMS)
+python3 "$d/verify.py" "$d/results"
+python3 examples/primates/multispecies/plot_multi.py \
+  --tree examples/primates/conflict/results/trees/sixty/concat.nwk \
+  --data "$d/results" --out "$d/results" --names "$d/names.tsv" \
+  --display-clade Nleu Hleu Ssyn Hpil \
+  --title "Genome-wide synteny in papionins and gibbons"
 ```
 
-The expected counts are 26,850 blocks, 448,857 markers, 26,689 blocks in the overview and five in the detail. The [full workflow](https://github.com/Wzhennan-icmm/GenoAstra/blob/da36992ea84c0e8364daeedffd9f45b67e58a70f/examples/primates/reticulation/synteny/README.md) also covers indexing the nine assemblies and exporting the [PDF](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/da36992ea84c0e8364daeedffd9f45b67e58a70f/examples/primates/reticulation/synteny/results/synteny.pdf). [Checksums](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/da36992ea84c0e8364daeedffd9f45b67e58a70f/examples/primates/reticulation/synteny/results/SHA256SUMS)
+The verifier checks 474 complete paths and 4,266 native intervals. The [full protocol](https://github.com/Wzhennan-icmm/GenoAstra/blob/c7013f6186b0f370753cbff75c742d905ed84533/examples/primates/reticulation/chromosomes/README.md) includes sequence downloads, chaining and vector export. [SHA-256](https://github.com/Wzhennan-icmm/GenoAstra/blob/c7013f6186b0f370753cbff75c742d905ed84533/examples/primates/reticulation/chromosomes/results/SHA256SUMS)
 
 ### 中文摘要
 
-在冠长臂猿中，单环模型对留出染色体上的四元组频率预测更好，更换南白颊长臂猿组装后仍能观察到这一优势。在狒狒中，第一个环主要改善了南部三个物种以外的预测。72 个固定历史模型均通过参数诊断，部分物种的姐妹群关系仍随位点选择而改变。4 种狒狒和 5 种冠长臂猿共同支持 26,850 个共线性区块。图 5 追踪了其中 5 个区块在九份组装上的原始位置，不能据此确定基因流的方向或区段。
+在冠长臂猿中，单环模型对留出染色体上的四元组频率预测更好，更换南白颊长臂猿组装后仍能观察到这一优势。在狒狒中，第一个环主要改善了南部三个物种以外的预测。72 个固定历史模型均通过参数诊断，部分物种的姐妹群关系仍随位点选择而改变。图 5 展示 5 种狒狒族物种与 4 种长臂猿的全基因组共线性。474 个区块贯穿全部九条轨道，覆盖各轨道长度的 74.7% 至 90.7%。共线性图单独选用染色体级近缘物种，基因流检验仍使用原有样本。
 
 ---
 

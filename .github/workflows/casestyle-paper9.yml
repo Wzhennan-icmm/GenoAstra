@@ -1,0 +1,72 @@
+name: Replace the Case 3 figure with the verified nine-genome map
+on:
+  push:
+    branches: [examples/primate-55]
+    paths: ['.github/workflows/casestyle-paper9.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /examples/primates/reticulation/Home.md
+            /examples/primates/Reticulate-primate-evolution.md
+            /examples/primates/reticulation/chromosomes/
+            /examples/primates/conflict/results/trees/sixty/concat.nwk
+            /examples/primates/multispecies/plot_multi.py
+            /scripts/mumsyn.py
+      - name: Reproduce the coordinates and check the live assets
+        run: |
+          d=examples/primates/reticulation/chromosomes
+          (cd "$d/results" && sha256sum --quiet -c SHA256SUMS)
+          python3 "$d/verify.py" "$d/results"
+          python3 examples/primates/multispecies/plot_multi.py --tree examples/primates/conflict/results/trees/sixty/concat.nwk --data "$d/results" --out recheck --names "$d/names.tsv" --display-clade Nleu Hleu Ssyn Hpil --title "Genome-wide synteny in papionins and gibbons"
+          for f in multi.svg displayed.tsv layout.tsv summary.tsv display_tree.nwk; do cmp "$d/results/$f" "recheck/$f"; done
+          for f in multi.png multi.pdf multi.svg; do
+            curl --retry 4 --retry-all-errors -fsSL "https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/c7013f6186b0f370753cbff75c742d905ed84533/$d/results/$f" -o "/tmp/$f"
+            cmp "$d/results/$f" "/tmp/$f"
+          done
+          git clone -q --depth 1 https://github.com/Wzhennan-icmm/GenoAstra.wiki.git "$RUNNER_TEMP/wiki"
+          test "$(git -C "$RUNNER_TEMP/wiki" rev-parse HEAD)" = 883df2ac135700aab1fe9e29c55f15d9b02b5de7
+          cp "examples/primates/reticulation/Home.md" "$RUNNER_TEMP/wiki/Home.md"
+          cp "examples/primates/Reticulate-primate-evolution.md" "$RUNNER_TEMP/wiki/Reticulate-primate-evolution.md"
+          cd "$RUNNER_TEMP/wiki"
+          python3 - <<'PY'
+          from pathlib import Path
+          import subprocess,re
+          for p in ['Home.md','Reticulate-primate-evolution.md']:
+              old=subprocess.check_output(['git','show','HEAD:'+p]).decode()
+              new=Path(p).read_text()
+              assert not any(w in new for w in ['26,850','448,857','26,689','ASSET','undefined','/synteny/results/','{blocks}','{intervals}','da36992ea84c0e8'])
+              assert 'chromosomes/results/multi.pdf' in new
+              if p.startswith('Reticulate'):
+                  assert old.split('### Study design')[1].split('### Genome synteny')[0]==new.split('### Study design')[1].split('### Genome synteny')[0]
+                  assert old.split('### Interpretation and limitations')[1].split('#### Verify and redraw Figure 5')[0]==new.split('### Interpretation and limitations')[1].split('#### Verify and redraw Figure 5')[0]
+                  assert new.count('![')==5 and new.count('chromosomes/results/multi.png')==2
+                  assert new.count('<details>')==new.count('</details>')
+                  assert new.count(chr(96)*3)%2==0
+              for x in re.findall(r'\]\((https?://[^)\n]+)\)',old):
+                  if '/synteny/' not in x:assert x in new,x
+          PY
+          git diff --check
+      - name: Publish and verify the homepage and article on a fresh clone
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP/wiki"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- Home.md Reticulate-primate-evolution.md
+          git commit -qm 'Show shared synteny across nine full chromosome tracks in Case 3'
+          git -c credential.helper='!gh auth git-credential' push origin HEAD
+          git clone -q --depth 1 https://github.com/Wzhennan-icmm/GenoAstra.wiki.git ../readback
+          for f in *.md; do cmp "$f" "../readback/$f"; done
+          grep -F '**Figure 5.' ../readback/Reticulate-primate-evolution.md
+          echo WIKI_COMMIT=$(git -C ../readback rev-parse HEAD)
