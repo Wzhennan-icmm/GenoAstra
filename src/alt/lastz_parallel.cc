@@ -4,7 +4,9 @@
 #include <algorithm>
 #include <atomic>
 #include <cerrno>
+#include <chrono>
 #include <cmath>
+#include <condition_variable>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -15,6 +17,7 @@
 #include <set>
 #include <sstream>
 #include <stdexcept>
+#include <system_error>
 #include <thread>
 #include <unordered_set>
 
@@ -311,6 +314,10 @@ record_source file_source(const std::string& path) {
   return [path](const std::function<void(const std::string&, const std::string&)>& f) {
     gzFile fp = path == "-" ? gzdopen(0, "r") : gzopen(path.c_str(), "r");
     if(!fp) throw std::runtime_error("can't open '" + path + "': " + strerror(errno));
+    struct close_input {
+      gzFile file;
+      ~close_input() { gzclose(file); }
+    } guard{fp};
     gzbuffer(fp, 1 << 20);
     std::string header, seq;
     bool        in = false;
@@ -336,15 +343,14 @@ record_source file_source(const std::string& path) {
         for(char c : line)
           if(!isspace((unsigned char)c)) seq.push_back(c);
       } else if(!line.empty() && line[0] != ';') {
-        gzclose(fp);
         throw std::runtime_error("'" + path + "' is not a FASTA file");
       }
     }
     flush();
     int         err;
     const char* msg = gzerror(fp, &err);
-    gzclose(fp);
-    if(err != Z_OK && err != Z_STREAM_END) throw std::runtime_error("error reading '" + path + "': " + msg);
+    if(err != Z_OK && err != Z_STREAM_END)
+      throw std::runtime_error("error reading '" + path + "': " + (msg ? msg : "unknown error"));
   };
 }
 
@@ -391,6 +397,36 @@ std::string parallel_run::new_file(const std::string& name) {
   return files_.back();
 }
 
+// Find the smallest possible maximum length for contiguous, whole-query
+// groups. For a fixed limit, filling each group greedily uses the fewest
+// groups. A feasible partition can always be split further at record boundaries.
+static int64_t query_group_limit(const side& S, size_t ngroups) {
+  int64_t lo = 0, hi = 0;
+  for(const auto& seq : S.seqs) {
+    if(seq.len < 0 || seq.len > INT64_MAX - hi)
+      throw std::overflow_error("LASTZ query length exceeds 64-bit range");
+    lo = std::max(lo, seq.len);
+    hi += seq.len;
+  }
+  if(ngroups == 1) return hi;
+  if(ngroups == S.seqs.size()) return lo;
+  while(lo < hi) {
+    const int64_t limit = lo + (hi - lo) / 2;
+    int64_t len = 0;
+    size_t groups = 1;
+    for(const auto& seq : S.seqs) {
+      if(seq.len > limit - len) {
+        if(++groups > ngroups) break;
+        len = 0;
+      }
+      len += seq.len;
+    }
+    if(groups > ngroups) lo = limit + 1;
+    else hi = limit;
+  }
+  return lo;
+}
+
 void parallel_run::plan_groups(side& S, size_t ngroups, bool target, const std::string& prefix,
                                const record_source* src, unsigned step) {
   S.groups.clear();
@@ -401,10 +437,16 @@ void parallel_run::plan_groups(side& S, size_t ngroups, bool target, const std::
     return;
   }
   ngroups = std::max<size_t>(1, std::min(ngroups, S.seqs.size()));
+  // Keep target boundaries unchanged: LASTZ's diagonal hash uses target
+  // positions. For queries, reserve one record for each remaining group.
   const double gsize = (double)S.total / ngroups;
+  const int64_t qlimit = target ? 0 : query_group_limit(S, ngroups);
   side::group  cur { 0, 0, 0, std::string() };
   for(size_t i = 0; i < S.seqs.size(); ++i) {
-    if(cur.last > cur.first && (double)(cur.len + S.seqs[i].len) > gsize * 1.05 && S.groups.size() + 1 < ngroups) {
+    const size_t remaining = ngroups - S.groups.size() - 1;
+    const bool cut = target ? (double)(cur.len + S.seqs[i].len) > gsize * 1.05
+                            : S.seqs[i].len > qlimit - cur.len || S.seqs.size() - i == remaining;
+    if(cur.last > cur.first && remaining > 0 && cut) {
       S.groups.push_back(cur);
       cur = side::group { i, i, 0, std::string() };
     }
@@ -439,10 +481,18 @@ void parallel_run::plan_groups(side& S, size_t ngroups, bool target, const std::
   }
   size_t        idx = 0, curg = (size_t)-1;
   std::ofstream os;
+  auto close_chunk = [&]() {
+    if(!os.is_open()) return;
+    os.close();
+    if(os.fail()) throw std::runtime_error("error writing LASTZ chunk '" + names[curg] + "'");
+  };
   (*src)([&](const std::string& header, const std::string& seq) {
+      if(idx >= S.group_of.size() || seq.size() != (size_t)S.seqs[idx].len ||
+         header.substr(0, header.find_first_of(" \t")) != S.ids[idx])
+        throw std::runtime_error("LASTZ input changed while splitting");
       const size_t g = S.group_of[idx];
       if(g != curg) {
-        if(os.is_open()) os.close();
+        close_chunk();
         os.open(names[g]);
         if(!os.good()) throw std::runtime_error("can't write '" + names[g] + "'");
         curg = g;
@@ -456,10 +506,8 @@ void parallel_run::plan_groups(side& S, size_t ngroups, bool target, const std::
       }
       ++idx;
     });
-  if(os.is_open()) {
-    os.close();
-    if(os.fail()) throw std::runtime_error("error writing the chunk files in '" + workdir_ + "' (disk full?)");
-  }
+  close_chunk();
+  if(idx != S.group_of.size()) throw std::runtime_error("LASTZ input shrank while splitting");
 }
 
 void parallel_run::prepare(const file_spec& target, const record_source* tsrc,
@@ -582,11 +630,21 @@ void parallel_run::run(const std::vector<std::string>& opts) {
   std::stable_sort(order.begin(), order.end(), [&](size_t a, size_t b) { return jobs[a].cost > jobs[b].cost; });
 
   const int           nthreads = std::max(1, std::min<int>(opts_.threads, jobs.size()));
-  std::atomic<size_t> next(0), done(0);
+  std::atomic<size_t> next(0);
+  size_t              done = 0;
   std::atomic<bool>   failed(false);
   std::mutex          mtx;
-  std::set<pid_t>     running;
+  std::condition_variable cancel;
   std::string         error;
+
+  // Called with mtx held. Each worker owns its PID until it has reaped it;
+  // never signal another thread's possibly already reaped (and reused) PID.
+  auto fail = [&](const std::string& why) {
+    if(failed) return;
+    failed = true;
+    error = why;
+    cancel.notify_all();
+  };
 
   if(opts_.verbose)
     std::cerr << opts_.prog << ": " << jobs.size() << " LASTZ job" << (jobs.size() > 1 ? "s" : "") << " ("
@@ -604,55 +662,93 @@ void parallel_run::run(const std::vector<std::string>& opts) {
       for(const auto& a : cmd) argv.push_back(const_cast<char*>(a.c_str()));
       argv.push_back(nullptr);
 
-      posix_spawn_file_actions_t fa;
-      posix_spawn_file_actions_init(&fa);
-      if(!out_in_opts)
-        posix_spawn_file_actions_addopen(&fa, 1, j.out.c_str(), O_WRONLY | O_CREAT | O_TRUNC, 0644);
-      else
-        posix_spawn_file_actions_addopen(&fa, 1, "/dev/null", O_WRONLY, 0);
-      posix_spawn_file_actions_addopen(&fa, 2, j.err.c_str(), O_WRONLY | O_CREAT | O_TRUNC, 0644);
-      posix_spawn_file_actions_addopen(&fa, 0, "/dev/null", O_RDONLY, 0);
-      pid_t pid;
-      int   r;
+      using clock = std::chrono::steady_clock;
+      const auto start = clock::now();
+      pid_t pid = -1;
+      auto describe = [&]() {
+        std::ostringstream msg;
+        msg << "job " << order[k] + 1 << '/' << jobs.size()
+            << " T" << j.tg << " Q" << j.qg << " strand="
+            << (j.strand == 1 ? "+" : j.strand == 2 ? "-" : "default") << " pid=" << pid;
+        return msg.str();
+      };
       {
         std::lock_guard<std::mutex> lk(mtx);
-        if(failed) { posix_spawn_file_actions_destroy(&fa); break; }
-        r = posix_spawn(&pid, exe_.c_str(), &fa, nullptr, argv.data(), environ);
-        if(r == 0) running.insert(pid);
-      }
-      posix_spawn_file_actions_destroy(&fa);
-      if(r != 0) {
-        std::lock_guard<std::mutex> lk(mtx);
-        if(!failed) error = "can't execute '" + exe_ + "': " + strerror(r);
-        failed = true;
-        break;
-      }
-      int st = 0;
-      while(waitpid(pid, &st, 0) < 0 && errno == EINTR) {}
-      {
-        std::lock_guard<std::mutex> lk(mtx);
-        running.erase(pid);
-        j.status = WIFEXITED(st) ? WEXITSTATUS(st) : 128 + (WIFSIGNALED(st) ? WTERMSIG(st) : 0);
-        if(j.status != 0 && !failed) {
-          failed = true;
-          std::ifstream      es(j.err);
-          std::ostringstream msg;
-          msg << "LASTZ job failed (exit status " << j.status << "):";
-          for(const auto& a : cmd) msg << ' ' << a;
-          msg << '\n' << es.rdbuf();
-          error = msg.str();
-          for(pid_t p : running) kill(p, SIGTERM);
+        if(failed) break;
+        posix_spawn_file_actions_t fa;
+        int r = posix_spawn_file_actions_init(&fa);
+        if(!r) {
+          if(!out_in_opts)
+            r = posix_spawn_file_actions_addopen(&fa, 1, j.out.c_str(), O_WRONLY | O_CREAT | O_TRUNC, 0644);
+          else
+            r = posix_spawn_file_actions_addopen(&fa, 1, "/dev/null", O_WRONLY, 0);
+          if(!r) r = posix_spawn_file_actions_addopen(&fa, 2, j.err.c_str(), O_WRONLY | O_CREAT | O_TRUNC, 0644);
+          if(!r) r = posix_spawn_file_actions_addopen(&fa, 0, "/dev/null", O_RDONLY, 0);
+          if(!r) r = posix_spawn(&pid, exe_.c_str(), &fa, nullptr, argv.data(), environ);
+          posix_spawn_file_actions_destroy(&fa);
         }
+        if(r) {
+          fail("can't execute '" + exe_ + "': " + strerror(r));
+          break;
+        }
+        if(opts_.verbose > 1) std::cerr << opts_.prog << ": " << describe() << " started\n";
       }
-      const size_t d = ++done;
+
+      // Wake promptly on a sibling's failure, including spawn failures.
+      // Back off while a long alignment runs. No scheduler lock during waitpid.
+      int st = 0;
+      int delay_ms = 1;
+      bool terminating = false, killed = false;
+      clock::time_point deadline;
+      while(true) {
+        const pid_t w = waitpid(pid, &st, WNOHANG);
+        if(w == pid) break;
+        if(w < 0) {
+          const int err = errno;
+          if(err == EINTR) continue;
+          std::lock_guard<std::mutex> lk(mtx);
+          fail(describe() + ": waitpid failed: " + strerror(err));
+          return;
+        }
+        if(failed && !terminating) {
+          kill(pid, SIGTERM);
+          terminating = true;
+          deadline = clock::now() + std::chrono::seconds(2);
+        } else if(terminating && !killed && clock::now() >= deadline) {
+          kill(pid, SIGKILL);
+          killed = true;
+        }
+        std::unique_lock<std::mutex> lk(mtx);
+        cancel.wait_for(lk, std::chrono::milliseconds(delay_ms), [&] { return !terminating && failed.load(); });
+        delay_ms = std::min(50, delay_ms * 2);
+      }
+
+      std::lock_guard<std::mutex> lk(mtx);
+      j.status = WIFEXITED(st) ? WEXITSTATUS(st) : 128 + (WIFSIGNALED(st) ? WTERMSIG(st) : 0);
+      if(j.status != 0 && !failed) {
+        std::ifstream      es(j.err);
+        std::ostringstream msg;
+        msg << "LASTZ job failed (exit status " << j.status << "):";
+        for(const auto& a : cmd) msg << ' ' << a;
+        msg << '\n' << es.rdbuf();
+        fail(msg.str());
+      }
+      ++done;
       if(opts_.verbose > 1) {
-        std::lock_guard<std::mutex> lk(mtx);
-        std::cerr << opts_.prog << ": job " << d << '/' << jobs.size() << " done\n";
+        const auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(clock::now() - start).count();
+        std::cerr << opts_.prog << ": " << describe() << " finished status=" << j.status << " elapsed_ms=" << ms
+                  << " completed=" << done << '/' << jobs.size() << '\n';
       }
     }
   };
   std::vector<std::thread> threads;
-  for(int i = 0; i < nthreads; ++i) threads.emplace_back(worker);
+  threads.reserve(nthreads);
+  try {
+    for(int i = 0; i < nthreads; ++i) threads.emplace_back(worker);
+  } catch(const std::system_error& e) {
+    std::lock_guard<std::mutex> lk(mtx);
+    fail(std::string("can't start LASTZ scheduler thread: ") + e.what());
+  }
   for(auto& t : threads) t.join();
   if(failed) throw std::runtime_error(error);
 }

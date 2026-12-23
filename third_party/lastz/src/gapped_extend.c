@@ -213,6 +213,13 @@ typedef struct aliseg
 #define horzSeg 1				// parallel to sequence 2
 #define vertSeg 2				// parallel to sequence 1
 
+// Lazily sampled segment ends for long, repeatedly probed alignments.
+typedef struct
+	{
+	size_t len;
+	aliseg* sample[];
+	} segindex;
+
 // gapped alignment;  this starts as a single point anchor, and is then extended
 // into an alignment
 
@@ -226,6 +233,7 @@ typedef struct galign
 
 	aliseg*		firstSeg;		// the alignment, in diagonal, vertical and
 	aliseg*		lastSeg;		// .. horizontal segments
+	segindex*	segments;		// optional directory; owned by this alignment
 
 	alignel*	align;			// second form of the alignment, for external
 								// .. consumption only
@@ -243,6 +251,23 @@ typedef struct galign
 	struct galign* next;		// alignments are linked both by increasing
 	struct galign* prev;		// .. start-point and by decreasing end-point
 	} galign;
+
+// Sparse directory over the two existing ordered lists.  Store one entry
+// per block, not per anchor (most anchors never become alignments).  Links
+// remain authoritative for the DP sweep and for the final output order.
+typedef struct
+	{
+	galign* tail;
+	unspos  maxEnd;
+	u32     count;
+	} alignblock;
+
+typedef struct
+	{
+	galign*     head;
+	alignblock* blocks;
+	u32         len, capacity;
+	} alignorder;
 
 // input/output for ydrop_align()
 
@@ -400,10 +425,10 @@ static score    ydrop_one_sided_align (alignio* io, int reversed,
                                     editscript** script,
                                     unspos* end1, unspos* end2);
 static void     dp_ready           (dpMatrix* dynProg, unspos needed);
-static int      msp_left_right     (galign* obi, galign* m);
-static void     get_above_below    (alignio* io, galign* obi, galign* oed);
-static void     align_left_right   (galign* obi, galign* m);
-static void     insert_align       (galign* m, galign** obi, galign** oed);
+static int      msp_left_right     (const alignorder* starts, galign* m);
+static void     get_above_below    (alignio* io, alignorder* starts, alignorder* ends);
+static void     align_left_right   (const alignorder* starts, galign* m);
+static void     insert_align       (galign* m, alignorder* starts, alignorder* ends);
 static void     update_LR_bounds   (int reversed,
                                     aliseg** rightSeg,   aliseg** leftSeg,
                                     galign** rightAlign, galign** leftAlign,
@@ -1034,7 +1059,7 @@ alignel* gapped_extend
 	score			s;
 	alignio			io;
 	galign*			mp, *mpNext;
-	galign*			orderBegInc, *orderEndDec;
+	alignorder		starts = {0}, ends = {0};
 	alignel*		head, *last;
 	aliseg*			bp, *bq;
 	u32				i;
@@ -1047,8 +1072,6 @@ alignel* gapped_extend
 	int				trivialPartIx = -1;
 	u32				freeSlot;
 	u64				pairedBases = 0, newPairedBases;
-
-	orderBegInc = orderEndDec = NULL;	// (compiler appeasement)
 
 	if (scoreThresh.t != 'S')
 		suicidef ("gapped_extend can't handle score threshold %s",
@@ -1146,9 +1169,6 @@ alignel* gapped_extend
 		delayedCheckForTrivial = (inhibitTrivial) && (!partitionedTriviality);
 		}
 
-	if (!doHspsInBatches)					// empty the list of bounding
-		orderBegInc = orderEndDec = NULL;	// ..  alignments
-
 	if ((sp1->p == NULL)  // (seq1 is not partitioned)
 	 && (sp2->p == NULL)  // (seq2 is not partitioned)
 	 && (identical_sequences (seq1, seq2, scoring, &s)))
@@ -1170,7 +1190,7 @@ alignel* gapped_extend
 		    mp->rightSeg2 = NULL;
 		mp->firstSeg = NULL;
 		save_seg (mp, mp->pos1, mp->pos2, mp->end1, mp->end2);
-		insert_align(mp, &orderBegInc, &orderEndDec);
+		insert_align(mp, &starts, &ends);
 		mp->lastSeg = mp->firstSeg;
 		mp->firstSeg->prevSeg = mp->lastSeg->nextSeg = NULL;
 		a = mp->align = malloc_or_die ("gapped_extend", sizeof(alignel));
@@ -1212,7 +1232,7 @@ alignel* gapped_extend
 			mp->rightSeg2 = NULL;
 		mp->firstSeg = NULL;
 		save_seg (mp, mp->pos1, mp->pos2, mp->end1, mp->end2);
-		insert_align(mp, &orderBegInc, &orderEndDec);
+		insert_align(mp, &starts, &ends);
 		mp->lastSeg = mp->firstSeg;
 		mp->firstSeg->prevSeg = mp->lastSeg->nextSeg = NULL;
 		a = mp->align = malloc_or_die ("gapped_extend", sizeof(alignel));
@@ -1259,7 +1279,7 @@ alignel* gapped_extend
 			    mp->rightSeg2 = NULL;
 			mp->firstSeg = NULL;
 			save_seg (mp, mp->pos1, mp->pos2, mp->end1, mp->end2);
-			insert_align(mp, &orderBegInc, &orderEndDec);
+			insert_align(mp, &starts, &ends);
 			mp->lastSeg = mp->firstSeg;
 			mp->firstSeg->prevSeg = mp->lastSeg->nextSeg = NULL;
 			a = mp->align = malloc_or_die ("gapped_extend", sizeof(alignel));
@@ -1291,7 +1311,10 @@ alignel* gapped_extend
 		debugSnoopBatches_1;
 
 		if (doHspsInBatches)					// empty the list of bounding
-			orderBegInc = orderEndDec = NULL;	// .. alignments, for this batch
+			{								// .. alignments, for this batch
+			starts.head = ends.head = NULL;
+			starts.len = ends.len = 0;
+			}
 
 		// convert each anchor in this batch to a gapped extension, processing
 		// the anchors from high score to low (they've previously been sorted
@@ -1332,7 +1355,7 @@ alignel* gapped_extend
 
 			// find the horizontal bounding alignments/segments of this anchor
 
-			if (!msp_left_right (orderBegInc, mp))
+			if (!msp_left_right (&starts, mp))
 				continue;		// (an earlier alignment contains this anchor)
 
 			io.leftAlign  = mp->leftAlign1;
@@ -1348,7 +1371,7 @@ alignel* gapped_extend
 			io.anchor2 = mp->pos2;
 			io.hspId   = mp->hspId;
 			dbg_timing_gapped_extend_sub (debugClockAboveBelow);
-			get_above_below (&io, orderBegInc, orderEndDec);
+			get_above_below (&io, &starts, &ends);
 			dbg_timing_gapped_extend_add (debugClockAboveBelow);
 
 			// if either sequence is partitioned, figure out the limits of the
@@ -1433,8 +1456,8 @@ alignel* gapped_extend
 			// ordered alignment lists
 
 			dbg_timing_gapped_extend_sub (debugClockLeftRight);
-			align_left_right (orderBegInc, mp);
-			insert_align (mp, &orderBegInc, &orderEndDec);
+			align_left_right (&starts, mp);
+			insert_align (mp, &starts, &ends);
 			dbg_timing_gapped_extend_add (debugClockLeftRight);
 
 			// if we have a limit on the number of paired bases we'll
@@ -1472,7 +1495,7 @@ alignel* gapped_extend
 
 		debugSnoopBlocks_3
 
-		for (mp=orderBegInc; mp!=NULL ; mp=mpNext)
+		for (mp=starts.head; mp!=NULL ; mp=mpNext)
 			{
 			mpNext = mp->next;
 			if (mp->align->s < scoreThresh.s)
@@ -1561,6 +1584,7 @@ alignel* gapped_extend
 			// discard an alignment block's segments
 
 		free_up_segments:
+			free_if_valid ("gapped_extend segment index", mp->segments);
 			for (bp=mp->firstSeg ; bp!=NULL ; bp=bq)
 				{ bq = bp->nextSeg;  free_if_valid ("gapped_extend seg", bp); }
 			}
@@ -1569,6 +1593,8 @@ alignel* gapped_extend
 
 	debugSnoopAnchorToGapped_4;
 
+	free_if_valid ("gapped_extend starts", starts.blocks);
+	free_if_valid ("gapped_extend ends", ends.blocks);
 	free_if_valid ("gapped_extend msp[]", msp);
 
 	return head;
@@ -1583,7 +1609,7 @@ discard_alignments:
 
 	debugSnoopBlocks_3b
 
-	for (mp=orderBegInc; mp!=NULL ; mp=mpNext)
+	for (mp=starts.head; mp!=NULL ; mp=mpNext)
 		{
 		mpNext = mp->next;
 
@@ -1591,6 +1617,7 @@ discard_alignments:
 
 		debugSnoopBlocks_5;
 		free_align_list (mp->align);
+		free_if_valid ("gapped_extend segment index", mp->segments);
 
 		for (bp=mp->firstSeg ; bp!=NULL ; bp=bq)
 			{ bq = bp->nextSeg;  free_if_valid ("gapped_extend seg", bp); }
@@ -1598,6 +1625,8 @@ discard_alignments:
 
 	debugSnoopAnchorToGapped_5;
 
+	free_if_valid ("gapped_extend starts", starts.blocks);
+	free_if_valid ("gapped_extend ends", ends.blocks);
 	free_if_valid ("gapped_extend msp[]", msp);
 
 	return NULL;
@@ -1781,28 +1810,23 @@ static galign** init_from_anchors
    (segtable*	anchors,
 	u32			numExtraSlots)
 	{
-	int			numAnchors, numSlots, ix;
-	u32			bytesNeeded, bytesPointers, bytesBlocks;
-	galign**	snakes, *snake;
-	segment*	anchor;
+	const u32 numAnchors = anchors->len;
+	const u64 numSlots = (u64) numAnchors + numExtraSlots;
+	// The callers use u32 slot indices. Compute both aligned byte counts
+	// in u64 before narrowing to size_t, including on 32-bit platforms.
+	const u64 bytesPointers = round_up_16 (numSlots * sizeof(galign*));
+	const u64 bytesBlocks   = round_up_16 (numSlots * sizeof(galign));
+	const u64 bytesNeeded   = bytesPointers + bytesBlocks;
+	galign** snakes, *snake;
+	segment* anchor;
+	u32 ix;
 
-	numAnchors = anchors->len;
-	numSlots   = numAnchors + numExtraSlots;
-
-	// allocate;  note that we allocate extra slots as per note (1) above
-	// $$$ Why is zalloc used here instead of malloc?  If the table is large,
-	// $$$ .. zalloc will spec significant time zeroing it, but why is that
-	// $$$ .. necessary?  This sets the anchor's length to zero, but would it
-	// $$$ .. be more efficient to set that explicitely, so that we don't waste
-	// $$$ .. time clearing out the extra slots which are often not used?
-
-	bytesPointers =  round_up_16 (numSlots * sizeof(galign*));
-	if ((u32max-16) / sizeof(galign) < (u32) numSlots) goto overflow1;
-	bytesBlocks   =  round_up_16 (numSlots * sizeof(galign));
-	bytesNeeded   =  bytesPointers;
-	bytesNeeded   += bytesBlocks;  if (bytesNeeded < bytesBlocks) goto overflow2;
-
-	snakes = (galign**) zalloc_or_die ("init_from_anchors", bytesNeeded);
+	if (numSlots > u32max || bytesNeeded > SIZE_MAX || bytesNeeded > mallocLimit)
+		suicidef ("in init_from_anchors(), table of " u64Fmt " slots (" u64Fmt
+		          " bytes) exceeds the allocation limit; consider raising the"
+		          " scoring threshold or splitting the target",
+		          numSlots, bytesNeeded);
+	snakes = (galign**) zalloc_or_die ("init_from_anchors", (size_t) bytesNeeded);
 	gapped_extend_count_stat (zallocCallsA);
 	gapped_extend_add_stat   (zallocTotalA, bytesNeeded);
 
@@ -1827,26 +1851,6 @@ static galign** init_from_anchors
 		}
 
 	return snakes;
-
-// failure exits
-
-#define suggestions " consider raising scoring threshold (--hspthresh or --exact)" \
-                    " or breaking your target sequence into smaller pieces"
-
-overflow1:
-	suicidef ("in init_from_anchors(), structure size would exceed 2^32"
-	          " (%u + %u*%u)\n"
-	          suggestions,
-	          bytesPointers, sizeof(galign), numSlots);
-	return NULL; // (doesn't get here)
-
-overflow2:
-	suicidef ("in init_from_anchors(), structure size exceeds 2^32"
-	          " (%u + %u)\n"
-	          suggestions,
-	          bytesPointers, bytesBlocks);
-
-	return NULL; // (doesn't get here)
 	}
 
 //----------
@@ -3928,6 +3932,159 @@ static void dp_ready
 	gapped_extend_max_stat (maxDpColumns, needed);
 	}
 
+// Both lists have increasing keys after complementing the end coordinate.
+// Equal keys are inserted before older entries, exactly as in the linear
+// search.  The sweep, in contrast, needs the first strictly greater key.
+
+#define alignBlockSize 64
+
+static unspos order_key (const galign* m, int byEnd)
+	{ return byEnd ? (unspos) ~m->end1 : m->pos1; }
+
+static galign** order_link (galign* m, int byEnd)
+	{ return byEnd ? &m->prev : &m->next; }
+
+static galign** find_link
+   (alignorder* order, unspos key, int byEnd, u32* insertBlock)
+	{
+	u32 lo=0, hi=order->len, mid;
+	galign** link;
+
+	while (lo < hi)
+		{
+		mid = lo + (hi-lo)/2;
+		unspos k = order_key (order->blocks[mid].tail, byEnd);
+		if (k < key || (insertBlock == NULL && k == key)) lo = mid+1;
+		else hi = mid;
+		}
+
+	link = (lo == 0) ? &order->head
+	                 : order_link (order->blocks[lo-1].tail, byEnd);
+	if (insertBlock != NULL) *insertBlock = lo;
+	while (*link != NULL)
+		{
+		unspos k = order_key (*link, byEnd);
+		if (k > key || (insertBlock != NULL && k == key)) break;
+		link = order_link (*link, byEnd);
+		}
+	return link;
+	}
+
+// Split a full block in half.  Only the two new summaries require a
+// traversal; the linked lists themselves never move.
+static void index_align (alignorder* order, galign* m, int byEnd)
+	{
+	u32 ix, n;
+	galign** link = find_link (order, order_key (m, byEnd), byEnd, &ix);
+	galign* p;
+	alignblock* b;
+
+	*order_link (m, byEnd) = *link;
+	*link = m;
+	if (order->len == order->capacity)
+		{
+		order->capacity = order->capacity ? 2*order->capacity : 4;
+		order->blocks = realloc_or_die ("alignment directory", order->blocks,
+		                                 order->capacity * sizeof(alignblock));
+		}
+	if (order->len == 0)
+		{
+		order->blocks[0] = (alignblock) {m, m->end1, 1};
+		order->len = 1;
+		return;
+		}
+	if (ix == order->len) order->blocks[--ix].tail = m;
+	b = &order->blocks[ix];
+	b->count++;
+	if (m->end1 > b->maxEnd) b->maxEnd = m->end1;
+	if (b->count <= alignBlockSize) return;
+
+	memmove (b+1, b, (order->len-ix)*sizeof(alignblock));
+	order->len++;
+	p = ix ? *order_link (b[-1].tail, byEnd) : order->head;
+	for (n=0 ; n<2 ; n++,b++)
+		{
+		u32 i;
+		b->count = n ? alignBlockSize+1 - alignBlockSize/2 : alignBlockSize/2;
+		b->maxEnd = 0;
+		for (i=0 ; i<b->count ; i++)
+			{
+			if (p->end1 > b->maxEnd) b->maxEnd = p->end1;
+			b->tail = p;
+			p = *order_link (p, byEnd);
+			}
+		}
+	}
+
+// Iterate in the original start order.  Prune blocks ending before the
+// inclusive interval; stop as soon as a start is past its upper bound.
+typedef struct
+	{
+	galign* next;
+	const alignblock* block;
+	u32 remaining;
+	} overlap_scan;
+
+static galign* next_overlap (overlap_scan* scan, unspos low, unspos high)
+	{
+	while (scan->next != NULL && scan->next->pos1 <= high)
+		{
+		galign* m = scan->next;
+		if (!scan->remaining)
+			{
+			const alignblock* b = scan->block++;
+			if (b->maxEnd < low)
+				{
+				scan->next = b->tail->next;
+				continue;
+				}
+			scan->remaining = b->count;
+			}
+		scan->remaining--;
+		scan->next = m->next;
+		if (m->end1 >= low) return m;
+		}
+	return NULL;
+	}
+
+// Segment ends are nondecreasing.  Horizontal gaps may share the previous
+// end, so always find the *first* end >= pos, including across sample points.
+// Short probes take the original list path and never allocate an index.
+#define segStride 16
+
+static aliseg* segment_at (galign* m, unspos pos)
+	{
+	aliseg* bp = m->firstSeg;
+	if (bp == NULL || bp->e1 >= pos) return bp;
+	if (m->lastSeg->e1 < pos) return NULL;
+	if (m->segments == NULL)
+		{
+		size_t n, i;
+		for (n=0 ; n < 2*segStride ; n++,bp=bp->nextSeg)
+			if (bp->e1 >= pos) return bp;
+
+		for ( ; bp!=NULL ; bp=bp->nextSeg) n++;
+		size_t len = (n-1)/segStride;
+		m->segments = malloc_or_die ("gapped_extend segment index",
+		                             sizeof(segindex) + len*sizeof(aliseg*));
+		m->segments->len = len;
+		for (bp=m->firstSeg,i=0 ; bp!=NULL ; bp=bp->nextSeg,i++)
+			if (i && i%segStride == 0) m->segments->sample[i/segStride-1] = bp;
+		}
+
+	const segindex* index = m->segments;
+	size_t lo = 0, hi = index->len;
+	while (lo < hi)
+		{
+		size_t mid = lo + (hi-lo)/2;
+		if (index->sample[mid]->e1 < pos) lo = mid+1;
+		else hi = mid;
+		}
+	bp = lo ? index->sample[lo-1]->nextSeg : m->firstSeg;
+	while (bp != NULL && bp->e1 < pos) bp = bp->nextSeg;
+	return bp;
+	}
+
 //----------
 //
 // msp_left_right--
@@ -3939,8 +4096,7 @@ static void dp_ready
 //----------
 //
 // Arguments:
-//	galign*	obi:	The list of (previously computed) alignments, ordered by
-//					.. increasing beginning point.  This may be NULL.
+//	starts:         Prior alignments, ordered by increasing start.
 //	galign*	m:		The MSP to check against the list.
 //
 // Returns:
@@ -3951,9 +4107,11 @@ static void dp_ready
 //----------
 
 static int msp_left_right
-   (galign*	obi,
-	galign*	m)
+   (const alignorder* starts,
+	galign* m)
 	{
+	overlap_scan scan = {starts->head, starts->blocks, 0};
+	galign* obi;
 	unspos	pos1 = m->pos1;
 	unspos	pos2 = m->pos2;
 	unspos	right,  left;
@@ -3969,15 +4127,12 @@ static int msp_left_right
 	// process all alignments in the obi that overlap (along vertical axis)
 	// m's anchor point
 
-	for ( ; (obi!=NULL)&&(obi->pos1<=pos1) ; obi=obi->next)
+	while ((obi = next_overlap (&scan, pos1, pos1)) != NULL)
 		{
-		if (obi->end1 < pos1)
-			continue;
 
 		// invariant: obi->pos1 <= pos1 <= obi->end1
 
-		for (bp=obi->firstSeg ; bp!=NULL ; bp=bp->nextSeg)
-			{ if (bp->e1 >= pos1) break; }
+		bp = segment_at (obi, pos1);
 		if (bp == NULL)
 			continue;
 
@@ -4030,10 +4185,8 @@ static int msp_left_right
 // Arguments:
 //	alignio*	io:		io->anchor1 is the anchor's vertical/seq1 position;
 //						this routine fills in io->belowList and io->aboveList
-//	galign*		obi:	The list of (previously computed) alignments, ordered by
-//						.. increasing beginning point.  This may be NULL.
-//	galign*		oed:	The list of (previously computed) alignments, ordered by
-//						.. decreasing ending point.  This  may be NULL.
+//	starts:             Prior alignments, ordered by increasing start.
+//	ends:               Prior alignments, ordered by decreasing end.
 //
 // Returns:
 //	nothing;  values are written to io->belowList and io->aboveList.
@@ -4041,20 +4194,10 @@ static int msp_left_right
 //----------
 
 static void get_above_below
-   (alignio*	io,
-	galign*		obi,
-	galign*		oed)
+   (alignio* io, alignorder* starts, alignorder* ends)
 	{
-	unspos		pos1 = io->anchor1;
-	galign*		mp;
-
-	for (mp=oed ; mp!=NULL ; mp=mp->prev)
-		{ if (mp->end1 < pos1) break; }
-	io->belowList = mp;
-
-	for (mp=obi ; mp!=NULL ; mp=mp->next)
-		{ if (mp->pos1 > pos1) break; }
-	io->aboveList = mp;
+	io->belowList = *find_link (ends, (unspos) ~io->anchor1, true, NULL);
+	io->aboveList = *find_link (starts, io->anchor1, false, NULL);
 	}
 
 //----------
@@ -4066,8 +4209,7 @@ static void get_above_below
 //----------
 //
 // Arguments:
-//	galign*	obi:	The list of (previously computed) alignments, ordered by
-//					.. increasing beginning point.  This may be NULL.
+//	starts:         Prior alignments, ordered by increasing start.
 //	galign*	m:		The alignment to check.
 //
 // Returns:
@@ -4076,9 +4218,11 @@ static void get_above_below
 //----------
 
 static void align_left_right
-   (galign*	obi,
-	galign*	m)
+   (const alignorder* starts,
+	galign* m)
 	{
+	overlap_scan scan = {starts->head, starts->blocks, 0};
+	galign* obi;
 	unspos	pos1 = m->pos1, pos2 = m->pos2;
 	unspos	end1 = m->end1, end2 = m->end2;
 	unspos	rightOfBottom,  rightOfTop,   leftOfBottom,   leftOfTop;
@@ -4091,16 +4235,16 @@ static void align_left_right
 	mRightOfBottom = mLeftOfBottom = mRightOfTop   = mLeftOfTop = NULL;
 	bRightOfBottom = bRightOfTop   = bLeftOfBottom = bLeftOfTop = NULL;
 
-	for ( ; obi!=NULL ; obi=obi->next)
+	while ((obi = next_overlap (&scan, pos1, end1)) != NULL)
 		{
-		if ((obi->pos1 > end1) || (obi->end1 < pos1))
-			continue;
+		if (obi->pos1 > pos1 && obi->end1 < end1)
+			continue; // touches neither endpoint
 
 		// invariant: obi->pos1 <= end1   and   obi->end1 >= pos1
 		// meaning:   obi overlaps m along vertical/seq1
 
-		for (bp=obi->firstSeg ; bp!=NULL ; bp=bp->nextSeg)
-			{ if ((bp->type != horzSeg) && (bp->e1 >= pos1)) break; }
+		bp = segment_at (obi, pos1);
+		while (bp != NULL && bp->type == horzSeg) bp = bp->nextSeg;
 
 		// invariant: bp is either NULL or the first non-horizontal segment (in
 		// this alignment) that intersects the line y=pos1
@@ -4127,8 +4271,8 @@ static void align_left_right
 				}
 			}
 
-		for ( ; bp!=NULL ; bp=bp->nextSeg)
-			{ if (bp->type != horzSeg && bp->e1 >= end1) break; }
+		if (bp != NULL && bp->e1 < end1) bp = segment_at (obi, end1);
+		while (bp != NULL && bp->type == horzSeg) bp = bp->nextSeg;
 
 		if ((bp != NULL) && (bp->type != horzSeg) && (bp->e1 >= end1))
 			{
@@ -4174,14 +4318,8 @@ static void align_left_right
 //
 // Arguments:
 //	galign*		m:		The MSP that was used to anchor the alignment.
-//	galign**	obi:	Pointer to the list of (previously computed) alignments,
-//						.. ordered by increasing beginning point.  The list may
-//						.. be empty (*obi == NULL).  This is updated by this
-//						.. function.
-//	galign**	oed:	Pointer to the list of (previously computed) alignments,
-//						.. ordered by decreasing ending point.  The list may
-//						.. be empty (*oed == NULL).  This is updated by this
-//						.. function.
+//	starts:         alignment list and directory in increasing start order.
+//	ends:           alignment list and directory in decreasing end order.
 //
 // Returns:
 //	(nothing)
@@ -4208,33 +4346,14 @@ static void align_left_right
 
 
 static void insert_align
-   (galign*		m,
-   	galign**	_obi,
-   	galign**	_oed)
+   (galign* m, alignorder* starts, alignorder* ends)
 	{
-	galign* 	mp;		// (mp scans list,
-	galign*		mq;		//  .. mq is predecessor in scan direction)
-	galign* 	obi = *_obi;
-	galign* 	oed = *_oed;
-
 	if (m->firstSeg == NULL)
 		suicide ("insert_align: null first segment");
 
 	debugSnoopBlocks_6;
-
-	for (mq=NULL,mp=obi ; mp!=NULL ; mq=mp,mp=mp->next)
-		{ if (mp->pos1 >= m->pos1) break; }
-
-	if (mq != NULL) { mq->next = m;   m->next = mp; }
-	           else { m->next = obi;  obi = m;      }
-
-	for (mq=NULL,mp=oed ; mp!=NULL ; mq=mp,mp=mp->prev)
-		{ if (mp->end1 <= m->end1) break; }
-
-	if (mq != NULL) { mq->prev = m;   m->prev = mp; }
-	           else { m->prev = oed;  oed = m;      }
-
-	*(_obi) = obi; *(_oed) = oed;
+	index_align (starts, m, false);
+	index_align (ends, m, true);
 	}
 
 //----------

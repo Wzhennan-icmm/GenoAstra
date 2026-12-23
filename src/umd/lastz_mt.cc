@@ -276,7 +276,10 @@ public:
 
 private:
   bool getline() {
-    if(!std::getline(is_, line_)) return false;
+    if(!std::getline(is_, line_)) {
+      if(is_.bad()) throw std::runtime_error("error reading '" + path_ + "'");
+      return false;
+    }
     if(!line_.empty() && line_.back() == '\r') line_.pop_back();
     return true;
   }
@@ -386,7 +389,14 @@ void merge(const lz::parallel_run& run, const fmt_info& f, const std::string& us
 void copy_file(const std::string& path, std::ostream& os) {
   std::ifstream is(path, std::ios::binary);
   if(!is.good()) throw std::runtime_error("can't read '" + path + "'");
-  os << is.rdbuf();
+  // An empty job is a valid no-hit result. ostream << streambuf would
+  // set failbit in this case, conflating no hits with an output error.
+  char buffer[65536];
+  while(is && os) {
+    is.read(buffer, sizeof(buffer));
+    if(is.gcount()) os.write(buffer, is.gcount());
+  }
+  if(is.bad()) throw std::runtime_error("error reading '" + path + "'");
 }
 
 [[noreturn]] void exec_lastz(const std::string& exe, const std::vector<std::string>& args) {

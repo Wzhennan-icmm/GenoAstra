@@ -9,6 +9,7 @@
 // handed to nucmer in the order of a single LASTZ run.
 
 #include <algorithm>
+#include <cstdlib>
 #include <cstring>
 #include <fstream>
 #include <iostream>
@@ -137,6 +138,7 @@ public:
       has_ = true;
       break;
     }
+    if(is_.bad()) throw std::runtime_error("error reading LASTZ output '" + path_ + "'");
   }
 private:
   std::string   path_;
@@ -202,6 +204,8 @@ int lz_run(const engine_options& o, const char* ref_file, const char* qry_file,
   ro.tmpdir   = o.tmpdir;
   ro.keep_tmp = o.keep_tmp;
   ro.verbose  = o.verbose;
+  const char* progress = std::getenv("GENOASTRA_LASTZ_PROGRESS");
+  if(progress && std::strcmp(progress, "1") == 0) ro.verbose = 2;
   ro.prog     = "nucmer";
   lastz::parallel_run run(ro, exe);
   const lastz::record_source tsrc = lastz::file_source(ref_file), qsrc = lastz::file_source(qry_file);
@@ -242,6 +246,9 @@ int lz_run(const engine_options& o, const char* ref_file, const char* qry_file,
       }
   };
   qsrc([&](const std::string& header, const std::string& seq) {
+      const auto id = header.substr(0, header.find_first_of(" \t"));
+      if(qi >= run.Q.group_of.size() || id != run.Q.ids[qi] || seq.size() != (size_t)run.Q.seqs[qi].len)
+        throw std::runtime_error(std::string("query file '") + qry_file + "' changed during the alignment");
       const size_t qg = run.Q.group_of[qi];
       if(qg != cur_qg) {
         if(cur_qg != (size_t)-1) close_group(cur_qg);
@@ -254,7 +261,7 @@ int lz_run(const engine_options& o, const char* ref_file, const char* qry_file,
       }
       batch.emplace_back();
       query_result& qr = batch.back();
-      qr.name = header.substr(0, header.find_first_of(" \t"));
+      qr.name = id;
       qr.seq  = seq;
       std::ostringstream paf;
       for(int s = 0; s < run.nstrands; ++s)

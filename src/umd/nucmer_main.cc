@@ -710,7 +710,10 @@ int main(int argc, char *argv[]) {
       const int r = mummer::alt::align_files(alt_opts, ref_arg, qry_arg[0], out);
       os.close();
       if(!os.good()) nucmer_cmdline::error() << "Error while writing the output file";
-      if(paf.is_open()) paf.close();
+      if(paf.is_open()) {
+        paf.close();
+        if(!paf.good()) nucmer_cmdline::error() << "Error while writing the PAF file";
+      }
       if(r == 0 && args.dotplot_flag) return draw_dotplot(args, output_file);
       return r;
     } catch(std::exception& e) {
