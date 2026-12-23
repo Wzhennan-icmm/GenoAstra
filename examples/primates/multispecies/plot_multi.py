@@ -54,8 +54,8 @@ def chrom_rank(chrom):
     return [int(x) if i % 2 else x.upper() for i, x in enumerate(re.split(r"(\d+)", chrom))]
 
 
-def pruned_tree(path, meta):
-    """Find the Strepsirrhini split for display, prune, and preserve the unrooted splits."""
+def pruned_tree(path, meta, display_clade=None):
+    """Prune the tree and put the display root on the requested bipartition."""
     source = path.read_text().strip()
     root = ga.parse_newick(source)
     names = {v["species"].replace(" ", "_"): k for k, v in meta.items()}
@@ -88,7 +88,7 @@ def pruned_tree(path, meta):
         return SimpleNamespace(kids=children, keys=sum((t.keys for t in children), []),
                                depth=1+max(t.depth for t in children), rank=children[0].rank)
 
-    outgroup = set(meta).intersection({"Lcat", "Mmur", "Cmed", "Vrub", "Eruf"})
+    outgroup = set(display_clade) if display_clade else set(meta).intersection({"Lcat", "Mmur", "Cmed", "Vrub", "Eruf"})
     if not outgroup:
         raise ValueError("Expected a strepsirrhine for display")
     for n in graph:
@@ -96,10 +96,10 @@ def pruned_tree(path, meta):
             a = oriented(n, m)
             if a and set(a.keys) == outgroup:
                 t = join([oriented(m, n), a])
-                if t.keys[0] != "Hsap":
-                    raise ValueError("Human must be first in panel.tsv")
+                if t.keys[0] != next(iter(meta)):
+                    raise ValueError("The color reference must be first in panel.tsv")
                 return t
-    raise ValueError("The selected tips do not contain the expected suborder split")
+    raise ValueError("The selected tips do not contain the requested split")
 
 
 def newick(t):
@@ -141,15 +141,15 @@ def render_tree(svg, tree, y):
         return x, (top+bot)/2
     draw(tree)
     for code, yy in y.items():
-        c = TEAL if code == "Hsap" else NAVY
+        c = TEAL if code == tree.keys[0] else NAVY
         svg.add(f'<circle cx="146" cy="{yy}" r="5" fill="{c}"/>')
 
 
-def read_inputs(wd, min_span):
+def read_inputs(wd, min_span, names=NAMES):
     panel = list(records(wd/"panel.tsv"))
     meta = {r["code"]: r for r in panel}
-    if len(panel) != 12 or len(meta) != 12 or set(meta) != set(NAMES):
-        raise ValueError("Expected 12 distinct assembly codes")
+    if len(panel) != len(meta) or len(meta) < 2 or set(meta) != set(names):
+        raise ValueError("Expected distinct assembly codes matching the supplied names")
     data = {k: {} for k in meta}
     for row in records(wd/"chromosomes.tsv"):
         code, seq, label = row["code"], row["sequence"], row["chromosome"]
@@ -205,7 +205,7 @@ def union_length(intervals):
     return n
 
 
-def ribbon(svg, tracks, ys, group, block, colour, labels, i):
+def ribbon(svg, tracks, ys, group, block, colour, labels, i, names=NAMES):
     # One vector path per shared block. A change of strand swaps its sides.
     coords, output = [], []
     for t in tracks:
@@ -229,14 +229,15 @@ def ribbon(svg, tracks, ys, group, block, colour, labels, i):
         return " ".join(d)
     a = side([(x, y) for x, z, y in coords])
     b = side([(z, y) for x, z, y in reversed(coords)])
-    h = group["Hsap"]
-    tip = f"{block} · Human chromosome {labels['Hsap'][h.seq][0]} · {h.s:,}–{h.e:,} · {len(coords)} genomes"
+    reference = tracks[0].name
+    h = group[reference]
+    tip = f"{block} · {names[reference]} chromosome {labels[reference][h.seq][0]} · {h.s:,}–{h.e:,} · {len(coords)} genomes"
     svg.add(f'<path id="block-{i}" d="M{a} L{b} Z" fill="{colour}" fill-opacity=".68" fill-rule="evenodd">'
             f'<title>{ga.esc(tip)}</title></path>')
     return output
 
 
-def track_labels(svg, t, data, y, palette):
+def track_labels(svg, t, data, y, palette, reference="Hsap"):
     # Text occupies an independent white lane. Very short chromosomes get
     # staggered labels and small leader lines, never enlarged intervals.
     rect(svg, LEFT-12, y-13, AREA+24, 26, "#FFFFFF")
@@ -246,7 +247,7 @@ def track_labels(svg, t, data, y, palette):
         x, w = t.x0[seq], n*t.scale
         name = c+("′" if seq in t.flip else "")
         tip = f"{t.name} {name} · {seq} · {n:,} bp"
-        if t.name == "Hsap":
+        if t.name == reference:
             rect(svg, x, y-33, w, 17, palette[seq], tip, 2)
         rect(svg, x, y-12, w, 24, PALE, tip, 1.5)
         cx = x+w/2
@@ -270,22 +271,27 @@ def main():
     p.add_argument("--out", required=True, type=Path)
     p.add_argument("--tree", type=Path, default=Path("examples/primates/validation/results/data/all/tree.nwk"))
     p.add_argument("--min-span", type=int, default=1, help="Minimum displayed interval length in every genome, in bp")
+    p.add_argument("--names", type=Path, help="TSV with code and common_name columns, defaults to the Case 2 panel")
+    p.add_argument("--display-clade", nargs="+", help="Codes on one side of the root split used for display")
+    p.add_argument("--title", help="Optional title for the chromosome panel")
     args = p.parse_args()
     if args.min_span < 1:
         p.error("--min-span must be a positive integer")
-    meta, data, blocks, total = read_inputs(args.data, args.min_span)
-    tree = pruned_tree(args.tree, meta)
+    names = {r["code"]: r["common_name"] for r in records(args.names)} if args.names else NAMES
+    meta, data, blocks, total = read_inputs(args.data, args.min_span, names)
+    tree = pruned_tree(args.tree, meta, args.display_clade)
+    reference = tree.keys[0]
     tracks, palette, scale = arrange(data, tree.keys, blocks)
     ys = {code: TOP+i*PITCH for i, code in enumerate(tree.keys)}
     footer = max(ys.values())+80
     args.out.mkdir(parents=True, exist_ok=True)
-    title = f"Chromosome synteny across {len(tracks)} primate genomes"
+    title = args.title or f"Chromosome synteny across {len(tracks)} primate genomes"
     svg = ga.SVG(WIDTH, footer+137, title)
     rect(svg, 0, 0, WIDTH, svg.h, "#FFFFFF")
     text(svg, 44, 52, "GenoAstra", 32, TEAL, True)
     text(svg, 41, 118, title, 56, NAVY, True)
     shown = f"All {total:,}" if len(blocks) == total else f"{len(blocks):,} of {total:,}"
-    text(svg, 44, 167, f"{shown} blocks shown. Each ribbon traces one block through all 12 genomes. Color identifies the human chromosome.", 27, SLATE)
+    text(svg, 44, 167, f"{shown} blocks shown. Each ribbon traces one block through all {len(tracks)} genomes. Color identifies the {names[reference].lower()} chromosome.", 27, SLATE)
     x = WIDTH-RIGHT
     ruler = 500000000*scale
     pathline(svg, f"M{x-ruler:.2f},90 v14 H{x} v-14", NAVY, 3)
@@ -297,8 +303,8 @@ def main():
     svg.add('<g id="shared-blocks">')
     for i, key in enumerate(ordered, 1):
         g = blocks[key]
-        col = palette[g["Hsap"].seq]
-        displayed.extend(ribbon(svg, tracks, ys, g, key, col, data, i))
+        col = palette[g[reference].seq]
+        displayed.extend(ribbon(svg, tracks, ys, g, key, col, data, i, names))
     svg.add("</g>")
     summary, layout = [], []
     for t in tracks:
@@ -318,9 +324,9 @@ def main():
                            int(seq in t.flip), round(t.x0[seq], 4), round(t.lens[seq]*scale, 4), y])
         species = meta[code]["species"].replace("_", " ")
         text(svg, 170, y-17, species, min(26, 323/(0.6*len(species))), NAVY, True, italic=True)
-        text(svg, 170, y+15, NAMES[code], min(22, 323/(0.58*len(NAMES[code]))), SLATE)
+        text(svg, 170, y+15, names[code], min(22, 323/(0.58*len(names[code]))), SLATE)
         text(svg, 170, y+48, f"{span/1e6:,.1f} Mb  ·  {rate:.1f}%", 20, TEAL, True)
-        track_labels(svg, t, data, y, palette)
+        track_labels(svg, t, data, y, palette, reference)
     render_tree(svg, tree, ys)
     pathline(svg, f"M42,{footer-19} H{WIDTH-RIGHT}", LINE, 2)
     text(svg, 44, footer+21, "Each track shows one genome at the same physical scale. Chromosome labels follow the assembly. A prime (′) marks a chromosome reversed for display.", 24, NAVY)
