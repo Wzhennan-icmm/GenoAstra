@@ -1,0 +1,33 @@
+name: Verify primary chromosomes and scan nine primate genomes
+on:
+  push:
+    branches: [examples/primate-55]
+    paths: ['.github/workflows/casestyle-tracks.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  index:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        species: [Panu, Ppap, Tgel, Mmul, Mnem, Nleu, Hleu, Ssyn, Hpil]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /examples/primates/reticulation/chromosomes/
+            /examples/primates/multispecies/markers.cpp
+      - run: |
+          g++ -O3 -std=c++17 -fopenmp examples/primates/multispecies/markers.cpp -lz -o markers21
+          python3 examples/primates/reticulation/chromosomes/index.py ${{ matrix.species }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tracks-${{ matrix.species }}
+          path: index/
+          compression-level: 1
+          retention-days: 1
