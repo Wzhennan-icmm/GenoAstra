@@ -5,11 +5,17 @@ on:
     paths: ['.github/workflows/casestyle-chain.yml']
 permissions:
   contents: read
-  actions: read
+  actions: write
 jobs:
   chain:
     runs-on: ubuntu-24.04
+    timeout-minutes: 25
     steps:
+      - name: Stop the superseded stalled intersection only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run cancel 51243648111 --repo Wzhennan-icmm/GenoAstra || true
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
@@ -27,6 +33,7 @@ jobs:
       - run: |
           cd examples/primates/reticulation/synteny/
           g++ -O3 -std=c++17 join.cpp -o join
+          python3 test_join.py
           ./join index/Panu.idx index/Purs.idx index/Pkin.idx index/Pcyn.idx index/Nleu.idx index/Nsik.idx index/Nann.idx index/Ngab.idx index/Ncon.idx
           python3 -u chain.py
           du -h results/*

@@ -20,8 +20,8 @@ int main(int argc,char**argv) {
     }
     vector<Row> rows;
     rows.reserve(6000000);
+    uint64_t goal=h[0].key;
     while(true){
-        uint64_t goal=h[0].key;
         bool equal=true;
         for(int i=0;i<9;i++){
             while(h[i].key<goal) {
@@ -44,6 +44,7 @@ int main(int argc,char**argv) {
             if(in[0].bad() || in[0].gcount()!=0) return 5;
             break;
         }
+        goal=h[0].key;
     }
 done:
     cerr<<"Unique nine-way 21-mers: "<<rows.size()<<'\n';
