@@ -1,22 +1,31 @@
-## Case 2 · Primate phylogenomics · 60 个灵长类基因组的系统发生与拓扑冲突
+## Case 2 · Primate phylogenomics
 
-**Which splits are reproducible, and which ones depend on the loci or the model?** In 60 assemblies, ASTRAL and concatenated maximum likelihood (ML) shared **55 of 57 internal splits**. The two differences involved *Macaca* and *Nomascus*. Replicate three-taxon BPP analyses of southern baboons passed the mixing screen but favored different trees in two disjoint sets of 88 loci. A single, fully resolved tree would hide this disagreement.
+**Summary.** Across 60 primate genomes, ASTRAL and concatenated maximum likelihood (ML) agreed on **55 of 57 internal splits**. The two differences involved *Macaca* and *Nomascus*. In southern baboons, two disjoint locus sets favored different sister pairs even when local BPP chains mixed well. Neither treatment of population size resolved poor mixing in the 55-species BPP analysis.
 
-**[Case 3 · Reticulate evolution in baboons and crested gibbons](https://github.com/Wzhennan-icmm/GenoAstra/wiki/Reticulate-primate-evolution)** follows Q28 and Q18 with 12,159 new windows, matched assembly substitutions and chromosome-level tests of SNaQ networks.
+[Study design](#study-design) · [Phylogenetic results](#phylogenetic-results) · [Genome synteny](#genome-synteny) · [Interpretation](#interpretation-and-limitations) · [Reproducibility](#data-and-reproducibility) · [中文摘要](#中文摘要)
 
-[60-taxon tree · PDF](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict/results/figures/tree.pdf) · [BPP diagnostics](https://github.com/Wzhennan-icmm/GenoAstra/blob/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict/results/global/comparison.tsv) · [Conservative 55-tip scaffold](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict/results/tables/scaffold55.nwk) · [Allele sharing](https://github.com/Wzhennan-icmm/GenoAstra/blob/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict/results/tables/concordant_tests.tsv) · [12-genome synteny · PDF](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/1dd311813a42a293fa16937633b42f7e101d6d89/examples/primates/multispecies/atlas/figures/multi.pdf) · [Data and code](https://github.com/Wzhennan-icmm/GenoAstra/tree/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict)
+[Synteny PDF](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/1dd311813a42a293fa16937633b42f7e101d6d89/examples/primates/multispecies/atlas/figures/multi.pdf) · [Tree PDF](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict/results/figures/tree.pdf) · [BPP diagnostics](https://github.com/Wzhennan-icmm/GenoAstra/blob/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict/results/global/comparison.tsv) · [Conservative tree](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict/results/tables/scaffold55.nwk) · [Allele sharing](https://github.com/Wzhennan-icmm/GenoAstra/blob/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict/results/tables/concordant_tests.tsv) · [Data and code](https://github.com/Wzhennan-icmm/GenoAstra/tree/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict)
 
-**中文摘要**　从 255 个候选基因组中补入 5 个，保持原 55 个物种的比对列不变。60 个基因组的两种建树方法有 55 个共同内部分支。BPP 全树仍使用原来的 55 个物种和 216 个位点，以便单独检验采样策略。在全树上，直接估计 θ 和解析积分 θ 的最大链间分支频率差分别为 62.7 和 70.3 个百分点，两组均未收敛。将三组数据的 9 棵树和全树 8 条链逐支比较后，保守树保留了 52 个内部分支中的 45 个。 南部狒狒的三物种分析在两批位点内都通过了诊断，但最常出现的树不同。长臂猿有两组值得追踪的等位基因共享信号。现有证据不足以确定基因渗入方向和比例。
+### Study design
 
-### 1. Branch support in 60 assemblies
+We asked which branches persisted after changing the loci, the taxa or the inference method. We added five assemblies to the original 55 while retaining the same 384 windows. We analyzed a nested set of 216 loci in the original 55 species with BPP and used additional gibbon and papionin windows to examine the conflicting relationships.
+
+GenoAstra projected the central 900 bp of uniquely retained 3 kb mappings onto GRCh38 and rendered the figures. Candidate windows had to be supported by synteny chains in at least 12 comparison assemblies. Held-out starts are ≥70 kb from 3,063 previous starts and ≥140 kb apart within a panel. The chromosome comparison used 12 representatives with chromosome-scale assemblies.
+
+### Phylogenetic results
+
+#### Branch support and concordance
 
 [![ASTRAL tree with a numbered concordance table for each of 57 branches. Five additional genomes are shaded green.](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict/results/figures/tree.png)](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict/results/figures/tree.pdf)
 
-**Figure 1.** The panel adds *Papio papio*, *Theropithecus gelada*, *Nomascus annamensis*, *Macaca cyclopis* and *M. thibetana thibetana*. The numbers on the tree index the table. LPP is the ASTRAL local posterior probability and q₁ is its normalized quartet support. gCF and sCF summarize concordance among decisive gene trees and sites, respectively. ML gives ultrafast bootstrap support on the matching split. SH records whether ASTRAL retained the split after weak gene-tree edges were collapsed. A dash denotes an absent split.
+**Figure 1. ASTRAL species tree and branch concordance.** The panel adds *Papio papio*, *Theropithecus gelada*, *Nomascus annamensis*, *Macaca cyclopis* and *M. thibetana thibetana*. The numbers on the tree index the table. LPP is the ASTRAL local posterior probability and q₁ is its normalized quartet support. gCF and sCF summarize concordance among decisive gene trees and sites, respectively. ML gives ultrafast bootstrap support on the matching split. SH records whether ASTRAL retained the split after weak gene-tree edges were collapsed. A dash denotes an absent split.
 
 [Editable SVG](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict/results/figures/tree.svg) · [Branch key](https://github.com/Wzhennan-icmm/GenoAstra/blob/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict/results/tables/branch_ids.tsv) · [ASTRAL Newick](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict/results/trees/sixty/astral.nwk) · [ML Newick](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict/results/trees/sixty/concat.nwk) · [All concordance factors](https://github.com/Wzhennan-icmm/GenoAstra/blob/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict/results/tables/concordance.tsv) · [Added accessions](https://github.com/Wzhennan-icmm/GenoAstra/blob/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict/results/data/sources.tsv)
 
 We kept the original 343,199 columns across 384 loci and verified all 55 earlier sequences byte for byte. On the shared tips the expanded ASTRAL tree retained **52/52** earlier ASTRAL splits. ML retained **51/52**. Collapsing gene-tree branches with SH-aLRT below 50% or length ≤10⁻⁶ substitutions per site made the two 60-tip estimates agree at all 57 splits. The sensitivity to contraction matters because most windows are short.
+
+<details>
+<summary>Compare tree distances across seven panels</summary>
 
 | Panel | Tips | Windows | Gene trees | Shared ASTRAL / ML splits | RF | RF after contraction vs ML |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -30,17 +39,19 @@ We kept the original 343,199 columns across 384 loci and verified all 55 earlier
 
 RF counts nontrivial unrooted splits present in one tree only. Seven test windows lacked parsimony-informative columns. One more gibbon gene tree became completely unresolved after contraction. The two clade-specific samples can overlap in genomic position. They are disjoint from windows used in the earlier analyses.
 
+</details>
+
 **Comparison with published work.** Among the 46 exact name matches to [Kuderna et al. (2023), Data S4](https://doi.org/10.1126/science.abn7829), the uncontracted ASTRAL estimate shared 42/43 splits. ML and contracted ASTRAL each shared 43/43. On the same 42 names as the earlier comparison, ML rose from 38/39 to 39/39 and uncontracted ASTRAL stayed at 38/39. All three recovered 28/28 on the earlier 31-species subset excluding 11 project-linked accessions. These comparisons measure agreement. The sampling overlap and omitted taxa prevent a claim of greater accuracy.
 
 [Matched taxa](https://github.com/Wzhennan-icmm/GenoAstra/blob/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict/results/tables/matched.tsv) · [External benchmark](https://github.com/Wzhennan-icmm/GenoAstra/blob/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict/results/tables/benchmark.tsv) · [Dataset summaries](https://github.com/Wzhennan-icmm/GenoAstra/blob/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict/results/tables/datasets.tsv) · [Test splits](https://github.com/Wzhennan-icmm/GenoAstra/blob/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict/results/tables/replication_splits.tsv)
 
-### 2. Locus choice, incomplete lineage sorting and candidate introgression
+#### Allele sharing and incomplete lineage sorting
 
-The neutral multispecies coalescent (MSC) predicts equal probabilities for the two discordant gene genealogies of a rooted triplet. We tested this symmetry in the site patterns and in inferred gene trees. Gene-tree error, ancestral structure, incorrect species relationships and mapping bias can also generate or obscure asymmetry.
+The neutral multispecies coalescent (MSC) predicts equal probabilities for the two discordant gene genealogies of a rooted triplet. We tested this symmetry in the site patterns and in inferred gene trees. Gene-tree error, ancestral structure, an incorrect guide tree and mapping bias can also generate or obscure asymmetry.
 
 [![All 28 site-pattern tests, with chromosome jackknife uncertainty, guide sensitivity and transversion-only results.](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict/results/figures/sharing.png)](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict/results/figures/sharing.pdf)
 
-**Figure 2.** For ((P1,P2),P3) and outgroup O, D = (ABBA − BABA)/(ABBA + BABA). Positive D indicates excess P2–P3 sharing. The bars are ±1.96 jackknife SE. P values come from two-sided sign flips of chromosome scores with Holm adjustment within each family. “All guides” applies Holm to the largest unadjusted P among three possible sister pairs. The outgroup or representative substitutions and transversion tests are separate sensitivity checks.
+**Figure 2. Allele sharing under alternative guide trees.** For ((P1,P2),P3) and outgroup O, D = (ABBA − BABA)/(ABBA + BABA). Positive D indicates excess P2–P3 sharing. The bars are ±1.96 jackknife SE. P values come from two-sided sign flips of chromosome scores with Holm adjustment within each family. “All guides” applies Holm to the largest unadjusted P among three possible sister pairs. The outgroup or representative substitutions and transversion tests are separate sensitivity checks.
 
 The smaller panels yielded **0/28** significant site tests. In the held-out windows, **8/28** passed under the specified guide and **3/28** passed the all-guide test. The raw and contracted gene-tree tests rejected symmetry in **6/28** and **5/28**, respectively. Tests on the same windows share information.
 
@@ -59,7 +70,8 @@ The expanded 30-test family reused a subset of the held-out regions with additio
 
 [Site counts and sensitivity](https://github.com/Wzhennan-icmm/GenoAstra/blob/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict/results/tables/sharing.tsv) · [Matched gene and site tests](https://github.com/Wzhennan-icmm/GenoAstra/blob/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict/results/tables/concordant_tests.tsv) · [All alternative guides](https://github.com/Wzhennan-icmm/GenoAstra/blob/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict/results/flow/replication/alternatives.tsv) · [Expanded tests](https://github.com/Wzhennan-icmm/GenoAstra/blob/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict/results/flow/expanded/primary.tsv) · [SVG](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict/results/figures/sharing.svg)
 
-#### How much disagreement is expected from ILS?
+<details>
+<summary>Expected discordance under the multispecies coalescent and conditional pulse models</summary>
 
 Under a fixed three-species MSC without gene flow the total probability of either discordant genealogy is **(2/3) exp(−t)**, where t is the internal branch length in coalescent units. We evaluated this expression for each BPP A00 draw on the 660- or 480-window panels. The values below are chain means under a model. They are not measured genomic fractions attributable to incomplete lineage sorting.
 
@@ -76,15 +88,20 @@ Under a fixed three-species MSC without gene flow the total probability of eithe
 
 [Initial histories](https://github.com/Wzhennan-icmm/GenoAstra/blob/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict/results/models/initial/report/network.tsv) · [Four-chain fits](https://github.com/Wzhennan-icmm/GenoAstra/blob/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict/results/models/long/report/network.tsv) · [Longer retries](https://github.com/Wzhennan-icmm/GenoAstra/blob/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict/results/models/extra/report/network.tsv) · [Post hoc Q18 models](https://github.com/Wzhennan-icmm/GenoAstra/blob/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict/results/models/followup/report/network.tsv)
 
-### 3. BPP convergence and replication
+</details>
+
+#### BPP convergence and replication
 
 [![BPP chain gaps and half-chain shifts under matched parameter treatments and longer focal runs.](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict/results/figures/diagnostics.png)](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict/results/figures/diagnostics.pdf)
 
-**Figure 3.** A01 estimated the species topology with assignments fixed. We evaluated each combination of loci and taxa separately. A pass requires the same rooted mode, between-chain frequency range and within-chain half shift ≤0.05, split R-hat <1.01, bulk ESS ≥400 and at least one transition in every chain for each monitored variable clade. A constant chain cannot establish mixing. These diagnostics address topology sampling.
-
-#### All 55 species
+**Figure 3. BPP topology diagnostics across chains and locus sets.** A01 estimated the species topology with assignments fixed. We evaluated each combination of loci and taxa separately. A pass requires the same rooted mode, between-chain frequency range and within-chain half shift ≤0.05, split R-hat <1.01, bulk ESS ≥400 and at least one transition in every chain for each monitored variable clade. A constant chain cannot establish mixing. These diagnostics address topology sampling.
 
 We kept the earlier 216-locus alignment fixed. Each treatment crossed two starting trees with two SNL proposal probabilities (0.4 and 0.1). The two treatments used identical seeds, starts and inverse-gamma priors. Each chain discarded 5,000 iterations and retained 15,000 consecutive trees.
+
+**Neither full-panel treatment passed.** Integrating θ reduced the gap for *P. kindae*–*P. ursinus* from 0.627 to 0.191. The largest discrepancy moved to the three southern baboons (0.703). The gibbon genera had the largest half shift and lowest ESS. Here, effective sample size (ESS) refers to a clade indicator.
+
+<details>
+<summary>Full-panel diagnostics by treatment and proposal probability</summary>
 
 | Treatment | SNL | Chains | Switches per chain | Largest gap | Largest half shift | Max. split R-hat | Min. bulk ESS |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -97,7 +114,7 @@ We kept the earlier 216-locus alignment fixed. Each treatment crossed two starti
 
 With explicit population sizes the *P. kindae*–*P. ursinus* clade appeared in 13.9% to 76.6% of draws across four chains. The two runs at SNL = 0.4 shared a modal tree but differed by 0.620 for the southern baboon clade. Changing the proposal mixture alone did not resolve the disagreement. We report chains separately.
 
-**Neither full-panel treatment passed.** Integrating θ reduced the gap for *P. kindae*–*P. ursinus* from 0.627 to 0.191. The largest discrepancy moved to the three southern baboons (0.703). The gibbon genera had the largest half shift and lowest ESS. A low ESS here is a property of a clade indicator, not the number of independent species trees.
+</details>
 
 **A conservative tree.** After reducing the expanded trees to 55 tips, **49 of 52** possible unrooted splits occurred in all nine estimates (three panels, each analyzed by ML and by ASTRAL before and after contraction). We retained **45/52** that also appeared in at least 95% of draws in **each** of eight BPP chains. The [multifurcating Newick](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict/results/tables/scaffold55.nwk) is an intersection of observed splits. It carries no posterior support labels. A clade can persist in a chain that has mixed poorly.
 
@@ -105,7 +122,7 @@ The placement of *Aotus nancymaae* illustrates the filter. All eight full BPP ch
 
 [Full diagnostic table](https://github.com/Wzhennan-icmm/GenoAstra/blob/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict/results/global/comparison.tsv) · [Per-clade frequencies, sampled θ](https://github.com/Wzhennan-icmm/GenoAstra/blob/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict/results/global/estimate/report/clades.tsv) · [Integrated θ](https://github.com/Wzhennan-icmm/GenoAstra/blob/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict/results/global/integrated/report/clades.tsv) · [Scaffold audit](https://github.com/Wzhennan-icmm/GenoAstra/blob/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict/results/tables/shared_splits.tsv)
 
-#### Which groups are stable?
+#### Replication in smaller clades
 
 For each of nine taxon sets we selected two non-overlapping panels of 88 complete loci across the autosomes. On the same data and starts, the median maximum clade-frequency gap across 18 panels fell from **0.124** with sampled θ to **0.090** with integrated θ at 40,000 draws, and to **0.058** after 200,000 integrated draws. At 200,000 draws, two panels passed, one was concentrated, two were invariant and 13 failed. With four new seeds and 800,000 draws per chain on the four focal taxon sets, **5 of 8** panels passed, up from **2 of the same 8** at 200,000. Every panel had four matching modal trees and a maximum clade gap ≤0.037. The largest half shifts for *Nomascus* (5) B, *Papio* (6) A and gibbon genera B were 0.082, 0.054 and 0.069. All exceeded the 0.05 limit. In **each of the four groups**, changing the 88 loci changed the modal tree. Even the two *Hylobates* panels that both passed differed by one unrooted split.
 
@@ -125,11 +142,11 @@ The three-taxon tests started from every possible rooted tree. Of 14 panels, nin
 
 [Local diagnostics](https://github.com/Wzhennan-icmm/GenoAstra/blob/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict/results/local/comparison.tsv) · [800k confirmation](https://github.com/Wzhennan-icmm/GenoAstra/blob/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict/results/local/extended/report/summary.tsv) · [Triplet chains](https://github.com/Wzhennan-icmm/GenoAstra/blob/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict/results/local/triplets/report/chains.tsv) · [Triplet clades](https://github.com/Wzhennan-icmm/GenoAstra/blob/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict/results/local/triplets/report/clades.tsv) · [SVG](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict/results/figures/diagnostics.svg)
 
-### 4. A single synteny map for 12 primate genomes
+### Genome synteny
 
 [![One chromosome track per genome. Each colored ribbon follows a shared block across all twelve primates.](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/1dd311813a42a293fa16937633b42f7e101d6d89/examples/primates/multispecies/atlas/figures/multi.png)](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/1dd311813a42a293fa16937633b42f7e101d6d89/examples/primates/multispecies/atlas/figures/multi.pdf)
 
-**Figure 4.** Each of the **937 ribbons** traces one block across all 12 genomes. The left tree orders the tracks by the earlier 55-species, 384-window ML estimate. Branch lengths are omitted. All tracks use the same physical scale. A prime (′) marks a chromosome reversed for display. Colors identify human chromosomes. The numbers at left give the union of block spans and its fraction of the named nuclear chromosomes in that assembly. Spans include gaps between anchors.
+**Figure 4. Shared chromosome blocks across 12 primates.** Each of the **937 ribbons** traces one block across all 12 genomes. The left tree orders the tracks by the earlier 55-species, 384-window ML estimate. Branch lengths are omitted. All tracks use the same physical scale. A prime (′) marks a chromosome reversed for display. Colors identify human chromosomes. The numbers at left give the union of block spans and its fraction of the named nuclear chromosomes in that assembly. Spans include gaps between anchors.
 
 **Follow chromosome 2.** Of its 75 orange blocks, 41 map to chromosome 12 and 34 to chromosome 13 in the chimpanzee assembly. The same two sets map to chromosomes 12 and 11 in the Sumatran orangutan. In the northern white-cheeked gibbon the 75 blocks reach five chromosomes (14, 17, 19, 20 and 22). These chromosome labels are specific to the assemblies. The diagram alone cannot assign a rearrangement to a lineage.
 
@@ -150,10 +167,35 @@ Changing the maximum step to 250 kb or 1 Mb yielded 1,275 or 742 blocks. The cor
 
 </details>
 
-### 5. Reproducibility
+### Interpretation and limitations
 
-GenoAstra projected the central 900 bp of uniquely retained 3 kb mappings onto GRCh38 and rendered the figures. Candidate windows had to be supported by synteny chains in at least 12 comparison assemblies. Held-out starts are ≥70 kb from 3,063 previous starts and ≥140 kb apart within a panel. These are candidate orthologs in conserved, mappable sequence. We used one sequence per assembly. Gene-tree error, linkage, reference ascertainment and missing lineage diversity remain limitations.
+The agreement between estimators depends on the treatment of weak gene-tree branches. On short internodes, strong support for a species-tree split can coexist with disagreement among individual genes. A change in the preferred tree across well-mixed analyses is a separate issue from poor chain mixing.
+
+The loci represent conserved, mappable sequence, with one sequence per assembly. Inference remains sensitive to gene-tree error, linkage, choice of reference and incomplete sampling within species. **[Case 3 · Reticulate evolution in baboons and crested gibbons](https://github.com/Wzhennan-icmm/GenoAstra/wiki/Reticulate-primate-evolution)** follows Q28 and Q18 with 12,159 new windows, matched assembly substitutions and chromosome-level tests of SNaQ networks.
+
+### Data and reproducibility
+
+#### Verify the archived results
+
+Run the following from a new working directory to check the archived data, trees and diagnostics. The checks use the published results and require no genome downloads.
+
+```bash
+git clone --single-branch --branch examples/primate-55 https://github.com/Wzhennan-icmm/GenoAstra.git
+cd GenoAstra
+git checkout 6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018
+(cd examples/primates/conflict/results && sha256sum --quiet -c SHA256SUMS)
+```
+
+#### Reproduce the analyses
 
 IQ-TREE 2.0.7 estimated HKY gene trees and GTR+G4 concatenations. [ASTRAL-III 5.7.8](https://github.com/smirarab/ASTRAL) used the gene trees. [Concordance factors](https://doi.org/10.1093/molbev/msaa106) use the raw gene trees and up to 200 sampled quartets per branch. [BPP 4.8.7](https://bpp.github.io/bpp-manual/bpp-4-manual/) used JC69, a strict clock and variable locus rates. Controls and diagnostics are provided for every fit, including failed screens. The permanent archive preserves every topology draw and every 50th scalar draw. The [full A00 draws](https://github.com/Wzhennan-icmm/GenoAstra/actions/runs/51108864195) have time-limited retention. The run guide includes a replay script.
 
-[Run guide and archive manifest](https://github.com/Wzhennan-icmm/GenoAstra/tree/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict) · [Core data and controls · ZIP](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict/results/PrimateConflict.zip) · [Holdout alignments and trees · ZIP](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict/results/HoldoutTrees.zip) · [55-species runs · ZIP](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict/results/FullPanel.zip) · [Trace manifest](https://github.com/Wzhennan-icmm/GenoAstra/blob/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict/results/tables/traces.tsv) · [All files](https://github.com/Wzhennan-icmm/GenoAstra/tree/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict/results) · [SHA256](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict/results/SHA256SUMS) · [Earlier 72–216 locus series and validation](https://github.com/Wzhennan-icmm/GenoAstra/blob/dd9d14fcdc4661c21364ec3370f2c88e0a302295/examples/primates/Primate-phylogenomics.md) · [Writing guide](https://github.com/Wzhennan-icmm/GenoAstra/wiki/Writing-a-case-study)
+[Run guide and archive manifest](https://github.com/Wzhennan-icmm/GenoAstra/tree/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict) · [Core data and controls · ZIP](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict/results/PrimateConflict.zip) · [Holdout alignments and trees · ZIP](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict/results/HoldoutTrees.zip) · [55-species runs · ZIP](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict/results/FullPanel.zip) · [Trace manifest](https://github.com/Wzhennan-icmm/GenoAstra/blob/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict/results/tables/traces.tsv) · [All files](https://github.com/Wzhennan-icmm/GenoAstra/tree/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict/results) · [SHA-256](https://raw.githubusercontent.com/Wzhennan-icmm/GenoAstra/6b0d967eee0cd9d9d4ad8c1ba9ced58e8ed2b018/examples/primates/conflict/results/SHA256SUMS) · [Earlier 72–216 locus series and validation](https://github.com/Wzhennan-icmm/GenoAstra/blob/dd9d14fcdc4661c21364ec3370f2c88e0a302295/examples/primates/Primate-phylogenomics.md) · [Writing guide](https://github.com/Wzhennan-icmm/GenoAstra/wiki/Writing-a-case-study)
+
+### 中文摘要
+
+在 60 个灵长类基因组中，ASTRAL 与串联最大似然树共有 55 个内部分支，另有 2 个分支存在分歧。针对原来 55 个物种和 216 个位点的 BPP 全树分析，两种 θ 处理均未通过收敛诊断。保守树保留了 52 个内部分支中的 45 个。南部狒狒两组局部分析均通过诊断，但支持的姐妹种不同。共线性图展示了 12 个代表物种共同支持的 937 个区块。
+
+---
+
+[All applications](https://github.com/Wzhennan-icmm/GenoAstra/wiki) · [Case 1 · Rice](https://github.com/Wzhennan-icmm/GenoAstra/wiki/Rice-phylogenomics) · [Case 2 · Primates](https://github.com/Wzhennan-icmm/GenoAstra/wiki/Primate-phylogenomics) · [Case 3 · Reticulate evolution](https://github.com/Wzhennan-icmm/GenoAstra/wiki/Reticulate-primate-evolution)
