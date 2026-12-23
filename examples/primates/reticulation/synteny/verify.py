@@ -34,6 +34,10 @@ def check():
         assert all(j<k for (i,j),(k,l) in zip(a,a[1:]))
     for c,t in totals.items():
         assert int(t['span_bp'])==spans[c] and int(t['blocks'])==len(B) and int(t['markers'])==markers
+    chrseq={r['sequence']:(r['code'],r['chromosome'],int(r['length'])) for r in table('chromosomes.tsv')}
+    for c in ('Panu','Nleu'):
+        assert {s for g,s in by if g==c}=={s for s,(g,_,_) in chrseq.items() if g==c}
+        assert all(by[c,s][-1][1]<=size for s,(g,_,size) in chrseq.items() if g==c)
     seen=set()
     for line in table('ribbons.tsv'):
         ids=line['members'].split(',')
@@ -55,6 +59,16 @@ def check():
     for c,a in detail.items():
         assert len({(r['sequence'],r['strand']) for r in a})==1
         assert [r['block'] for r in a]==[r['block'] for r in detail[codes[0]]]
+    counts=defaultdict(int)
+    groups=defaultdict(int)
+    for k,g in B.items():
+        for minimum in (5000,10000,15000,20000):
+            if min(int(r['end'])-int(r['start'])+1 for r in g)>=minimum:
+                counts[minimum]+=1
+        groups[chrseq[g[0]['sequence']][1],chrseq[g[4]['sequence']][1]]+=1
+    print('Shared blocks by shortest span',dict(counts))
+    print('Links',sorted(groups.items(),key=lambda x:-x[1])[:16])
+    print('Panu 1',[(q,count) for (s,q),count in groups.items() if s=='1'])
     checked=set()
     for k,g in groupby(table('anchors.tsv.gz'),lambda r:r['block']):
         assert k in B and k not in checked

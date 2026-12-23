@@ -1,0 +1,44 @@
+name: Draw nine-way synteny and verify assembly coordinates
+on:
+  push:
+    branches: [examples/primate-55]
+    paths: ['.github/workflows/casestyle-proof.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  view:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /examples/primates/reticulation/synteny/
+            /scripts/mumsyn.py
+            /examples/primates/conflict/drawing.py
+            /examples/primates/reticulation/results/tables/provenance.tsv
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51244217185
+          pattern: 'joint-blocks'
+          path: examples/primates/reticulation/synteny/results/
+          merge-multiple: true
+      - run: |
+          cd examples/primates/reticulation/synteny/
+          python3 -u plot.py
+          python3 verify.py
+          python3 -m pip install -q --disable-pip-version-check --target "$RUNNER_TEMP/render" cairosvg pillow
+          cd results
+          PYTHONPATH="$RUNNER_TEMP/render" python3 - <<'PY'
+          import cairosvg
+          from PIL import Image
+          import io
+          im=Image.open(io.BytesIO(cairosvg.svg2png(url='synteny.svg',output_width=1640)))
+          im.convert("RGB").save("/tmp/mini.jpg",quality=85)
+          PY
+          echo PREVIEW
+          base64 -w 4000 /tmp/mini.jpg
+          echo END_PREVIEW
