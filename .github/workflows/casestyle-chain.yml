@@ -1,0 +1,40 @@
+name: Chain and audit identical marker sets across nine assemblies
+on:
+  push:
+    branches: [examples/primate-55]
+    paths: ['.github/workflows/casestyle-chain.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  chain:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /examples/primates/reticulation/synteny/
+            /scripts/mumsyn.py
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51243415611
+          pattern: 'genome-*'
+          path: examples/primates/reticulation/synteny/index/
+          merge-multiple: true
+      - run: |
+          cd examples/primates/reticulation/synteny/
+          g++ -O3 -std=c++17 join.cpp -o join
+          ./join index/Panu.idx index/Purs.idx index/Pkin.idx index/Pcyn.idx index/Nleu.idx index/Nsik.idx index/Nann.idx index/Ngab.idx index/Ncon.idx
+          python3 -u chain.py
+          du -h results/*
+          cat results/chromosomes.tsv
+          zcat results/blocks.tsv.gz | head -19 || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: joint-blocks
+          path: examples/primates/reticulation/synteny/results/
+          if-no-files-found: error
+          retention-days: 1
