@@ -4,11 +4,11 @@ GenoAstra compares genome assemblies, maps syntenic intervals and screens candid
 
 ### Case studies · 应用案例
 
-**[Rice phylogenomics · 稻属共线性与系统发生分析](https://github.com/Wzhennan-icmm/GenoAstra/wiki/Rice-phylogenomics)**
+**[Case 1 · Rice phylogenomics · 稻属共线性与系统发生分析](https://github.com/Wzhennan-icmm/GenoAstra/wiki/Rice-phylogenomics)**
 
 How much can one genomic window change a species tree? This case study follows 10 *Oryza* species and the outgroup *Leersia perrieri* from chromosome alignments to orthology screening, IQ-TREE and BPP. It includes a second panel of 650 windows and a sensitivity analysis of the original window 57.
 
-**[Primate phylogenomics · 60 个灵长类基因组的系统发生与共线性](https://github.com/Wzhennan-icmm/GenoAstra/wiki/Primate-phylogenomics)**
+**[Case 2 · Primate phylogenomics · 60 个灵长类基因组的系统发生与共线性](https://github.com/Wzhennan-icmm/GenoAstra/wiki/Primate-phylogenomics)**
 
 Compare ASTRAL, IQ-TREE and BPP estimates in primates. Inspect 60 genomes, gene and site concordance, gibbon and baboon histories and a single synteny map across 12 species.
 

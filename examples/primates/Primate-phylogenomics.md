@@ -1,4 +1,4 @@
-## Primate phylogenomics · 60 个灵长类基因组的系统发生与拓扑冲突
+## Case 2 · Primate phylogenomics · 60 个灵长类基因组的系统发生与拓扑冲突
 
 **Which splits are reproducible, and which ones depend on the loci or the model?** In 60 assemblies, ASTRAL and concatenated maximum likelihood (ML) shared **55 of 57 internal splits**. The two differences involved *Macaca* and *Nomascus*. Replicate three-taxon BPP analyses of southern baboons passed the mixing screen but favored different trees in two disjoint sets of 88 loci. A single, fully resolved tree would hide this disagreement.
 
