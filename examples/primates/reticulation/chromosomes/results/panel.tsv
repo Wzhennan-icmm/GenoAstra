@@ -1,0 +1,10 @@
+code	species	accession	level	url
+Panu	Papio_anubis	GCA_008728515.2	Chromosome	https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/008/728/515/GCA_008728515.2_Panubis1.1/GCA_008728515.2_Panubis1.1_genomic.fna.gz
+Ppap	Papio_papio	GCA_028645565.1	Chromosome	https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/028/645/565/GCA_028645565.1_Papio_papio_HiC/GCA_028645565.1_Papio_papio_HiC_genomic.fna.gz
+Tgel	Theropithecus_gelada	GCA_028533075.1	Chromosome	https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/028/533/075/GCA_028533075.1_Theropithecus_gelada_HiC/GCA_028533075.1_Theropithecus_gelada_HiC_genomic.fna.gz
+Mmul	Macaca_mulatta	GCF_049350105.2	Complete Genome	https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/049/350/105/GCF_049350105.2_T2T-MMU8v2.0/GCF_049350105.2_T2T-MMU8v2.0_genomic.fna.gz
+Mnem	Macaca_nemestrina	GCF_043159975.1	Chromosome	https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/043/159/975/GCF_043159975.1_mMacNem.hap1/GCF_043159975.1_mMacNem.hap1_genomic.fna.gz
+Nleu	Nomascus_leucogenys	GCF_040113115.1	Chromosome	https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/040/113/115/GCF_040113115.1_ASM4011311v1/GCF_040113115.1_ASM4011311v1_genomic.fna.gz
+Hleu	Hoolock_leuconedys	GCA_047372625.1	Chromosome	https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/047/372/625/GCA_047372625.1_UCONN_HLeu1/GCA_047372625.1_UCONN_HLeu1_genomic.fna.gz
+Ssyn	Symphalangus_syndactylus	GCF_028878055.3	Chromosome	https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/028/878/055/GCF_028878055.3_NHGRI_mSymSyn1-v2.1_pri/GCF_028878055.3_NHGRI_mSymSyn1-v2.1_pri_genomic.fna.gz
+Hpil	Hylobates_pileatus	GCA_021498465.1	Chromosome	https://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/021/498/465/GCA_021498465.1_ASM2149846v1/GCA_021498465.1_ASM2149846v1_genomic.fna.gz
